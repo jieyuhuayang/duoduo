@@ -1,20 +1,20 @@
 {
  "bundle": "cli",
- "version": "v0.8.9",
- "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.8.9/cli.pretty.js",
- "symbolCount": 79,
+ "version": "v0.8.10",
+ "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.8.10/cli.pretty.js",
+ "symbolCount": 81,
  "counts": {
   "env": 6,
   "logPrefixes": 0,
-  "dotted": 19,
-  "paths": 12,
-  "strings": 521,
-  "unnamedUsed": 115
+  "dotted": 20,
+  "paths": 11,
+  "strings": 572,
+  "unnamedUsed": 121
  },
  "symbols": {
   "PLIST_LABEL": {
-   "mangled": "kB",
-   "line": 24330,
+   "mangled": "$B",
+   "line": 24607,
    "kind": "var (uninitialised)",
    "inner": [],
    "innerAnonymous": 0,
@@ -25,7 +25,7 @@
     "plistPath"
    ],
    "refByUnnamed": [
-    "o1"
+    "c1"
    ],
    "env": [],
    "logPrefixes": [],
@@ -34,8 +34,8 @@
    "strings": []
   },
   "SpineCommandError": {
-   "mangled": "DT",
-   "line": 71460,
+   "mangled": "OT",
+   "line": 71910,
    "kind": "var (uninitialised)",
    "inner": [],
    "innerAnonymous": 0,
@@ -45,7 +45,7 @@
     "runSpineCommand"
    ],
    "refByUnnamed": [
-    "Er"
+    "Ar"
    ],
    "env": [],
    "logPrefixes": [],
@@ -54,8 +54,8 @@
    "strings": []
   },
   "channelVerbInSession": {
-   "mangled": "Xot",
-   "line": 79186,
+   "mangled": "nat",
+   "line": 79637,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -63,7 +63,7 @@
     "defaultCallerVerdict"
    ],
    "refsUnnamed": [
-    "$he"
+    "BCe"
    ],
    "refBy": [
     "runChannelCommand"
@@ -79,8 +79,8 @@
    ]
   },
   "clearOwnRestartReasonFile": {
-   "mangled": "k3",
-   "line": 2784,
+   "mangled": "Z3",
+   "line": 2794,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
@@ -101,8 +101,8 @@
    ]
   },
   "createDaemonToken": {
-   "mangled": "wZ",
-   "line": 24781,
+   "mangled": "nee",
+   "line": 25058,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -114,7 +114,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Kot"
+    "jot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -125,165 +125,165 @@
    ]
   },
   "createStdioDaemonClient": {
-   "mangled": "e0",
-   "line": 76539,
+   "mangled": "u0",
+   "line": 76990,
    "kind": "async function",
    "inner": [
     {
      "name": "n",
-     "line": 76540,
-     "endLine": 76548
+     "line": 76991,
+     "endLine": 76999
     },
     {
      "name": "createConnection",
-     "line": 76541,
-     "endLine": 76543
-    },
-    {
-     "name": "Le",
-     "line": 76572,
-     "endLine": 76577
+     "line": 76992,
+     "endLine": 76994
     },
     {
      "name": "we",
-     "line": 76578,
-     "endLine": 76586
+     "line": 77023,
+     "endLine": 77028
+    },
+    {
+     "name": "Oe",
+     "line": 77029,
+     "endLine": 77037
+    },
+    {
+     "name": "ye",
+     "line": 77038,
+     "endLine": 77046
+    },
+    {
+     "name": "be",
+     "line": 77047,
+     "endLine": 77056
+    },
+    {
+     "name": "gt",
+     "line": 77057,
+     "endLine": 77060
+    },
+    {
+     "name": "Pe",
+     "line": 77061,
+     "endLine": 77071
+    },
+    {
+     "name": "Ct",
+     "line": 77072,
+     "endLine": 77078
     },
     {
      "name": "Be",
-     "line": 76587,
-     "endLine": 76595
+     "line": 77079,
+     "endLine": 77085
     },
     {
-     "name": "he",
-     "line": 76596,
-     "endLine": 76605
+     "name": "it",
+     "line": 77086,
+     "endLine": 77104
     },
     {
-     "name": "Re",
-     "line": 76606,
-     "endLine": 76609
+     "name": "et",
+     "line": 77105,
+     "endLine": 77108
     },
     {
-     "name": "Me",
-     "line": 76610,
-     "endLine": 76620
+     "name": "vt",
+     "line": 77109,
+     "endLine": 77176
     },
     {
-     "name": "At",
-     "line": 76621,
-     "endLine": 76627
+     "name": "Tt",
+     "line": 77177,
+     "endLine": 77194
     },
     {
-     "name": "Qe",
-     "line": 76628,
-     "endLine": 76634
+     "name": "Jt",
+     "line": 77194,
+     "endLine": 77213
     },
     {
-     "name": "rt",
-     "line": 76635,
-     "endLine": 76653
+     "name": "oe",
+     "line": 77213,
+     "endLine": 77230
     },
     {
      "name": "Ye",
-     "line": 76654,
-     "endLine": 76657
+     "line": 77230,
+     "endLine": 77242
     },
     {
-     "name": "ot",
-     "line": 76658,
-     "endLine": 76725
+     "name": "at",
+     "line": 77242,
+     "endLine": 77256
     },
     {
-     "name": "nt",
-     "line": 76726,
-     "endLine": 76743
-    },
-    {
-     "name": "Yt",
-     "line": 76743,
-     "endLine": 76762
-    },
-    {
-     "name": "re",
-     "line": 76762,
-     "endLine": 76779
-    },
-    {
-     "name": "qe",
-     "line": 76779,
-     "endLine": 76791
-    },
-    {
-     "name": "ut",
-     "line": 76791,
-     "endLine": 76805
-    },
-    {
-     "name": "Wt",
-     "line": 76805,
-     "endLine": 76812
+     "name": "qt",
+     "line": 77256,
+     "endLine": 77263
     },
     {
      "name": "Ut",
-     "line": 76814,
-     "endLine": 76842
+     "line": 77265,
+     "endLine": 77293
     },
     {
-     "name": "sn",
-     "line": 76822,
-     "endLine": 76824
+     "name": "on",
+     "line": 77273,
+     "endLine": 77275
     },
     {
      "name": "Ir",
-     "line": 76825,
-     "endLine": 76827
+     "line": 77276,
+     "endLine": 77278
     },
     {
-     "name": "Kn",
-     "line": 76828,
-     "endLine": 76830
+     "name": "Jn",
+     "line": 77279,
+     "endLine": 77281
     },
     {
-     "name": "lt",
-     "line": 76831,
-     "endLine": 76833
+     "name": "st",
+     "line": 77282,
+     "endLine": 77284
     },
     {
-     "name": "Ue",
-     "line": 76842,
-     "endLine": 76850
+     "name": "ke",
+     "line": 77293,
+     "endLine": 77301
     },
     {
-     "name": "St",
-     "line": 76850,
-     "endLine": 76850
+     "name": "It",
+     "line": 77301,
+     "endLine": 77301
     },
     {
-     "name": "Et",
-     "line": 76850,
-     "endLine": 76856
+     "name": "ut",
+     "line": 77301,
+     "endLine": 77307
     },
     {
      "name": "runtimeInfo",
-     "line": 76864,
-     "endLine": 76870
+     "line": 77315,
+     "endLine": 77321
     }
    ],
    "innerAnonymous": 15,
    "refs": [],
    "refsUnnamed": [
-    "Ap",
-    "cse",
-    "kWe",
-    "lse",
-    "use",
-    "xO"
+    "Loe",
+    "Moe",
+    "YO",
+    "k7e",
+    "mp",
+    "woe"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "F9",
-    "k9"
+    "J9",
+    "z9"
    ],
    "env": [
     "ALADUO_CLI_INITIAL_RECONNECT_DELAY_MS",
@@ -347,14 +347,15 @@
    ]
   },
   "dashboardHelp": {
-   "mangled": "Y9",
-   "line": 68119,
+   "mangled": "t5",
+   "line": 68431,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "A_e"
+    "L_e",
+    "e5"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -365,33 +366,45 @@
    "dotted": [],
    "paths": [],
    "strings": [
-    "                           (replaces any running share; default lifetime ",
-    "  share --status           Say whether a share is running and when it expires.",
-    "  share --stop             End the running share now.",
+    "                           (replaces a running owner share; default lifetime ",
+    "                           End every running share now, or only the one kind.",
+    "                           Open a temporary link to the town that may be given to",
+    "                           other people; message and tool text never leave the host.",
+    "                           owner link, ",
+    "                           viewers each has.",
+    "       duoduo dashboard share --status | --stop [--owner | --public]",
+    "  --max-viewers <n>        Admit at most n viewers at once (default ",
+    "  share --public [--ttl <minutes>]",
+    "  share --status           Say which shares are running, when each expires, and how many",
+    "  share --stop [--owner | --public]",
     "  share [--ttl <minutes>]  Open a temporary remote link to this host's dashboard",
+    " for a public one).",
+    " for an",
     " minutes).",
-    "The link carries its own key: send it only to the owner's direct messages.",
-    "Usage: duoduo dashboard share [--ttl <minutes>] | --status | --stop"
+    "An owner share and a public share can run at the same time; starting a kind replaces",
+    "The owner link carries its own key: send it only to the owner's direct messages.",
+    "Usage: duoduo dashboard share [--public] [--ttl <minutes>] [--max-viewers <n>]",
+    "only the running share of that kind."
    ]
   },
   "defaultCallerVerdict": {
-   "mangled": "WB",
-   "line": 25258,
+   "mangled": "sR",
+   "line": 25535,
    "kind": "async function",
    "inner": [
     {
      "name": "resolveDaemonPid",
-     "line": 25261,
-     "endLine": 25261
+     "line": 25538,
+     "endLine": 25538
     }
    ],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
     "Aa",
-    "Jf",
-    "UZ",
-    "Yd"
+    "Aee",
+    "Kd",
+    "rp"
    ],
    "refBy": [
     "channelVerbInSession",
@@ -405,8 +418,8 @@
    "strings": []
   },
   "defaultExistingDaemonChoice": {
-   "mangled": "qhe",
-   "line": 78318,
+   "mangled": "SCe",
+   "line": 78769,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -416,7 +429,7 @@
     "parseExistingDaemonChoice"
    ],
    "refByUnnamed": [
-    "Uot"
+    "Yot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -428,15 +441,15 @@
    ]
   },
   "executeSpine": {
-   "mangled": "Rhe",
-   "line": 71026,
+   "mangled": "iCe",
+   "line": 71414,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Rot",
-    "yot"
+    "Oot",
+    "Rot"
    ],
    "refBy": [
     "runSpineCommand"
@@ -451,8 +464,8 @@
    ]
   },
   "generateDaemonTokenHex": {
-   "mangled": "R8e",
-   "line": 24778,
+   "mangled": "BYe",
+   "line": 25055,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -471,8 +484,8 @@
    ]
   },
   "generatePlist": {
-   "mangled": "TZ",
-   "line": 24200,
+   "mangled": "WZ",
+   "line": 24471,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
@@ -481,8 +494,8 @@
     "plistProgramArgumentsFor"
    ],
    "refsUnnamed": [
-    "SZ",
-    "X_"
+    "oh",
+    "qZ"
    ],
    "refBy": [
     "installAndLoad"
@@ -508,8 +521,8 @@
    ]
   },
   "getLaunchdPid": {
-   "mangled": "Wf",
-   "line": 24268,
+   "mangled": "tp",
+   "line": 24545,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -517,17 +530,17 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "bg",
-    "o1"
+    "c1",
+    "wg"
    ],
    "refBy": [
     "restartDaemonWithReason"
    ],
    "refByUnnamed": [
-    "Jf",
-    "QZ",
-    "YB",
-    "_8e"
+    "ZZ",
+    "mYe",
+    "nR",
+    "rp"
    ],
    "env": [],
    "logPrefixes": [],
@@ -539,14 +552,14 @@
    ]
   },
   "getUid": {
-   "mangled": "Z_",
-   "line": 24165,
+   "mangled": "ah",
+   "line": 24436,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "bg"
+    "wg"
    ],
    "refBy": [
     "getLaunchdPid",
@@ -566,8 +579,8 @@
    ]
   },
   "inferOnboardConfigFromProbe": {
-   "mangled": "kot",
-   "line": 78327,
+   "mangled": "Got",
+   "line": 78778,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -575,7 +588,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Uhe"
+    "pCe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -587,19 +600,19 @@
    ]
   },
   "initCliHostEnvKeysModule": {
-   "mangled": "Ym",
-   "line": 2690,
+   "mangled": "Xm",
+   "line": 2700,
    "kind": "var",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "Tt"
+    "_t"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "JF",
-    "qF"
+    "XF",
+    "tU"
    ],
    "env": [],
    "logPrefixes": [],
@@ -619,8 +632,8 @@
    ]
   },
   "installAndLoad": {
-   "mangled": "kF",
-   "line": 24283,
+   "mangled": "VF",
+   "line": 24560,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -631,7 +644,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "_8e"
+    "mYe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -640,8 +653,8 @@
    "strings": []
   },
   "installedPlist": {
-   "mangled": "xF",
-   "line": 24253,
+   "mangled": "YF",
+   "line": 24530,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -651,7 +664,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "RZ"
+    "jZ"
    ],
    "env": [],
    "logPrefixes": [],
@@ -662,18 +675,18 @@
    ]
   },
   "isDetachedRestartWorker": {
-   "mangled": "qot",
-   "line": 78553,
+   "mangled": "zot",
+   "line": 79004,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Jhe"
+    "DCe"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "Kot"
+    "jot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -682,14 +695,14 @@
    "strings": []
   },
   "isDetachedUpgradeWorker": {
-   "mangled": "Vot",
-   "line": 78549,
+   "mangled": "Jot",
+   "line": 79000,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Khe"
+    "yCe"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -702,8 +715,8 @@
    "strings": []
   },
   "isInstallTargetFilePath": {
-   "mangled": "Lot",
-   "line": 78263,
+   "mangled": "Fot",
+   "line": 78714,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -722,8 +735,8 @@
    "strings": []
   },
   "isServiceLoaded": {
-   "mangled": "ku",
-   "line": 24260,
+   "mangled": "Gu",
+   "line": 24537,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -731,18 +744,18 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "bg",
-    "o1"
+    "c1",
+    "wg"
    ],
    "refBy": [
     "loadPlist",
     "restartDaemonWithReason"
    ],
    "refByUnnamed": [
-    "Jf",
-    "QZ",
-    "VB",
-    "bZ"
+    "XZ",
+    "ZZ",
+    "rR",
+    "rp"
    ],
    "env": [],
    "logPrefixes": [],
@@ -754,8 +767,8 @@
    ]
   },
   "jobHelp": {
-   "mangled": "G9",
-   "line": 67880,
+   "mangled": "X9",
+   "line": 68183,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -788,8 +801,8 @@
    ]
   },
   "kickstart": {
-   "mangled": "FF",
-   "line": 24315,
+   "mangled": "qF",
+   "line": 24592,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -797,8 +810,8 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "bg",
-    "o1"
+    "c1",
+    "wg"
    ],
    "refBy": [
     "restartDaemonWithReason"
@@ -815,8 +828,8 @@
    ]
   },
   "loadPlist": {
-   "mangled": "GB",
-   "line": 24286,
+   "mangled": "eR",
+   "line": 24563,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
@@ -826,11 +839,11 @@
     "plistPath"
    ],
    "refsUnnamed": [
-    "bg",
-    "d8e",
-    "hu",
-    "o1",
-    "xB"
+    "Iu",
+    "c1",
+    "uYe",
+    "wg",
+    "zB"
    ],
    "refBy": [
     "installAndLoad",
@@ -850,8 +863,8 @@
    ]
   },
   "main": {
-   "mangled": "est",
-   "line": 79203,
+   "mangled": "iat",
+   "line": 79654,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 6,
@@ -864,21 +877,21 @@
    ],
    "refsUnnamed": [
     "Aa",
-    "Ehe",
-    "H9",
-    "JF",
-    "Kot",
-    "Pot",
-    "T_e",
-    "Uhe",
-    "a_e",
-    "dee",
-    "f_e",
-    "fhe",
-    "khe",
-    "p_e",
-    "xhe",
-    "y_e"
+    "ECe",
+    "Hhe",
+    "Mee",
+    "O_e",
+    "V_e",
+    "Vot",
+    "X_e",
+    "Y_e",
+    "Yhe",
+    "Z9",
+    "gCe",
+    "j_e",
+    "jot",
+    "pCe",
+    "tU"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -904,15 +917,15 @@
    ]
   },
   "notifyRestartWakeTargets": {
-   "mangled": "LZ",
-   "line": 24838,
+   "mangled": "ree",
+   "line": 25115,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "Ms",
-    "Y3"
+    "Mo",
+    "s6"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -933,15 +946,15 @@
    ]
   },
   "parseAliasArgs": {
-   "mangled": "lee",
-   "line": 25463,
+   "mangled": "Oee",
+   "line": 25740,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "jE",
-    "zf"
+    "ip",
+    "tf"
    ],
    "refBy": [
     "runSessionAliasCommand"
@@ -960,8 +973,8 @@
    ]
   },
   "parseDashboardCli": {
-   "mangled": "c_e",
-   "line": 68124,
+   "mangled": "x_e",
+   "line": 68436,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -977,7 +990,17 @@
    "paths": [],
    "strings": [
     "--help",
+    "--max-viewers",
+    "--max-viewers must be a positive whole number, got \"",
+    "--max-viewers needs a number of viewers",
+    "--max-viewers opens a share; it does not combine with --status or --stop",
+    "--max-viewers=",
+    "--owner",
+    "--owner and --public are mutually exclusive",
+    "--owner only selects which share --stop ends",
+    "--public",
     "--status",
+    "--status lists every share; it does not combine with --public",
     "--stop",
     "--ttl",
     "--ttl must be a positive whole number of minutes, got \"",
@@ -986,6 +1009,8 @@
     "--ttl=",
     "-h",
     "help",
+    "owner",
+    "public",
     "share",
     "status",
     "stop",
@@ -994,8 +1019,8 @@
    ]
   },
   "parseExistingDaemonChoice": {
-   "mangled": "xot",
-   "line": 78322,
+   "mangled": "Pot",
+   "line": 78773,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1005,7 +1030,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Uot"
+    "Yot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1019,8 +1044,8 @@
    ]
   },
   "parseJobCli": {
-   "mangled": "r_e",
-   "line": 67885,
+   "mangled": "R_e",
+   "line": 68188,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1065,14 +1090,14 @@
    ]
   },
   "parseRestartArgs": {
-   "mangled": "Got",
-   "line": 78493,
+   "mangled": "qot",
+   "line": 78944,
    "kind": "function",
    "inner": [
     {
      "name": "i",
-     "line": 78499,
-     "endLine": 78505
+     "line": 78950,
+     "endLine": 78956
     }
    ],
    "innerAnonymous": 0,
@@ -1080,7 +1105,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Kot"
+    "jot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1099,8 +1124,8 @@
    ]
   },
   "parseRootCli": {
-   "mangled": "Mot",
-   "line": 78267,
+   "mangled": "Uot",
+   "line": 78718,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1136,18 +1161,18 @@
    ]
   },
   "parseSpineArgs": {
-   "mangled": "Bhe",
-   "line": 71017,
+   "mangled": "rCe",
+   "line": 71405,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Bot",
-    "Eot",
-    "Er",
-    "bhe",
-    "ti"
+    "Ar",
+    "Fr",
+    "_ot",
+    "sCe",
+    "vot"
    ],
    "refBy": [
     "runSpineCommand"
@@ -1164,14 +1189,14 @@
    ]
   },
   "parseUpgradeArgs": {
-   "mangled": "Jot",
-   "line": 78784,
+   "mangled": "Xot",
+   "line": 79235,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "_ee"
+    "Gee"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -1193,8 +1218,8 @@
    ]
   },
   "plistPath": {
-   "mangled": "FB",
-   "line": 24162,
+   "mangled": "jB",
+   "line": 24433,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1220,19 +1245,19 @@
    ]
   },
   "plistProgramArguments": {
-   "mangled": "LF",
-   "line": 24245,
+   "mangled": "GF",
+   "line": 24522,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "c8e",
-    "wF"
+    "AYe",
+    "PF"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "RZ"
+    "jZ"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1241,8 +1266,8 @@
    "strings": []
   },
   "plistProgramArgumentsFor": {
-   "mangled": "UB",
-   "line": 24184,
+   "mangled": "XB",
+   "line": 24455,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1252,7 +1277,7 @@
     "generatePlist"
    ],
    "refByUnnamed": [
-    "C8e"
+    "hYe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1261,8 +1286,8 @@
    "strings": []
   },
   "printHelp": {
-   "mangled": "Whe",
-   "line": 78371,
+   "mangled": "TCe",
+   "line": 78822,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1272,7 +1297,7 @@
     "main"
    ],
    "refByUnnamed": [
-    "Uhe"
+    "pCe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1303,8 +1328,8 @@
    ]
   },
   "readCliPackageVersion": {
-   "mangled": "Fot",
-   "line": 78367,
+   "mangled": "Hot",
+   "line": 78818,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1325,8 +1350,8 @@
    ]
   },
   "readDaemonTokenFromEnvFile": {
-   "mangled": "m3",
-   "line": 2645,
+   "mangled": "w3",
+   "line": 2655,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1334,8 +1359,8 @@
     "resolveHostEnvFilePath"
    ],
    "refsUnnamed": [
-    "qO",
-    "vI"
+    "GI",
+    "PI"
    ],
    "refBy": [
     "createDaemonToken"
@@ -1351,8 +1376,8 @@
    ]
   },
   "readOption": {
-   "mangled": "BT",
-   "line": 78336,
+   "mangled": "LT",
+   "line": 78787,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1362,8 +1387,8 @@
     "runChannelCommand"
    ],
    "refByUnnamed": [
-    "Kot",
-    "Uhe"
+    "jot",
+    "pCe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1372,8 +1397,8 @@
    "strings": []
   },
   "reasonlessRestartRefusal": {
-   "mangled": "Hot",
-   "line": 78525,
+   "mangled": "Wot",
+   "line": 78976,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1381,7 +1406,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Kot"
+    "jot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1392,8 +1417,8 @@
    ]
   },
   "renderChannelNotInstalled": {
-   "mangled": "Zot",
-   "line": 79190,
+   "mangled": "rat",
+   "line": 79641,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1415,20 +1440,20 @@
    ]
   },
   "renderCompactResult": {
-   "mangled": "cee",
-   "line": 25845,
+   "mangled": "wee",
+   "line": 26122,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "lr",
-    "nh",
-    "uYe"
+    "c3e",
+    "ch",
+    "cr"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "cYe"
+    "l3e"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1461,24 +1486,24 @@
    ]
   },
   "renderConfigResult": {
-   "mangled": "uee",
-   "line": 26217,
+   "mangled": "Lee",
+   "line": 26494,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 6,
    "refs": [],
    "refsUnnamed": [
-    "CYe",
-    "_Ye",
-    "hYe",
-    "lr",
-    "mYe",
-    "nh",
-    "pYe"
+    "_3e",
+    "ch",
+    "cr",
+    "f3e",
+    "h3e",
+    "m3e",
+    "p3e"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "fYe"
+    "E3e"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1525,8 +1550,8 @@
    ]
   },
   "renderInterruptReceipt": {
-   "mangled": "s_e",
-   "line": 68011,
+   "mangled": "v_e",
+   "line": 68314,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1557,14 +1582,14 @@
    ]
   },
   "renderJobList": {
-   "mangled": "i_e",
-   "line": 67982,
+   "mangled": "b_e",
+   "line": 68285,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "urt"
+    "dit"
    ],
    "refBy": [
     "runJobSubcommand"
@@ -1586,14 +1611,14 @@
    ]
   },
   "renderJobRead": {
-   "mangled": "o_e",
-   "line": 67991,
+   "mangled": "Q_e",
+   "line": 68294,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "drt"
+    "git"
    ],
    "refBy": [
     "runJobSubcommand"
@@ -1626,18 +1651,18 @@
    ]
   },
   "renderRpcError": {
-   "mangled": "hb",
-   "line": 68022,
+   "mangled": "Rb",
+   "line": 68325,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [],
    "refBy": [
-    "runDashboardSubcommand"
+    "renderShareRpcError"
    ],
    "refByUnnamed": [
-    "hT"
+    "NT"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1649,8 +1674,8 @@
    ]
   },
   "renderSessionList": {
-   "mangled": "Aee",
-   "line": 25369,
+   "mangled": "vee",
+   "line": 25646,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 4,
@@ -1658,13 +1683,13 @@
     "renderSessionMainColumn"
    ],
    "refsUnnamed": [
-    "jE",
-    "lr",
-    "nh"
+    "ch",
+    "cr",
+    "tf"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "j8e"
+    "$Ye"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1684,8 +1709,8 @@
    ]
   },
   "renderSessionMainColumn": {
-   "mangled": "J8e",
-   "line": 25365,
+   "mangled": "KYe",
+   "line": 25642,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1707,14 +1732,15 @@
    ]
   },
   "renderShare": {
-   "mangled": "d_e",
-   "line": 68179,
+   "mangled": "k_e",
+   "line": 68529,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "u_e"
+    "fit",
+    "rC"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -1728,39 +1754,27 @@
     "  browser: ",
     "  feishu:  ",
     "  lark:    ",
-    "Dashboard shared until "
+    " at once.",
+    "Dashboard shared until ",
+    "Owner link: it shows everything the local dashboard shows, message text included.",
+    "PIN (send it separately from the link, in another message; the page asks for it):",
+    "Public town link shared until ",
+    "Send it only to the owner's direct messages.",
+    "Viewer limit: ",
+    "number",
+    "owner",
+    "public"
    ]
   },
-  "renderStatus": {
-   "mangled": "g_e",
-   "line": 68184,
+  "renderShareRpcError": {
+   "mangled": "G_e",
+   "line": 68558,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [
-    "u_e"
+   "refs": [
+    "renderRpcError"
    ],
-   "refBy": [
-    "runDashboardSubcommand"
-   ],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": [
-    "Dashboard share running until ",
-    "No dashboard share is running.\n"
-   ]
-  },
-  "renderStop": {
-   "mangled": "E_e",
-   "line": 68190,
-   "kind": "function",
-   "inner": [],
-   "innerAnonymous": 0,
-   "refs": [],
    "refsUnnamed": [],
    "refBy": [
     "runDashboardSubcommand"
@@ -1768,16 +1782,76 @@
    "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
+   "dotted": [
+    "dashboard.share_public"
+   ],
+   "paths": [],
+   "strings": [
+    "error: this host's duoduo does not support public sharing. Upgrade duoduo and restart the daemon (`duoduo daemon restart -r \"<what changed>\"`), then run the command again.\n"
+   ]
+  },
+  "renderStatus": {
+   "mangled": "P_e",
+   "line": 68541,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [],
+   "refsUnnamed": [
+    "U_e",
+    "rC"
+   ],
+   "refBy": [
+    "runDashboardSubcommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
    "dotted": [],
    "paths": [],
    "strings": [
-    "Dashboard share stopped.\n",
+    " (peak ",
+    " connections).\nPIN: ",
+    " share running until ",
+    " wrong.\nRefused requests: ",
+    ", first at ",
+    ".\nViewers: ",
+    "; last request at ",
+    "No dashboard share is running.\n",
+    "Started ",
+    "Viewers: ",
+    "never passed",
+    "passed ",
+    "time",
+    "times"
+   ]
+  },
+  "renderStop": {
+   "mangled": "H_e",
+   "line": 68562,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [],
+   "refsUnnamed": [
+    "U_e"
+   ],
+   "refBy": [
+    "runDashboardSubcommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    " share stopped.\n",
     "No dashboard share was running.\n"
    ]
   },
   "resolveHostEnvFilePath": {
-   "mangled": "_c",
-   "line": 2539,
+   "mangled": "Ic",
+   "line": 2549,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1789,12 +1863,12 @@
    ],
    "refByUnnamed": [
     "Aa",
-    "BD",
-    "KO",
-    "aBe",
-    "h3",
-    "p3",
-    "wI"
+    "FBe",
+    "LD",
+    "M3",
+    "O3",
+    "YI",
+    "ZO"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1808,26 +1882,25 @@
    ]
   },
   "resolveLauncherBundle": {
-   "mangled": "PB",
-   "line": 24230,
+   "mangled": "ZB",
+   "line": 24501,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "u8e"
+    "cYe",
+    "lYe"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "BZ",
-    "QZ"
+    "$Z",
+    "ZZ"
    ],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
-   "paths": [
-    "/package.json"
-   ],
+   "paths": [],
    "strings": [
     "Contents",
     "DuoDuo.app",
@@ -1836,8 +1909,8 @@
    ]
   },
   "resolveRestartReasonFilePath": {
-   "mangled": "M3",
-   "line": 2778,
+   "mangled": "j3",
+   "line": 2788,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1857,14 +1930,14 @@
    "strings": []
   },
   "restartDaemonWithReason": {
-   "mangled": "VF",
-   "line": 24792,
+   "mangled": "jF",
+   "line": 25069,
    "kind": "async function",
    "inner": [
     {
      "name": "p",
-     "line": 24808,
-     "endLine": 24810
+     "line": 25085,
+     "endLine": 25087
     }
    ],
    "innerAnonymous": 3,
@@ -1877,19 +1950,19 @@
     "writeRestartReasonFile"
    ],
    "refsUnnamed": [
-    "Qg",
-    "RZ",
-    "VB",
-    "YB",
+    "Lg",
+    "Ua",
     "dA",
-    "ka",
-    "th"
+    "jZ",
+    "lh",
+    "nR",
+    "rR"
    ],
    "refBy": [
     "runUpgradeCommand"
    ],
    "refByUnnamed": [
-    "Kot"
+    "jot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1900,8 +1973,8 @@
    ]
   },
   "restartWakeReport": {
-   "mangled": "Yot",
-   "line": 78531,
+   "mangled": "Kot",
+   "line": 78982,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 2,
@@ -1909,7 +1982,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Kot"
+    "jot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1928,8 +2001,8 @@
    ]
   },
   "runChannelCommand": {
-   "mangled": "jot",
-   "line": 79012,
+   "mangled": "tat",
+   "line": 79463,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 3,
@@ -1940,14 +2013,14 @@
     "runDeclaredChannelVerb"
    ],
    "refsUnnamed": [
-    "$he",
     "Aa",
-    "Cc",
-    "Phe",
-    "Uo",
-    "hc",
-    "ko",
-    "zF"
+    "BCe",
+    "Fs",
+    "Sc",
+    "Tc",
+    "mCe",
+    "nU",
+    "xs"
    ],
    "refBy": [
     "main"
@@ -2003,23 +2076,24 @@
    ]
   },
   "runDashboardSubcommand": {
-   "mangled": "Ert",
-   "line": 68195,
+   "mangled": "_it",
+   "line": 68568,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [
     "dashboardHelp",
     "parseDashboardCli",
-    "renderRpcError",
     "renderShare",
+    "renderShareRpcError",
     "renderStatus",
-    "renderStop"
+    "renderStop",
+    "viewerLimitWarning"
    ],
    "refsUnnamed": [
-    "Ms",
-    "Uo",
-    "ko"
+    "Fs",
+    "Mo",
+    "xs"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2027,6 +2101,7 @@
    "logPrefixes": [],
    "dotted": [
     "dashboard.share",
+    "dashboard.share_public",
     "dashboard.share_status",
     "dashboard.share_stop"
    ],
@@ -2038,13 +2113,16 @@
     "error: daemon returned an invalid ",
     "help",
     "object",
+    "owner",
+    "public",
     "share",
-    "status"
+    "status",
+    "stop"
    ]
   },
   "runDeclaredChannelVerb": {
-   "mangled": "Ghe",
-   "line": 79193,
+   "mangled": "_Ce",
+   "line": 79644,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2063,8 +2141,8 @@
    "strings": []
   },
   "runJobSubcommand": {
-   "mangled": "grt",
-   "line": 68034,
+   "mangled": "Eit",
+   "line": 68337,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2076,8 +2154,8 @@
     "renderJobRead"
    ],
    "refsUnnamed": [
-    "_T",
-    "hT"
+    "DT",
+    "NT"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2110,17 +2188,17 @@
    ]
   },
   "runMemoryCommand": {
-   "mangled": "Xit",
-   "line": 70364,
+   "mangled": "not",
+   "line": 70752,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Zit",
-    "eot",
-    "ghe",
-    "y5"
+    "Ghe",
+    "iot",
+    "rot",
+    "x5"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2144,17 +2222,17 @@
    ]
   },
   "runPromptsSubcommand": {
-   "mangled": "prt",
-   "line": 68366,
+   "mangled": "Cit",
+   "line": 68754,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "C_e",
-    "I_e",
-    "h_e",
-    "mrt"
+    "Iit",
+    "J_e",
+    "K_e",
+    "z_e"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2177,8 +2255,8 @@
    ]
   },
   "runSessionAliasCommand": {
-   "mangled": "Z8e",
-   "line": 25491,
+   "mangled": "XYe",
+   "line": 25768,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
@@ -2186,15 +2264,15 @@
     "parseAliasArgs"
    ],
    "refsUnnamed": [
-    "Fu",
-    "Ms",
-    "Uu",
-    "X8e",
-    "Yd",
-    "aee",
-    "lr",
-    "tee",
-    "vg"
+    "Hu",
+    "Kd",
+    "Mg",
+    "Mo",
+    "Qee",
+    "Yu",
+    "cr",
+    "jYe",
+    "yee"
    ],
    "refBy": [
     "runSessionSubcommand"
@@ -2222,20 +2300,20 @@
    ]
   },
   "runSessionNotifyCommand": {
-   "mangled": "tYe",
-   "line": 25606,
+   "mangled": "e3e",
+   "line": 25883,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Fu",
-    "Ms",
-    "Uu",
-    "Yd",
-    "eYe",
-    "vg",
-    "z8e"
+    "Hu",
+    "JYe",
+    "Kd",
+    "Mg",
+    "Mo",
+    "Yu",
+    "ZYe"
    ],
    "refBy": [
     "runSessionSubcommand"
@@ -2256,8 +2334,8 @@
    ]
   },
   "runSessionSubcommand": {
-   "mangled": "q8e",
-   "line": 25264,
+   "mangled": "VYe",
+   "line": 25541,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2268,12 +2346,12 @@
     "sessionHelpText"
    ],
    "refsUnnamed": [
-    "IYe",
-    "cYe",
-    "fYe",
-    "iYe",
-    "j8e",
-    "ree"
+    "$Ye",
+    "C3e",
+    "E3e",
+    "Nee",
+    "l3e",
+    "r3e"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2298,8 +2376,8 @@
    ]
   },
   "runSpineCommand": {
-   "mangled": "uot",
-   "line": 70988,
+   "mangled": "fot",
+   "line": 71376,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2310,8 +2388,8 @@
    ],
    "refsUnnamed": [
     "Ki",
-    "bhe",
-    "dot"
+    "pot",
+    "sCe"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2326,25 +2404,25 @@
    ]
   },
   "runUpgradeChannelPhase": {
-   "mangled": "zot",
-   "line": 78810,
+   "mangled": "Zot",
+   "line": 79261,
    "kind": "async function",
    "inner": [
     {
      "name": "n",
-     "line": 78811,
-     "endLine": 78811
+     "line": 79262,
+     "endLine": 79262
     },
     {
-     "name": "s",
-     "line": 78859,
-     "endLine": 78859
+     "name": "a",
+     "line": 79310,
+     "endLine": 79310
     }
    ],
    "innerAnonymous": 2,
    "refs": [],
    "refsUnnamed": [
-    "hee"
+    "Hee"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -2385,49 +2463,49 @@
    ]
   },
   "runUpgradeCommand": {
-   "mangled": "$ot",
-   "line": 78893,
+   "mangled": "eat",
+   "line": 79344,
    "kind": "async function",
    "inner": [
     {
-     "name": "h",
-     "line": 78937,
-     "endLine": 78968
+     "name": "_",
+     "line": 79388,
+     "endLine": 79419
     },
     {
      "name": "listInstalled",
-     "line": 78976,
-     "endLine": 78979
+     "line": 79427,
+     "endLine": 79430
     },
     {
      "name": "fetchLatestVersion",
-     "line": 78980,
-     "endLine": 78987
+     "line": 79431,
+     "endLine": 79438
     },
     {
      "name": "stopChannel",
-     "line": 78988,
-     "endLine": 78990
+     "line": 79439,
+     "endLine": 79441
     },
     {
      "name": "installChannel",
-     "line": 78991,
-     "endLine": 78993
+     "line": 79442,
+     "endLine": 79444
     },
     {
      "name": "startChannel",
-     "line": 78994,
-     "endLine": 79001
+     "line": 79445,
+     "endLine": 79452
     },
     {
      "name": "log",
-     "line": 79002,
-     "endLine": 79002
+     "line": 79453,
+     "endLine": 79453
     },
     {
      "name": "warn",
-     "line": 79003,
-     "endLine": 79003
+     "line": 79454,
+     "endLine": 79454
     }
    ],
    "innerAnonymous": 2,
@@ -2439,23 +2517,23 @@
     "runUpgradeChannelPhase"
    ],
    "refsUnnamed": [
+    "$ot",
     "Aa",
-    "Cc",
-    "GF",
-    "Jf",
-    "Kb",
+    "E1",
+    "Fs",
+    "JF",
+    "KF",
     "Ki",
-    "PF",
-    "Uo",
-    "Wot",
-    "XA",
+    "Pee",
+    "Sc",
+    "Tc",
+    "ZA",
     "dA",
-    "hc",
-    "ko",
-    "l1",
-    "mee",
-    "th",
-    "zF"
+    "eQ",
+    "lh",
+    "nU",
+    "rp",
+    "xs"
    ],
    "refBy": [
     "main"
@@ -2503,8 +2581,8 @@
    ]
   },
   "sessionHelpText": {
-   "mangled": "eee",
-   "line": 25311,
+   "mangled": "Tee",
+   "line": 25588,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2568,19 +2646,19 @@
    ]
   },
   "spineParamsToArgs": {
-   "mangled": "got",
-   "line": 71034,
+   "mangled": "mot",
+   "line": 71422,
    "kind": "function",
    "inner": [
     {
      "name": "n",
-     "line": 71036,
-     "endLine": 71038
+     "line": 71424,
+     "endLine": 71426
     },
     {
      "name": "r",
-     "line": 71039,
-     "endLine": 71041
+     "line": 71427,
+     "endLine": 71429
     }
    ],
    "innerAnonymous": 0,
@@ -2603,6 +2681,8 @@
     "--session",
     "--sessions",
     "--to",
+    "--tool-gist",
+    "--tool-input",
     "--type",
     "--unfiltered",
     "cat",
@@ -2610,8 +2690,8 @@
    ]
   },
   "uninstall": {
-   "mangled": "UF",
-   "line": 24325,
+   "mangled": "WF",
+   "line": 24602,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2622,7 +2702,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "MZ"
+    "iee"
    ],
    "env": [],
    "logPrefixes": [],
@@ -2631,8 +2711,8 @@
    "strings": []
   },
   "unload": {
-   "mangled": "s1",
-   "line": 24319,
+   "mangled": "u1",
+   "line": 24596,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2640,15 +2720,15 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "bg",
-    "o1"
+    "c1",
+    "wg"
    ],
    "refBy": [
     "uninstall"
    ],
    "refByUnnamed": [
-    "VB",
-    "_8e"
+    "mYe",
+    "rR"
    ],
    "env": [],
    "logPrefixes": [],
@@ -2659,20 +2739,55 @@
     "launchctl"
    ]
   },
+  "viewerLimitWarning": {
+   "mangled": "F_e",
+   "line": 68534,
+   "kind": "function",
+   "inner": [
+    {
+     "name": "i",
+     "line": 68536,
+     "endLine": 68536
+    }
+   ],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "mit",
+    "pit"
+   ],
+   "refBy": [
+    "runDashboardSubcommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    " link may take ",
+    " of the daemon's event loop (measured on a busy host); the share starts anyway.\n",
+    " viewers of ",
+    "a public",
+    "an owner",
+    "public",
+    "warning: "
+   ]
+  },
   "withProgramArguments": {
-   "mangled": "MF",
-   "line": 24250,
+   "mangled": "HF",
+   "line": 24527,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "SZ",
-    "wF"
+    "PF",
+    "qZ"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "RZ"
+    "jZ"
    ],
    "env": [],
    "logPrefixes": [],
@@ -2681,8 +2796,8 @@
    "strings": []
   },
   "writeDaemonTokenToEnvFile": {
-   "mangled": "_3",
-   "line": 2657,
+   "mangled": "L3",
+   "line": 2667,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2690,9 +2805,9 @@
     "resolveHostEnvFilePath"
    ],
    "refsUnnamed": [
-    "BD",
-    "f3",
-    "qO"
+    "LD",
+    "PI",
+    "v3"
    ],
    "refBy": [
     "createDaemonToken"
@@ -2707,8 +2822,8 @@
    ]
   },
   "writeRestartReasonFile": {
-   "mangled": "x3",
-   "line": 2781,
+   "mangled": "X3",
+   "line": 2791,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2716,7 +2831,7 @@
     "resolveRestartReasonFilePath"
    ],
    "refsUnnamed": [
-    "SD"
+    "bD"
    ],
    "refBy": [
     "restartDaemonWithReason"
@@ -2764,6 +2879,10 @@
    "createStdioDaemonClient"
   ],
   "dashboard.share": [
+   "runDashboardSubcommand"
+  ],
+  "dashboard.share_public": [
+   "renderShareRpcError",
    "runDashboardSubcommand"
   ],
   "dashboard.share_status": [
@@ -2825,9 +2944,6 @@
   ],
   ".tgz": [
    "isInstallTargetFilePath"
-  ],
-  "/package.json": [
-   "resolveLauncherBundle"
   ],
   "</string>": [
    "generatePlist"
@@ -2891,7 +3007,22 @@
   "\nconfig: session is being archived, retry later.\n": [
    "renderConfigResult"
   ],
-  "                           (replaces any running share; default lifetime ": [
+  "                           (replaces a running owner share; default lifetime ": [
+   "dashboardHelp"
+  ],
+  "                           End every running share now, or only the one kind.": [
+   "dashboardHelp"
+  ],
+  "                           Open a temporary link to the town that may be given to": [
+   "dashboardHelp"
+  ],
+  "                           other people; message and tool text never leave the host.": [
+   "dashboardHelp"
+  ],
+  "                           owner link, ": [
+   "dashboardHelp"
+  ],
+  "                           viewers each has.": [
    "dashboardHelp"
   ],
   "                          (whose job is gone from active/), marked ORPHAN.": [
@@ -3008,6 +3139,9 @@
   "                          var/<kind>-archive/. Refuses when an actor": [
    "sessionHelpText"
   ],
+  "       duoduo dashboard share --status | --stop [--owner | --public]": [
+   "dashboardHelp"
+  ],
   "      <key>": [
    "generatePlist"
   ],
@@ -3016,6 +3150,9 @@
   ],
   "  --daemon-url <url>          Override daemon URL": [
    "printHelp"
+  ],
+  "  --max-viewers <n>        Admit at most n viewers at once (default ": [
+   "dashboardHelp"
   ],
   "  -h, --help                  Show chat help": [
    "printHelp"
@@ -3127,10 +3264,13 @@
   "  reschedule <id> <when> [--json]": [
    "jobHelp"
   ],
-  "  share --status           Say whether a share is running and when it expires.": [
+  "  share --public [--ttl <minutes>]": [
    "dashboardHelp"
   ],
-  "  share --stop             End the running share now.": [
+  "  share --status           Say which shares are running, when each expires, and how many": [
+   "dashboardHelp"
+  ],
+  "  share --stop [--owner | --public]": [
    "dashboardHelp"
   ],
   "  share [--ttl <minutes>]  Open a temporary remote link to this host's dashboard": [
@@ -3147,6 +3287,9 @@
   ],
   " (orphan)": [
    "renderSessionList"
+  ],
+  " (peak ": [
+   "renderStatus"
   ],
   " --instance ": [
    "runUpgradeChannelPhase",
@@ -3170,6 +3313,9 @@
   " argument: ": [
    "parseJobCli"
   ],
+  " at once.": [
+   "renderShare"
+  ],
   " attempts": [
    "createStdioDaemonClient"
   ],
@@ -3182,6 +3328,9 @@
   " channel is not installed here, so duoduo channel ": [
    "renderChannelNotInstalled"
   ],
+  " connections).\nPIN: ": [
+   "renderStatus"
+  ],
   " domain to load the daemon into": [
    "loadPlist"
   ],
@@ -3191,6 +3340,12 @@
   " failed:\n": [
    "runUpgradeCommand"
   ],
+  " for a public one).": [
+   "dashboardHelp"
+  ],
+  " for an": [
+   "dashboardHelp"
+  ],
   " has no published version — skipping": [
    "runUpgradeChannelPhase"
   ],
@@ -3199,6 +3354,9 @@
   ],
   " is up to date — skipping": [
    "runUpgradeChannelPhase"
+  ],
+  " link may take ": [
+   "viewerLimitWarning"
   ],
   " minutes).": [
    "dashboardHelp"
@@ -3211,6 +3369,9 @@
   ],
   " not running": [
    "runChannelCommand"
+  ],
+  " of the daemon's event loop (measured on a busy host); the share starts anyway.\n": [
+   "viewerLimitWarning"
   ],
   " pid=": [
    "runChannelCommand"
@@ -3236,6 +3397,12 @@
   " sessions. Re-run with one of the SESSION_KEY values above.\n": [
    "renderConfigResult"
   ],
+  " share running until ": [
+   "renderStatus"
+  ],
+  " share stopped.\n": [
+   "renderStop"
+  ],
   " start": [
    "runUpgradeChannelPhase"
   ],
@@ -3248,8 +3415,14 @@
   " takes no -r/--reason": [
    "parseJobCli"
   ],
+  " viewers of ": [
+   "viewerLimitWarning"
+  ],
   " with latest ": [
    "runUpgradeChannelPhase"
+  ],
+  " wrong.\nRefused requests: ": [
+   "renderStatus"
   ],
   " — candidates: ": [
    "notifyRestartWakeTargets"
@@ -3308,6 +3481,9 @@
   ],
   "); the spent run_at is consumed when that run finalizes.\n": [
    "runJobSubcommand"
+  ],
+  ", first at ": [
+   "renderStatus"
   ],
   ", then duoduo channel ": [
    "runUpgradeChannelPhase"
@@ -3372,11 +3548,38 @@
   "--kind": [
    "spineParamsToArgs"
   ],
+  "--max-viewers": [
+   "parseDashboardCli"
+  ],
+  "--max-viewers must be a positive whole number, got \"": [
+   "parseDashboardCli"
+  ],
+  "--max-viewers needs a number of viewers": [
+   "parseDashboardCli"
+  ],
+  "--max-viewers opens a share; it does not combine with --status or --stop": [
+   "parseDashboardCli"
+  ],
+  "--max-viewers=": [
+   "parseDashboardCli"
+  ],
   "--move": [
    "parseAliasArgs"
   ],
+  "--owner": [
+   "parseDashboardCli"
+  ],
+  "--owner and --public are mutually exclusive": [
+   "parseDashboardCli"
+  ],
+  "--owner only selects which share --stop ends": [
+   "parseDashboardCli"
+  ],
   "--prefix": [
    "runUpgradeCommand"
+  ],
+  "--public": [
+   "parseDashboardCli"
   ],
   "--reason": [
    "parseJobCli",
@@ -3395,10 +3598,19 @@
   "--status": [
    "parseDashboardCli"
   ],
+  "--status lists every share; it does not combine with --public": [
+   "parseDashboardCli"
+  ],
   "--stop": [
    "parseDashboardCli"
   ],
   "--to": [
+   "spineParamsToArgs"
+  ],
+  "--tool-gist": [
+   "spineParamsToArgs"
+  ],
+  "--tool-input": [
    "spineParamsToArgs"
   ],
   "--ttl": [
@@ -3436,6 +3648,9 @@
   ".\nIt runs on that session's next turn; the context shrinks from then on.\nThis call does not wait for completion and returns no token delta.\n": [
    "renderCompactResult"
   ],
+  ".\nViewers: ": [
+   "renderStatus"
+  ],
   ". Schedule class unchanged (cron: ": [
    "runJobSubcommand"
   ],
@@ -3459,9 +3674,6 @@
   ],
   ".tgz": [
    "isInstallTargetFilePath"
-  ],
-  "/package.json": [
-   "resolveLauncherBundle"
   ],
   "2.0": [
    "createStdioDaemonClient"
@@ -3492,6 +3704,9 @@
   ],
   ": upgraded ": [
    "runUpgradeChannelPhase"
+  ],
+  "; last request at ": [
+   "renderStatus"
   ],
   "</key>\n      <string>": [
    "generatePlist"
@@ -3553,6 +3768,9 @@
   "API_TIMEOUT_MS": [
    "initCliHostEnvKeysModule"
   ],
+  "An owner share and a public share can run at the same time; starting a kind replaces": [
+   "dashboardHelp"
+  ],
   "Bearer ": [
    "createStdioDaemonClient"
   ],
@@ -3579,12 +3797,6 @@
   ],
   "Daemon did not return event_id": [
    "createStdioDaemonClient"
-  ],
-  "Dashboard share running until ": [
-   "renderStatus"
-  ],
-  "Dashboard share stopped.\n": [
-   "renderStop"
   ],
   "Dashboard shared until ": [
    "renderShare"
@@ -3671,8 +3883,17 @@
   "Output wait aborted for event_id=": [
    "createStdioDaemonClient"
   ],
+  "Owner link: it shows everything the local dashboard shows, message text included.": [
+   "renderShare"
+  ],
+  "PIN (send it separately from the link, in another message; the page asks for it):": [
+   "renderShare"
+  ],
   "PLANE": [
    "renderSessionList"
+  ],
+  "Public town link shared until ": [
+   "renderShare"
   ],
   "RUNS": [
    "renderJobList"
@@ -3706,6 +3927,12 @@
   "SURFACE": [
    "renderConfigResult"
   ],
+  "Send it only to the owner's direct messages.": [
+   "renderShare"
+  ],
+  "Started ": [
+   "renderStatus"
+  ],
   "Subcommands:": [
    "sessionHelpText",
    "jobHelp"
@@ -3720,7 +3947,7 @@
   "The ": [
    "renderChannelNotInstalled"
   ],
-  "The link carries its own key: send it only to the owner's direct messages.": [
+  "The owner link carries its own key: send it only to the owner's direct messages.": [
    "dashboardHelp"
   ],
   "The run settles on its own: a one-shot that was never re-armed is archived and its": [
@@ -3757,7 +3984,7 @@
    "printHelp",
    "runChannelCommand"
   ],
-  "Usage: duoduo dashboard share [--ttl <minutes>] | --status | --stop": [
+  "Usage: duoduo dashboard share [--public] [--ttl <minutes>] [--max-viewers <n>]": [
    "dashboardHelp"
   ],
   "Usage: duoduo job <subcommand> [args]": [
@@ -3768,6 +3995,12 @@
   ],
   "VALUE": [
    "renderConfigResult"
+  ],
+  "Viewer limit: ": [
+   "renderShare"
+  ],
+  "Viewers: ": [
+   "renderStatus"
   ],
   "Warning: the job's state sidecar could not be moved into the archive and was left behind at ": [
    "runJobSubcommand"
@@ -3781,6 +4014,9 @@
   "a daemon token already exists; rotating it will break every connected remote gateway (they keep presenting the old token). Re-run with --force to rotate.": [
    "createDaemonToken"
   ],
+  "a public": [
+   "viewerLimitWarning"
+  ],
   "abort": [
    "createStdioDaemonClient"
   ],
@@ -3793,6 +4029,9 @@
   "ambiguous": [
    "renderCompactResult",
    "renderConfigResult"
+  ],
+  "an owner": [
+   "viewerLimitWarning"
   ],
   "archive": [
    "runSessionSubcommand",
@@ -3905,6 +4144,10 @@
   "dashboard.share": [
    "runDashboardSubcommand"
   ],
+  "dashboard.share_public": [
+   "renderShareRpcError",
+   "runDashboardSubcommand"
+  ],
   "dashboard.share_status": [
    "runDashboardSubcommand"
   ],
@@ -4007,6 +4250,9 @@
   ],
   "error: session_key is required": [
    "parseAliasArgs"
+  ],
+  "error: this host's duoduo does not support public sharing. Upgrade duoduo and restart the daemon (`duoduo daemon restart -r \"<what changed>\"`), then run the command again.\n": [
+   "renderShareRpcError"
   ],
   "error: unexpected extra argument: ": [
    "parseUpgradeArgs"
@@ -4218,6 +4464,9 @@
   "n/a": [
    "runChannelCommand"
   ],
+  "never passed": [
+   "renderStatus"
+  ],
   "no-reply": [
    "createStdioDaemonClient"
   ],
@@ -4266,6 +4515,7 @@
    "runUpgradeCommand"
   ],
   "number": [
+   "renderShare",
    "createStdioDaemonClient"
   ],
   "object": [
@@ -4280,6 +4530,9 @@
    "defaultExistingDaemonChoice",
    "parseExistingDaemonChoice"
   ],
+  "only the running share of that kind.": [
+   "dashboardHelp"
+  ],
   "open": [
    "createStdioDaemonClient"
   ],
@@ -4290,11 +4543,19 @@
    "runSessionAliasCommand",
    "channelVerbInSession"
   ],
+  "owner": [
+   "parseDashboardCli",
+   "renderShare",
+   "runDashboardSubcommand"
+  ],
   "owner receives job.fail; any other job stays scheduled and receives no receipt; a run": [
    "renderInterruptReceipt"
   ],
   "package: ": [
    "runChannelCommand"
+  ],
+  "passed ": [
+   "renderStatus"
   ],
   "pid: ": [
    "runChannelCommand"
@@ -4309,6 +4570,12 @@
   "prompts": [
    "parseRootCli",
    "main"
+  ],
+  "public": [
+   "parseDashboardCli",
+   "renderShare",
+   "viewerLimitWarning",
+   "runDashboardSubcommand"
   ],
   "read": [
    "parseJobCli",
@@ -4408,6 +4675,7 @@
   ],
   "stop": [
    "parseDashboardCli",
+   "runDashboardSubcommand",
    "runChannelCommand"
   ],
   "stopped": [
@@ -4430,6 +4698,12 @@
   ],
   "that had not yet acknowledged its turn is preserved as if it never started.": [
    "renderInterruptReceipt"
+  ],
+  "time": [
+   "renderStatus"
+  ],
+  "times": [
+   "renderStatus"
   ],
   "tool": [
    "createStdioDaemonClient"
@@ -4489,6 +4763,9 @@
   "wake queued for ": [
    "restartWakeReport"
   ],
+  "warning: ": [
+   "viewerLimitWarning"
+  ],
   "warning: channel ": [
    "runUpgradeChannelPhase"
   ],
@@ -4524,8 +4801,8 @@
   ]
  },
  "unnamed": {
-  "bg": {
-   "line": 24330,
+  "wg": {
+   "line": 24607,
    "kind": "var (uninitialised)",
    "usedBy": [
     "getLaunchdPid",
@@ -4536,8 +4813,8 @@
     "unload"
    ]
   },
-  "o1": {
-   "line": 24176,
+  "c1": {
+   "line": 24447,
    "kind": "function",
    "usedBy": [
     "getLaunchdPid",
@@ -4548,7 +4825,7 @@
    ]
   },
   "Aa": {
-   "line": 2677,
+   "line": 2687,
    "kind": "async function",
    "usedBy": [
     "defaultCallerVerdict",
@@ -4557,8 +4834,8 @@
     "runUpgradeCommand"
    ]
   },
-  "lr": {
-   "line": 25358,
+  "cr": {
+   "line": 25635,
    "kind": "function",
    "usedBy": [
     "renderCompactResult",
@@ -4567,8 +4844,8 @@
     "runSessionAliasCommand"
    ]
   },
-  "Ms": {
-   "line": 24079,
+  "Mo": {
+   "line": 24350,
    "kind": "async function",
    "usedBy": [
     "notifyRestartWakeTargets",
@@ -4577,17 +4854,8 @@
     "runSessionNotifyCommand"
    ]
   },
-  "ko": {
-   "line": 2746,
-   "kind": "async function",
-   "usedBy": [
-    "runChannelCommand",
-    "runDashboardSubcommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "nh": {
-   "line": 25343,
+  "ch": {
+   "line": 25620,
    "kind": "function",
    "usedBy": [
     "renderCompactResult",
@@ -4595,8 +4863,8 @@
     "renderSessionList"
    ]
   },
-  "Uo": {
-   "line": 23959,
+  "Fs": {
+   "line": 24230,
    "kind": "function",
    "usedBy": [
     "runChannelCommand",
@@ -4604,8 +4872,8 @@
     "runUpgradeCommand"
    ]
   },
-  "Yd": {
-   "line": 2416,
+  "Kd": {
+   "line": 2426,
    "kind": "var (uninitialised)",
    "usedBy": [
     "defaultCallerVerdict",
@@ -4613,55 +4881,136 @@
     "runSessionNotifyCommand"
    ]
   },
-  "$he": {
-   "line": 79181,
+  "xs": {
+   "line": 2756,
+   "kind": "async function",
+   "usedBy": [
+    "runChannelCommand",
+    "runDashboardSubcommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "BCe": {
+   "line": 79632,
    "kind": "async function",
    "usedBy": [
     "channelVerbInSession",
     "runChannelCommand"
    ]
   },
-  "bhe": {
-   "line": 71047,
-   "kind": "function",
-   "usedBy": [
-    "parseSpineArgs",
-    "runSpineCommand"
-   ]
-  },
-  "Cc": {
-   "line": 2755,
-   "kind": "function",
-   "usedBy": [
-    "runChannelCommand",
-    "runUpgradeCommand"
-   ]
-  },
   "dA": {
-   "line": 24413,
+   "line": 24690,
    "kind": "async function",
    "usedBy": [
     "restartDaemonWithReason",
     "runUpgradeCommand"
    ]
   },
-  "Fu": {
-   "line": 25328,
+  "Hu": {
+   "line": 25605,
    "kind": "function",
    "usedBy": [
     "runSessionAliasCommand",
     "runSessionNotifyCommand"
    ]
   },
-  "hc": {
-   "line": 71716,
+  "Ki": {
+   "line": 2436,
+   "kind": "function",
+   "usedBy": [
+    "runSpineCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "lh": {
+   "line": 25181,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "restartDaemonWithReason",
+    "runUpgradeCommand"
+   ]
+  },
+  "Mg": {
+   "line": 25529,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionAliasCommand",
+    "runSessionNotifyCommand"
+   ]
+  },
+  "nU": {
+   "line": 72472,
    "kind": "function",
    "usedBy": [
     "runChannelCommand",
     "runUpgradeCommand"
    ]
   },
-  "jE": {
+  "PF": {
+   "line": 24607,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "plistProgramArguments",
+    "withProgramArguments"
+   ]
+  },
+  "PI": {
+   "line": 2700,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "readDaemonTokenFromEnvFile",
+    "writeDaemonTokenToEnvFile"
+   ]
+  },
+  "qZ": {
+   "line": 24459,
+   "kind": "function",
+   "usedBy": [
+    "generatePlist",
+    "withProgramArguments"
+   ]
+  },
+  "rC": {
+   "line": 68520,
+   "kind": "function",
+   "usedBy": [
+    "renderShare",
+    "renderStatus"
+   ]
+  },
+  "rp": {
+   "line": 24668,
+   "kind": "async function",
+   "usedBy": [
+    "defaultCallerVerdict",
+    "runUpgradeCommand"
+   ]
+  },
+  "Sc": {
+   "line": 72167,
+   "kind": "function",
+   "usedBy": [
+    "runChannelCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "sCe": {
+   "line": 71435,
+   "kind": "function",
+   "usedBy": [
+    "parseSpineArgs",
+    "runSpineCommand"
+   ]
+  },
+  "Tc": {
+   "line": 2765,
+   "kind": "function",
+   "usedBy": [
+    "runChannelCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "tf": {
    "line": 2136,
    "kind": "var (uninitialised)",
    "usedBy": [
@@ -4669,707 +5018,678 @@
     "renderSessionList"
    ]
   },
-  "Jf": {
-   "line": 24391,
-   "kind": "async function",
-   "usedBy": [
-    "defaultCallerVerdict",
-    "runUpgradeCommand"
-   ]
-  },
-  "Ki": {
-   "line": 2426,
-   "kind": "function",
-   "usedBy": [
-    "runSpineCommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "qO": {
-   "line": 2690,
+  "U_e": {
+   "line": 68590,
    "kind": "var (uninitialised)",
    "usedBy": [
-    "readDaemonTokenFromEnvFile",
-    "writeDaemonTokenToEnvFile"
+    "renderStatus",
+    "renderStop"
    ]
   },
-  "SZ": {
-   "line": 24188,
-   "kind": "function",
-   "usedBy": [
-    "generatePlist",
-    "withProgramArguments"
-   ]
-  },
-  "th": {
-   "line": 24904,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "restartDaemonWithReason",
-    "runUpgradeCommand"
-   ]
-  },
-  "u_e": {
-   "line": 68170,
-   "kind": "function",
-   "usedBy": [
-    "renderShare",
-    "renderStatus"
-   ]
-  },
-  "Uu": {
-   "line": 25332,
+  "Yu": {
+   "line": 25609,
    "kind": "function",
    "usedBy": [
     "runSessionAliasCommand",
     "runSessionNotifyCommand"
    ]
   },
-  "vg": {
-   "line": 25252,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionAliasCommand",
-    "runSessionNotifyCommand"
-   ]
-  },
-  "wF": {
-   "line": 24330,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "plistProgramArguments",
-    "withProgramArguments"
-   ]
-  },
-  "zF": {
-   "line": 72021,
+  "_3e": {
+   "line": 26470,
    "kind": "function",
-   "usedBy": [
-    "runChannelCommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "_ee": {
-   "line": 72048,
-   "kind": "function",
-   "usedBy": [
-    "parseUpgradeArgs"
-   ]
-  },
-  "_T": {
-   "line": 68017,
-   "kind": "function",
-   "usedBy": [
-    "runJobSubcommand"
-   ]
-  },
-  "_Ye": {
-   "line": 26298,
-   "kind": "var (uninitialised)",
    "usedBy": [
     "renderConfigResult"
    ]
   },
-  "a_e": {
-   "line": 67863,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "A_e": {
-   "line": 68105,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "dashboardHelp"
-   ]
-  },
-  "aee": {
-   "line": 25337,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand"
-   ]
-  },
-  "Ap": {
-   "line": 45285,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "BD": {
-   "line": 2578,
-   "kind": "async function",
-   "usedBy": [
-    "writeDaemonTokenToEnvFile"
-   ]
-  },
-  "Bot": {
-   "line": 71411,
+  "_ot": {
+   "line": 71468,
    "kind": "function",
    "usedBy": [
     "parseSpineArgs"
    ]
   },
-  "C_e": {
-   "line": 68340,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "c8e": {
-   "line": 24196,
-   "kind": "function",
-   "usedBy": [
-    "plistProgramArguments"
-   ]
-  },
-  "cse": {
-   "line": 76521,
-   "kind": "function",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "cYe": {
-   "line": 25824,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "CYe": {
-   "line": 26271,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "d8e": {
-   "line": 24308,
-   "kind": "async function",
-   "usedBy": [
-    "loadPlist"
-   ]
-  },
-  "dee": {
-   "line": 25243,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "dot": {
-   "line": 71007,
-   "kind": "function",
-   "usedBy": [
-    "runSpineCommand"
-   ]
-  },
-  "drt": {
-   "line": 68003,
-   "kind": "function",
-   "usedBy": [
-    "renderJobRead"
-   ]
-  },
-  "Ehe": {
-   "line": 70360,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "eot": {
-   "line": 70601,
-   "kind": "function",
-   "usedBy": [
-    "runMemoryCommand"
-   ]
-  },
-  "Eot": {
-   "line": 71080,
-   "kind": "function",
-   "usedBy": [
-    "parseSpineArgs"
-   ]
-  },
-  "Er": {
-   "line": 71013,
-   "kind": "function",
-   "usedBy": [
-    "parseSpineArgs"
-   ]
-  },
-  "eYe": {
-   "line": 25554,
-   "kind": "function",
-   "usedBy": [
-    "runSessionNotifyCommand"
-   ]
-  },
-  "f_e": {
-   "line": 68109,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "f3": {
-   "line": 2566,
-   "kind": "function",
-   "usedBy": [
-    "writeDaemonTokenToEnvFile"
-   ]
-  },
-  "fhe": {
-   "line": 70736,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "fYe": {
-   "line": 26138,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "GF": {
-   "line": 24330,
-   "kind": "var",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "ghe": {
-   "line": 70393,
-   "kind": "function",
-   "usedBy": [
-    "runMemoryCommand"
-   ]
-  },
-  "h_e": {
-   "line": 68336,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "H9": {
-   "line": 68099,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "hee": {
-   "line": 72068,
-   "kind": "function",
-   "usedBy": [
-    "runUpgradeChannelPhase"
-   ]
-  },
-  "hT": {
-   "line": 68029,
-   "kind": "async function",
-   "usedBy": [
-    "runJobSubcommand"
-   ]
-  },
-  "hu": {
-   "line": 2099,
-   "kind": "async function",
-   "usedBy": [
-    "loadPlist"
-   ]
-  },
-  "hYe": {
-   "line": 26193,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "I_e": {
-   "line": 68344,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "iYe": {
-   "line": 25669,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "IYe": {
-   "line": 26275,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "j8e": {
-   "line": 25445,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "JF": {
-   "line": 26298,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "Jhe": {
-   "line": 78547,
-   "kind": "var",
-   "usedBy": [
-    "isDetachedRestartWorker"
-   ]
-  },
-  "ka": {
-   "line": 24016,
-   "kind": "function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "Kb": {
-   "line": 78233,
-   "kind": "async function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "khe": {
-   "line": 71460,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "Khe": {
-   "line": 78546,
-   "kind": "var",
-   "usedBy": [
-    "isDetachedUpgradeWorker"
-   ]
-  },
-  "Kot": {
-   "line": 78596,
-   "kind": "async function",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "kWe": {
-   "line": 76502,
-   "kind": "function",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "l1": {
-   "line": 24956,
-   "kind": "async function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "lse": {
-   "line": 76470,
-   "kind": "function",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "mee": {
-   "line": 72010,
-   "kind": "function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "mrt": {
-   "line": 68400,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "mYe": {
-   "line": 26184,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "p_e": {
-   "line": 68214,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "PF": {
-   "line": 24127,
-   "kind": "var",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "Phe": {
-   "line": 79175,
-   "kind": "function",
-   "usedBy": [
-    "runChannelCommand"
-   ]
-  },
-  "Pot": {
-   "line": 78417,
-   "kind": "async function",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "pYe": {
-   "line": 26164,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "Qg": {
-   "line": 24350,
-   "kind": "function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "ree": {
-   "line": 25763,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "Rot": {
-   "line": 71432,
-   "kind": "async function",
-   "usedBy": [
-    "executeSpine"
-   ]
-  },
-  "RZ": {
-   "line": 24540,
-   "kind": "async function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "SD": {
-   "line": 2115,
-   "kind": "async function",
-   "usedBy": [
-    "writeRestartReasonFile"
-   ]
-  },
-  "T_e": {
-   "line": 68362,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "tee": {
-   "line": 25381,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand"
-   ]
-  },
-  "ti": {
-   "line": 71460,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "parseSpineArgs"
-   ]
-  },
-  "Tt": {
+  "_t": {
    "line": 19,
    "kind": "function-expr",
    "usedBy": [
     "initCliHostEnvKeysModule"
    ]
   },
-  "u8e": {
-   "line": 24330,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "resolveLauncherBundle"
-   ]
-  },
-  "Uhe": {
-   "line": 78438,
+  "$ot": {
+   "line": 79033,
    "kind": "async function",
    "usedBy": [
-    "main"
+    "runUpgradeCommand"
    ]
   },
-  "urt": {
-   "line": 67973,
-   "kind": "function",
+  "$Ye": {
+   "line": 25722,
+   "kind": "async function",
    "usedBy": [
-    "renderJobList"
+    "runSessionSubcommand"
    ]
   },
-  "use": {
-   "line": 76535,
-   "kind": "function",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "uYe": {
-   "line": 25867,
-   "kind": "function",
-   "usedBy": [
-    "renderCompactResult"
-   ]
-  },
-  "UZ": {
-   "line": 24963,
+  "Aee": {
+   "line": 25240,
    "kind": "async function",
    "usedBy": [
     "defaultCallerVerdict"
    ]
   },
-  "VB": {
-   "line": 24594,
-   "kind": "async function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "vI": {
-   "line": 2524,
+  "Ar": {
+   "line": 71401,
    "kind": "function",
    "usedBy": [
-    "readDaemonTokenFromEnvFile"
+    "parseSpineArgs"
    ]
   },
-  "Wot": {
-   "line": 78582,
+  "AYe": {
+   "line": 24467,
+   "kind": "function",
+   "usedBy": [
+    "plistProgramArguments"
+   ]
+  },
+  "bD": {
+   "line": 2115,
+   "kind": "async function",
+   "usedBy": [
+    "writeRestartReasonFile"
+   ]
+  },
+  "c3e": {
+   "line": 26144,
+   "kind": "function",
+   "usedBy": [
+    "renderCompactResult"
+   ]
+  },
+  "C3e": {
+   "line": 26552,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "cYe": {
+   "line": 24512,
+   "kind": "function",
+   "usedBy": [
+    "resolveLauncherBundle"
+   ]
+  },
+  "DCe": {
+   "line": 78998,
+   "kind": "var",
+   "usedBy": [
+    "isDetachedRestartWorker"
+   ]
+  },
+  "dit": {
+   "line": 68276,
+   "kind": "function",
+   "usedBy": [
+    "renderJobList"
+   ]
+  },
+  "DT": {
+   "line": 68320,
+   "kind": "function",
+   "usedBy": [
+    "runJobSubcommand"
+   ]
+  },
+  "E1": {
+   "line": 25233,
    "kind": "async function",
    "usedBy": [
     "runUpgradeCommand"
    ]
   },
-  "X_": {
-   "line": 24180,
-   "kind": "function",
+  "E3e": {
+   "line": 26415,
+   "kind": "async function",
    "usedBy": [
-    "generatePlist"
+    "runSessionSubcommand"
    ]
   },
-  "X8e": {
-   "line": 25488,
-   "kind": "function",
+  "e5": {
+   "line": 68411,
+   "kind": "var (uninitialised)",
    "usedBy": [
-    "runSessionAliasCommand"
+    "dashboardHelp"
    ]
   },
-  "XA": {
-   "line": 76418,
-   "kind": "function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "xB": {
-   "line": 24172,
-   "kind": "function",
-   "usedBy": [
-    "loadPlist"
-   ]
-  },
-  "xhe": {
-   "line": 70978,
+  "ECe": {
+   "line": 71910,
    "kind": "var",
    "usedBy": [
     "main"
    ]
   },
-  "xO": {
+  "eQ": {
+   "line": 78684,
+   "kind": "async function",
+   "usedBy": [
+    "runUpgradeCommand"
+   ]
+  },
+  "f3e": {
+   "line": 26441,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "fit": {
+   "line": 68590,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "renderShare"
+   ]
+  },
+  "Fr": {
+   "line": 71910,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "parseSpineArgs"
+   ]
+  },
+  "gCe": {
+   "line": 71366,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Gee": {
+   "line": 72499,
+   "kind": "function",
+   "usedBy": [
+    "parseUpgradeArgs"
+   ]
+  },
+  "Ghe": {
+   "line": 70781,
+   "kind": "function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "GI": {
+   "line": 2534,
+   "kind": "function",
+   "usedBy": [
+    "readDaemonTokenFromEnvFile"
+   ]
+  },
+  "git": {
+   "line": 68306,
+   "kind": "function",
+   "usedBy": [
+    "renderJobRead"
+   ]
+  },
+  "h3e": {
+   "line": 26548,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "Hee": {
+   "line": 72519,
+   "kind": "function",
+   "usedBy": [
+    "runUpgradeChannelPhase"
+   ]
+  },
+  "Hhe": {
+   "line": 70748,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Iit": {
+   "line": 68788,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "iot": {
+   "line": 70989,
+   "kind": "function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "ip": {
+   "line": 25593,
+   "kind": "function",
+   "usedBy": [
+    "parseAliasArgs"
+   ]
+  },
+  "Iu": {
+   "line": 2099,
+   "kind": "async function",
+   "usedBy": [
+    "loadPlist"
+   ]
+  },
+  "j_e": {
+   "line": 68750,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "J_e": {
+   "line": 68728,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "JF": {
+   "line": 24607,
+   "kind": "var",
+   "usedBy": [
+    "runUpgradeCommand"
+   ]
+  },
+  "jot": {
+   "line": 79047,
+   "kind": "async function",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "jYe": {
+   "line": 25765,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand"
+   ]
+  },
+  "JYe": {
+   "line": 25663,
+   "kind": "function",
+   "usedBy": [
+    "runSessionNotifyCommand"
+   ]
+  },
+  "jZ": {
+   "line": 24817,
+   "kind": "async function",
+   "usedBy": [
+    "restartDaemonWithReason"
+   ]
+  },
+  "K_e": {
+   "line": 68724,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "k7e": {
+   "line": 76953,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "KF": {
+   "line": 24398,
+   "kind": "var",
+   "usedBy": [
+    "runUpgradeCommand"
+   ]
+  },
+  "L_e": {
+   "line": 68411,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "dashboardHelp"
+   ]
+  },
+  "l3e": {
+   "line": 26101,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "LD": {
+   "line": 2588,
+   "kind": "async function",
+   "usedBy": [
+    "writeDaemonTokenToEnvFile"
+   ]
+  },
+  "Lg": {
+   "line": 24627,
+   "kind": "function",
+   "usedBy": [
+    "restartDaemonWithReason"
+   ]
+  },
+  "Loe": {
+   "line": 76972,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "lYe": {
+   "line": 24607,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "resolveLauncherBundle"
+   ]
+  },
+  "m3e": {
+   "line": 26575,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "mCe": {
+   "line": 79626,
+   "kind": "function",
+   "usedBy": [
+    "runChannelCommand"
+   ]
+  },
+  "Mee": {
+   "line": 25520,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "mit": {
+   "line": 68590,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "viewerLimitWarning"
+   ]
+  },
+  "Moe": {
+   "line": 76986,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "mp": {
+   "line": 45573,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "Nee": {
+   "line": 26040,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "nR": {
+   "line": 24746,
+   "kind": "async function",
+   "usedBy": [
+    "restartDaemonWithReason"
+   ]
+  },
+  "NT": {
+   "line": 68332,
+   "kind": "async function",
+   "usedBy": [
+    "runJobSubcommand"
+   ]
+  },
+  "O_e": {
+   "line": 68166,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "oh": {
+   "line": 24451,
+   "kind": "function",
+   "usedBy": [
+    "generatePlist"
+   ]
+  },
+  "Oot": {
+   "line": 71885,
+   "kind": "async function",
+   "usedBy": [
+    "executeSpine"
+   ]
+  },
+  "p3e": {
+   "line": 26461,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "pCe": {
+   "line": 78889,
+   "kind": "async function",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Pee": {
+   "line": 72461,
+   "kind": "function",
+   "usedBy": [
+    "runUpgradeCommand"
+   ]
+  },
+  "pit": {
+   "line": 68590,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "viewerLimitWarning"
+   ]
+  },
+  "pot": {
+   "line": 71395,
+   "kind": "function",
+   "usedBy": [
+    "runSpineCommand"
+   ]
+  },
+  "Qee": {
+   "line": 25614,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand"
+   ]
+  },
+  "r3e": {
+   "line": 25946,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "rot": {
+   "line": 70852,
+   "kind": "async function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "Rot": {
+   "line": 71789,
+   "kind": "async function",
+   "usedBy": [
+    "executeSpine"
+   ]
+  },
+  "rR": {
+   "line": 24871,
+   "kind": "async function",
+   "usedBy": [
+    "restartDaemonWithReason"
+   ]
+  },
+  "s6": {
+   "line": 2834,
+   "kind": "function",
+   "usedBy": [
+    "notifyRestartWakeTargets"
+   ]
+  },
+  "tU": {
+   "line": 26575,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Ua": {
+   "line": 24287,
+   "kind": "function",
+   "usedBy": [
+    "restartDaemonWithReason"
+   ]
+  },
+  "uYe": {
+   "line": 24585,
+   "kind": "async function",
+   "usedBy": [
+    "loadPlist"
+   ]
+  },
+  "V_e": {
+   "line": 68590,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "v3": {
+   "line": 2576,
+   "kind": "function",
+   "usedBy": [
+    "writeDaemonTokenToEnvFile"
+   ]
+  },
+  "vot": {
+   "line": 71864,
+   "kind": "function",
+   "usedBy": [
+    "parseSpineArgs"
+   ]
+  },
+  "Vot": {
+   "line": 78868,
+   "kind": "async function",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "woe": {
+   "line": 76921,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "X_e": {
+   "line": 68792,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "x5": {
+   "line": 71056,
+   "kind": "function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "Y_e": {
+   "line": 68419,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "yCe": {
+   "line": 78997,
+   "kind": "var",
+   "usedBy": [
+    "isDetachedUpgradeWorker"
+   ]
+  },
+  "yee": {
+   "line": 25658,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand"
+   ]
+  },
+  "Yhe": {
+   "line": 71124,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "YO": {
    "line": 2174,
    "kind": "var (uninitialised)",
    "usedBy": [
     "createStdioDaemonClient"
    ]
   },
-  "y_e": {
-   "line": 68404,
+  "z_e": {
+   "line": 68732,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "Z9": {
+   "line": 68402,
    "kind": "var",
    "usedBy": [
     "main"
    ]
   },
-  "Y3": {
-   "line": 2824,
+  "ZA": {
+   "line": 76869,
    "kind": "function",
    "usedBy": [
-    "notifyRestartWakeTargets"
+    "runUpgradeCommand"
    ]
   },
-  "y5": {
-   "line": 70668,
+  "zB": {
+   "line": 24443,
    "kind": "function",
    "usedBy": [
-    "runMemoryCommand"
+    "loadPlist"
    ]
   },
-  "YB": {
-   "line": 24469,
-   "kind": "async function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "yot": {
-   "line": 71353,
-   "kind": "function",
-   "usedBy": [
-    "executeSpine"
-   ]
-  },
-  "z8e": {
-   "line": 25386,
+  "ZYe": {
+   "line": 25831,
    "kind": "function",
    "usedBy": [
     "runSessionNotifyCommand"
-   ]
-  },
-  "zf": {
-   "line": 25316,
-   "kind": "function",
-   "usedBy": [
-    "parseAliasArgs"
-   ]
-  },
-  "Zit": {
-   "line": 70464,
-   "kind": "async function",
-   "usedBy": [
-    "runMemoryCommand"
    ]
   }
  }

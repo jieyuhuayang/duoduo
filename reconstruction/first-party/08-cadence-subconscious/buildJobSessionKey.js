@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: buildJobSessionKey  (minified: zc, daemon.pretty.js:63005)
+// symbol: buildJobSessionKey  (minified: Uc, daemon.pretty.js:63164)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
 // locals: 2 renamed — 0 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 function buildJobSessionKey(params) {
     let identityTuple = ["job", params.jobId.trim(), params.cron?.trim() ?? "", params.cwdRel?.trim() ?? ""].join("|");
-    return i6({
+    return d6({
         scope: "job",
         readableName: params.jobId,
         identityTuple

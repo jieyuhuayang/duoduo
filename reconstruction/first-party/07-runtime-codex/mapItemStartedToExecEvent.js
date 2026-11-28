@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: mapItemStartedToExecEvent  (minified: Gve, daemon.pretty.js:64309)
+// symbol: mapItemStartedToExecEvent  (minified: bwe, daemon.pretty.js:64459)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.6.0, v0.8.1 (maps/history_daemon.json)
+// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.6.0, v0.8.1, v0.8.10 (maps/history_daemon.json)
 // locals: 5 renamed — 2 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -24,11 +24,11 @@ function mapItemStartedToExecEvent(item) {
             };
         case "mcpToolCall":
             return {
-                type: "tool_use", toolUseId: id, toolName: `mcp__${item.server}__${item.tool}`, input: {}
+                type: "tool_use", toolUseId: id, toolName: `mcp__${item.server}__${item.tool}`, input: item.arguments
             };
         case "dynamicToolCall":
             return {
-                type: "tool_use", toolUseId: id, toolName: item.tool ?? "unknown", input: {}
+                type: "tool_use", toolUseId: id, toolName: item.tool ?? "unknown", input: item.arguments
             };
         case "webSearch":
             return {

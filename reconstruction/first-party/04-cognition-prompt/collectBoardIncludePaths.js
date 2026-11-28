@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 04-cognition-prompt
-// symbol: collectBoardIncludePaths  (minified: lSt, daemon.pretty.js:84073)
+// symbol: collectBoardIncludePaths  (minified: Wkt, daemon.pretty.js:84230)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 13 renamed — 1 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,12 +10,12 @@
 function collectBoardIncludePaths(tokens, filePath) {
     let includePaths = new Set,
         scanText = text => {
-            hTe.lastIndex = 0;
+            hPe.lastIndex = 0;
             let match;
             for (;
-                (match = hTe.exec(text)) !== null;) {
+                (match = hPe.exec(text)) !== null;) {
                 let boardIncludeToken = normalizeBoardIncludeToken(match[1]);
-                !boardIncludeToken || !isBoardIncludePathCandidate(boardIncludeToken) || includePaths.add(resolveBoardIncludePath(boardIncludeToken, Ra.dirname(filePath)))
+                !boardIncludeToken || !isBoardIncludePathCandidate(boardIncludeToken) || includePaths.add(resolveBoardIncludePath(boardIncludeToken, Ia.dirname(filePath)))
             }
         },
         walkTokens = tokenList => {
@@ -25,7 +25,7 @@ function collectBoardIncludePaths(tokens, filePath) {
                         let raw = token.raw ?? "",
                             trimmed = raw.trimStart();
                         if (trimmed.startsWith("<!--") && trimmed.includes("-->")) {
-                            let stripped = raw.replace(bTe, "");
+                            let stripped = raw.replace(bPe, "");
                             stripped.trim() && scanText(stripped)
                         }
                         continue

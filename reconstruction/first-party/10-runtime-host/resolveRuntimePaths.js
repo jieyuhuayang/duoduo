@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: resolveRuntimePaths  (minified: Oue, daemon.pretty.js:32698)
+// symbol: resolveRuntimePaths  (minified: ele, daemon.pretty.js:32709)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.5, v0.3.0, v0.3.1, v0.3.3, v0.4.3, v0.5.1, v0.5.3, v0.5.7, v0.6.0, v0.7.0, v0.8.0 (maps/history_daemon.json)
 // locals: 42 renamed — 0 from the code at the binding (rule), 42 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,11 +8,11 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function resolveRuntimePaths(overrides = {}, env = process.env) {
-    let homeDir = overrides.homeDir ?? env.ALADUO_HOME ?? dXe.homedir(),
+    let homeDir = overrides.homeDir ?? env.ALADUO_HOME ?? hQe.homedir(),
         runtimeDir = overrides.runtimeDir ?? env.ALADUO_RUNTIME_DIR ?? wt.join(homeDir, ".aladuo"),
         kernelDir = overrides.kernelDir ?? env.ALADUO_KERNEL_DIR ?? wt.join(homeDir, "aladuo"),
         workDir = overrides.workDir ?? env.ALADUO_WORK_DIR ?? process.cwd(),
-        bootstrapDir = overrides.bootstrapDir ?? env.ALADUO_BOOTSTRAP_DIR ?? wt.join(Cue, "bootstrap"),
+        bootstrapDir = overrides.bootstrapDir ?? env.ALADUO_BOOTSTRAP_DIR ?? wt.join(Que, "bootstrap"),
         channelConfigDir = wt.join(kernelDir, "config"),
         varDir = wt.join(runtimeDir, "var"),
         runDir = wt.join(runtimeDir, "run"),
@@ -48,7 +48,7 @@ function resolveRuntimePaths(overrides = {}, env = process.env) {
         daemonStderrLogPath = wt.join(runDir, "daemon.stderr.log"),
         metaPromptSrcPath = wt.join(bootstrapDir, "meta-prompt.md"),
         metaPromptDstPath = wt.join(homeDir, ".claude", "CLAUDE.md"),
-        cliEntryPath = wt.join(Cue, "bin", "duoduo");
+        cliEntryPath = wt.join(Que, "bin", "duoduo");
     return {
         homeDir,
         runtimeDir,

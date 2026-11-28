@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: parseSdkConfigFrontmatter  (minified: wq, daemon.pretty.js:36770)
+// symbol: parseSdkConfigFrontmatter  (minified: Eq, daemon.pretty.js:36796)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.10, v0.8.0, v0.8.1 (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,14 +9,14 @@
 
 function parseSdkConfigFrontmatter(frontmatter) {
     return {
-        allowedTools: hq(frontmatter, gf.allowedTools),
-        disallowedTools: hq(frontmatter, gf.disallowedTools),
-        additionalDirectories: hq(frontmatter, gf.additionalDirectories, {
+        allowedTools: bq(frontmatter, _f.allowedTools),
+        disallowedTools: bq(frontmatter, _f.disallowedTools),
+        additionalDirectories: bq(frontmatter, _f.additionalDirectories, {
             expandPaths: !0
         }),
         ...parseClaudeFrontmatterBlock(frontmatter),
-        ...Ont(frontmatter),
-        ...bq(frontmatter),
-        ...vq(frontmatter)
+        ...Mrt(frontmatter),
+        ...kq(frontmatter),
+        ...xq(frontmatter)
     }
 }

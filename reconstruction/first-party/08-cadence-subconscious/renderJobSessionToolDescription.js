@@ -1,9 +1,9 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: renderJobSessionToolDescription  (minified: _O, daemon.pretty.js:65514)
+// symbol: renderJobSessionToolDescription  (minified: SO, daemon.pretty.js:65664)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function renderJobSessionToolDescription() {
-    return Vdt
+    return Gft
 }

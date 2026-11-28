@@ -1,10 +1,14 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: isDashboardShareParams  (minified: jU, daemon.pretty.js:33089)
+// symbol: isDashboardShareParams  (minified: iI, daemon.pretty.js:33108)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.9 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
+// since: v0.8.9 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
+// locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-function isDashboardShareParams(e) {
-    return e == null ? !0 : isRecord(e) ? e.ttl_minutes === void 0 ? !0 : typeof e.ttl_minutes == "number" && Number.isInteger(e.ttl_minutes) && e.ttl_minutes > 0 : !1
+function isDashboardShareParams(params) {
+    if (params == null) return !0;
+    if (!isRecord(params)) return !1;
+    let isOptionalPositiveInt = value => value === void 0 || typeof value == "number" && Number.isSafeInteger(value) && value > 0;
+    return isOptionalPositiveInt(params.ttl_minutes) && isOptionalPositiveInt(params.max_viewers)
 }

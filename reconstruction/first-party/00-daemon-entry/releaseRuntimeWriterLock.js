@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: releaseRuntimeWriterLock  (minified: ZO, daemon.pretty.js:90979)
+// symbol: releaseRuntimeWriterLock  (minified: eA, daemon.pretty.js:91136)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 1 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,8 +9,8 @@
 async function releaseRuntimeWriterLock(paths) {
     let runtimeWriterLockPath = resolveRuntimeWriterLockPath(paths);
     try {
-        let lock = await X6(runtimeWriterLockPath);
+        let lock = await oW(runtimeWriterLockPath);
         if (lock && lock.pid !== process.pid) return;
-        await NS.unlink(runtimeWriterLockPath)
+        await qS.unlink(runtimeWriterLockPath)
     } catch {}
 }

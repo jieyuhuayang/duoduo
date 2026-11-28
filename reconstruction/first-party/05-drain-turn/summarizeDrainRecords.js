@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: summarizeDrainRecords  (minified: wv, daemon.pretty.js:38473)
+// symbol: summarizeDrainRecords  (minified: $h, daemon.pretty.js:38515)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.8.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 1 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
