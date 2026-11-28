@@ -12976,17 +12976,6 @@
         "trim"
       ]
     },
-    "isShareStopKindParams": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "owner",
-        "public"
-      ],
-      "props": [
-        "kind"
-      ]
-    },
     "setSessionFileChangedListener": {
       "kind": "function",
       "params": 1,
@@ -13583,6 +13572,17 @@
         "prop:enqueued",
         "prop:entries",
         "prop:env"
+      ]
+    },
+    "isDashboardShareStopParams": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "owner",
+        "public"
+      ],
+      "props": [
+        "kind"
       ]
     }
   }

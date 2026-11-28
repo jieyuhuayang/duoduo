@@ -2087,6 +2087,12 @@
     "disamb": null,
     "since": "v0.8.10"
   },
+  "isDashboardShareStopParams": {
+    "id": "f_af36ae29f3b399be",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "isDirEmptyOrMissing": {
     "id": "f_bf8bf4cde61f3776",
     "kind": "function",
@@ -2476,12 +2482,6 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
-  },
-  "isShareStopKindParams": {
-    "id": "f_af36ae29f3b399be",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.10"
   },
   "isSpineActivityParams": {
     "id": "f_e343f4097840accb",
