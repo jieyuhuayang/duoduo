@@ -45,10 +45,10 @@
     "since": "v0.8.9"
   },
   "TAILCAT_PINNED_VERSION": {
-    "id": "v_cd0d9114bdba37a1",
+    "id": "v_3dd91482b6f9ccea",
     "kind": "value",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.8.10"
   },
   "accumulateDrainRecordIntoSummary": {
     "id": "f_2394ef231d23a5aa",
@@ -873,10 +873,10 @@
     "since": "v0.8.7"
   },
   "createDashboardShareManager": {
-    "id": "f_d5e09da3fb3cc775",
+    "id": "f_88c76616b44633ef",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.8.10"
   },
   "createDrainExecutionEventRecorder": {
     "id": "f_1418ced7be85a2d7",
@@ -1029,10 +1029,10 @@
     "since": "v0.8.7"
   },
   "describeSpineCatProblem": {
-    "id": "f_20b9c889ab7a8647",
+    "id": "f_85b7ef502b08faaf",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "describeSpineRecordProblem": {
     "id": "f_11e375c3da3a6ec8",
@@ -1788,10 +1788,10 @@
     "since": "v0.8.7"
   },
   "initProtocolSystemModule": {
-    "id": "m_dee23ba02dab8316",
+    "id": "m_6234a4ab290914c3",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "initQueueOutboundAttachmentModule": {
     "id": "m_c5bcc9eac9b73426",
@@ -1992,10 +1992,10 @@
     "since": "v0.8.7"
   },
   "isDashboardShareParams": {
-    "id": "f_caa694b0bd383ded",
+    "id": "f_1d64d9da6f7652dd",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.8.10"
   },
   "isDirEmptyOrMissing": {
     "id": "f_bf8bf4cde61f3776",
@@ -2808,10 +2808,10 @@
     "since": "v0.8.7"
   },
   "migrateLegacyJobSessionKeys": {
-    "id": "f_34a9511aea7a2102",
+    "id": "f_d5d8a9ebe1785988",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "moveFileIntoDirectory": {
     "id": "f_5396e62791a41b75",
@@ -3228,10 +3228,10 @@
     "since": "v0.8.7"
   },
   "readLatestDeliveryCursorUpdate": {
-    "id": "f_1546c8ea3a8c3601",
+    "id": "f_a108446e8861ba45",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "readLatestExternalEventId": {
     "id": "f_7897f8d1eb5ccfae",
@@ -4317,10 +4317,10 @@
     "since": "v0.8.7"
   },
   "rewriteSessionKeyInStateAndMeta": {
-    "id": "f_31353822088f9d8f",
+    "id": "f_87b9f7c5548542b7",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "routeContractDecision": {
     "id": "f_1724ff7b27485186",
