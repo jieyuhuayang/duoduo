@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 11-runtime-grok
-// symbol: primeGrokAvailability  (minified: Edt, daemon.pretty.js:64740)
+// symbol: primeGrokAvailability  (minified: Pft, daemon.pretty.js:64890)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.7.1 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 2 renamed — 0 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,5 +9,5 @@
 
 async function primeGrokAvailability(grokBinary = "grok") {
     let availability = await checkGrokAvailability(grokBinary);
-    h6 = availability.ok, g6 = availability.ok ? void 0 : availability.reason
+    S6 = availability.ok, k6 = availability.ok ? void 0 : availability.reason
 }

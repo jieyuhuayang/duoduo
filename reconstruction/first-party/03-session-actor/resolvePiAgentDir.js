@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: resolvePiAgentDir  (minified: YS, daemon.pretty.js:74856)
+// symbol: resolvePiAgentDir  (minified: ok, daemon.pretty.js:75013)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // changelog v0.8.0 (medium): `/model` lists the models *this* installation can actually run — resolved from the providers and extensions your pi has, not from a list we hardcoded
@@ -7,5 +7,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function resolvePiAgentDir() {
-    return process.env.PI_CODING_AGENT_DIR ?? W0e.join(M_t(), ".pi", "agent")
+    return process.env.PI_CODING_AGENT_DIR ?? WRe.join(bvt(), ".pi", "agent")
 }

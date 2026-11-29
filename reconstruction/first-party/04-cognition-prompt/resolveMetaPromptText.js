@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 04-cognition-prompt
-// symbol: resolveMetaPromptText  (minified: Hw, daemon.pretty.js:56763)
+// symbol: resolveMetaPromptText  (minified: Qw, daemon.pretty.js:56885)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 6 renamed — 3 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,10 +9,10 @@
 function resolveMetaPromptText() {
     let optionalEnvString = normalizeOptionalEnvString(process.env.ALADUO_META_PROMPT_PATH),
         optionalEnvString2 = normalizeOptionalEnvString(process.env.ALADUO_BOOTSTRAP_DIR),
-        candidatePaths = [optionalEnvString, optionalEnvString2 ? Ig.join(optionalEnvString2, "meta-prompt.md") : void 0].filter(candidate => !!candidate);
+        candidatePaths = [optionalEnvString, optionalEnvString2 ? Ag.join(optionalEnvString2, "meta-prompt.md") : void 0].filter(candidate => !!candidate);
     for (let candidatePath of candidatePaths) try {
-        if (!wC(candidatePath)) continue;
-        let trimmed = KV(candidatePath, "utf8").trim();
+        if (!EC(candidatePath)) continue;
+        let trimmed = nH(candidatePath, "utf8").trim();
         if (trimmed.length > 0) return trimmed
     } catch {}
 }

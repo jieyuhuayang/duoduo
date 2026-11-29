@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: mergeInboxIntoMailbox  (minified: fI, daemon.pretty.js:33977)
+// symbol: mergeInboxIntoMailbox  (minified: _I, daemon.pretty.js:33999)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.5.4, v0.5.6, v0.8.0 (maps/history_daemon.json)
 // locals: 20 renamed — 8 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,7 +13,7 @@ async function mergeInboxIntoMailbox(paths, sessionKey) {
     try {
         pendingFiles = (await listPendingInboxFiles(sessionInboxDir)).sort()
     } catch (err) {
-        throw new dI(err)
+        throw new yI(err)
     }
     if (pendingFiles.length === 0) return await ensureSessionMailboxPendingDir(paths, sessionKey), {
         merged: 0
@@ -21,15 +21,15 @@ async function mergeInboxIntoMailbox(paths, sessionKey) {
     let sessionMailboxPendingDir = await ensureSessionMailboxPendingDir(paths, sessionKey),
         merged = 0;
     for (let fileName of pendingFiles) {
-        let filePath = aa.join(sessionInboxDir, fileName),
+        let filePath = ua.join(sessionInboxDir, fileName),
             raw;
         try {
-            raw = await xr.readFile(filePath, "utf8")
+            raw = await Er.readFile(filePath, "utf8")
         } catch (err) {
             let code = err.code,
-                quarantine = ile(code);
+                quarantine = Ele(code);
             if (!quarantine && code === "ENOENT") try {
-                quarantine = (await xr.lstat(filePath)).isSymbolicLink()
+                quarantine = (await Er.lstat(filePath)).isSymbolicLink()
             } catch (err) {
                 quarantine = err.code !== "ENOENT"
             }
@@ -39,7 +39,7 @@ async function mergeInboxIntoMailbox(paths, sessionKey) {
             }
             logErrorMessage(`[mailbox] unprocessable inbox item — quarantining: ${filePath}`, err);
             try {
-                await moveFileIntoDirectory(filePath, aa.join(sessionInboxDir, "quarantine"))
+                await moveFileIntoDirectory(filePath, ua.join(sessionInboxDir, "quarantine"))
             } catch (err) {
                 logErrorMessage(`[mailbox] failed to quarantine inbox item — skipped for this merge: ${filePath}`, err)
             }
@@ -47,20 +47,20 @@ async function mergeInboxIntoMailbox(paths, sessionKey) {
         }
         let trimmed = raw.trim();
         if (trimmed.length === 0) {
-            await xr.unlink(filePath);
+            await Er.unlink(filePath);
             continue
         }
-        let eventId = cle(trimmed) ?? void 0,
-            replySessionKey = dle(trimmed) ?? void 0,
+        let eventId = Cle(trimmed) ?? void 0,
+            replySessionKey = Ole(trimmed) ?? void 0,
             itemFileName = `${fileName.replace(/\.pending$/,"")}.item.json`,
             item = {
                 line: trimmed,
                 event_id: eventId,
                 reply_session_key: replySessionKey,
-                created_at: GXe(fileName) ?? new Date().toISOString()
+                created_at: XQe(fileName) ?? new Date().toISOString()
             };
-        await writeFileAtomic(aa.join(sessionMailboxPendingDir, itemFileName), JSON.stringify(item) + `
-`), await xr.unlink(filePath), merged += 1
+        await writeFileAtomic(ua.join(sessionMailboxPendingDir, itemFileName), JSON.stringify(item) + `
+`), await Er.unlink(filePath), merged += 1
     }
     return {
         merged

@@ -1,14 +1,14 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: formatSessionAliasCommand  (minified: ASe, daemon.pretty.js:90374)
+// symbol: formatSessionAliasCommand  (minified: ike, daemon.pretty.js:90531)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.7 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
-// locals: 1 renamed — 1 from the code at the binding (rule), 0 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// locals: 4 renamed — 1 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.7 (high): Elsewhere `duoduo session alias <key> main --move` sets or moves it.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-function formatSessionAliasCommand(e, t, n) {
-    if (t === null || t.trim().length === 0) return `duoduo session alias ${e} --clear`;
-    let trimmed = t.trim();
-    return trimmed === Jn ? `duoduo session alias ${e} ${Jn}${n?" --move":""}` : `duoduo session alias ${e} ${JSON.stringify(trimmed)}`
+function formatSessionAliasCommand(sessionKey, displayName, move) {
+    if (displayName === null || displayName.trim().length === 0) return `duoduo session alias ${sessionKey} --clear`;
+    let trimmed = displayName.trim();
+    return trimmed === zn ? `duoduo session alias ${sessionKey} ${zn}${move?" --move":""}` : `duoduo session alias ${sessionKey} ${JSON.stringify(trimmed)}`
 }

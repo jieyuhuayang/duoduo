@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: main  (minified: Ckt, daemon.pretty.js:94989)
+// symbol: main  (minified: mEt, daemon.pretty.js:95997)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.7, v0.3.0, v0.3.1, v0.3.3, v0.4.3, v0.5.0, v0.5.3, v0.5.4, v0.5.6, v0.5.10, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.4, v0.8.7 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.7, v0.3.0, v0.3.1, v0.3.3, v0.4.3, v0.5.0, v0.5.3, v0.5.4, v0.5.6, v0.5.10, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.4, v0.8.7, v0.8.10 (maps/history_daemon.json)
 // locals: 52 renamed — 24 from the code at the binding (rule), 28 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.0 (medium): The by-id index is now a bounded recency cache keyed on event date and compacted at boot (`ALADUO_SPINE_INDEX_RETENTION_DAYS`, 7 days by default).
 // changelog v0.8.7 (medium): **Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.
@@ -11,31 +11,31 @@
 async function main() {
     let {
         resolveRuntimePaths
-    } = await Promise.resolve().then(() => (oc(), Aue)), {
+    } = await Promise.resolve().then(() => (qu(), tle)), {
         initializeRuntime
-    } = await Promise.resolve().then(() => (initRuntimeInitializationModule(), AEe)), {
+    } = await Promise.resolve().then(() => (initRuntimeInitializationModule(), A0e)), {
         createAgentSdkAdapter
-    } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), xC)), {
+    } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), TC)), {
         createSessionManager
-    } = await Promise.resolve().then(() => (FTe(), LTe)), {
+    } = await Promise.resolve().then(() => (FPe(), LPe)), {
         createMetaSession
-    } = await Promise.resolve().then(() => (initMetaSessionModule(), UTe)), {
+    } = await Promise.resolve().then(() => (initMetaSessionModule(), UPe)), {
         runCadenceTick
-    } = await Promise.resolve().then(() => (wK(), JTe)), {
+    } = await Promise.resolve().then(() => (VK(), JPe)), {
         createJobScheduler
-    } = await Promise.resolve().then(() => (initJobSchedulerModule(), GTe)), {
+    } = await Promise.resolve().then(() => (initJobSchedulerModule(), GPe)), {
         createOutboxDeliveryManager
-    } = await Promise.resolve().then(() => (YTe(), ZTe)), {
+    } = await Promise.resolve().then(() => (YPe(), ZPe)), {
         clearHostModelEnvVars,
-        loadHostDotEnv
-    } = await Promise.resolve().then(() => (FW(), Axe));
+        loadDaemonHostDotEnv
+    } = await Promise.resolve().then(() => (GW(), iEe));
     process.on("unhandledRejection", reason => {
         logErrorMessage("[pid0] unhandled promise rejection (contained, daemon survives)", reason)
     }), process.on("uncaughtException", err => {
         logErrorMessage("[pid0] uncaught exception (likely corrupted state, exiting for clean restart)", err), process.exit(1)
     });
-    let loadedEnvCount = await loadHostDotEnv();
-    loadedEnvCount > 0 && logInfoMessage(`[pid0] loaded ${loadedEnvCount} env var(s) from ~/.config/duoduo/.env`), readClaudeAuthSourceEnv(process.env) === "claude_code_local" && clearHostModelEnvVars(process.env), delete process.env[rl], resolveDefaultRuntime();
+    let loadedEnvCount = await loadDaemonHostDotEnv();
+    loadedEnvCount > 0 && logInfoMessage(`[pid0] loaded ${loadedEnvCount} env var(s) from ~/.config/duoduo/.env`), readClaudeAuthSourceEnv(process.env) === "claude_code_local" && clearHostModelEnvVars(process.env), delete process.env[ol], resolveDefaultRuntime();
     let paths = resolveRuntimePaths(),
         runtimeWriterLock = await acquireRuntimeWriterLock(paths);
     if (!runtimeWriterLock.acquired) throw new Error(`Runtime lock already held by pid=${runtimeWriterLock.lock?.pid??"unknown"} at ${runtimeWriterLock.lockPath}`);
@@ -49,26 +49,26 @@ async function main() {
         throw await releaseRuntimeWriterLock(paths), err
     }
     let sessionIndexFromDisk = await buildSessionIndexFromDisk(paths);
-    logInfoMessage(`[pid0] session index populated: ${sessionIndexFromDisk.size()} entries`), await Vwe(qO(paths));
+    logInfoMessage(`[pid0] session index populated: ${sessionIndexFromDisk.size()} entries`), await hSe(WO(paths));
     let restartReason = await claimDaemonRestartReason(paths);
     setPendingRestartReason(restartReason), restartReason && logInfoMessage("[pid0] restart reason claimed", {
         requested_at: restartReason.requested_at,
         requested_by_agent: restartReason.requested_by_agent,
         wake_targets: restartReason.wake_targets
     });
-    let bus = Wwe(),
+    let bus = ySe(),
         {
             probeClaudeAvailability
-        } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), xC)),
+        } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), TC)),
         {
             primeCodexAvailability,
             isCodexAvailable
-        } = await Promise.resolve().then(() => (initCodexAppServerModule(), p6)),
+        } = await Promise.resolve().then(() => (initCodexAppServerModule(), v6)),
         {
             primeGrokAvailability,
             isGrokAvailable,
             grokUnavailableReason
-        } = await Promise.resolve().then(() => (initGrokAcpRuntimeModule(), _6)),
+        } = await Promise.resolve().then(() => (initGrokAcpRuntimeModule(), E6)),
         [claudeAvailability] = await Promise.all([probeClaudeAvailability(), primeCodexAvailability(), primeGrokAvailability()]),
         codexAvailable = isCodexAvailable(),
         grokAvailable = isGrokAvailable(),
@@ -167,7 +167,16 @@ async function main() {
     metaSession.start();
     let shuttingDown = !1,
         shutdown = async signal => {
-            shuttingDown || (shuttingDown = !0, logAlwaysAtLevel("info", `[pid0] received ${signal}, shutting down...`), await jobScheduler.stop(), await idleCompactSweeper.stop(), clearInterval(cadenceTimer), bus.emit("shutdown"), await metaSession.stop(), await sessionManager.stop(), await outboxDeliveryManager.stop(), await daemon.stop(), bus.removeAllListeners(), logAlwaysAtLevel("info", "[pid0] shutdown complete"), process.exit(0))
+            shuttingDown || (shuttingDown = !0, logAlwaysAtLevel("info", `[pid0] received ${signal}, shutting down...`), await shutdownDaemon({
+                daemon,
+                jobScheduler,
+                idleCompactSweeper,
+                stopCadence: () => clearInterval(cadenceTimer),
+                bus,
+                metaSession,
+                sessionManager,
+                outboxDelivery: outboxDeliveryManager
+            }), logAlwaysAtLevel("info", "[pid0] shutdown complete"), process.exit(0))
         };
     process.on("SIGTERM", () => shutdown("SIGTERM")), process.on("SIGINT", () => shutdown("SIGINT"))
 }

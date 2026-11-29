@@ -1,20 +1,20 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: initSpineEventLogModule  (minified: jo, daemon.pretty.js:33640)
+// symbol: initSpineEventLogModule  (minified: Fo, daemon.pretty.js:33662)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // changelog v0.8.0 (high): The by-id index is now a bounded recency cache keyed on event date and compacted at boot (`ALADUO_SPINE_INDEX_RETENTION_DAYS`, 7 days by default).
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var Gue, OXe, iI, VU, Kue, initSpineEventLogModule = A(() => {
+var hle, MQe, cI, GU, gle, initSpineEventLogModule = C(() => {
     "use strict";
-    ac();
-    nI();
-    $r();
+    lc();
+    uI();
+    Cr();
     er();
     initLogLevelModule();
-    Gue = new Map;
-    OXe = /^\d{4}-\d{2}-\d{2}\.jsonl$/;
-    iI = new Map;
-    VU = 7, Kue = "ALADUO_SPINE_INDEX_RETENTION_DAYS"
+    hle = new Map;
+    MQe = /^\d{4}-\d{2}-\d{2}\.jsonl$/;
+    cI = new Map;
+    GU = 7, gle = "ALADUO_SPINE_INDEX_RETENTION_DAYS"
 });

@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: createAladuoMcpServer  (minified: Ny, daemon.pretty.js:81673)
+// symbol: createAladuoMcpServer  (minified: Uy, daemon.pretty.js:81830)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.4.0, v0.4.4, v0.5.2, v0.5.4, v0.8.0, v0.8.2, v0.8.7 (maps/history_daemon.json)
 // locals: 12 renamed — 0 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,7 +7,7 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function createAladuoMcpServer(paths, options) {
-    let server = new LN({
+    let server = new FN({
             name: "aladuo",
             version: "1.0.0"
         }, {
@@ -19,8 +19,8 @@ function createAladuoMcpServer(paths, options) {
             "anthropic/alwaysLoad": !0
         }),
         isJobSession = options.sessionContextKind === "job";
-    return options.sessionContextKind === "meta" || options.sessionContextKind === "system" || (server.registerTool(pS, {
-        title: pS,
+    return options.sessionContextKind === "meta" || options.sessionContextKind === "system" || (server.registerTool(wS, {
+        title: wS,
         description: isJobSession ? renderJobSessionToolDescription() : renderManageJobToolDescription(),
         inputSchema: isJobSession ? buildJobSessionInputSchema(options.callerRuntime) : buildManageJobInputSchema(options.callerRuntime),
         _meta: toolMeta
@@ -35,10 +35,10 @@ function createAladuoMcpServer(paths, options) {
                 bus: options.bus
             })
         }]
-    })), server.registerTool(SS, {
-        title: SS,
-        description: isJobSession ? NO : OO,
-        inputSchema: isJobSession ? DO : AO,
+    })), server.registerTool($S, {
+        title: $S,
+        description: isJobSession ? LO : MO,
+        inputSchema: isJobSession ? FO : jO,
         _meta: toolMeta
     }, async args => ({
         content: [{
@@ -49,10 +49,10 @@ function createAladuoMcpServer(paths, options) {
                 sessionContextKind: options.sessionContextKind
             })
         }]
-    }))), server.registerTool(vS, {
-        title: vS,
-        description: $O,
-        inputSchema: CO,
+    }))), server.registerTool(TS, {
+        title: TS,
+        description: NO,
+        inputSchema: DO,
         _meta: toolMeta
     }, async args => ({
         content: [{
@@ -64,10 +64,10 @@ function createAladuoMcpServer(paths, options) {
                 finalSubscriberCount: options.finalSubscriberCount
             })
         }]
-    })), options.sessionContextKind === "foreground" && (server.registerTool(pp, {
-        title: pp,
-        description: JA,
-        inputSchema: GA,
+    })), options.sessionContextKind === "foreground" && (server.registerTool(gp, {
+        title: gp,
+        description: GA,
+        inputSchema: KA,
         _meta: toolMeta
     }, async args => ({
         content: [{
@@ -77,10 +77,10 @@ function createAladuoMcpServer(paths, options) {
                 sessionKey: options.sessionKey
             })
         }]
-    })), server.registerTool(Os, {
-        title: Os,
-        description: HV,
-        inputSchema: lC,
+    })), server.registerTool(Ns, {
+        title: Ns,
+        description: XV,
+        inputSchema: pC,
         _meta: toolMeta
     }, async args => ({
         content: [{
@@ -91,8 +91,8 @@ function createAladuoMcpServer(paths, options) {
                 sessionKey: options.sessionKey
             })
         }]
-    }))), server.registerTool(ES, {
-        title: ES,
+    }))), server.registerTool(AS, {
+        title: AS,
         description: renderNotifyToolDescription({
             sessionKey: options.sessionKey,
             sessionContextKind: options.sessionContextKind

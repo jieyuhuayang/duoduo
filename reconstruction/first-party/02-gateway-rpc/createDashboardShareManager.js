@@ -1,61 +1,130 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: createDashboardShareManager  (minified: jxe, daemon.pretty.js:91271)
+// symbol: createDashboardShareManager  (minified: fEe, daemon.pretty.js:91489)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.9 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
-// locals: 3 renamed — 3 from the code at the binding (rule), 0 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.8.9 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
+// locals: 43 renamed — 5 from the code at the binding (rule), 38 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-function createDashboardShareManager(e) {
-    let deps = e.deps ?? Kht,
-        n = null;
-
-    function r(i) {
-        i.timer && clearTimeout(i.timer), n === i && (n = null), i.child.kill("SIGTERM")
-    }
+function createDashboardShareManager(options) {
+    let deps = options.deps ?? syt,
+        slots = {
+            owner: createShareSlot("owner"),
+            public: createShareSlot("public")
+        },
+        shareKinds = ["owner", "public"];
     return {
-        async share(i = DASHBOARD_SHARE_DEFAULT_TTL_MINUTES) {
-            if (!Number.isInteger(i) || i <= 0) throw new DashboardShareError("ttl_minutes must be a positive integer");
-            let o = i * 6e4;
-            if (o > Mxe) throw new DashboardShareError(`ttl_minutes must be at most ${Math.floor(Mxe/6e4)}`);
+        share: (ownerTtlMinutes = DASHBOARD_SHARE_DEFAULT_TTL_MINUTES, ownerMaxViewers) => slots.owner.start(ownerTtlMinutes, ownerMaxViewers),
+        sharePublic: (publicTtlMinutes = DASHBOARD_SHARE_DEFAULT_TTL_MINUTES, publicMaxViewers) => slots.public.start(publicTtlMinutes, publicMaxViewers),
+        status: () => ({
+            shares: shareKinds.flatMap(statusKind => {
+                let shareStatus = slots[statusKind].status();
+                return shareStatus ? [shareStatus] : []
+            })
+        }),
+        stop: stopKind => ({
+            stopped: (stopKind ? [stopKind] : shareKinds).filter(candidateKind => slots[candidateKind].stop())
+        })
+    };
+
+    function createShareSlot(shareKind) {
+        let current = null,
+            generation = 0,
+            staleStartError = failedShare => new DashboardShareError(failedShare?.noticed.has("pin_lockout") ? "the share was ended by wrong PINs while it was starting; start a new share" : "the share was stopped or replaced while it was starting");
+
+        function closeListener(closingShare) {
+            let listener = closingShare.listener;
+            closingShare.listener = void 0, listener?.close().catch(() => {})
+        }
+
+        function clearShare(clearedShare) {
+            clearedShare.timer && clearTimeout(clearedShare.timer), current === clearedShare && (current = null), closeListener(clearedShare)
+        }
+
+        function noticeOnce(noticeShare, noticeEvent) {
+            noticeShare.noticed.has(noticeEvent) || (noticeShare.noticed.add(noticeEvent), options.onNotice?.({
+                event: noticeEvent,
+                kind: noticeShare.kind,
+                expires_at: noticeShare.expiresAt ?? null
+            }))
+        }
+
+        function endShare(endingShare) {
+            endingShare.ending = !0, endingShare.timer && clearTimeout(endingShare.timer), current === endingShare && (current = null), endingShare.listener?.refuse(), endingShare.child ? endingShare.child.end() : closeListener(endingShare)
+        }
+        async function startShare(ttlMinutes, requestedViewers) {
+            let startGeneration = ++generation;
+            if (!Number.isInteger(ttlMinutes) || ttlMinutes <= 0) throw new DashboardShareError("ttl_minutes must be a positive integer");
+            if (requestedViewers !== void 0 && (!Number.isSafeInteger(requestedViewers) || requestedViewers <= 0)) throw new DashboardShareError("max_viewers must be a positive integer");
+            let maxViewers = requestedViewers ?? DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS[shareKind],
+                ttlMs = ttlMinutes * 6e4;
+            if (ttlMs > lEe) throw new DashboardShareError(`ttl_minutes must be at most ${Math.floor(lEe/6e4)}`);
             let trimmed = (await deps.readTailcatVersion()).trim();
+            if (startGeneration !== generation) throw staleStartError();
             if (trimmed !== TAILCAT_PINNED_VERSION) throw new DashboardShareError(`tailcat ${trimmed||"(unknown version)"} does not match the pinned ${TAILCAT_PINNED_VERSION} the remote page is built from; install tailcat ${TAILCAT_PINNED_VERSION}`);
-            let a = e.tcpPort();
-            n && r(n);
-            let u = deps.spawnTailcat(Jht(a)),
-                l = {
-                    child: u
-                };
-            n = l, u.once("exit", () => {
-                l.timer && clearTimeout(l.timer), n === l && (n = null)
-            });
-            let c;
+            current && endShare(current);
+            let share = {
+                kind: shareKind,
+                pin: generateSharePin(),
+                maxViewers,
+                noticed: new Set
+            };
+            current = share;
+            let shareListener;
             try {
-                c = await Zht(u)
+                shareListener = await options.openListener(shareKind, {
+                    expiresAt: () => share.expiresAt ?? null,
+                    pin: share.pin,
+                    onLockout: () => {
+                        current === share && endShare(share), noticeOnce(share, "pin_lockout")
+                    },
+                    onProbe: () => noticeOnce(share, "probe"),
+                    maxViewers
+                })
             } catch (err) {
-                throw r(l), err
+                throw clearShare(share), new DashboardShareError(`cannot open the share listener: ${err instanceof Error?err.message:String(err)}`)
             }
-            if (n !== l) throw new DashboardShareError("the share was stopped or replaced while it was starting");
-            let d = new Date(deps.now() + o).toISOString();
-            return l.expiresAt = d, l.timer = setTimeout(() => r(l), o), l.timer.unref?.(), {
-                address: c,
-                links: Ght(c),
-                expires_at: d
+            if (share.listener = shareListener, startGeneration !== generation || current !== share) throw endShare(share), staleStartError(share);
+            let address;
+            try {
+                let tailcatChild = deps.spawnTailcat(buildTailcatServeArgs(shareListener.socketPath));
+                share.child = tailcatChild, tailcatChild.once("exit", () => {
+                    share.expiresAt && !share.ending && noticeOnce(share, "tunnel_lost"), clearShare(share)
+                });
+                let spawned = !1;
+                tailcatChild.once("spawn", () => {
+                    spawned = !0
+                }), tailcatChild.once("error", () => {
+                    spawned || clearShare(share)
+                }), address = await ayt(tailcatChild)
+            } catch (err) {
+                throw endShare(share), err
             }
-        },
-        status() {
-            return n?.expiresAt ? {
-                active: !0,
-                expires_at: n.expiresAt
-            } : {
-                active: !1
+            if (startGeneration !== generation || current !== share) throw endShare(share), staleStartError(share);
+            share.startedAt = new Date(deps.now()).toISOString();
+            let expiresAtIso = new Date(deps.now() + ttlMs).toISOString();
+            return share.expiresAt = expiresAtIso, share.timer = setTimeout(() => endShare(share), ttlMs), share.timer.unref?.(), {
+                address,
+                links: buildDashboardShareLinks(buildDashboardShareUrl(shareKind, address, expiresAtIso)),
+                expires_at: expiresAtIso,
+                pin: share.pin,
+                max_viewers: maxViewers
             }
-        },
-        stop() {
-            return n ? (r(n), {
-                stopped: !0
-            }) : {
-                stopped: !1
+        }
+        return {
+            start: startShare,
+            status() {
+                return current?.expiresAt ? {
+                    kind: shareKind,
+                    started_at: current.startedAt,
+                    expires_at: current.expiresAt,
+                    max_viewers: current.maxViewers,
+                    viewers: current.listener?.viewers() ?? 0,
+                    ...current.listener?.stats()
+                } : null
+            },
+            stop() {
+                return generation++, current ? (endShare(current), !0) : !1
             }
         }
     }

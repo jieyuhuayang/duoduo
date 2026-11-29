@@ -113,6 +113,12 @@
     "line": 325,
     "verdict": "unique"
   },
+  "isDashboardShareStopParams": {
+    "package": "@openduo/protocol@0.8.10",
+    "file": "dashboard.ts",
+    "line": 353,
+    "verdict": "renamed"
+  },
   "isJobArchiveParams": {
     "package": "@openduo/protocol@0.8.4",
     "file": "job.ts",

@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: checkCodexAvailability  (minified: qc, daemon.pretty.js:63641)
+// symbol: checkCodexAvailability  (minified: Bc, daemon.pretty.js:63800)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.8.9 (maps/history_daemon.json)
 // locals: 4 renamed — 2 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -15,7 +15,7 @@ async function checkCodexAvailability(codexBinary = "codex") {
     } = await import("node:util"), execFileAsync = promisify(execFile);
     try {
         await execFileAsync(codexBinary, ["--version"], {
-            timeout: ydt
+            timeout: wft
         })
     } catch {
         return {

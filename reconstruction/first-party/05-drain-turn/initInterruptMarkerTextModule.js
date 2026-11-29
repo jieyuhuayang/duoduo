@@ -1,12 +1,12 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: initInterruptMarkerTextModule  (minified: aS, daemon.pretty.js:63578)
+// symbol: initInterruptMarkerTextModule  (minified: hS, daemon.pretty.js:63737)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // changelog v0.8.2 (high): **The model is told when a human ended its turn**, instead of the turn simply stopping and the next one starting from a gap it cannot explain.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var adt, udt, initInterruptMarkerTextModule = A(() => {
+var dft, fft, initInterruptMarkerTextModule = C(() => {
     "use strict";
-    adt = "[Request interrupted by user]", udt = "[Tool call did not complete: the turn was ended to deliver the message that follows. Nothing refused it; re-run it if still needed.]"
+    dft = "[Request interrupted by user]", fft = "[Tool call did not complete: the turn was ended to deliver the message that follows. Nothing refused it; re-run it if still needed.]"
 });

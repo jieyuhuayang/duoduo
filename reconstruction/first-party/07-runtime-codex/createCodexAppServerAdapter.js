@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: createCodexAppServerAdapter  (minified: lS, daemon.pretty.js:63748)
+// symbol: createCodexAppServerAdapter  (minified: yS, daemon.pretty.js:63907)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.6.0, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2 (maps/history_daemon.json)
-// locals: 128 renamed — 32 from the code at the binding (rule), 96 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.6.0, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.10 (maps/history_daemon.json)
+// locals: 121 renamed — 30 from the code at the binding (rule), 91 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.4.4 (high): feat(codex): Codex app-server adapter (Phase 1) for running job sessions on GPT-5.4
 // changelog v0.5.1 (high): The new behavior calls `thread/fork` from the parent rollout when one is available … Falls back to `thread/start` if the parent rollout has been GC'd.
 // NOTE: readable extract from daemon.recon.js; references other top-level
@@ -10,7 +10,7 @@
 
 function createCodexAppServerAdapter(options, instructionContext) {
     let config = {
-            ..._dt,
+            ...Sft,
             ...options
         },
         transport = null,
@@ -22,12 +22,12 @@ function createCodexAppServerAdapter(options, instructionContext) {
             return pendingInterrupt = null, interrupt ? selectInterruptMarkerText(interrupt.reason, interrupt.toolInFlight) : null
         },
         activeTurn = null,
-        onToolCallObserved = toolName => (toolName === Os && activeTurn && (activeTurn.skipObserved = !0), activeTurn?.turnId),
+        onToolCallObserved = toolName => (toolName === Ns && activeTurn && (activeTurn.skipObserved = !0), activeTurn?.turnId),
         onToolCallSettled = (toolName, success, observedTurnId) => {
-            toolName === Os && !success && activeTurn && observedTurnId !== void 0 && observedTurnId === activeTurn.turnId && (activeTurn.skipObserved = !1)
+            toolName === Ns && !success && activeTurn && observedTurnId !== void 0 && observedTurnId === activeTurn.turnId && (activeTurn.skipObserved = !1)
         };
     async function attachToThread(targetThreadId, cwd, signal) {
-        if ((!transport || !transport.isAlive) && (transport = new pO(config.codexBinary, cwd, config.env), transport.start(), transport.setToolCallObserved(onToolCallObserved), transport.setToolCallSettled(onToolCallSettled), initialized = !1, attachedThreadId = null), !initialized) {
+        if ((!transport || !transport.isAlive) && (transport = new yO(config.codexBinary, cwd, config.env), transport.start(), transport.setToolCallObserved(onToolCallObserved), transport.setToolCallSettled(onToolCallSettled), initialized = !1, attachedThreadId = null), !initialized) {
             if (await transport.request("initialize", {
                     clientInfo: {
                         title: "duoduo-runtime",
@@ -67,7 +67,7 @@ function createCodexAppServerAdapter(options, instructionContext) {
                 usage: void 0
             };
             let cwd = runOptions.cwd || process.cwd();
-            if ((!transport || !transport.isAlive) && (transport = new pO(config.codexBinary, cwd, config.env), transport.start(), transport.setToolCallObserved(onToolCallObserved), transport.setToolCallSettled(onToolCallSettled), initialized = !1), !initialized) {
+            if ((!transport || !transport.isAlive) && (transport = new yO(config.codexBinary, cwd, config.env), transport.start(), transport.setToolCallObserved(onToolCallObserved), transport.setToolCallSettled(onToolCallSettled), initialized = !1), !initialized) {
                 if (await transport.request("initialize", {
                         clientInfo: {
                             title: "duoduo-runtime",
@@ -174,10 +174,7 @@ function createCodexAppServerAdapter(options, instructionContext) {
                 usageState = {},
                 firstTokenLatencyMs, now = Date.now(),
                 firstTokenSeen = !1,
-                currentTurnId, resolveTurnId, promise = new Promise(resolve => {
-                    resolveTurnId = resolve
-                }),
-                imageWarningLogged = !1,
+                currentTurnId, imageWarningLogged = !1,
                 collectGeneratedImage = payload => {
                     if (!currentTurnId) return;
                     let codexGeneratedImageAttachment = extractCodexGeneratedImageAttachment(payload);
@@ -193,7 +190,7 @@ function createCodexAppServerAdapter(options, instructionContext) {
                     map.set(attachmentKey, codexGeneratedImageAttachment)
                 },
                 settled = !1,
-                promise2 = new Promise((resolve, reject) => {
+                promise = new Promise((resolve, reject) => {
                     let settleOnce = settle => {
                             settled || (settled = !0, detachListener(), settle())
                         },
@@ -275,13 +272,9 @@ function createCodexAppServerAdapter(options, instructionContext) {
                             turnAbortReason && (pendingInterrupt = {
                                 reason: turnAbortReason,
                                 toolInFlight: inFlightToolUseIds.size > 0
-                            });
-                            let promise2 = new Promise((resolveTimeout, rejectTimeout) => setTimeout(() => rejectTimeout(new Error("turnId timeout on abort")), 2e3));
-                            Promise.race([promise, promise2]).then(resolvedTurnId => {
-                                transport?.request("turn/interrupt", {
-                                    threadId,
-                                    turnId: resolvedTurnId
-                                }).catch(() => {})
+                            }), transport?.request("turn/interrupt", {
+                                threadId,
+                                turnId: currentTurnId ?? ""
                             }).catch(() => {});
                             let error = new Error("turn aborted");
                             error.name = "AbortError", settleOnce(() => reject(error))
@@ -291,6 +284,7 @@ function createCodexAppServerAdapter(options, instructionContext) {
                         })
                     }
                 });
+            promise.catch(() => {});
             try {
                 runOptions.onTurnAcknowledged?.()
             } catch {}
@@ -316,28 +310,25 @@ function createCodexAppServerAdapter(options, instructionContext) {
                 } catch {}
                 throw err
             }
-            currentTurnId = turnStartResponse.turn?.id, currentTurnId && resolveTurnId?.(currentTurnId), currentTurnId && (activeTurn = {
+            currentTurnId = turnStartResponse.turn?.id, currentTurnId && (activeTurn = {
                 threadId,
                 turnId: currentTurnId,
                 abortSignal: runOptions.abortController?.signal,
                 startedAt: now
-            }), runOptions.abortController?.signal.aborted && currentTurnId && transport.request("turn/interrupt", {
-                threadId,
-                turnId: currentTurnId
-            }).catch(() => {});
+            });
             try {
-                await promise2
+                await promise
             } finally {
                 activeTurn && activeTurn.turnId === currentTurnId && (activeTurn = null)
             }
-            let text = textChunks.join(""),
+            let outputText = textChunks.join(""),
                 usage = usageState.usage ? {
                     ...usageState.usage,
                     model
                 } : void 0;
             return {
                 sessionId: threadId,
-                text: text || void 0,
+                text: outputText || void 0,
                 attachments: map.size > 0 ? Array.from(map.values()) : void 0,
                 usage,
                 firstTokenLatencyMs

@@ -5,11 +5,23 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS": {
+    "id": "v_5fbbfea1d4788f32",
+    "kind": "value",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "DASHBOARD_SHARE_DEFAULT_TTL_MINUTES": {
     "id": "v_c20fbc37265bd9d4",
     "kind": "value",
     "disamb": null,
     "since": "v0.8.9"
+  },
+  "DASHBOARD_SHARE_PARAMS_ERROR": {
+    "id": "v_7a53b784d7b5b673",
+    "kind": "value",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "DashboardShareError": {
     "id": "f_3105ae3e1a85b258+c:4f53cda18c2b+p:2/3",
@@ -35,6 +47,12 @@
     },
     "since": "v0.8.9"
   },
+  "READ_ONLY_METHOD_ERROR": {
+    "id": "v_8e6aa9a86764d251",
+    "kind": "value",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "SpineRpcParamsError": {
     "id": "f_3105ae3e1a85b258+c:4f53cda18c2b+p:3/3",
     "kind": "function",
@@ -45,16 +63,22 @@
     "since": "v0.8.9"
   },
   "TAILCAT_PINNED_VERSION": {
-    "id": "v_cd0d9114bdba37a1",
+    "id": "v_3dd91482b6f9ccea",
     "kind": "value",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.8.10"
   },
   "accumulateDrainRecordIntoSummary": {
     "id": "f_2394ef231d23a5aa",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "accumulateNewLedgerBytes": {
+    "id": "f_45c596dba1a4ac76",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "acquireRuntimeWriterLock": {
     "id": "f_e00dbd3a4123f464",
@@ -73,6 +97,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "addUsageSummaryTotals": {
+    "id": "f_02cb3a7db1fd5998",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "advanceConsumerWatermark": {
     "id": "f_433b95da1cae2f2c",
@@ -290,6 +320,18 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "buildDashboardShareLinks": {
+    "id": "f_05a6ee5b45ec41ba",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
+  "buildDashboardShareUrl": {
+    "id": "f_19054bfab699bae1",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "buildEffectiveChannelConfig": {
     "id": "f_7546c4e99466e4ab",
     "kind": "function",
@@ -451,6 +493,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "buildTailcatServeArgs": {
+    "id": "f_d8832fa4f0d85105",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "buildTransientUserBlocks": {
     "id": "f_61e294a4943a8157",
@@ -731,6 +779,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "computeEarliestCreatedMonth": {
+    "id": "f_4320143c99795878",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "computeHostBootId": {
     "id": "f_cf415afd7fe42dc2",
     "kind": "function",
@@ -873,10 +927,10 @@
     "since": "v0.8.7"
   },
   "createDashboardShareManager": {
-    "id": "f_d5e09da3fb3cc775",
+    "id": "f_88c76616b44633ef",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.8.10"
   },
   "createDrainExecutionEventRecorder": {
     "id": "f_1418ced7be85a2d7",
@@ -943,6 +997,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "createShareRequestCoalescer": {
+    "id": "f_b0a48b3c2c867f88",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "createSpineEvent": {
     "id": "f_863613f7d329fb36",
@@ -1028,11 +1088,17 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "describeSpineCatProblem": {
-    "id": "f_20b9c889ab7a8647",
+  "describeShareSpineCatProblem": {
+    "id": "f_0e8d05f8a0f8b4b2",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
+  },
+  "describeSpineCatProblem": {
+    "id": "f_85b7ef502b08faaf",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "describeSpineRecordProblem": {
     "id": "f_11e375c3da3a6ec8",
@@ -1406,6 +1472,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "generateSharePin": {
+    "id": "f_a708400c2c363d53",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "generateSpineEventId": {
     "id": "f_94d5a318f15665a6",
     "kind": "function",
@@ -1595,6 +1667,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "initChannelConfigFrontmatterModule": {
+    "id": "m_1da0f57de453f52d",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "initChannelConfigLoaderModule": {
     "id": "m_6f211b8656826c7c",
     "kind": "moduleInit",
@@ -1612,6 +1690,12 @@
     "kind": "moduleInit",
     "disamb": null,
     "since": "v0.8.9"
+  },
+  "initDrainRecordModule": {
+    "id": "m_5f0eadf34b25f543",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "initEntityLintModule": {
     "id": "m_a92b5ff222a14919",
@@ -1788,10 +1872,10 @@
     "since": "v0.8.7"
   },
   "initProtocolSystemModule": {
-    "id": "m_dee23ba02dab8316",
+    "id": "m_6234a4ab290914c3",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "initQueueOutboundAttachmentModule": {
     "id": "m_c5bcc9eac9b73426",
@@ -1964,6 +2048,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "isChannelSentParams": {
+    "id": "f_0fcafd827e89eeaa",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "isChannelSpawnParams": {
     "id": "f_c01927af0c0e4edd",
     "kind": "function",
@@ -1992,10 +2082,16 @@
     "since": "v0.8.7"
   },
   "isDashboardShareParams": {
-    "id": "f_caa694b0bd383ded",
+    "id": "f_1d64d9da6f7652dd",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.8.10"
+  },
+  "isDashboardShareStopParams": {
+    "id": "f_af36ae29f3b399be",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "isDirEmptyOrMissing": {
     "id": "f_bf8bf4cde61f3776",
@@ -2227,6 +2323,15 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "isPathAccessible": {
+    "id": "f_b83f44ab9833e509+c:4f53cda18c2b+p:2/2",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:4f53cda18c2b+p:2/2"
+    },
+    "since": "v0.8.10"
   },
   "isPathWithinDir": {
     "id": "f_9d7732a6e910d341+c:4f53cda18c2b+p:1/2",
@@ -2477,6 +2582,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "iterateDrainRecords": {
+    "id": "f_689b391780fb0621",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "iteratePartitionLinesBackward": {
     "id": "f_b394eb4287fad062",
     "kind": "function",
@@ -2567,6 +2678,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "listSessionDeliveryCursors": {
+    "id": "f_e63a24de002abcdc",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
   "listSessionIndexSummaries": {
     "id": "f_8eca18adaf56dcc5",
     "kind": "function",
@@ -2596,6 +2713,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "loadDeliveryCursorWithTelemetry": {
+    "id": "f_fc174217eff04423",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "loadDrainItemEventCached": {
     "id": "f_d8591915cb262acb",
@@ -2808,10 +2931,10 @@
     "since": "v0.8.7"
   },
   "migrateLegacyJobSessionKeys": {
-    "id": "f_34a9511aea7a2102",
+    "id": "f_d5d8a9ebe1785988",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "moveFileIntoDirectory": {
     "id": "f_5396e62791a41b75",
@@ -2932,6 +3055,18 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "openDashboardShareListener": {
+    "id": "f_7e67fd482ab76f8c",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
+  },
+  "openPublicShareListener": {
+    "id": "f_30c890a5ac0115a1",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "overlayConfigEntriesByKey": {
     "id": "f_a439b7c7b7d8bb09",
@@ -3228,10 +3363,10 @@
     "since": "v0.8.7"
   },
   "readLatestDeliveryCursorUpdate": {
-    "id": "f_1546c8ea3a8c3601",
+    "id": "f_a108446e8861ba45",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "readLatestExternalEventId": {
     "id": "f_7897f8d1eb5ccfae",
@@ -3622,6 +3757,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "renderDashboardShareNotice": {
+    "id": "f_42db1921f661af80",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "renderDrainErrorRuntimeHint": {
     "id": "f_22697b856bfee897",
@@ -4317,10 +4458,10 @@
     "since": "v0.8.7"
   },
   "rewriteSessionKeyInStateAndMeta": {
-    "id": "f_31353822088f9d8f",
+    "id": "f_87b9f7c5548542b7",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.8.10"
   },
   "routeContractDecision": {
     "id": "f_1724ff7b27485186",
@@ -4453,6 +4594,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "runSpineCatCommand": {
+    "id": "f_3c34cf9efabb25e7",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.8.10"
   },
   "runSpineCatRpc": {
     "id": "f_12a5797877d46332",
@@ -4588,6 +4735,15 @@
       "value": "c:4f53cda18c2b+p:1/3"
     },
     "since": "v0.8.7"
+  },
+  "setSessionFileChangedListener": {
+    "id": "f_5e002c7fcaa919f2+c:4f53cda18c2b+p:2/3",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:4f53cda18c2b+p:2/3"
+    },
+    "since": "v0.8.10"
   },
   "shouldKeepRouteDeliverEvent": {
     "id": "f_ef82d1e18009b236",

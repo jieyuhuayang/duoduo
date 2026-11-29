@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: runGapLint  (minified: Fmt, daemon.pretty.js:69351)
+// symbol: runGapLint  (minified: qht, daemon.pretty.js:69501)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 18 renamed — 2 from the code at the binding (rule), 16 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,14 +8,14 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function runGapLint(eventsDir, coverage, nowMs, minQuietMs) {
-    let eventDates = $mt(eventsDir);
+    let eventDates = Aht(eventsDir);
     if (eventDates.readFault) return buildGapReadFaultResult(null);
     let today = new Date(nowMs).toISOString().slice(0, 10),
         dayStartMs = Date.parse(`${today}T00:00:00.000Z`),
-        todayCoverage = jke(coverage, today),
-        coveredUntilMs = Omt(todayCoverage);
-    if (coveredUntilMs < _a && eventDates.dates.includes(today)) {
-        let gapLintDayEvents = readGapLintDayEvents(Zc.join(eventsDir, `${today}.jsonl`));
+        todayCoverage = uxe(coverage, today),
+        coveredUntilMs = Dht(todayCoverage);
+    if (coveredUntilMs < ba && eventDates.dates.includes(today)) {
+        let gapLintDayEvents = readGapLintDayEvents(Yc.join(eventsDir, `${today}.jsonl`));
         if (gapLintDayEvents.readFault) return buildGapReadFaultResult(null);
         let lastInteractionMs = -1;
         for (let event of gapLintDayEvents.events) event.interaction && event.msOfDay > coveredUntilMs && event.msOfDay > lastInteractionMs && (lastInteractionMs = event.msOfDay);
@@ -25,20 +25,20 @@ function runGapLint(eventsDir, coverage, nowMs, minQuietMs) {
                 startMs: coveredUntilMs,
                 endMs: lastInteractionMs
             };
-            return vW(span, mergeContiguousHourRanges(zke(gapLintDayEvents.events, span)))
+            return TW(span, mergeContiguousHourRanges(dxe(gapLintDayEvents.events, span)))
         }
     }
     let previousSpan = null;
     for (let i = eventDates.dates.length - 1; i >= 0; i -= 1) {
         let date = eventDates.dates[i];
         if (date >= today) continue;
-        let spans = Amt(date, jke(coverage, date));
+        let spans = Mht(date, uxe(coverage, date));
         if (spans.length > 0) {
             previousSpan = spans[spans.length - 1];
             break
         }
     }
-    if (previousSpan === null) return vW(null, []);
-    let gapLintDayEvents = readGapLintDayEvents(Zc.join(eventsDir, `${previousSpan.date}.jsonl`));
-    return gapLintDayEvents.readFault ? buildGapReadFaultResult(previousSpan) : vW(previousSpan, mergeContiguousHourRanges(zke(gapLintDayEvents.events, previousSpan)))
+    if (previousSpan === null) return TW(null, []);
+    let gapLintDayEvents = readGapLintDayEvents(Yc.join(eventsDir, `${previousSpan.date}.jsonl`));
+    return gapLintDayEvents.readFault ? buildGapReadFaultResult(previousSpan) : TW(previousSpan, mergeContiguousHourRanges(dxe(gapLintDayEvents.events, previousSpan)))
 }

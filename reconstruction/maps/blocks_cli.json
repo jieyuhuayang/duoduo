@@ -1,18 +1,18 @@
 {
   "bundle": "cli",
-  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.8.9/cli.pretty.js",
-  "helper": "HE",
+  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.8.10/cli.pretty.js",
+  "helper": "WE",
   "helperCandidates": {
-    "HE": 7
+    "WE": 7
   },
   "blockCount": 7,
-  "namesInBlocks": 42,
-  "distinctNamesInBlocks": 42,
+  "namesInBlocks": 44,
+  "distinctNamesInBlocks": 44,
   "entryExportCount": 19,
   "blocks": [
     {
       "index": 0,
-      "line": 24128,
+      "line": 24399,
       "count": 16,
       "marker": [
         "PLIST_LABEL",
@@ -38,27 +38,27 @@
         "withProgramArguments"
       ],
       "mangled": [
-        "kB",
-        "TZ",
-        "Wf",
-        "Z_",
-        "kF",
-        "xF",
-        "ku",
-        "FF",
-        "GB",
-        "FB",
-        "LF",
-        "UB",
-        "PB",
-        "UF",
-        "s1",
-        "MF"
+        "$B",
+        "WZ",
+        "tp",
+        "ah",
+        "VF",
+        "YF",
+        "Gu",
+        "qF",
+        "eR",
+        "jB",
+        "GF",
+        "XB",
+        "ZB",
+        "WF",
+        "u1",
+        "HF"
       ]
     },
     {
       "index": 1,
-      "line": 25244,
+      "line": 25521,
       "count": 6,
       "marker": [
         "defaultCallerVerdict",
@@ -74,17 +74,17 @@
         "runSessionSubcommand"
       ],
       "mangled": [
-        "WB",
-        "lee",
-        "cee",
-        "uee",
-        "Aee",
-        "q8e"
+        "sR",
+        "Oee",
+        "wee",
+        "Lee",
+        "vee",
+        "VYe"
       ]
     },
     {
       "index": 2,
-      "line": 67864,
+      "line": 68167,
       "count": 7,
       "marker": [
         "jobHelp",
@@ -101,19 +101,19 @@
         "runJobSubcommand"
       ],
       "mangled": [
-        "G9",
-        "r_e",
-        "s_e",
-        "i_e",
-        "o_e",
-        "hb",
-        "grt"
+        "X9",
+        "R_e",
+        "v_e",
+        "b_e",
+        "Q_e",
+        "Rb",
+        "Eit"
       ]
     },
     {
       "index": 3,
-      "line": 68110,
-      "count": 6,
+      "line": 68420,
+      "count": 8,
       "marker": [
         "dashboardHelp",
         "parseDashboardCli",
@@ -123,22 +123,26 @@
         "dashboardHelp",
         "parseDashboardCli",
         "renderShare",
+        "renderShareRpcError",
         "renderStatus",
         "renderStop",
-        "runDashboardSubcommand"
+        "runDashboardSubcommand",
+        "viewerLimitWarning"
       ],
       "mangled": [
-        "Y9",
-        "c_e",
-        "d_e",
-        "g_e",
-        "E_e",
-        "Ert"
+        "t5",
+        "x_e",
+        "k_e",
+        "G_e",
+        "P_e",
+        "H_e",
+        "_it",
+        "F_e"
       ]
     },
     {
       "index": 4,
-      "line": 68363,
+      "line": 68751,
       "count": 1,
       "marker": [
         "runPromptsSubcommand"
@@ -147,12 +151,12 @@
         "runPromptsSubcommand"
       ],
       "mangled": [
-        "prt"
+        "Cit"
       ]
     },
     {
       "index": 5,
-      "line": 70361,
+      "line": 70749,
       "count": 1,
       "marker": [
         "runMemoryCommand"
@@ -161,12 +165,12 @@
         "runMemoryCommand"
       ],
       "mangled": [
-        "Xit"
+        "not"
       ]
     },
     {
       "index": 6,
-      "line": 70979,
+      "line": 71367,
       "count": 5,
       "marker": [
         "SpineCommandError",
@@ -181,33 +185,33 @@
         "spineParamsToArgs"
       ],
       "mangled": [
-        "DT",
-        "Rhe",
-        "Bhe",
-        "uot",
-        "got"
+        "OT",
+        "iCe",
+        "rCe",
+        "fot",
+        "mot"
       ]
     }
   ],
   "entryExports": {
-    "channelVerbInSession": "Xot",
-    "defaultExistingDaemonChoice": "qhe",
-    "inferOnboardConfigFromProbe": "kot",
-    "isDetachedRestartWorker": "qot",
-    "isDetachedUpgradeWorker": "Vot",
-    "isInstallTargetFilePath": "Lot",
-    "main": "est",
-    "parseExistingDaemonChoice": "xot",
-    "parseRestartArgs": "Got",
-    "parseRootCli": "Mot",
-    "parseUpgradeArgs": "Jot",
-    "printHelp": "Whe",
-    "readCliPackageVersion": "Fot",
-    "readOption": "BT",
-    "reasonlessRestartRefusal": "Hot",
-    "renderChannelNotInstalled": "Zot",
-    "restartWakeReport": "Yot",
-    "runDeclaredChannelVerb": "Ghe",
-    "runUpgradeChannelPhase": "zot"
+    "channelVerbInSession": "nat",
+    "defaultExistingDaemonChoice": "SCe",
+    "inferOnboardConfigFromProbe": "Got",
+    "isDetachedRestartWorker": "zot",
+    "isDetachedUpgradeWorker": "Jot",
+    "isInstallTargetFilePath": "Fot",
+    "main": "iat",
+    "parseExistingDaemonChoice": "Pot",
+    "parseRestartArgs": "qot",
+    "parseRootCli": "Uot",
+    "parseUpgradeArgs": "Xot",
+    "printHelp": "TCe",
+    "readCliPackageVersion": "Hot",
+    "readOption": "LT",
+    "reasonlessRestartRefusal": "Wot",
+    "renderChannelNotInstalled": "rat",
+    "restartWakeReport": "Kot",
+    "runDeclaredChannelVerb": "_Ce",
+    "runUpgradeChannelPhase": "Zot"
   }
 }

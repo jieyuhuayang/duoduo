@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: loadGlobalRuntimeConfig  (minified: gi, daemon.pretty.js:38103)
+// symbol: loadGlobalRuntimeConfig  (minified: yi, daemon.pretty.js:38134)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.0 — first release whose bundle holds this declaration; body changed in v0.8.1 (maps/history_daemon.json)
 // locals: 8 renamed — 4 from the code at the binding (rule), 4 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,8 +8,8 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function loadGlobalRuntimeConfig(channelConfigDir) {
-    let filePath = kfe.join(channelConfigDir, `${ri}.md`),
-        readResult = await Efe(filePath);
+    let filePath = Hfe.join(channelConfigDir, `${ri}.md`),
+        readResult = await Jfe(filePath);
     if (readResult.status === "absent") return null;
     if (readResult.status === "unreadable") {
         let unparseableIssues = [{
@@ -26,12 +26,12 @@ async function loadGlobalRuntimeConfig(channelConfigDir) {
         claudeModelAliases,
         claudeModelAliasIssues
     } = parseClaudeFrontmatterBlock(readResult.data);
-    return FI(filePath, claudeModelProfileIssues), FI(filePath, claudeModelAliasIssues, "claude.model_aliases"), {
+    return HI(filePath, claudeModelProfileIssues), HI(filePath, claudeModelAliasIssues, "claude.model_aliases"), {
         claudeModelProfiles,
         claudeModelProfileIssues,
         claudeModelAliases,
         claudeModelAliasIssues,
-        ...bq(readResult.data),
-        ...vq(readResult.data)
+        ...kq(readResult.data),
+        ...xq(readResult.data)
     }
 }

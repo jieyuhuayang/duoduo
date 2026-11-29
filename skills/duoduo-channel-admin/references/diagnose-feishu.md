@@ -1,5 +1,20 @@
 # Diagnose a Feishu channel
 
+Contents:
+
+- [Decision tree](#decision-tree)
+  - [Symptom: card click does nothing / shows error 200340](#symptom-card-click-does-nothing--shows-error-200340)
+  - [Symptom: "Setup failed: channel already configured (stale card)"](#symptom-setup-failed-channel-already-configured-stale-card)
+  - [Symptom: "/setup does nothing on my DM" or "This is the owner's DM, bound to …"](#symptom-setup-does-nothing-on-my-dm-or-this-is-the-owners-dm-bound-to-)
+  - [Symptom: "Bot responded with old conversation context after I reset"](#symptom-bot-responded-with-old-conversation-context-after-i-reset)
+  - [Symptom: the bot replies 「抱歉，您没有权限与此机器人对话。如需访问，请联系管理员。」](#symptom-the-bot-replies-抱歉您没有权限与此机器人对话如需访问请联系管理员)
+  - [Symptom: "Strangers can DM my bot and it responds"](#symptom-strangers-can-dm-my-bot-and-it-responds)
+  - [Symptom: "Group /setup shows compact card but I want to change project"](#symptom-group-setup-shows-compact-card-but-i-want-to-change-project)
+  - [Symptom: "Group bound to wrong project after we both clicked"](#symptom-group-bound-to-wrong-project-after-we-both-clicked)
+  - [Symptom: "My bot lost its owner DM after I edited .env"](#symptom-my-bot-lost-its-owner-dm-after-i-edited-env)
+  - [Symptom: a chat of a second app, or a forwarded chat, does not answer](#symptom-a-chat-of-a-second-app-or-a-forwarded-chat-does-not-answer)
+- [When to escalate to a product bug](#when-to-escalate-to-a-product-bug)
+
 Load this file when the user reports Feishu bot behaving unexpectedly
 and the symptom isn't obvious. Walk the tree top-down; take the
 first match.
@@ -63,8 +78,10 @@ and why each step matters.
 
 ### Symptom: the bot replies 「抱歉，您没有权限与此机器人对话。如需访问，请联系管理员。」
 
-The access policy denied the message. Both policies default to `allowlist`.
-A DM is admitted only from `FEISHU_BOT_OWNER` or an open_id in
+The access policy denied the message, so that policy is `allowlist`: set
+explicitly, an invalid value, or a named instance with the key missing (a
+missing key means `open` on the default instance since v0.8.10). A DM is
+admitted only from `FEISHU_BOT_OWNER` or an open_id in
 `FEISHU_ALLOW_FROM`; a group message only from a chat in
 `FEISHU_ALLOW_GROUPS` or a sender in `FEISHU_ALLOW_FROM`. The check runs
 before the @mention check, so an unlisted group gets this reply to every
@@ -84,8 +101,9 @@ and open_ids differ per app. Fix: add the ids, then restart that instance.
 
 ### Symptom: "Strangers can DM my bot and it responds"
 
-`FEISHU_DM_POLICY` is set to `open` or `pairing` (pairing currently
-behaves as open). With no owner configured (zero-config), any first DM
+`FEISHU_DM_POLICY` is `open` or `pairing` (pairing currently behaves as
+open), or it is unset on the default instance, where a missing key means
+`open` since v0.8.10. With no owner configured (zero-config), any first DM
 sender auto-spawns an owner-style DM session (it never becomes the main
 session in this mode).
 Fix:

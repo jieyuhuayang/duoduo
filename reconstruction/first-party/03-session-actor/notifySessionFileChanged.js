@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: notifySessionFileChanged  (minified: fh, daemon.pretty.js:36888)
+// symbol: notifySessionFileChanged  (minified: gh, daemon.pretty.js:36919)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,7 +7,7 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function notifySessionFileChanged(sessionKey, fileKind) {
-    let listener = Jde;
+    let listener = hfe;
     if (listener) try {
         listener(sessionKey, fileKind)
     } catch {}
