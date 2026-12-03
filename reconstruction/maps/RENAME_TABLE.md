@@ -176,10 +176,10 @@
 | `Lwe` | `updateDeliveryCursorFile` | inferred | 66004 | v0.5.6 |
 | `gpt` | `hashDeliveryCursorKey` | inferred | 66021 | v0.2.0 |
 | `zwe` | `resolveDeliveryCursorPath` | inferred | 66025 | v0.2.0 |
-| `kS` | `loadDeliveryCursorWithTelemetry` | inferred | 66028 | v0.8.0 |
-| `Uwe` | `readDeliveryCursorFile` | inferred | 66037 | v0.2.0 |
+| `kS` | `loadDeliveryCursorWithTelemetry` | inferred | 66028 | v0.2.0 |
+| `Uwe` | `readDeliveryCursorFile` | inferred | 66037 | v0.8.0 |
 | `I6` | `advanceOptimisticDeliveryCursor` | inferred | 66080 | v0.3.0 |
-| `ES` | `readOutboxRecordsPastCursor` | inferred | 66180 | v0.3.0 |
+| `ES` | `readOutboxRecordsPastCursor` | inferred | 66180 | v0.2.0 |
 | `Vwe` | `replayOutboxBacklogToSubscriber` | inferred | 66238 | v0.2.0 |
 | `Gwe` | `listSessionDeliveryCursors` | inferred | 66274 | v0.8.2 |
 | `PO` | `readLatestDeliveryCursorUpdate` | inferred | 66324 | v0.8.2 |
@@ -337,7 +337,7 @@
 | `OO` | `listSessionIndexSummaries` | inferred | 66486 | v0.5.4 |
 | `Qwe` | `formatViewSessionsListLine` | inferred | 66534 | v0.8.2 |
 | `$pt` | `renderActiveSessionsListing` | inferred | 66538 | v0.8.2 |
-| `ny` | `runViewSessionsTool` | inferred | 66571 | v0.8.2 |
+| `ny` | `runViewSessionsTool` | inferred | 66571 | v0.2.0 |
 | `PS` | `initViewSessionsToolModule` | inferred | 66583 | v0.8.2 |
 | `bke` | `archiveSessionDirUnlessAlreadyArchiving` | inferred | 67780 | v0.5.6 |
 | `vke` | `archiveSessionAndArtifacts` | inferred | 67796 | v0.5.0 |
@@ -415,8 +415,8 @@
 | `RC` | `composeIdentityLayer` | __export | 56907 | v0.8.7 |
 | `plt` | `renderJobAcceptanceBlock` | inferred | 56914 | v0.8.0 |
 | `Y_e` | `renderJobMissionBlock` | __export | 56920 | v0.4.5 |
-| `X_e` | `renderPromptLayers` | __export | 56927 | v0.2.0 |
-| `Mg` | `buildSystemPromptForChannelConfig` | __export | 56954 | v0.7.1 |
+| `X_e` | `renderPromptLayers` | __export | 56927 | v0.7.1 |
+| `Mg` | `buildSystemPromptForChannelConfig` | __export | 56954 | v0.2.0 |
 | `dwe` | `extractSystemPromptAppend` | __export | 63858 | v0.4.4 |
 | `fke` | `decideRestartHintInjection` | inferred | 67735 | v0.5.2 |
 | `pke` | `renderDaemonRestartHint` | inferred | 67764 | v0.5.2 |
@@ -465,11 +465,11 @@
 | `npe` | `iterateDrainRecords` | inferred | 38425 | v0.2.0 |
 | `Ch` | `readDrainRecords` | __export | 38437 | v0.8.2 |
 | `Ph` | `createEmptyUsageSummary` | inferred | 38443 | v0.8.2 |
-| `Jq` | `accumulateDrainRecordIntoSummary` | inferred | 38503 | v0.2.0 |
-| `$h` | `summarizeDrainRecords` | __export | 38515 | v0.8.2 |
+| `Jq` | `accumulateDrainRecordIntoSummary` | inferred | 38503 | v0.8.2 |
+| `$h` | `summarizeDrainRecords` | __export | 38515 | v0.2.0 |
 | `rpe` | `aggregateSessionDrainSummary` | inferred | 38520 | v0.8.2 |
-| `ipe` | `addUsageSummaryTotals` | inferred | 38543 | v0.4.4 |
-| `Kq` | `readGlobalUsageTotals` | __export | 38546 | v0.8.10 |
+| `ipe` | `addUsageSummaryTotals` | inferred | 38543 | v0.8.10 |
+| `Kq` | `readGlobalUsageTotals` | __export | 38546 | v0.4.4 |
 | `wit` | `accumulateNewLedgerBytes` | inferred | 38563 | v0.8.10 |
 | `Zq` | `createUsageSummaryCache` | __export | 38590 | v0.8.10 |
 | `Sit` | `readRecentDrainRecords` | __export | 38638 | v0.2.0 |
@@ -652,8 +652,8 @@
 | `Wve` | `validateJobScheduleExpression` | inferred | 62904 | v0.6.1 |
 | `fS` | `parseJobRearmTime` | inferred | 62921 | v0.5.6 |
 | `Jve` | `computeJobNextDue` | inferred | 62933 | v0.8.9 |
-| `tft` | `computeScheduleNextDue` | inferred | 62951 | v0.2.0 |
-| `Gve` | `isJobScheduleDue` | inferred | 63010 | v0.8.9 |
+| `tft` | `computeScheduleNextDue` | inferred | 62951 | v0.8.9 |
+| `Gve` | `isJobScheduleDue` | inferred | 63010 | v0.2.0 |
 | `a6` | `resolveJobScheduleAnchor` | inferred | 63015 | v0.8.9 |
 | `Kve` | `computeJobNextRunAt` | inferred | 63023 | v0.8.9 |
 | `pS` | `initJobScheduleModule` | inferred | 63030 | v0.8.9 |
@@ -697,7 +697,7 @@
 | `dSe` | `isOrphanJobSessionKey` | inferred | 66922 | v0.6.2 |
 | `qpt` | `computeBoundedEditDistance` | inferred | 66959 | v0.5.0 |
 | `Bpt` | `matchNearMissSessionKey` | inferred | 66978 | v0.5.0 |
-| `j6` | `groupNotifyTargetCandidates` | inferred | 67020 | v0.5.0 |
+| `j6` | `groupNotifyTargetCandidates` | inferred | 67020 | v0.2.0 |
 | `L6` | `renderNotifyTargetCandidateLines` | inferred | 67038 | v0.5.0 |
 | `Hpt` | `resolveJobOwnerNotifyTarget` | inferred | 67058 | v0.2.0 |
 | `Wpt` | `resolveNotifyTargetSessionKey` | inferred | 67067 | v0.2.0 |
@@ -750,8 +750,8 @@
 
 | minified | 还原名 | 来源 | pretty 行 | 首见版本 |
 |---|---|---|---|---|
-| `Kb` | `partitionInboxDir` | __export | 32794 | v0.5.6 |
-| `ac` | `partitionInboxDirFromVar` | __export | 32798 | v0.5.3 |
+| `Kb` | `partitionInboxDir` | __export | 32794 | v0.5.3 |
+| `ac` | `partitionInboxDirFromVar` | __export | 32798 | v0.5.6 |
 | `zi` | `resolveMemoryDirs` | inferred | 68285 | v0.5.5 |
 | `aA` | `bytesToKibCeil` | inferred | 68295 | v0.5.5 |
 | `dp` | `scanWikiLinkOccurrences` | inferred | 68299 | v0.5.5 |
@@ -963,7 +963,7 @@
 | `Hgt` | `isClaudeAuthSource` | inferred | 91323 | v0.4.3 |
 | `KW` | `readClaudeAuthSourceEnv` | inferred | 91327 | v0.4.3 |
 | `Yn` | `resolveEnvConfigEntry` | inferred | 93268 | v0.3.3 |
-| `Axt` | `buildSdkConfigReport` | inferred | 93299 | v0.4.3 |
+| `Axt` | `buildSdkConfigReport` | inferred | 93299 | v0.3.3 |
 | `Nxt` | `buildSystemConfigReport` | inferred | 93317 | v0.3.3 |
 | `a$e` | `formatLayerModelAliases` | inferred | 94376 | v0.7.0 |
 | `GK` | `formatModelConfigIssues` | inferred | 94399 | v0.7.0 |

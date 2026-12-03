@@ -275,6 +275,37 @@ daemon 日志同时记录 `[WARN] [daemon] rejected write method on read-only po
 
 v0.8.8→v0.8.9 上，改动前第 1 档里的 29 处、第 2 档里的 96 处、第 3 档里的 16 处是裸 `main` 被算到 cli 的 `main`；改动后它们都不在第 1 到 3 档，其中 141 处进入第 2c 档，经过的改动被调用方都是 `createDaemon`（daemon `main` 直接调用它，v0.8.9 改了它），这是这些段落应有的位置。仍在第 2 档的 2 处 `main` 带 `cli:` 前缀，指的正是改了的 cli `main`。前四对没有变化，因为那几次要么 daemon 的 `main` 本身改了（v0.8.3→v0.8.4、v0.8.6→v0.8.7），要么 cli 的 `main` 没改。五对的承接判定（`score.md`）改动前后逐字节相同；与 5.1 节基线比，v0.8.3→v0.8.4 的 daemon 是 proposed 12 / 0（基线 11 / 1，5.2 节之后的改进），其余各格与基线相同，没有 `*-wrong` 增加、没有 `*-correct` 减少。v0.8.8→v0.8.9 的 daemon 有 1 个 proposed-wrong，改动前后相同，与本节改动无关。
 
+### 5.8 拆分规则：抽出辅助函数时历史交给保留原接口的包装（`release_pairing.mjs`、`decl_features.mjs` 的 `c`）
+
+结论：第 4、5 层接受特征配对之后加入拆分规则，发行历史里 `readGlobalUsageTotals` 的首见版本从 0.8.10 回到 0.4.4，`addUsageSummaryTotals` 改为 0.8.10 新增；整条历史共有 10 步改配给包装函数，涉及 16 个符号，逐个读过两侧函数体，都是上游抽出辅助函数、原函数留下保留原接口的包装；5.1 节四对升级回放的逐名判定与改动前没有一条不同，`carried-wrong` 仍为 0。
+
+问题出在哪一步。v0.8.9→v0.8.10，旧版本的 `Bq` 在一个函数里读出每个会话的用量账本并逐项累加；新版本把累加抽成 `ipe`（即 `addUsageSummaryTotals`），`Kq`（即 `readGlobalUsageTotals`）只剩读目录、调用 `ipe` 两件事。第 4 层这一窗口里只有一个旧声明 `Bq`，新声明是 `ipe`、`Kq`、`wit`、`Zq`；特征相似度以属性名为主，`ipe` 带着全部累加字段，对 `Bq` 是 0.842，`Kq` 只有 `usageDir`、`readdir`、`endsWith`、`slice` 与 `.jsonl`，是 0.158，指派选了 `ipe`。特征里没有调用关系，工具看不到 `Kq` 调用 `ipe`，也看不到旧调用方现在调用的是 `Kq`。
+
+改了什么。`decl_features.mjs` 给每个顶层声明加 `c`，记它引用的其他顶层声明（压缩名），不参与相似度；输出带 `format: 2`，`history.sh` 遇到没有这个标记的旧缓存重算。第 4、5 层每次指派之后，对每个接受的特征配对 O → A 找候选 B：同一次指派里没被指派、与 O 可比（同为代码、参数个数相差不超过一）、经 `c` 只穿过同一次指派里没被指派的新声明就能到达 A。B 满足以下一条就把 O 改配给 B，A 记为从 O 抽出的新代码，弃权原因写明后继：调用方证据，O 的某个旧调用方经已定下的配对映射到新版本后引用 B，而所有映射都不引用 A；特征证据，B 不是特征不足三个的声明，自身特征对 O 的重合系数至少 0.75，并且 B 与它到 A 路径上的声明合起来对 O 的相似度比 A 单独至少高 `lead`（0.1）。调用方证据优先；按调用方证据成立的候选多于一个，或按特征证据合并后的相似度并列，都不改配。改配的配对记 `split`（抽出的声明、证据种类、合并相似度），`history_chain.mjs` 在 `how` 里写成 `wrapper by callers` 或 `wrapper by features`。
+
+只用特征证据不够。v0.8.8→v0.8.9 的 `isJobScheduleDue` 是两层抽出：旧 `dve` 拆成 `kve`（布尔包装）→ `Sve`（新增 at 时间处理）→ `Yct`（下一次到期时间）。`Sve` 带进了新逻辑，`kve`、`Sve`、`Yct` 合起来对 `dve` 只有 0.765，低于 `Yct` 单独的 0.864；决定性的证据是 README.md 第 2 步写的调用方：`dve` 唯一的旧调用方映射到新版本后调用 `kve`。所以规则同时看调用方与经路径的可达性。
+
+测什么。2026-12-03，Node 22。发行历史：`history.sh` 在 55 个发行版上重算（特征按新格式全部重算），与改动前同一份缓存上未改动工具的结果比较；未改动工具的结果与已提交的 `maps/history_daemon.json` 逐符号相同（首见版本、改动版本、`untraceable`），所以差别全部来自本次改动。930 个符号里 16 个改变，`untraceable` 仍为 55 个，靠相似配对的步骤从 223 增到 227。改配的 10 步如下，每一步都读了旧声明、包装与抽出的声明：
+
+| 步骤 | 旧声明 → 包装（后继） | 抽出的声明 | 证据 | 读到的内容 |
+|---|---|---|---|---|
+| 0.2.12→0.3.0 | `readOutboxRecordsPastCursor` | 旧算法另存为 `legacy_fallback` 分支 | 调用方 | 包装保留两个调用方与"返回记录数组"的约定，抽出的函数返回 `{records, strategy}` |
+| 0.4.2→0.4.3 | `buildSdkConfigReport` | 环境变量名改写 | 调用方 | 包装仍生成配置报告，多了 host 分支与一个参数 |
+| 0.4.6→0.5.0 | `groupNotifyTargetCandidates` | 候选排序 | 调用方 | 包装仍给 notify 找不到目标的报错提供候选，抽出的只是排序 |
+| 0.5.5→0.5.6 | `partitionInboxDir` | `partitionInboxDirFromVar` | 调用方 | 签名同为（paths, partition），抽出的只拼接路径 |
+| 0.7.0→0.7.1 | `buildSystemPromptForChannelConfig` | `renderPromptLayers` | 调用方 | 包装保留"返回 preset 对象或 override 字符串"的约定，抽出的只拼接各层 |
+| 0.7.1→0.8.0 | `loadDeliveryCursorWithTelemetry` | `readDeliveryCursorFile` | 调用方 | 包装保留签名、`cursor \| null` 返回与 `cursor_load_ms` 计量，抽出的只读文件 |
+| 0.8.1→0.8.2 | `runViewSessionsTool` | 单个会话的概览 | 调用方 | 包装保留工具入口、三个调用方与错误处理 |
+| 0.8.1→0.8.2 | `summarizeDrainRecords` | `accumulateDrainRecordIntoSummary` | 调用方 | 包装保留"记录列表 → 汇总"，抽出的是逐条累加 |
+| 0.8.8→0.8.9 | `isJobScheduleDue` | `computeJobNextDue`、`computeScheduleNextDue` | 调用方 | 见上一段 |
+| 0.8.9→0.8.10 | `readGlobalUsageTotals` | `addUsageSummaryTotals` | 特征（合并 1.000 对 0.842） | 见"问题出在哪一步" |
+
+这 10 步之前都把历史给了抽出的函数，包装记为新增。改动后各自的首见版本与改动版本写进 `maps/history_daemon.json`；`PROMOTE=1 PKG=<v0.8.10 dist/release> bash tools/rebuild.sh` 重写了 16 个 `first-party/` 文件头的 `// since:` 行与 `RENAME_TABLE.md` 的首见版本列，20 个 verdict 全部 pass。
+
+`maps/changelog_daemon.json` 跟着改了 5 条。改动后 `readGlobalUsageTotals` 在 0.4.4 的 born 条目（`usage.get` 的 `mode: "totals"`）与 `accumulateDrainRecordIntoSummary` 在 0.8.2 的 born 条目与历史一致了；`buildSdkConfigReport`（0.4.3）、`groupNotifyTargetCandidates`（0.5.0）、`readOutboxRecordsPastCursor`（0.3.0）、`runViewSessionsTool`（0.8.2）的 born 条目对应的版本现在是改动版本，改为 changed；`isJobScheduleDue` 在 0.5.6 的条目原本注明"链在此断开、函数在 0.5.5 已存在"，现在历史确认了这一点，也改为 changed。做法是为这 5 个版本按映射写出逐版本配对文件、只改这 5 条，再用 `changelog_merge.mjs --keep` 合并；不带配对文件的 `--keep` 合并与原映射逐字节相同。映射里另有 26 条 born/changed 与已提交历史不一致的条目，早于本次改动，没有处理。
+
+升级回放：5.1 节四对在同一份 fixture（`.build/replay/`）上用改动前的工具（当前提交的工作树副本）与改动后的工具各跑一遍。每对的汇总字符串相同，逐名判定没有一条不同（daemon 489、728、733、733 个名字，cli 15 个），`carried-wrong` 为 0，与 5.1 节基线相比 v0.8.3→v0.8.4 的 proposed 为 12 / 0（5.2 节的改动已把基线里的 11 / 1 改正），其余各格相同。`pair_releases.mjs` 的配对输出里，daemon 四对逐对相同；cli 的 v0.8.6→v0.8.7 有一处改配：旧 `N1`（判断进程是否为某 pid 的后代，返回布尔值）的后继从抽出的三态判断改为保留布尔约定与两个调用方的包装 `s1`，同样是正确的后继，不影响任何推断名的判定。`bump.sh` 用时 63、40、40、98 s，v0.8.5→v0.8.6 仍以模块归属检查失败的 exit 1 结束（预期）。
+
 ## 6 可读树与 bundle 一致
 
 第 1–3 节只证明还原产物，没有一项看 `first-party/`；而人读的是后者，它出错的每一种方式都是静默的。`verify_first_party.mjs` 做六项相互独立的检查，已提交报告中 `firstPartyTree` 为 `pass`：

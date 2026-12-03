@@ -2,8 +2,8 @@
  "generatedBy": "tools/changelog_merge.mjs",
  "source": "CHANGELOG.md of openduo/duoduo, read per release against maps/history_daemon.json",
  "counts": {
-  "born": 401,
-  "changed": 104,
+  "born": 396,
+  "changed": 109,
   "high": 196,
   "medium": 307,
   "low": 2,
@@ -417,7 +417,7 @@
   "buildSdkConfigReport": [
    {
     "version": "0.4.3",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "refactor: simplify host onboarding auth flow",
     "why": "Reports the auth source (default \"claude_code_local\") and ALADUO_PERMISSION_MODE in system.config's SDK section."
@@ -1403,7 +1403,7 @@
   "groupNotifyTargetCandidates": [
    {
     "version": "0.5.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Notify \"target not found\" error now matches candidates scope-aware (session_key prefix + channel kind)",
     "why": "Groups notify candidates by scope before rendering (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
@@ -1867,10 +1867,10 @@
   "isJobScheduleDue": [
    {
     "version": "0.5.6",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "The loop runs as a job, paces itself via `ScheduleWakeup`",
-    "why": "CHAIN MIS-STEP: this function already existed in 0.5.5 (4 params); in 0.5.6 it gains a 5th re-arm-time parameter that makes a re-armed once/@in job due, matching the self-pacing loop."
+    "why": "This function already existed in 0.5.5 (4 params); in 0.5.6 it gains a 5th re-arm-time parameter that makes a re-armed once/@in job due, matching the self-pacing loop."
    }
   ],
   "isKnownRuntimeValue": [
@@ -2919,7 +2919,7 @@
   "readOutboxRecordsPastCursor": [
    {
     "version": "0.3.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "**replay**: Harden session-local cursor fallback and recovery when replay indexes are incomplete or stale.",
     "why": "Reads replay records past the consumer cursor, falls back to a scan strategy when the by_id index entry is missing or belongs to another session, and records strategy \"bootstrapped\"/\"repair\"."
@@ -4109,7 +4109,7 @@
   "runViewSessionsTool": [
    {
     "version": "0.8.2",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "`ManageSession` is now `ViewSessions`.",
     "why": "Executor of the ViewSessions tool, logging \"[ViewSessions] Tool execution failed\"."
