@@ -1864,15 +1864,6 @@
     "why": "This function already existed in 0.5.5 (4 params); in 0.5.6 it gains a 5th re-arm-time parameter that makes a re-armed once/@in job due, matching the self-pacing loop."
    }
   ],
-  "isKnownRuntimeValue": [
-   {
-    "version": "0.8.4",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "From v0.8.4 the value is refused with a sentence that names it and lists the valid ones.",
-    "why": "The membership test validateKnownRuntimeValue uses to decide whether a written runtime value is known."
-   }
-  ],
   "isLoopbackBindHost": [
    {
     "version": "0.7.0",
@@ -2074,6 +2065,15 @@
     "confidence": "high",
     "changelog": "**protocol**: Add `system.status` RPC (health, sessions, subconscious playlist) and `spine.tail` RPC (last N events with incremental `after_id` cursor and cross-midnight boundary support).",
     "why": "Validator for the spine.tail params (a number limit, an optional string cursor)."
+   }
+  ],
+  "isSupportedRuntime": [
+   {
+    "version": "0.8.4",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "`void` is not accepted as the default runtime, a job runtime or a partition runtime, and should not be set on an ordinary chat channel.",
+    "why": "New wrapper over the new isModelRuntime (the four engines without void); validateRunnableRuntimeValue and buildJobRuntimeSchemaField use it to exclude void. The older wrapper over isAgentRuntime continues as isKnownRuntimeValue."
    }
   ],
   "isSystemRuntimeInfo": [
