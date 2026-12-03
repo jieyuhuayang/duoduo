@@ -34,7 +34,10 @@
 // movedMin for code moved to another module. The creation factor, relaxedMin
 // and movedMin are release_pairing.mjs's defaults here. Each step records how
 // it was made; a walk that reaches a data declaration or a twin no layer
-// settles stops as `untraceable` instead of recording a birth.
+// settles stops as `untraceable` instead of recording a birth. When upstream
+// extracts a helper out of a function, layers 4 and 5 hand the history to the
+// wrapper that calls the helper (release_pairing.mjs's split rule), and the
+// helper is born in that release.
 //
 // Usage: node history_chain.mjs <history dir> <rename_daemon.json> <out.json> [--package @openduo/duoduo] [--min 0.5] [--lead 0.1] [--slim]
 import fs from "node:fs";
@@ -85,7 +88,7 @@ for (const [mangled, real] of Object.entries(rename)) {
     const r = s.step.resolve(name);
     if (!r) break;
     if (r.untraceable) { untraceable = `${r.untraceable} past v${s.to}`; break; }
-    how[s.to] = r.how === "similar" ? `similar ${r.score}${r.overlap ? ` (overlap ${r.overlap})` : ""}` : r.how;
+    how[s.to] = r.how === "similar" ? `similar ${r.score}${r.overlap ? ` (overlap ${r.overlap})` : ""}${r.split ? ` (wrapper by ${r.split.evidence}; helper extracted, union ${r.split.union})` : ""}` : r.how;
     if (!r.how.startsWith("identical")) changes.push(s.to);
     name = r.old;
     chain[s.from] = r.old;
@@ -102,7 +105,7 @@ for (const v of versions) { byVersion[v].born.sort(); byVersion[v].changed.sort(
 
 const out = {
   generatedBy: "tools/history_chain.mjs (tools/history.sh)",
-  method: "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation " + CREATION + ") on feature similarity (decl_features.mjs, min " + MIN + ", lead " + LEAD + ") or relaxed similarity (relaxed_signature.mjs, min " + RELAXED_MIN + ") for declarations with fewer than three features; 5 the same assignment without a window (min " + MOVED_MIN + ") for moved code. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
+  method: "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation " + CREATION + ") on feature similarity (decl_features.mjs, min " + MIN + ", lead " + LEAD + ") or relaxed similarity (relaxed_signature.mjs, min " + RELAXED_MIN + ") for declarations with fewer than three features; 5 the same assignment without a window (min " + MOVED_MIN + ") for moved code; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
   package: PACKAGE,
   current,
   versions,

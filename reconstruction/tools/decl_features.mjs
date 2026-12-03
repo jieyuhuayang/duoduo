@@ -18,7 +18,14 @@
 // ones with enough features do not carry it: the profile of a large body is
 // large, and only thin ones need it.
 //
-// Output: { version?, order: [mangled...], decls: { mangled: { i, kind, arity, p:[props], s:[strings], n:[numbers], g:[globals], r?: { t, w, h, n, capped } } } }
+// `c` lists the other top-level declarations a declaration refers to (mangled
+// names of the same bundle). It is not a similarity feature (mangled names do
+// not survive a release); release_pairing.mjs reads it to see that one new
+// declaration calls another, which is how it tells a wrapper from the helper
+// upstream extracted out of it.
+//
+// Output: { format: 2, version?, order: [mangled...], decls: { mangled: { i, kind, arity, p:[props], s:[strings], n:[numbers], g:[globals], c:[top-level refs], r?: { t, w, h, n, capped } } } }
+// `format` 2 added `c`; history.sh recomputes a cached features file without it.
 // Usage: node decl_features.mjs <pretty.js> <out.json>
 import { parse } from "@babel/parser";
 import fs from "node:fs";
@@ -48,8 +55,8 @@ for (const stmt of ast.program.body) {
 }
 
 const SKIP = new Set(["loc", "range", "leadingComments", "trailingComments", "innerComments", "extra"]);
-function featuresOf(node) {
-  const p = new Set(), s = new Set(), n = new Set(), g = new Set();
+function featuresOf(node, self) {
+  const p = new Set(), s = new Set(), n = new Set(), g = new Set(), c = new Set();
   let arity = null;
   const fn = node.type === "FunctionDeclaration" || /Function/.test(node.type) ? node : null;
   if (fn) arity = fn.params.length;
@@ -64,11 +71,17 @@ function featuresOf(node) {
       case "TemplateElement": { const v = (x.value.cooked ?? x.value.raw).trim(); if (v.length >= 3) s.add(v.length > 80 ? v.slice(0, 80) : v); break; }
       case "NumericLiteral": n.add(x.value); break;
       case "Identifier":
-        // a reference (not a key, not a binding) to a name no top-level statement declares, 3+ chars: a global or an import
+        // a reference (not a key, not a binding): to a name no top-level statement
+        // declares, 3+ chars, a global or an import (g); to another top-level
+        // declaration, a reference (c). Esbuild gives no nested binding a
+        // top-level name in the releases measured (VERIFICATION.md 5.2), so a
+        // top-level name here is a reference to that declaration.
         if (parent && !(parent.type === "MemberExpression" && parent.property === x && !parent.computed) &&
             !(parent.type === "ObjectProperty" && parent.key === x && !parent.computed) &&
-            !/^(VariableDeclarator|FunctionDeclaration|FunctionExpression|ArrowFunctionExpression|ClassDeclaration|ClassMethod|ObjectMethod|CatchClause|AssignmentPattern|RestElement|ObjectPattern|ArrayPattern)$/.test(parent.type) &&
-            x.name.length >= 3 && !top.has(x.name)) g.add(x.name);
+            !/^(VariableDeclarator|FunctionDeclaration|FunctionExpression|ArrowFunctionExpression|ClassDeclaration|ClassMethod|ObjectMethod|CatchClause|AssignmentPattern|RestElement|ObjectPattern|ArrayPattern)$/.test(parent.type)) {
+          if (top.has(x.name)) { if (x.name !== self) c.add(x.name); }
+          else if (x.name.length >= 3) g.add(x.name);
+        }
         break;
     }
     for (const k of Object.keys(x)) {
@@ -79,13 +92,13 @@ function featuresOf(node) {
     }
   };
   walk(node, null, null);
-  return { arity, p: [...p].sort(), s: [...s].sort(), n: [...n].sort((a, b) => a - b), g: [...g].sort() };
+  return { arity, p: [...p].sort(), s: [...s].sort(), n: [...n].sort((a, b) => a - b), g: [...g].sort(), c: [...c].sort() };
 }
 
-const out = { order: decls.map(d => d[0]), decls: {} };
+const out = { format: 2, order: decls.map(d => d[0]), decls: {} };
 const ctx = { topLevel: top };
 decls.forEach(([name, node, kind], i) => {
-  const f = { i, kind, ...featuresOf(node) };
+  const f = { i, kind, ...featuresOf(node, name) };
   if (/function|class|module-init/.test(kind) && f.p.length + f.s.length + f.n.length + f.g.length < 3) f.r = relaxedProfile(node, ctx);
   out.decls[name] = f;
 });
@@ -95,7 +108,8 @@ return out;
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const [PRETTY, OUT] = process.argv.slice(2);
   if (!PRETTY || !OUT) { console.error("usage: node decl_features.mjs <pretty.js> <out.json>"); process.exit(2); }
-  const out = { source: PRETTY, ...declFeatures(fs.readFileSync(PRETTY, "utf8")) };
+  const { format, ...rest } = declFeatures(fs.readFileSync(PRETTY, "utf8"));
+  const out = { format, source: PRETTY, ...rest };
   fs.writeFileSync(OUT, JSON.stringify(out) + "\n");
   console.log(`features: ${out.order.length} declarations -> ${OUT}`);
 }

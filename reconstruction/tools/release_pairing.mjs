@@ -71,6 +71,16 @@
 //                      window only, and records the overlap. Family
 //                      (code vs data) must agree, arity may differ by one; data
 //                      declarations (constants, tables) are not followed.
+//                      The split rule then corrects an extraction: when an
+//                      accepted feature pair O -> A has an unassigned new B
+//                      in the same assignment that reaches A through
+//                      references (decl_features.mjs `c`) and either is
+//                      called by the image of an old caller of O (A is not),
+//                      or has features mostly O's (overlap at least 0.75)
+//                      and with the declarations on its paths to A explains
+//                      O better than A alone by `lead`, B (the wrapper that
+//                      kept O's callers, signature and return contract) is
+//                      O's successor and A is new code extracted from O.
 //   5. moved           the same assignment once more over everything layer 4
 //                      left unclaimed on both sides, with no window at all, for
 //                      a declaration upstream moved to another module (its
@@ -80,7 +90,7 @@
 //                      the bundle. It runs after every window is solved.
 //
 // makeStep().resolve(name) returns the old counterpart of a new name as
-// { old, how, layer, score?, overlap?, basis?, wl?, lcs? } where how is
+// { old, how, layer, score?, overlap?, basis?, wl?, lcs?, split? } where how is
 // "identical" | "identical (twin by order)" | "positional" | "similar" and
 // layer is 1..5; basis is "features" or "relaxed" for a layer-4 or layer-5
 // pair. { untraceable } says the walk must stop without meaning the name is
@@ -216,6 +226,19 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
     }
   }
 
+  // reverse reference indexes (who refers to a declaration), built on first use,
+  // and the new counterpart of an old declaration through the pairs settled so far
+  let CO = null, CN = null;
+  const reverse = F => { const m = new Map(); for (const n of F.order) for (const x of F.decls[n].c ?? []) (m.get(x) ?? m.set(x, new Set()).get(x)).add(n); return m; };
+  const callersOld = () => CO ??= reverse(FO);
+  const callersNew = () => CN ??= reverse(FN);
+  let settledOld = null;
+  const settledNew = o => {
+    if (!settledOld) { settledOld = new Map(); for (const m of [identical, changed, twinOf]) for (const [n, x] of m) settledOld.set(x, n); }
+    for (const [n, r] of assigned) if (r.old === o) return n;
+    return settledOld.get(o);
+  };
+
   // layer 4: one assignment per window
   const solved = new Map(); // window key -> true
   const assigned = new Map(); // new -> result
@@ -284,6 +307,76 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
       const leads = runner < 0 || s.eff - runner >= lead;
       if (leads) { assigned.set(cols[j], { old: rows[i], how: "similar", layer, ...record(s) }); claimedOld.add(rows[i]); abstain.delete(cols[j]); }
       else abstain.set(cols[j], { best: rows[i], ...record(s), layer, reason: `runner-up too close (${(+runner).toFixed(3)})` });
+    }
+    // the split rule: upstream extracted a helper A (sometimes a chain of
+    // helpers) out of old O and left a wrapper B that keeps O's callers,
+    // signature and return contract. A holds most of O's body, so it wins the
+    // assignment; B is the successor (README.md 跟随上游升级 step 2). For an
+    // accepted feature pair O -> A, a candidate B is a new declaration of this
+    // assignment, not assigned, comparable with O, from which A is reachable
+    // through references (decl_features.mjs `c`) via unassigned new
+    // declarations of this assignment only. B qualifies on either evidence:
+    //   callers   a settled image of an old caller of O refers to B, and none
+    //             refers to A (v0.8.8 -> v0.8.9: isJobScheduleDue, whose old
+    //             caller's image calls it, two calls above the extracted
+    //             computeScheduleNextDue);
+    //   features  B is not thin, its own features are mostly O's (overlap of
+    //             B into O at least 0.75), and B together with the
+    //             declarations on its paths to A explains O better than A
+    //             alone by `lead` (v0.8.9 -> v0.8.10: readGlobalUsageTotals and
+    //             the extracted addUsageSummaryTotals).
+    // Caller evidence wins over feature evidence; among several candidates of
+    // the deciding kind the best union wins for features, and a tie, or more
+    // than one candidate on caller evidence, moves nothing. A is then new code
+    // extracted from O.
+    const merged = (x, y) => Object.fromEntries(Object.keys(W).map(k => [k, [...new Set([...x[k], ...y[k]])]]));
+    const colSet = new Set(cols);
+    const open = n => colSet.has(n) && !assigned.has(n);
+    for (let i = 0; i < R; i++) {
+      const j = rowToCol[i];
+      if (j < 0 || j >= C) continue;
+      const O = rows[i], A = cols[j], r = assigned.get(A);
+      if (!r || r.old !== O || r.basis !== "features") continue;
+      const of = FO.decls[O], fa = FN.decls[A];
+      // the new images of O's old callers, through every pair settled so far
+      const images = new Set();
+      for (const oc of callersOld().get(O) ?? []) { const n = settledNew(oc); if (n) images.add(n); }
+      const imageCalls = n => [...(callersNew().get(n) ?? [])].some(x => images.has(x));
+      if (imageCalls(A)) continue;
+      // the open declarations that reach A, with the declarations on their paths
+      const reach = new Map([[A, new Set([A])]]); // node -> declarations on its paths to A
+      let grew = true;
+      while (grew) {
+        grew = false;
+        for (const B of cols) {
+          if (B === A || !open(B)) continue;
+          const via = (FN.decls[B].c ?? []).filter(x => reach.has(x));
+          if (!via.length) continue;
+          const on = new Set([B]); for (const x of via) for (const y of reach.get(x)) on.add(y);
+          if (!reach.has(B) || reach.get(B).size < on.size) { reach.set(B, on); grew = true; }
+        }
+      }
+      const byCallers = [], byFeatures = [];
+      for (const [B, on] of reach) {
+        if (B === A) continue;
+        const fb = FN.decls[B];
+        if (!comparable(fb, of)) continue;
+        let u = fb; for (const x of on) u = merged(u, FN.decls[x]);
+        const cand = { B, union: score(u, of), sim: score(fb, of), overlap: overlap(fb, of) };
+        if (imageCalls(B)) byCallers.push({ ...cand, evidence: "callers" });
+        else if (!thin(fb) && cand.overlap >= 0.75 && cand.union >= S[i][j].eff + lead) byFeatures.push({ ...cand, evidence: "features" });
+      }
+      let best = null;
+      if (byCallers.length) { if (byCallers.length === 1) best = byCallers[0]; }
+      else if (byFeatures.length) {
+        byFeatures.sort((x, y) => y.union - x.union);
+        if (byFeatures.length === 1 || byFeatures[0].union > byFeatures[1].union) best = byFeatures[0];
+      }
+      if (!best) continue;
+      assigned.delete(A);
+      assigned.set(best.B, { old: O, how: "similar", layer, score: +best.sim.toFixed(3), basis: "features", split: { extracted: A, evidence: best.evidence, union: +best.union.toFixed(3), overlap: +best.overlap.toFixed(3) } });
+      abstain.delete(best.B);
+      abstain.set(A, { best: O, ...record(S[i][j]), layer, reason: `extracted from ${O}, whose successor is the wrapper ${best.B} (${best.evidence})` });
     }
     for (let j = 0; j < C; j++) if (!assigned.has(cols[j]) && !abstain.has(cols[j])) {
       const b = colBest[j];

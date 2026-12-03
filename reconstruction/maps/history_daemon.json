@@ -1,6 +1,6 @@
 {
  "generatedBy": "tools/history_chain.mjs (tools/history.sh)",
- "method": "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation 0.6) on feature similarity (decl_features.mjs, min 0.5, lead 0.1) or relaxed similarity (relaxed_signature.mjs, min 0.6) for declarations with fewer than three features; 5 the same assignment without a window (min 0.6) for moved code. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
+ "method": "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation 0.6) on feature similarity (decl_features.mjs, min 0.5, lead 0.1) or relaxed similarity (relaxed_signature.mjs, min 0.6) for declarations with fewer than three features; 5 the same assignment without a window (min 0.6) for moved code; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
  "package": "@openduo/duoduo",
  "current": "0.8.10",
  "versions": [
@@ -258,18 +258,8 @@
   },
   "accumulateDrainRecordIntoSummary": {
    "mangled": "Jq",
-   "firstSeen": "0.2.0",
-   "changedIn": [
-    "0.3.0",
-    "0.3.1",
-    "0.5.0",
-    "0.7.1",
-    "0.8.0",
-    "0.8.2"
-   ],
-   "similarSteps": [
-    "0.8.2:1"
-   ]
+   "firstSeen": "0.8.2",
+   "changedIn": []
   },
   "accumulateNewLedgerBytes": {
    "mangled": "wit",
@@ -302,17 +292,8 @@
   },
   "addUsageSummaryTotals": {
    "mangled": "ipe",
-   "firstSeen": "0.4.4",
-   "changedIn": [
-    "0.5.0",
-    "0.8.0",
-    "0.8.2",
-    "0.8.10"
-   ],
-   "similarSteps": [
-    "0.8.10:0.842",
-    "0.8.2:1"
-   ]
+   "firstSeen": "0.8.10",
+   "changedIn": []
   },
   "advanceConsumerWatermark": {
    "mangled": "Ju",
@@ -766,9 +747,13 @@
   },
   "buildSdkConfigReport": {
    "mangled": "Axt",
-   "firstSeen": "0.4.3",
+   "firstSeen": "0.3.3",
    "changedIn": [
+    "0.4.3",
     "0.6.0"
+   ],
+   "similarSteps": [
+    "0.4.3:0.282 (wrapper by callers; helper extracted, union 0.462)"
    ]
   },
   "buildSessionExecutionPayload": {
@@ -830,13 +815,21 @@
   },
   "buildSystemPromptForChannelConfig": {
    "mangled": "Mg",
-   "firstSeen": "0.7.1",
+   "firstSeen": "0.2.0",
    "changedIn": [
+    "0.4.5",
+    "0.5.1",
+    "0.5.2",
+    "0.5.4",
+    "0.5.5",
+    "0.7.1",
     "0.8.0",
     "0.8.7"
    ],
    "similarSteps": [
-    "0.8.0:1"
+    "0.8.0:1",
+    "0.7.1:0.396 (wrapper by callers; helper extracted, union 1)",
+    "0.4.5:1"
    ]
   },
   "buildTailcatServeArgs": {
@@ -1252,17 +1245,8 @@
   },
   "computeScheduleNextDue": {
    "mangled": "tft",
-   "firstSeen": "0.2.0",
-   "changedIn": [
-    "0.2.12",
-    "0.4.5",
-    "0.5.6",
-    "0.8.9"
-   ],
-   "similarSteps": [
-    "0.8.9:0.864",
-    "0.5.6:1"
-   ]
+   "firstSeen": "0.8.9",
+   "changedIn": []
   },
   "computeStreamEventDedupKey": {
    "mangled": "BTe",
@@ -2309,9 +2293,14 @@
   },
   "groupNotifyTargetCandidates": {
    "mangled": "j6",
-   "firstSeen": "0.5.0",
+   "firstSeen": "0.2.0",
    "changedIn": [
+    "0.4.0",
+    "0.5.0",
     "0.6.2"
+   ],
+   "similarSteps": [
+    "0.5.0:0.231 (wrapper by callers; helper extracted, union 0.346)"
    ]
   },
   "handleDrainError": {
@@ -3157,8 +3146,17 @@
   },
   "isJobScheduleDue": {
    "mangled": "Gve",
-   "firstSeen": "0.8.9",
-   "changedIn": []
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.2.12",
+    "0.4.5",
+    "0.5.6",
+    "0.8.9"
+   ],
+   "similarSteps": [
+    "0.8.9:0.081 (wrapper by callers; helper extracted, union 0.765)",
+    "0.5.6:1"
+   ]
   },
   "isJobSessionKeyKind": {
    "mangled": "cSe",
@@ -3684,9 +3682,15 @@
   },
   "loadDeliveryCursorWithTelemetry": {
    "mangled": "kS",
-   "firstSeen": "0.8.0",
+   "firstSeen": "0.2.0",
    "changedIn": [
+    "0.3.0",
+    "0.8.0",
     "0.8.10"
+   ],
+   "similarSteps": [
+    "0.8.0:0.226 (wrapper by callers; helper extracted, union 0.944)",
+    "0.3.0:0.611"
    ]
   },
   "loadDrainItemEventCached": {
@@ -4286,18 +4290,18 @@
   },
   "partitionInboxDir": {
    "mangled": "Kb",
-   "firstSeen": "0.5.6",
-   "changedIn": []
-  },
-  "partitionInboxDirFromVar": {
-   "mangled": "ac",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.5.6"
    ],
    "similarSteps": [
-    "0.5.6:0.5"
+    "0.5.6:0 (wrapper by callers; helper extracted, union 0.417)"
    ]
+  },
+  "partitionInboxDirFromVar": {
+   "mangled": "ac",
+   "firstSeen": "0.5.6",
+   "changedIn": []
   },
   "patchSessionRuntimeState": {
    "mangled": "Qe",
@@ -4450,15 +4454,8 @@
   },
   "readDeliveryCursorFile": {
    "mangled": "Uwe",
-   "firstSeen": "0.2.0",
-   "changedIn": [
-    "0.3.0",
-    "0.8.0"
-   ],
-   "similarSteps": [
-    "0.8.0:0.741",
-    "0.3.0:0.611"
-   ]
+   "firstSeen": "0.8.0",
+   "changedIn": []
   },
   "readDrainLockFile": {
    "mangled": "J0e",
@@ -4510,8 +4507,17 @@
   },
   "readGlobalUsageTotals": {
    "mangled": "Kq",
-   "firstSeen": "0.8.10",
-   "changedIn": []
+   "firstSeen": "0.4.4",
+   "changedIn": [
+    "0.5.0",
+    "0.8.0",
+    "0.8.2",
+    "0.8.10"
+   ],
+   "similarSteps": [
+    "0.8.10:0.158 (wrapper by features; helper extracted, union 1)",
+    "0.8.2:1"
+   ]
   },
   "readHostDaemonToken": {
    "mangled": "qgt",
@@ -4597,8 +4603,13 @@
   },
   "readOutboxRecordsPastCursor": {
    "mangled": "ES",
-   "firstSeen": "0.3.0",
-   "changedIn": []
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.3.0"
+   ],
+   "similarSteps": [
+    "0.3.0:0.277 (wrapper by callers; helper extracted, union 0.324)"
+   ]
   },
   "readPartitionByteRange": {
    "mangled": "aW",
@@ -5176,21 +5187,13 @@
   },
   "renderPromptLayers": {
    "mangled": "X_e",
-   "firstSeen": "0.2.0",
+   "firstSeen": "0.7.1",
    "changedIn": [
-    "0.4.5",
-    "0.5.1",
-    "0.5.2",
-    "0.5.4",
-    "0.5.5",
-    "0.7.1",
     "0.8.0",
     "0.8.7"
    ],
    "similarSteps": [
-    "0.8.0:0.921",
-    "0.7.1:0.66",
-    "0.4.5:1"
+    "0.8.0:0.921"
    ]
   },
   "renderRestartWakeMessage": {
@@ -6020,9 +6023,16 @@
   },
   "runViewSessionsTool": {
    "mangled": "ny",
-   "firstSeen": "0.8.2",
+   "firstSeen": "0.2.0",
    "changedIn": [
+    "0.4.0",
+    "0.5.0",
+    "0.5.2",
+    "0.8.2",
     "0.8.7"
+   ],
+   "similarSteps": [
+    "0.8.2:0.085 (wrapper by callers; helper extracted, union 0.849)"
    ]
   },
   "runWithSessionMutex": {
@@ -6254,8 +6264,18 @@
   },
   "summarizeDrainRecords": {
    "mangled": "$h",
-   "firstSeen": "0.8.2",
-   "changedIn": []
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.3.0",
+    "0.3.1",
+    "0.5.0",
+    "0.7.1",
+    "0.8.0",
+    "0.8.2"
+   ],
+   "similarSteps": [
+    "0.8.2:0 (wrapper by callers; helper extracted, union 1)"
+   ]
   },
   "sweepTombstonedSessionRecords": {
    "mangled": "_xt",
@@ -6464,7 +6484,6 @@
   "0.2.0": {
    "born": [
     "JsonRpcInvalidParamsError",
-    "accumulateDrainRecordIntoSummary",
     "acquireRuntimeWriterLock",
     "acquireSessionDrainLock",
     "advanceConsumerWatermark",
@@ -6485,6 +6504,7 @@
     "buildNotifyInputSchema",
     "buildSessionExecutionPayload",
     "buildSessionInfoFromState",
+    "buildSystemPromptForChannelConfig",
     "buildTransientUserBlocks",
     "buildTurnSdkRunConfig",
     "canonicalizeGatewayCommand",
@@ -6500,7 +6520,6 @@
     "computeDedupKey",
     "computeDrainCoalesceKey",
     "computeRuntimeId",
-    "computeScheduleNextDue",
     "computeStreamEventDedupKey",
     "copyBootstrapIntoKernel",
     "copyDirTreeMissingOnly",
@@ -6540,6 +6559,7 @@
     "generateOutboxRecordId",
     "generateSpineEventId",
     "getOrCreateEventIdIndexCache",
+    "groupNotifyTargetCandidates",
     "hashActivityFingerprint",
     "hashDeliveryCursorKey",
     "hashSessionKey",
@@ -6573,6 +6593,7 @@
     "isJobGetParams",
     "isJobListParams",
     "isJobOrMetaOutboxRecord",
+    "isJobScheduleDue",
     "isJobSessionKeyKind",
     "isJsonRpcRequest",
     "isKernelGitToplevel",
@@ -6592,6 +6613,7 @@
     "iterateDrainRecords",
     "listAllOutboxRecords",
     "listDefaultClaudeToolNames",
+    "loadDeliveryCursorWithTelemetry",
     "loadDrainItemEventCached",
     "loadEventIdIndex",
     "loadOutboxByEventIndex",
@@ -6630,11 +6652,11 @@
     "probeEventsAppendable",
     "readAllSessionSummaries",
     "readChannelDescriptor",
-    "readDeliveryCursorFile",
     "readDrainLockFile",
     "readEnvIntegerOrFallback",
     "readFileAsBase64",
     "readOutboxRecord",
+    "readOutboxRecordsPastCursor",
     "readPartitionInboxEntries",
     "readPendingOutboundAttachments",
     "readPlaylistRound",
@@ -6658,7 +6680,6 @@
     "renderNotifyDeliveryReport",
     "renderNotifyToolDescription",
     "renderPartitionRuntimeContext",
-    "renderPromptLayers",
     "renderSkipRewindBlock",
     "renderTurnOutputText",
     "renderWorkspaceUnavailableNotice",
@@ -6698,6 +6719,7 @@
     "runNotifyTool",
     "runQueueOutboundAttachmentTool",
     "runSkipTool",
+    "runViewSessionsTool",
     "sanitizeDrainRecordSegment",
     "sanitizeUploadFileName",
     "saveChannelUploadToInbox",
@@ -6710,6 +6732,7 @@
     "stringifyExecutionToolInput",
     "stringifyPartitionToolInput",
     "stripUndefinedFieldsDeep",
+    "summarizeDrainRecords",
     "updateStatus",
     "writeConsumerOffsetFile",
     "writeFileAtomic",
@@ -6786,8 +6809,8 @@
   "0.2.12": {
    "born": [],
    "changed": [
-    "computeScheduleNextDue",
     "createSessionManager",
+    "isJobScheduleDue",
     "runManageJobTool",
     "scanAndSpawnDueJobs"
    ]
@@ -6808,7 +6831,6 @@
     "initAbortableAsyncQueueModule",
     "lookupOutboxByIdIndexEntry",
     "mapClaudeResultToDrainUsage",
-    "readOutboxRecordsPastCursor",
     "recordTelemetryMetric",
     "renderChannelNotifyModeGuidance",
     "renderMetaNotifyModeGuidance",
@@ -6821,7 +6843,6 @@
     "stringifyToolResultContent"
    ],
    "changed": [
-    "accumulateDrainRecordIntoSummary",
     "acquireRuntimeWriterLock",
     "batchDrainItems",
     "buildEffectiveChannelConfig",
@@ -6838,10 +6859,11 @@
     "initNotifyToolModule",
     "initializeRuntime",
     "isRuntimeWriterLockStale",
+    "loadDeliveryCursorWithTelemetry",
     "loadDrainItemEventCached",
     "main",
     "persistOutboxRecord",
-    "readDeliveryCursorFile",
+    "readOutboxRecordsPastCursor",
     "renderMailboxEventPrompt",
     "renderNotifyToolDescription",
     "resolveJobOwnerNotifyTarget",
@@ -6850,6 +6872,7 @@
     "runDrainTurnWithResumeFallback",
     "runNotifyTool",
     "scanAndSpawnDueJobs",
+    "summarizeDrainRecords",
     "writeIngressSnapshot"
    ]
   },
@@ -6878,7 +6901,6 @@
     "writePartitionRunState"
    ],
    "changed": [
-    "accumulateDrainRecordIntoSummary",
     "atomicAppendEvent",
     "createMetaSession",
     "createOutboxDeliveryManager",
@@ -6891,7 +6913,8 @@
     "main",
     "mergeInboxIntoMailbox",
     "recordOutboxDeliveryAttempt",
-    "resolveRuntimePaths"
+    "resolveRuntimePaths",
+    "summarizeDrainRecords"
    ]
   },
   "0.3.2": {
@@ -6912,6 +6935,7 @@
   },
   "0.3.3": {
    "born": [
+    "buildSdkConfigReport",
     "buildSystemConfigReport",
     "normalizeChannelCapabilityDeclarations",
     "parseDotEnv",
@@ -6999,6 +7023,7 @@
     "drainSessionMailbox",
     "ensureSessionDescriptorAndStateFiles",
     "executeGatewayCommand",
+    "groupNotifyTargetCandidates",
     "initJobManagerModule",
     "initNotifyToolModule",
     "initRuntimeInitializationModule",
@@ -7008,7 +7033,8 @@
     "resolveIngressWorkspace",
     "resolveNotifyTargetSessionKey",
     "runManageJobTool",
-    "runSkipTool"
+    "runSkipTool",
+    "runViewSessionsTool"
    ]
   },
   "0.4.1": {
@@ -7032,7 +7058,6 @@
   "0.4.3": {
    "born": [
     "applyHostModelEnvVars",
-    "buildSdkConfigReport",
     "clearHostModelEnvConfig",
     "clearHostModelEnvVars",
     "hostDotEnvPath",
@@ -7046,6 +7071,7 @@
     "writeHostModelEnvConfig"
    ],
    "changed": [
+    "buildSdkConfigReport",
     "buildSystemConfigReport",
     "createAgentSdkAdapter",
     "createDaemon",
@@ -7060,7 +7086,6 @@
   },
   "0.4.4": {
    "born": [
-    "addUsageSummaryTotals",
     "buildBaseInstructions",
     "buildCodexDynamicTools",
     "buildCodexStringInputSchema",
@@ -7072,6 +7097,7 @@
     "initCodexAppServerModule",
     "mapItemCompletedToExecEvent",
     "mapItemStartedToExecEvent",
+    "readGlobalUsageTotals",
     "resolveCodexSandbox",
     "resolveCodexSandboxForPermissionMode"
    ],
@@ -7098,16 +7124,16 @@
    "changed": [
     "buildEffectiveChannelConfig",
     "buildSystemConfigReport",
+    "buildSystemPromptForChannelConfig",
     "buildTransientUserBlocks",
-    "computeScheduleNextDue",
     "createSessionManager",
     "deliverRouteEventToSession",
     "drainSessionMailbox",
     "initMailboxDrainRunnerModule",
+    "isJobScheduleDue",
     "patchSessionRuntimeState",
     "prepareDrainTurnContext",
     "recordTelemetryMetric",
-    "renderPromptLayers",
     "runManageJobTool",
     "scanAndSpawnDueJobs"
    ]
@@ -7136,7 +7162,6 @@
     "describeChannelInstance",
     "extractCodexGeneratedImageAttachment",
     "formatLocalTimestampWithZone",
-    "groupNotifyTargetCandidates",
     "handleDrainError",
     "initSessionLockAndArchivingModule",
     "isChannelDescribeParams",
@@ -7163,8 +7188,6 @@
     "verifyClaudeCodeRuntimeAvailable"
    ],
    "changed": [
-    "accumulateDrainRecordIntoSummary",
-    "addUsageSummaryTotals",
     "buildEffectiveChannelConfig",
     "buildSessionInfoFromState",
     "buildSystemConfigReport",
@@ -7180,6 +7203,7 @@
     "enqueueSessionInboxLine",
     "ensureSessionDescriptorAndStateFiles",
     "executeGatewayCommand",
+    "groupNotifyTargetCandidates",
     "initNotifyToolModule",
     "initPartitionRunStateModule",
     "initQueueOutboundAttachmentModule",
@@ -7190,6 +7214,7 @@
     "moveSessionDirToArchive",
     "patchSessionRuntimeState",
     "readChannelDescriptor",
+    "readGlobalUsageTotals",
     "readStatus",
     "renderJobTickBlock",
     "renderSkipRewindBlock",
@@ -7198,8 +7223,10 @@
     "resolveNotifyTargetSessionKey",
     "runInstructionsFingerprintGuard",
     "runManageJobTool",
+    "runViewSessionsTool",
     "runWithSessionMutex",
-    "scanAndSpawnDueJobs"
+    "scanAndSpawnDueJobs",
+    "summarizeDrainRecords"
    ]
   },
   "0.5.1": {
@@ -7214,6 +7241,7 @@
     "buildCodexDynamicTools",
     "buildNotifyInputSchema",
     "buildSessionInfoFromState",
+    "buildSystemPromptForChannelConfig",
     "computeInstructionsFingerprint",
     "createCodexAppServerAdapter",
     "createSessionManager",
@@ -7227,7 +7255,6 @@
     "renderJobFailureNotification",
     "renderMailboxEventPrompt",
     "renderPartitionRuntimeContext",
-    "renderPromptLayers",
     "resolveRuntimePaths",
     "runDrainTurnWithResumeFallback",
     "runInstructionsFingerprintGuard",
@@ -7261,6 +7288,7 @@
     "buildKernelGitEnv",
     "buildSessionIndexEntry",
     "buildSessionInfoFromState",
+    "buildSystemPromptForChannelConfig",
     "buildTransientUserBlocks",
     "canonicalizeGatewayCommand",
     "classifyGatewayCommandIntent",
@@ -7276,10 +7304,10 @@
     "initMailboxDrainRunnerModule",
     "isKernelGitToplevel",
     "prepareDrainTurnContext",
-    "renderPromptLayers",
     "resolveRoutingTarget",
     "runInstructionsFingerprintGuard",
-    "runKernelGitCommand"
+    "runKernelGitCommand",
+    "runViewSessionsTool"
    ]
   },
   "0.5.3": {
@@ -7294,7 +7322,7 @@
     "initBroadcastBudgetLintModule",
     "isClaudeAvailable",
     "parseAgentMarkdown",
-    "partitionInboxDirFromVar",
+    "partitionInboxDir",
     "primeClaudeAvailability",
     "probeClaudeAvailability",
     "readLatestExternalEventId",
@@ -7350,6 +7378,7 @@
    "changed": [
     "buildCodexDynamicTools",
     "buildNotifyInputSchema",
+    "buildSystemPromptForChannelConfig",
     "createAladuoMcpServer",
     "createCodexAppServerAdapter",
     "createDaemon",
@@ -7369,7 +7398,6 @@
     "renderJobFileMarkdown",
     "renderJobMissionBlock",
     "renderMailboxEventPrompt",
-    "renderPromptLayers",
     "replaceSessionIndexEntry",
     "runManageJobTool"
    ]
@@ -7435,6 +7463,7 @@
    ],
    "changed": [
     "batchDrainItems",
+    "buildSystemPromptForChannelConfig",
     "buildTransientUserBlocks",
     "createAgentSdkAdapter",
     "createCodexAppServerAdapter",
@@ -7446,7 +7475,6 @@
     "loadDrainItemEventCached",
     "mapClaudeResultToDrainUsage",
     "prepareDrainTurnContext",
-    "renderPromptLayers",
     "renderSkipRewindBlock",
     "runCadenceTick"
    ]
@@ -7474,7 +7502,7 @@
     "normalizeInputTokenTotals",
     "normalizeSignalKindVersion",
     "parseJobRearmTime",
-    "partitionInboxDir",
+    "partitionInboxDirFromVar",
     "postMemorySignalsToInboxes",
     "readPartitionContract",
     "renderDrainErrorRuntimeHint",
@@ -7492,7 +7520,6 @@
     "canonicalizeGatewayCommand",
     "classifyGatewayCommandIntent",
     "collectInstructionsInputs",
-    "computeScheduleNextDue",
     "createAgentSdkAdapter",
     "createCodexAppServerAdapter",
     "createDaemon",
@@ -7514,11 +7541,12 @@
     "initOrphanMemoryModule",
     "initSkipToolModule",
     "isChannelCapabilities",
+    "isJobScheduleDue",
     "main",
     "mapClaudeResultToDrainUsage",
     "mergeInboxIntoMailbox",
     "mutateSessionRuntimeState",
-    "partitionInboxDirFromVar",
+    "partitionInboxDir",
     "renderJobFileMarkdown",
     "resolveRoutingTarget",
     "runBoardLint",
@@ -7808,7 +7836,6 @@
   "0.7.1": {
    "born": [
     "buildCodexDirectOnlyToolConfig",
-    "buildSystemPromptForChannelConfig",
     "checkGrokAvailability",
     "coerceToPlainObject",
     "collectGrokToolCallNames",
@@ -7822,13 +7849,14 @@
     "primeGrokAvailability",
     "reconcileMemorySignalInboxes",
     "recordUnreadableMemoryPath",
+    "renderPromptLayers",
     "runMemoryCheckSubStep",
     "runReadAuditedMemoryCheckStep"
    ],
    "changed": [
-    "accumulateDrainRecordIntoSummary",
     "buildDeveloperInstructions",
     "buildJobRuntimeSchemaField",
+    "buildSystemPromptForChannelConfig",
     "createCodexAppServerAdapter",
     "createMetaSession",
     "createSessionManager",
@@ -7852,14 +7880,14 @@
     "prepareClaudeContextProfile",
     "readMemoryFileSyncOrNull",
     "renderDrainErrorRuntimeHint",
-    "renderPromptLayers",
     "renderRuntimeUnavailableGuidance",
     "replyToGatewayCommandEvent",
     "resolveDefaultRuntime",
     "runDrainTurnWithResumeFallback",
     "runInstructionsFingerprintGuard",
     "runManageJobTool",
-    "runMemoryCheckTick"
+    "runMemoryCheckTick",
+    "summarizeDrainRecords"
    ]
   },
   "0.8.0": {
@@ -7912,7 +7940,6 @@
     "iterateStreamLines",
     "listEventPartitionDates",
     "listMemoryFragmentDates",
-    "loadDeliveryCursorWithTelemetry",
     "markTurnSkippedFromSkipRecord",
     "memoizeIndexLoad",
     "migrateLegacyJobSessionKeys",
@@ -7920,6 +7947,7 @@
     "parsePiToolResultDetails",
     "projectJobPromptContext",
     "pruneEventIdIndexByRetention",
+    "readDeliveryCursorFile",
     "readGapLintDayEvents",
     "readIntuitionWeaverLastFinishedMs",
     "readLiveStreamContextToken",
@@ -7965,9 +7993,7 @@
     "waitForWakeOrIdleTimeout"
    ],
    "changed": [
-    "accumulateDrainRecordIntoSummary",
     "acquireRuntimeWriterLock",
-    "addUsageSummaryTotals",
     "advanceOptimisticDeliveryCursor",
     "appendBeforeExecuteGateway",
     "appendDrainRecord",
@@ -8043,6 +8069,7 @@
     "listRetryableOutboxRecords",
     "listSelectableJobRuntimes",
     "loadChannelKindConfig",
+    "loadDeliveryCursorWithTelemetry",
     "loadDrainItemEventCached",
     "loadEventIdIndex",
     "loadOutboxByEventIndex",
@@ -8059,9 +8086,9 @@
     "prepareClaudeContextProfile",
     "prepareDrainTurnContext",
     "readChannelDescriptor",
-    "readDeliveryCursorFile",
     "readEventAtIndexedOffset",
     "readEventById",
+    "readGlobalUsageTotals",
     "readPartitionInboxEntries",
     "readPendingOutboundAttachments",
     "reconcileMemorySignalInboxes",
@@ -8096,6 +8123,7 @@
     "runQueueOutboundAttachmentTool",
     "scanAndSpawnDueJobs",
     "scanPartitionsForEventId",
+    "summarizeDrainRecords",
     "sweepTombstonedSessionRecords",
     "updateDeliveryCursorFile",
     "validateConfigValue"
@@ -8159,6 +8187,7 @@
   },
   "0.8.2": {
    "born": [
+    "accumulateDrainRecordIntoSummary",
     "aggregateSessionDrainSummary",
     "classifyConsumerStaleness",
     "createEmptyUsageSummary",
@@ -8189,14 +8218,10 @@
     "resolveNotifyUnconsumedHours",
     "resolveTailCursorEndOffset",
     "runRemindDuoduoTool",
-    "runViewSessionsTool",
     "scheduleSessionWakeRecord",
-    "selectInterruptMarkerText",
-    "summarizeDrainRecords"
+    "selectInterruptMarkerText"
    ],
    "changed": [
-    "accumulateDrainRecordIntoSummary",
-    "addUsageSummaryTotals",
     "buildCodexDynamicTools",
     "buildNotifyInputSchema",
     "buildSystemConfigReport",
@@ -8227,6 +8252,7 @@
     "lookupEventIdIndexEntry",
     "mapGrokUsageToDrainUsage",
     "readAllSessionSummaries",
+    "readGlobalUsageTotals",
     "readSpineTail",
     "renderChannelNotifyModeGuidance",
     "renderJobFailureNotification",
@@ -8238,8 +8264,10 @@
     "requestBoundaryAwarePreempt",
     "runManageJobTool",
     "runNotifyTool",
+    "runViewSessionsTool",
     "scanAndSpawnDueJobs",
     "spineEventDedupStore",
+    "summarizeDrainRecords",
     "teardownStreamingSession",
     "triggerDeferredPreempt",
     "writeHostDaemonToken",
@@ -8450,27 +8478,28 @@
     "buildTailcatServeArgs",
     "computeJobNextDue",
     "computeJobNextRunAt",
+    "computeScheduleNextDue",
     "createDashboardShareManager",
     "initJobScheduleModule",
     "isDashboardShareParams",
-    "isJobScheduleDue",
     "isSpineActivityParams",
     "readSpineActivityWindow",
     "resolveJobScheduleAnchor"
    ],
    "changed": [
     "checkCodexAvailability",
-    "computeScheduleNextDue",
     "createAgentSdkAdapter",
     "createDaemon",
     "initAgentSdkAdapterModule",
     "initCodexAppServerModule",
+    "isJobScheduleDue",
     "scanAndSpawnDueJobs"
    ]
   },
   "0.8.10": {
    "born": [
     "accumulateNewLedgerBytes",
+    "addUsageSummaryTotals",
     "buildDashboardShareUrl",
     "computeEarliestCreatedMonth",
     "createShareRequestCoalescer",
@@ -8482,12 +8511,10 @@
     "loadDaemonHostDotEnv",
     "openDashboardShareListener",
     "openPublicShareListener",
-    "readGlobalUsageTotals",
     "renderDashboardShareNotice",
     "shutdownDaemon"
    ],
    "changed": [
-    "addUsageSummaryTotals",
     "buildDashboardShareLinks",
     "buildTailcatServeArgs",
     "createCodexAppServerAdapter",
@@ -8504,6 +8531,7 @@
     "main",
     "mapItemStartedToExecEvent",
     "migrateLegacyJobSessionKeys",
+    "readGlobalUsageTotals",
     "readLatestDeliveryCursorUpdate",
     "rewriteSessionKeyInStateAndMeta",
     "runSpineCatCommand"
