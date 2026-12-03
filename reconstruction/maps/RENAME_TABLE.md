@@ -875,8 +875,8 @@
 | `rf` | `SUN_PATH_MAX_BYTES` | __export | 32801 |  |
 | `Ai` | `isEffortLevel` | inferred | 32850 | v0.6.0 |
 | `zR` | `isAgentRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32987 | v0.5.0 |
-| `sI` | `isKnownRuntimeValue` | inferred | 33131 |  |
-| `ev` | `isSupportedRuntime` | inferred | 33135 |  |
+| `sI` | `isKnownRuntimeValue` | inferred | 33131 | v0.7.1 |
+| `ev` | `isSupportedRuntime` | inferred | 33135 | v0.8.4 |
 | `qU` | `validateKnownRuntimeValue` | inferred | 33139 | v0.8.4 |
 | `sf` | `validateRunnableRuntimeValue` | inferred | 33152 | v0.8.4 |
 | `So` | `resolveDefaultRuntime` | inferred | 33166 | v0.5.3 |

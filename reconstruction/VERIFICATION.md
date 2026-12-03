@@ -307,9 +307,8 @@ v0.8.8→v0.8.9 上，改动前第 1 档里的 29 处、第 2 档里的 96 处�
 | 处理 | 条数 | 条目 | 依据 |
 |---|---|---|---|
 | born 改为 changed | 21 | `applyJobSdkConfigOverride`、`buildJobRuntimeSchemaField`、`computeDedupKey`、`computeInstructionsFingerprint`、`initProtocolSystemModule`、`isPathWithinDir`、`isSessionConfigParams`、`listSessionIndexSummaries`、`lookupEventIdIndexEntry`、`mapClaudeResultToDrainUsage`、`mergeInboxIntoMailbox`、`normalizeNotifyChannelTarget`、`parseClaudeFrontmatterBlock`、`parseSdkConfigFrontmatter`、`readDrainLockFile`、`renderMailboxEventPrompt`、`renderScanGapSignalBody`、`resolveDefaultRuntime`、`resolveRuntimePaths`、`runWithSessionMutex`、`setSessionAliasAndReindex` | 条目所在版本的那一步都是第 4、5 层相似配对；两侧函数体是同一个函数的扩展、删减或重写，调用方相同（`computeInstructionsFingerprint` 的旧版本只被指纹检查调用，新版本被那个检查的后继直接调用，输入从 mission 扩到全部提示层），所以符号在更早的版本已存在，条目描述的是改动。`listSessionIndexSummaries` 去掉"链可能丢了更早的函数体"的注记 |
-| 删除条目 | 1 | `isSupportedRuntime`（0.8.4） | v0.8.3 有一个只转调成员判断的包装，v0.8.4 变为两个（`isKnownRuntimeValue` 与 `isSupportedRuntime`），旧包装的六个调用方分到两边，哪一个延续旧包装无法判定，历史两者都是 `untraceable`。条目引的"`void` 不能作为默认 runtime"一句已经以 high 配给真正改动的 `validateRunnableRuntimeValue` 与 `validateKnownRuntimeValue` |
-| 按上游源码改正 | 2 | `isAgentRuntime`（删除 0.8.4 的 born 条目）、`isModelRuntime`（0.8.4 的 born 条目保留） | 见 5.10 节 |
-| 条目保留 | 2 | `isKnownRuntimeValue`（0.8.4）、`CHANNEL_CONFIG_KEY_TYPES`（0.5.10） | 发行历史跟不住（孪生体与数据声明，`untraceable`）。配置键类型表在 bundle 里首见于 v0.5.10；`isSupportedRuntime` 一行说的两个包装必有一个是 v0.8.4 新增，条目保留在 `isKnownRuntimeValue` 上 |
+| 按上游源码与调用关系改正 | 4 | `isAgentRuntime`、`isKnownRuntimeValue`（删除 0.8.4 的 born 条目）、`isModelRuntime`、`isSupportedRuntime`（0.8.4 的 born 条目保留） | 前两者在 v0.8.4 之前已存在、函数体没有变，后两者是 v0.8.4 新增；见 5.10、5.11 节 |
+| 条目保留 | 1 | `CHANNEL_CONFIG_KEY_TYPES`（0.5.10） | 数据声明，发行历史跟不住（`untraceable`）；配置键类型表在 bundle 里首见于 v0.5.10 |
 | 条目正确，历史错误，保留 | 2 | `isProviderQualifiedModelId`（0.8.0）、`isMergeableDrainBatch`（0.5.5） | 前者 v0.7.1→v0.8.0 一步第 4 层把它配给 v0.7.1 的另一个函数（改写 `provider:model` 前缀，v0.8.0 被内联进唯一调用方 `normalizeNotifyChannelTarget`），它实际是 v0.8.0 新增的"是否 `provider/model` 形式"判断；后者 v0.8.0→v0.8.1 一步第 5 层以次优太近（0.615 对 0.556）弃权，两侧函数体与调用方相同，历史在 0.8.1 断开。5.9 节为此改了配对工具，两条现在与历史一致 |
 
 5.9、5.10 节改正配对之后，映射里每一条都与可追溯的历史一致；历史是 `untraceable` 的条目不参与比较。
@@ -373,6 +372,16 @@ v0.8.8→v0.8.9 上，改动前第 1 档里的 29 处、第 2 档里的 96 处�
 | `classifySessionKeyOrUnknown`（0.3.0）、`isPathAccessible`、`escapeRegExpSource`（0.8.0）、`isPlainJsonObject`（0.5.6）、`isPlainObjectRecord`（0.8.4） | 见左 | 通用小函数在新模块里的又一个副本；旧版本的每个同体副本都按位置或调用方配给了别的新副本 |
 
 升级回放：5.1 节四对在同一份 fixture 上用 5.9 节的工具与本节的工具各跑一遍，`pair_releases.mjs` 的配对逐对相同，逐名判定没有一条不同，`carried-wrong` 为 0；配对输出里只有几个新孪生体从 `untraceable` 改为没有配对（daemon 每对 0 到 2 个，cli 0 到 1 个）。
+
+### 5.11 孪生体按被调用方分辨；`isKnownRuntimeValue` 与 `isSupportedRuntime` 改正（`release_pairing.mjs`）
+
+结论：第 2 层的孪生体在位置与调用方之外再按被调用方分辨。v0.8.4 的两个运行时包装因此分开：`isKnownRuntimeValue` 延续 v0.8.3 的旧包装，追到 0.7.1；`isSupportedRuntime` 是 v0.8.4 新增。CHANGELOG 映射里 `isKnownRuntimeValue` 在 0.8.4 的 born 条目删除，`isSupportedRuntime` 在 0.8.4 的 born 条目恢复。映射与可追溯的历史仍然全部一致，`untraceable` 从 40 降到 38。
+
+问题出在结构签名。v0.8.3 有一个包装 `Aa`，函数体是 `return F0(e)`，`F0` 即 `isAgentRuntime`。v0.8.4 有两个包装：`NR` 调用 `isAgentRuntime`，`Eb` 调用新增的 `isModelRuntime`。结构签名把被调用的名字抹掉，所以 `Aa`、`NR`、`Eb` 是同一函数体的孪生体。`Aa` 的六个调用方在 v0.8.4 分到两个包装，调用方证据分不开它们。被调用方能分开：`isAgentRuntime` 已按 5.10 节由上游源码确认是 `F0` 的延续，只有 `NR` 仍调用它。这与上游在 `@openduo/protocol` 里的做法一致：保留原有函数，旧列表加入 `void`，再为不含 `void` 的列表新建一个函数。两个包装的名字都是推断名，没有上游拼写可查。
+
+改了什么。第 2 层在调用方兜底之后加一轮被调用方兜底，同样反复到不再变化：仍未定下的孪生体，若只有一个未被认领的旧副本引用的某个声明，其已定下的新对应被这个孪生体引用，并且别的未定孪生体对这个旧副本没有同样证据，就配给这个旧副本。5.10 节"旧副本都有后继时记为新增"的判断也排除被被调用方否定的旧副本：旧副本引用的声明都有新对应，而孪生体一个也不引用，就不算它的前身。`Eb` 的三个旧候选里，`Aa` 归 `NR`，另一个包装已有后继，剩下的 `V7e`（`return Aa(e)`，只被 v0.8.4 删除的作业 runtime 解析函数调用）引用 `Aa`，而 `Eb` 不引用 `NR`，所以 `Eb` 记为新增。
+
+测什么。`history.sh --write` 重算后只有这两个符号改变。`isKnownRuntimeValue` 的链在 0.7.1 停住，v0.7.0 里没有转调 `isAgentRuntime` 的包装，v0.7.1 首次出现。升级回放四对的汇总相同，`carried-wrong` 为 0。`pair_releases.mjs` 的配对每对多了 57 或 58 个按被调用方定下的孪生体（daemon；cli 不变）。逐名判定只有一处记录不同：v0.8.3→v0.8.4 的 `isSupportedRuntime`，判定仍是 proposed-correct（打分选 `Eb`）。不同之处在配对建议：原来没有建议，现在建议 `NR`。v0.8.3 的人工推断表把 `Aa` 命名为 `isSupportedRuntime`，升级时人工把这个名字移到了 `Eb`；配对按被调用方判断 `Aa` 延续为 `NR`。所以这条建议与当时的人工命名不同，而与本节的历史判断一致。
 
 ## 6 可读树与 bundle 一致
 

@@ -37,7 +37,12 @@
 //                      fixpoint, to the one unclaimed old copy whose old
 //                      callers' new counterparts (layers 1 to 3 and this
 //                      layer) refer to it, when no other open twin has that
-//                      evidence for the same copy. Two bodies with the same
+//                      evidence for the same copy; then, the same way, by
+//                      callees: the one unclaimed old copy that refers to a
+//                      declaration whose settled counterpart the twin refers
+//                      to (a signature hides which declaration a body calls,
+//                      so `e => X(e)` over two different X are twins). Two
+//                      bodies with the same
 //                      signature are never paired by a later layer: a twin
 //                      layer 2 cannot settle stays unsettled.
 //   3. positional      pair_changes.mjs: a changed declaration between the
@@ -303,6 +308,26 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
         if (cand.length !== 1) continue;
         const o = cand[0];
         if ([...twins].some(([n2, o2]) => n2 !== name && open(n2) && o2.includes(o) && callerAgrees(o, n2))) continue;
+        twinOf.set(name, o); claimedOld.add(o); settledOld = null; progress = true;
+      }
+    }
+    // then callees, to a fixpoint: a structural signature hides which
+    // declarations a body refers to, so `e => X(e)` over two different X are
+    // twins. A twin still open takes the one unclaimed old copy that refers
+    // to a declaration whose settled counterpart this twin refers to, when no
+    // other open twin has that evidence for the copy (v0.8.3 -> v0.8.4: the
+    // wrapper over isAgentRuntime continues the old wrapper over it; the one
+    // over the new isModelRuntime is new)
+    const calleeAgrees = (O, A) => { const ac = new Set(FN.decls[A]?.c ?? []); return (FO.decls[O]?.c ?? []).some(x => { const n = settledNew(x); return n && ac.has(n); }); };
+    progress = true;
+    while (progress) {
+      progress = false;
+      for (const [name, olds] of twins) {
+        if (!open(name)) continue;
+        const cand = olds.filter(o => !claimedOld.has(o) && calleeAgrees(o, name));
+        if (cand.length !== 1) continue;
+        const o = cand[0];
+        if ([...twins].some(([n2, o2]) => n2 !== name && open(n2) && o2.includes(o) && calleeAgrees(o, n2))) continue;
         twinOf.set(name, o); claimedOld.add(o); settledOld = null; progress = true;
       }
     }
@@ -582,7 +607,12 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
         // same body over a new list, is new, as @openduo/protocol's source says)
         if (!r && twins.has(name)) {
           const olds = twins.get(name);
-          if (olds.every(o => claimedOld.has(o))) abstain.set(name, { reason: `a body shared with ${olds.length} old declaration${olds.length > 1 ? "s" : ""}, each paired with another new copy` });
+          // an old copy whose referenced declarations all have counterparts,
+          // none of which this twin refers to, is not its predecessor either
+          // (v0.8.3 -> v0.8.4: the old wrapper over the old wrapper, which
+          // upstream removed, beside the new wrapper over isModelRuntime)
+          const contradicted = o => { const oc = FO.decls[o]?.c ?? []; if (!oc.length) return false; const ac = new Set(FN.decls[name]?.c ?? []); const im = oc.map(x => settledNew(x)); return im.every(Boolean) && !im.some(n => ac.has(n)); };
+          if (olds.every(o => claimedOld.has(o) || contradicted(o))) abstain.set(name, { reason: `a body shared with ${olds.length} old declaration${olds.length > 1 ? "s" : ""}, each paired with another new copy or referring to other code` });
           else r = { untraceable: `a body shared with ${olds.length} old declaration${olds.length > 1 ? "s" : ""}, none settled by position` };
         }
       }
