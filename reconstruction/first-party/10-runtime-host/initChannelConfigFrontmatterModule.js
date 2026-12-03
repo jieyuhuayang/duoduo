@@ -2,6 +2,7 @@
 // symbol: initChannelConfigFrontmatterModule  (minified: qr, daemon.pretty.js:36887)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.10 — first release whose bundle holds this declaration; body changed in v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.10 (maps/history_daemon.json)
+// changelog v0.8.10 (high): A `---js` or `---javascript` block at the top of a job, partition prompt, channel config or descriptor is no longer evaluated; that file fails to parse the way malformed YAML does.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
