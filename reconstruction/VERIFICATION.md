@@ -308,12 +308,48 @@ v0.8.8→v0.8.9 上，改动前第 1 档里的 29 处、第 2 档里的 96 处�
 |---|---|---|---|
 | born 改为 changed | 21 | `applyJobSdkConfigOverride`、`buildJobRuntimeSchemaField`、`computeDedupKey`、`computeInstructionsFingerprint`、`initProtocolSystemModule`、`isPathWithinDir`、`isSessionConfigParams`、`listSessionIndexSummaries`、`lookupEventIdIndexEntry`、`mapClaudeResultToDrainUsage`、`mergeInboxIntoMailbox`、`normalizeNotifyChannelTarget`、`parseClaudeFrontmatterBlock`、`parseSdkConfigFrontmatter`、`readDrainLockFile`、`renderMailboxEventPrompt`、`renderScanGapSignalBody`、`resolveDefaultRuntime`、`resolveRuntimePaths`、`runWithSessionMutex`、`setSessionAliasAndReindex` | 条目所在版本的那一步都是第 4、5 层相似配对；两侧函数体是同一个函数的扩展、删减或重写，调用方相同（`computeInstructionsFingerprint` 的旧版本只被指纹检查调用，新版本被那个检查的后继直接调用，输入从 mission 扩到全部提示层），所以符号在更早的版本已存在，条目描述的是改动。`listSessionIndexSummaries` 去掉"链可能丢了更早的函数体"的注记 |
 | 删除条目 | 2 | `isModelRuntime`、`isSupportedRuntime`（0.8.4） | 两者在 v0.8.3 已存在（四个引擎的列表 `L0` 上的成员判断与只转调它的包装），v0.8.4 的函数体没有变；v0.8.4 新增的是含 `void` 的第二个列表。条目引的"`void` 不能作为默认 runtime"一句已经以 high 配给真正改动的 `validateRunnableRuntimeValue` 与 `validateKnownRuntimeValue` |
-| 条目正确，保留 | 3 | `isAgentRuntime`、`isKnownRuntimeValue`（0.8.4）、`CHANNEL_CONFIG_KEY_TYPES`（0.5.10） | 发行历史跟不住（孪生体与数据声明，`untraceable`），在 bundle 里核实：含 `void` 的 runtime 列表首见于 v0.8.4，配置键类型表首见于 v0.5.10 |
-| 条目正确，历史错误，保留 | 2 | `isProviderQualifiedModelId`（0.8.0）、`isMergeableDrainBatch`（0.5.5） | 前者 v0.7.1→v0.8.0 一步第 4 层把它配给 v0.7.1 的另一个函数（改写 `provider:model` 前缀，v0.8.0 被内联进唯一调用方 `normalizeNotifyChannelTarget`），它实际是 v0.8.0 新增的"是否 `provider/model` 形式"判断；后者 v0.8.0→v0.8.1 一步第 5 层以次优太近（0.615 对 0.556）弃权，两侧函数体与调用方相同，历史在 0.8.1 断开。两处都需要改配对工具（调用方证据用于打破并列、调用关系矛盾时拒绝配对），没有在这里做 |
+| 条目正确，保留 | 3 | `isAgentRuntime`、`isKnownRuntimeValue`（0.8.4）、`CHANNEL_CONFIG_KEY_TYPES`（0.5.10） | 在 bundle 里核实：含 `void` 的 runtime 列表首见于 v0.8.4，配置键类型表首见于 v0.5.10。后两者的发行历史跟不住（孪生体与数据声明，`untraceable`）；`isAgentRuntime` 的历史在 5.9 节的改动后追到 0.5.0，与条目不一致，原因见 5.9 节 |
+| 条目正确，历史错误，保留 | 2 | `isProviderQualifiedModelId`（0.8.0）、`isMergeableDrainBatch`（0.5.5） | 前者 v0.7.1→v0.8.0 一步第 4 层把它配给 v0.7.1 的另一个函数（改写 `provider:model` 前缀，v0.8.0 被内联进唯一调用方 `normalizeNotifyChannelTarget`），它实际是 v0.8.0 新增的"是否 `provider/model` 形式"判断；后者 v0.8.0→v0.8.1 一步第 5 层以次优太近（0.615 对 0.556）弃权，两侧函数体与调用方相同，历史在 0.8.1 断开。5.9 节为此改了配对工具，两条现在与历史一致 |
 
-处理后映射与历史不一致的只剩最后两行这 5 条。
+处理后映射与历史不一致的只剩最后两行这 5 条；5.9 节改正配对之后，历史不是 `untraceable` 而又与条目不一致的只剩 `isAgentRuntime` 一条。
 
 升级回放：5.1 节四对在同一份 fixture（`.build/replay/`）上用改动前的工具（当前提交的工作树副本）与改动后的工具各跑一遍。每对的汇总字符串相同，逐名判定没有一条不同（daemon 489、728、733、733 个名字，cli 15 个），`carried-wrong` 为 0，与 5.1 节基线相比 v0.8.3→v0.8.4 的 proposed 为 12 / 0（5.2 节的改动已把基线里的 11 / 1 改正），其余各格相同。`pair_releases.mjs` 的配对输出里，daemon 四对逐对相同；cli 的 v0.8.6→v0.8.7 有一处改配：旧 `N1`（判断进程是否为某 pid 的后代，返回布尔值）的后继从抽出的三态判断改为保留布尔约定与两个调用方的包装 `s1`，同样是正确的后继，不影响任何推断名的判定。`bump.sh` 用时 63、40、40、98 s，v0.8.5→v0.8.6 仍以模块归属检查失败的 exit 1 结束（预期）。
+
+### 5.9 调用关系参与配对：打破并列、拒绝矛盾的配对、分辨孪生体（`release_pairing.mjs`）
+
+结论：配对工具在特征相似度之外开始用调用关系，5.8 节留下的两处历史错误改正了：`isProviderQualifiedModelId` 的首见版本从 0.2.0 改为 0.8.0，`isMergeableDrainBatch` 从 0.8.1 追到 0.5.5，两者在 `maps/changelog_daemon.json` 的条目都与历史一致了。复核这两处改动的副作用时又查出并改正了三类早已存在的错配（第 1 层把多个旧副本中的最后一个配给唯一的新副本；一侧特征不足三个时两侧完全不比较；孪生体只能按位置分辨）。930 个符号里 20 个的记录改变，逐个读过两侧函数体：13 个首见或改动版本得到改正（其中 3 个从 `untraceable` 变为可追溯），1 个从可追溯变为 `untraceable`（原来的配对靠遍历顺序），4 个仍为 `untraceable`、只是停住的版本变了，2 个只有 `how` 的写法变了。`untraceable` 从 55 降到 53，靠相似配对的步骤从 227 增到 235。5.1 节四对升级回放的逐名判定没有一条不同，`carried-wrong` 仍为 0。
+
+两处错误出在哪一步。v0.7.1→v0.8.0，旧版本有一个改写 `provider:model` 前缀的函数 `t7e`，只有 `normalizeNotifyChannelTarget` 调用它；v0.8.0 把它内联进这个调用方，同时新增了"是否 `provider/model` 形式"的判断 `e0`（即 `isProviderQualifiedModelId`）。两者的特征相似度 0.75，第 4 层把 `t7e` 的历史给了 `e0`。可是 `t7e` 的调用方在新版本仍然存在且不再调用 `e0`，调用 `e0` 的新代码在旧版本里也都不调用 `t7e`：调用关系与这个配对矛盾。v0.8.0→v0.8.1，`ait` 对 `zot`（即 `isMergeableDrainBatch`）的相似度 0.615，次优 0.556，差不到 `lead` 0.1，第 5 层弃权，历史在 0.8.1 断开；两侧函数体相同，`ait` 唯一的旧调用方映射到新版本后调用的正是 `zot`，次优候选没有这条证据。
+
+改了什么。前两条对应这两处错误，后三条是复核副作用时查出来的：
+
+| 规则 | 内容 | 起因 |
+|---|---|---|
+| 调用方打破并列 | 第 4、5 层的配对不领先次优 `lead` 时，若 O 的某个旧调用方经第 1–3 层的配对映射到新版本后引用 A，且行与列里差距在 `lead` 以内的竞争者都没有这条证据，就接受，记 `tieBreak: "callers"` 与次优分数；`history_chain.mjs` 在 `how` 里写 `runner-up …, settled by callers` | `isMergeableDrainBatch` |
+| 调用关系矛盾时拒绝 | 整步配完后（所有层的配对都算），对第 4、5 层的配对 O → A：O 有旧调用方且都有新对应，没有一个引用 A，并且 A 的每个新调用方都是某个不引用 O 的旧声明的对应，就拒绝这个配对，A 记为新代码，弃权原因写明矛盾 | `isProviderQualifiedModelId` |
+| 第 1 层多对一改为孪生体 | 几个旧声明都"唯一地"匹配同一个新声明（旧版本有两个函数体相同的副本，新版本只剩一个）时，原实现按遍历顺序让最后一个旧副本得到它，其余的落到后面的层；现在这个新声明作为孪生体交给第 2 层按位置分辨 | v0.2.12→v0.3.0：drain 锁与 daemon-writer 锁各有一个函数体相同的过期判断，原实现把新的 drain 锁判断配给旧的 writer 锁判断，于是新 writer 锁判断（多了 `boot_id` 检查）继承了 drain 锁判断的历史。`isRuntimeWriterLockStale` 的首见版本没变（两条链都追到 0.2.0），但现在走的是 writer 锁自己的链 |
+| 孪生体按调用方兜底 | 第 2 层按位置分不开的孪生体，若只有一个未被认领的旧副本的旧调用方映射到新版本后引用它，且没有别的未定孪生体对这个旧副本有同样证据，就配给这个旧副本，反复到不再变化 | 上一条把一些原本"按遍历顺序"定下的配对交还第 2 层，其中按位置分不开的需要另一种证据 |
+| 一侧特征不足三个时比特征 | 原实现在任一侧特征不足三个时只用宽松相似度，而宽松画像只有特征不足三个的声明才带；所以一侧不足、另一侧足够时两侧完全不比较。现在这种情况改用特征相似度 | v0.5.2→v0.5.3：`[memory:claude-compress]` 模块的初始化器在 v0.5.3 多了三个数字常量，越过三个特征的门槛，与谁都不可比，它的历史于是给了同一版本新增的 `[memory:claude-lint]` 模块初始化器 |
+
+为了让结果与询问顺序无关，调用方证据在窗口内只用第 1–3 层的配对（不用第 4、5 层已接受的，它们随窗口的求解顺序变化），`resolve()` 第一次遇到第 4、5 层的名字就按 bundle 顺序求解所有窗口、第 5 层与收尾的两步。这样一来，5.8 节拆分规则在窗口内看到的调用方映射变少了：v0.4.2→v0.4.3 的 `buildSdkConfigReport`，旧调用方本身是第 4 层配上的。所以收尾时按全部配对再跑一遍只看调用方证据的拆分规则，并要求候选与 O 至少共有一个特征；不加这个要求时，v0.8.3→v0.8.4 cli 的旧 `spine show` 处理函数（拆成参数解析与执行两部分）会被改配给与它毫无共同特征的子命令分派函数，v0.7.1→v0.8.0 含 `"claudeDelivery"`、`"impliedModel"` 两个常量的模块初始化器会被改配给一个只做导入汇总的初始化器。
+
+测什么。2026-12-03，Node 22，`history.sh --write` 在 55 个发行版的同一份缓存上重算，与已提交的 `maps/history_daemon.json` 比较。改变的 20 个符号，按读两侧函数体的结论分组：
+
+| 结论 | 符号 | 读到的内容 |
+|---|---|---|
+| 目标，改正 | `isProviderQualifiedModelId`（0.2.0 → 0.8.0）、`isMergeableDrainBatch`（0.8.1 → 0.5.5，改动 0.8.0、0.8.1） | 见"两处错误出在哪一步" |
+| 拆分，历史交给保留调用方的一侧 | `readDrainRecords`（0.8.2 → 0.2.0）、`iterateDrainRecords`（0.2.0 → 0.8.2） | v0.8.1→v0.8.2 旧的 drain 记录读取函数拆成迭代器与收集函数；收集函数签名相同并保留三个旧调用方，迭代器是新增的 |
+| 一侧特征不足，改正 | `initInstructionsFingerprintModule`（0.8.0 → 0.2.0）、`readMemoryMaxLinesLimit`（0.8.0 → 0.5.3）、`runDrainQueryAndCollectOutboundAttachments`（0.5.0 → 0.2.0）、`runMemoryCheckSubStep`（0.7.1 → 0.5.5）、`initOutboxStoreModule`（0.3.1 → 0.2.0）、`initBroadcastLinkLintModule`（0.8.0 → 0.5.3） | 前五个原来一侧特征不足、无法比较，现在配上：v0.8.0 的初始化器与 v0.7.1 的都持有 `"claudeDelivery"`、`"impliedModel"`；两版都读 `ALADUO_MEMORY_MAX_LINES`；两版都执行查询、收集附件、清空待发队列；两版都在 `[memory] check tick sub-step failed` 时记日志；v0.3.0→v0.3.1 drain 记录模块的初始化器多了两个数字常量，两侧都只建 `Map`。第五个的两步：v0.5.2→v0.5.3 不再错配（见上表最后一行，`[memory:claude-lint]` 首见于 v0.5.3），v0.7.1→v0.8.0 两侧都持有 `"[memory:claude-lint]"`，原实现把旧的配给一个只调用五个初始化器的空模块，现在那个空模块按孪生体配给了它自己的旧副本 |
+| `untraceable` 变为可追溯 | `classifyNotifySessionKind`、`normalizeOptionalEnvString`（0.2.0）、`isAgentRuntime`（0.5.0） | 函数体相同的孪生体按调用方兜底分开 |
+| 可追溯变为 `untraceable` | `isAbortLikeError`（0.2.0 → `untraceable`） | v0.2.12→v0.3.0 旧版本有两个函数体相同的副本、新版本只剩一个，位置与调用方都分不开；原实现按遍历顺序给了其中一个 |
+| 只有 `how` 的写法改变 | `buildSdkConfigReport`、`buildSystemPromptForChannelConfig` | 前者 v0.4.2→v0.4.3 改由收尾一步按调用方证据改配，不再记合并相似度；后者 v0.7.0→v0.7.1 由调用方打破并列直接配给包装（0.396，次优 0.66 是抽出的 `renderPromptLayers`），不再经拆分规则 |
+| 仍为 `untraceable`，停住的版本改变 | `isEffortLevel`、`isKnownRuntimeValue`、`isModelRuntime`、`isSupportedRuntime` | 只有 `untraceable` 的原因字符串变了 |
+
+仍不一致的一条。`isAgentRuntime` 现在追到 0.5.0，而它在 0.8.4 的 born 条目（含 `void` 的 runtime 列表首见于 v0.8.4，5.8 节已在 bundle 里核实）保留。v0.8.3 只有一个成员判断 `F0`，判断值是否在四个引擎的列表里；v0.8.4 变为两个函数体相同的判断，一个查含 `void` 的五项列表（`isAgentRuntime`），一个查四项列表。第 2 层按位置把 `F0` 配给前者，调用方也支持这一点（频道绑定的校验函数在 v0.8.3 调用 `F0`，在 v0.8.4 调用前者）；按列表内容，后者才是 `F0` 的延续。两种读法都有代码依据，工具不能二选一，所以条目不改。
+
+`maps/changelog_daemon.json` 跟着改了 2 条，做法同 5.8 节（改 0.5.0 与 0.8.0 两个版本的配对文件，`changelog_merge.mjs --keep` 合并，不改配对文件的合并与原映射逐字节相同）：`initBroadcastLinkLintModule` 在 0.8.0 的条目与 `runDrainQueryAndCollectOutboundAttachments` 在 0.5.0 的条目由 born 改为 changed，前者的说明里 lint 的首见版本由 v0.5.5 改为 v0.5.3。
+
+升级回放：5.1 节四对在同一份 fixture 上用改动前（5.8 节的工具）与改动后的工具各跑一遍。每对的汇总字符串相同，逐名判定没有一条不同，`carried-wrong` 为 0。`pair_releases.mjs` 的配对输出里，按位置或调用方定下的孪生体每对多了 9 到 16 个（原来是"按遍历顺序的 identical"或没有配对），另外两处改配，都读过：daemon v0.8.6→v0.8.7 的空模块初始化器 `x6`，原来以宽松相似 0.788 配给 `kO`，现在按孪生体配给 `ca`，`x6` 唯一的旧调用方函数体不变地映射到新版本后调用的是 `ca`；cli v0.8.6→v0.8.7 的两个函数体相同的初始化器 `Ef`、`xge` 原来交叉配对（`Ef`→`xO`、`xge`→`Dg`），现在 `Ef`→`Dg`（`Ef` 的三个旧调用方映射到新版本后都调用 `Dg`），`xge` 弃权（它的后继挪了约六万行，不在任何窗口里，第 5 层不收特征不足的声明）。
 
 ## 6 可读树与 bundle 一致
 

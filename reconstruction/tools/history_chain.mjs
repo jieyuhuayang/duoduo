@@ -37,7 +37,14 @@
 // settles stops as `untraceable` instead of recording a birth. When upstream
 // extracts a helper out of a function, layers 4 and 5 hand the history to the
 // wrapper that calls the helper (release_pairing.mjs's split rule), and the
-// helper is born in that release.
+// helper is born in that release. Old callers decide where features cannot:
+// a twin position leaves open goes to the old copy whose callers' images
+// refer to it; a layer 4 pair that does not lead its runner-up is accepted
+// when only it has that caller evidence; and once the step is paired, a
+// layer 4 or 5 pair is refused when the call graph contradicts it (the old
+// callers survive without using the new declaration, and the code that uses
+// it did not use the old one), so a declaration upstream inlined into its
+// caller does not hand its history to new code that resembles it.
 //
 // Usage: node history_chain.mjs <history dir> <rename_daemon.json> <out.json> [--package @openduo/duoduo] [--min 0.5] [--lead 0.1] [--slim]
 import fs from "node:fs";
@@ -88,7 +95,7 @@ for (const [mangled, real] of Object.entries(rename)) {
     const r = s.step.resolve(name);
     if (!r) break;
     if (r.untraceable) { untraceable = `${r.untraceable} past v${s.to}`; break; }
-    how[s.to] = r.how === "similar" ? `similar ${r.score}${r.overlap ? ` (overlap ${r.overlap})` : ""}${r.split ? ` (wrapper by ${r.split.evidence}; helper extracted, union ${r.split.union})` : ""}` : r.how;
+    how[s.to] = r.how === "similar" ? `similar ${r.score}${r.overlap ? ` (overlap ${r.overlap})` : ""}${r.tieBreak ? ` (runner-up ${r.runnerUp}, settled by callers)` : ""}${r.split ? ` (wrapper by ${r.split.evidence}; helper extracted${r.split.union !== undefined ? `, union ${r.split.union}` : ""})` : ""}` : r.how;
     if (!r.how.startsWith("identical")) changes.push(s.to);
     name = r.old;
     chain[s.from] = r.old;
@@ -105,7 +112,7 @@ for (const v of versions) { byVersion[v].born.sort(); byVersion[v].changed.sort(
 
 const out = {
   generatedBy: "tools/history_chain.mjs (tools/history.sh)",
-  method: "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation " + CREATION + ") on feature similarity (decl_features.mjs, min " + MIN + ", lead " + LEAD + ") or relaxed similarity (relaxed_signature.mjs, min " + RELAXED_MIN + ") for declarations with fewer than three features; 5 the same assignment without a window (min " + MOVED_MIN + ") for moved code; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
+  method: "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation " + CREATION + ") on feature similarity (decl_features.mjs, min " + MIN + ", lead " + LEAD + ") or relaxed similarity (relaxed_signature.mjs, min " + RELAXED_MIN + ") for declarations with fewer than three features; 5 the same assignment without a window (min " + MOVED_MIN + ") for moved code; a body several old declarations match counts as a twin, and a twin position leaves open goes to the one old copy whose old callers' new counterparts refer to it; a layer 4 pair short of the lead is accepted when only it has that caller evidence; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release; last, a layer 4 or 5 pair is refused when every old caller has a counterpart that does not refer to the new declaration and every new caller is the counterpart of old code that did not refer to the old one. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
   package: PACKAGE,
   current,
   versions,

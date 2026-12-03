@@ -2,8 +2,8 @@
  "generatedBy": "tools/changelog_merge.mjs",
  "source": "CHANGELOG.md of openduo/duoduo, read per release against maps/history_daemon.json",
  "counts": {
-  "born": 373,
-  "changed": 130,
+  "born": 371,
+  "changed": 132,
   "high": 196,
   "medium": 305,
   "low": 2,
@@ -1520,10 +1520,10 @@
   "initBroadcastLinkLintModule": [
    {
     "version": "0.8.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "The single memory weaver is now two partitions with separate jobs — one distils raw experience into fragments, one consolidates them into intuition.",
-    "why": "Re-targets the existing \"[memory:claude-lint]\" lint to the new \"intuition-weaver\" partition (the lint itself is from v0.5.5)."
+    "why": "Re-targets the existing \"[memory:claude-lint]\" lint to the new \"intuition-weaver\" partition (the lint itself is from v0.5.3)."
    }
   ],
   "initCallerSessionEnvModule": [
@@ -3938,10 +3938,10 @@
   "runDrainQueryAndCollectOutboundAttachments": [
    {
     "version": "0.5.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Runtime image output delivery no longer duplicates attachments.",
-    "why": "Merges runtime-returned attachments with queued ones via mergeOutboundAttachmentLists and clears the pending queue (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
+    "why": "Now merges runtime-returned attachments with queued ones via mergeOutboundAttachmentLists and clears the pending queue (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
    }
   ],
   "runEntityLint": [

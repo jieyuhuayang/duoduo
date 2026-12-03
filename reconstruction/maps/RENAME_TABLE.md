@@ -169,7 +169,7 @@
 | `mc` | `resolveOutboxPendingQueuePath` | inferred | 37943 | v0.3.1 |
 | `sit` | `hasUnqueuedPendingOutboxRecords` | inferred | 37993 | v0.3.1 |
 | `Ffe` | `listRetryableOutboxRecords` | inferred | 38062 | v0.3.1 |
-| `Ho` | `initOutboxStoreModule` | inferred | 38080 | v0.3.1 |
+| `Ho` | `initOutboxStoreModule` | inferred | 38080 | v0.2.0 |
 | `Ih` | `refreshSessionIndexEntry` | inferred | 38299 | v0.5.4 |
 | `Xfe` | `listVoidChannelSessions` | inferred | 38333 | v0.8.4 |
 | `KI` | `writeVoidSessionOutboxRecord` | inferred | 38345 | v0.8.4 |
@@ -380,7 +380,7 @@
 | `EPe` | `computeMissionFingerprint` | __export | 84332 | v0.5.1 |
 | `YN` | `runInstructionsFingerprintGuard` | __export | 84337 | v0.4.5 |
 | `IPe` | `collectInstructionsInputs` | inferred | 84491 | v0.5.1 |
-| `Bk` | `initInstructionsFingerprintModule` | inferred | 84526 | v0.8.0 |
+| `Bk` | `initInstructionsFingerprintModule` | inferred | 84526 | v0.2.0 |
 | `jK` | `narrowToModelSettableAdapter` | inferred | 84540 | v0.8.0 |
 | `LK` | `computeStreamingConfigSignature` | inferred | 84544 | v0.8.0 |
 | `XN` | `readLiveStreamContextToken` | inferred | 84562 | v0.8.0 |
@@ -462,8 +462,8 @@
 | `bit` | `sanitizeDrainRecordSegment` | inferred | 38401 | v0.2.0 |
 | `tu` | `drainRecordPath` | __export | 38405 | v0.2.0 |
 | `If` | `appendDrainRecord` | __export | 38408 | v0.2.0 |
-| `npe` | `iterateDrainRecords` | inferred | 38425 | v0.2.0 |
-| `Ch` | `readDrainRecords` | __export | 38437 | v0.8.2 |
+| `npe` | `iterateDrainRecords` | inferred | 38425 | v0.8.2 |
+| `Ch` | `readDrainRecords` | __export | 38437 | v0.2.0 |
 | `Ph` | `createEmptyUsageSummary` | inferred | 38443 | v0.8.2 |
 | `Jq` | `accumulateDrainRecordIntoSummary` | inferred | 38503 | v0.8.2 |
 | `$h` | `summarizeDrainRecords` | __export | 38515 | v0.2.0 |
@@ -477,7 +477,7 @@
 | `Qu` | `initDrainRecordModule` | inferred | 38655 | v0.5.10 |
 | `mC` | `runSkipTool` | inferred | 56472 | v0.2.0 |
 | `il` | `initSkipToolModule` | inferred | 56496 | v0.2.0 |
-| `Dg` | `isAbortLikeError` | __export | 56784 | v0.2.0 |
+| `Dg` | `isAbortLikeError` | __export | 56784 |  |
 | `Zg` | `selectInterruptMarkerText` | inferred | 63730 | v0.8.2 |
 | `Yg` | `normalizeTurnAbortReason` | inferred | 63734 | v0.8.2 |
 | `hS` | `initInterruptMarkerTextModule` | inferred | 63737 | v0.8.2 |
@@ -505,7 +505,7 @@
 | `YJ` | `batchDrainItems` | inferred | 73671 | v0.2.0 |
 | `$Re` | `loadDrainItemEventCached` | inferred | 73708 | v0.2.0 |
 | `mRe` | `parseEventTimestampMs` | inferred | 73720 | v0.2.0 |
-| `Abt` | `isMergeableDrainBatch` | inferred | 73726 | v0.8.1 |
+| `Abt` | `isMergeableDrainBatch` | inferred | 73726 | v0.5.5 |
 | `Nbt` | `isMergeableChannelMessageBatch` | inferred | 73730 | v0.5.5 |
 | `CRe` | `hasUniformDrainCoalesceKey` | inferred | 73738 | v0.5.5 |
 | `ORe` | `isWorkerTaskNotifyDelivery` | inferred | 73744 | v0.5.5 |
@@ -535,7 +535,7 @@
 | `Xbt` | `renderWorkspaceUnavailableNotice` | inferred | 74220 | v0.2.0 |
 | `Qbt` | `renderRuntimeUnavailableGuidance` | inferred | 74225 | v0.5.4 |
 | `evt` | `renderRuntimeMismatchGuidance` | inferred | 74233 | v0.8.3 |
-| `bRe` | `runDrainQueryAndCollectOutboundAttachments` | inferred | 74259 | v0.5.0 |
+| `bRe` | `runDrainQueryAndCollectOutboundAttachments` | inferred | 74259 | v0.2.0 |
 | `jRe` | `mergeOutboundAttachmentLists` | inferred | 74340 | v0.5.0 |
 | `svt` | `runDrainTurnWithResumeFallback` | inferred | 74350 | v0.2.0 |
 | `rk` | `initMailboxDrainRunnerModule` | inferred | 74482 | v0.2.0 |
@@ -563,7 +563,7 @@
 | `J_e` | `splitDisallowedToolsForClaude` | __export | 56766 | v0.5.10 |
 | `Zw` | `isAgentSdkTurnInterruptedError` | __export | 56776 |  |
 | `Yw` | `isAgentSdkPromptNotAcceptedAbortError` | __export | 56780 |  |
-| `Yf` | `normalizeOptionalEnvString` | inferred | 56797 |  |
+| `Yf` | `normalizeOptionalEnvString` | inferred | 56797 | v0.2.0 |
 | `K_e` | `probeClaudeAvailability` | __export | 56806 | v0.5.3 |
 | `oH` | `isClaudeAvailable` | __export | 56836 | v0.5.3 |
 | `Xw` | `claudeUnavailableReason` | __export | 56840 | v0.5.3 |
@@ -644,7 +644,7 @@
 | minified | 还原名 | 来源 | pretty 行 | 首见版本 |
 |---|---|---|---|---|
 | `WI` | `containsWhitespaceChar` | inferred | 38186 | v0.5.6 |
-| `JI` | `isProviderQualifiedModelId` | inferred | 38190 | v0.2.0 |
+| `JI` | `isProviderQualifiedModelId` | inferred | 38190 | v0.8.0 |
 | `rH` | `PARTITION_CORE_TOOLS` | __export | 57352 |  |
 | `dS` | `parseScheduleDurationMs` | inferred | 62885 | v0.6.1 |
 | `o6` | `assertScheduleDurationRepresentable` | inferred | 62896 | v0.6.1 |
@@ -687,7 +687,7 @@
 | `ry` | `runRemindDuoduoTool` | inferred | 66603 | v0.8.2 |
 | `CS` | `initRemindDuoduoToolModule` | inferred | 66636 | v0.8.2 |
 | `zO` | `normalizeNotifyChannelTarget` | inferred | 66649 | v0.2.0 |
-| `lSe` | `classifyNotifySessionKind` | inferred | 66835 |  |
+| `lSe` | `classifyNotifySessionKind` | inferred | 66835 | v0.2.0 |
 | `cSe` | `isJobSessionKeyKind` | inferred | 66843 | v0.2.0 |
 | `Lpt` | `renderMetaNotifyModeGuidance` | inferred | 66862 | v0.3.0 |
 | `nSe` | `renderChannelNotifyModeGuidance` | inferred | 66867 | v0.3.0 |
@@ -813,7 +813,7 @@
 | `qht` | `runGapLint` | inferred | 69501 | v0.8.0 |
 | `yxe` | `deliverScanGapSignal` | inferred | 69537 | v0.8.0 |
 | `_xe` | `initGapLintModule` | inferred | 69581 | v0.8.0 |
-| `PW` | `readMemoryMaxLinesLimit` | inferred | 69645 | v0.8.0 |
+| `PW` | `readMemoryMaxLinesLimit` | inferred | 69645 | v0.5.3 |
 | `Sxe` | `runBroadcastBudgetLint` | inferred | 69655 | v0.8.0 |
 | `$W` | `initBroadcastBudgetLintModule` | inferred | 69694 | v0.5.3 |
 | `rgt` | `listEventPartitionDates` | inferred | 69707 | v0.8.0 |
@@ -833,7 +833,7 @@
 | `hgt` | `extractBoardSlugLinks` | inferred | 70016 | v0.5.3 |
 | `_gt` | `formatSlugLinkLocations` | inferred | 70039 | v0.5.3 |
 | `Axe` | `runBroadcastLinkLint` | inferred | 70053 | v0.8.0 |
-| `Nxe` | `initBroadcastLinkLintModule` | inferred | 70074 | v0.8.0 |
+| `Nxe` | `initBroadcastLinkLintModule` | inferred | 70074 | v0.5.3 |
 | `Egt` | `findBoardHeadingLines` | inferred | 70081 | v0.8.0 |
 | `Dxe` | `runBroadcastFlattenLint` | inferred | 70106 | v0.8.0 |
 | `Mxe` | `initBroadcastFlattenLintModule` | inferred | 70127 | v0.8.0 |
@@ -854,7 +854,7 @@
 | `UW` | `resolveMemoryCheckFlags` | __export | 70368 | v0.5.5 |
 | `qW` | `buildMemoryCheckStatus` | __export | 70384 | v0.5.6 |
 | `Dgt` | `runMemoryCheckTick` | __export | 70398 | v0.5.5 |
-| `zW` | `runMemoryCheckSubStep` | inferred | 70514 | v0.7.1 |
+| `zW` | `runMemoryCheckSubStep` | inferred | 70514 | v0.5.5 |
 | `va` | `runReadAuditedMemoryCheckStep` | inferred | 70522 | v0.7.1 |
 | `Mgt` | `evaluatePredicateOrFalse` | inferred | 70529 | v0.5.6 |
 | `BW` | `initMemoryCheckTickModule` | inferred | 70536 | v0.5.6 |
@@ -874,7 +874,7 @@
 | `ele` | `resolveRuntimePaths` | __export | 32709 | v0.2.0 |
 | `rf` | `SUN_PATH_MAX_BYTES` | __export | 32801 |  |
 | `Ai` | `isEffortLevel` | inferred | 32850 |  |
-| `zR` | `isAgentRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32987 |  |
+| `zR` | `isAgentRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32987 | v0.5.0 |
 | `sI` | `isKnownRuntimeValue` | inferred | 33131 |  |
 | `ev` | `isSupportedRuntime` | inferred | 33135 |  |
 | `qU` | `validateKnownRuntimeValue` | inferred | 33139 | v0.8.4 |

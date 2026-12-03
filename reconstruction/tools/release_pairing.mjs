@@ -14,7 +14,14 @@
 // declarations no earlier one claimed):
 //
 //   1. identical       fingerprint_match.mjs: the same structural signature,
-//                      unique on both sides.
+//                      unique on both sides. A new body that several old
+//                      declarations match uniquely (two old copies, one left)
+//                      is a twin for layer 2, not identical: before, the last
+//                      old copy in iteration order took it (v0.2.12 -> v0.3.0:
+//                      the daemon-writer lock's staleness check took the new
+//                      copy of the drain lock's, and the writer lock's new
+//                      check, which reads boot_id, inherited the drain lock's
+//                      history).
 //   2. twin by order   a body several declarations share (`e => X.includes(e)`
 //                      twins): the twin inside the window between the nearest
 //                      settled neighbours (layer 1, layer 3, and the twins
@@ -26,9 +33,13 @@
 //                      twins' candidate sets and narrow their windows, and the
 //                      rule is repeated until nothing changes, so the result
 //                      does not depend on the order the names are asked in.
-//                      Two bodies with the same signature are never paired by
-//                      a later layer: a twin layer 2 cannot settle stays
-//                      unsettled.
+//                      A twin position leaves open then goes, again to a
+//                      fixpoint, to the one unclaimed old copy whose old
+//                      callers' new counterparts (layers 1 to 3 and this
+//                      layer) refer to it, when no other open twin has that
+//                      evidence for the same copy. Two bodies with the same
+//                      signature are never paired by a later layer: a twin
+//                      layer 2 cannot settle stays unsettled.
 //   3. positional      pair_changes.mjs: a changed declaration between the
 //                      same two matched neighbours, when the counts agree.
 //   4. assignment      among the old declarations no layer claimed and the
@@ -59,11 +70,23 @@
 //                      fewer than three features and both carry a relaxed
 //                      profile (decl_features.mjs `r`), the relaxed similarity of
 //                      relaxed_signature.mjs (mean of the Weisfeiler-Lehman
-//                      multiset Jaccard and the normalised-token LCS ratio).
+//                      multiset Jaccard and the normalised-token LCS ratio);
+//                      when only one side has fewer than three features, the
+//                      other carries no relaxed profile, so the feature
+//                      similarity is used (v0.5.2 -> v0.5.3: an initialiser
+//                      holding one string, which gained three numbers, was
+//                      comparable with nothing and its history went to a new
+//                      initialiser of the same shape).
 //                      An assigned pair is accepted only when it also passes
 //                      the acceptance rule: similarity at least `min`
 //                      (`relaxedMin` for a relaxed pair) and leading the
-//                      runner-up of both its row and its column by `lead`; a
+//                      runner-up of both its row and its column by `lead`,
+//                      or, short of the lead, when an old caller's new
+//                      counterpart (layers 1 to 3) refers to the new side
+//                      and no competitor within `lead` in that row or column
+//                      has that caller evidence (recorded as tieBreak
+//                      "callers" with the runner-up's score; v0.8.0 -> v0.8.1:
+//                      isMergeableDrainBatch, 0.615 against 0.556); a
 //                      feature pair whose body grew a lot (Jaccard below `min`
 //                      but at least 0.25, overlap coefficient at least 0.75:
 //                      most of the smaller side is in the larger) is judged on
@@ -81,6 +104,9 @@
 //                      O better than A alone by `lead`, B (the wrapper that
 //                      kept O's callers, signature and return contract) is
 //                      O's successor and A is new code extracted from O.
+//                      Caller evidence here uses only the counterparts of
+//                      layers 1 to 3, so it does not depend on the order the
+//                      windows are solved in.
 //   5. moved           the same assignment once more over everything layer 4
 //                      left unclaimed on both sides, with no window at all, for
 //                      a declaration upstream moved to another module (its
@@ -88,9 +114,19 @@
 //                      similarity only, at the stricter `movedMin` (default
 //                      0.6), the lead rule against every leftover candidate of
 //                      the bundle. It runs after every window is solved.
+//                      Then, over the finished pairing: the split rule once
+//                      more on caller evidence alone (the candidate must
+//                      share a feature with O), and the contradiction rule,
+//                      which refuses a layer 4 or 5 pair O -> A when O's old
+//                      callers all have counterparts, none refers to A, and
+//                      every new caller of A is the counterpart of an old
+//                      declaration that did not refer to O (v0.7.1 -> v0.8.0:
+//                      the provider-prefix rewriter, inlined into its only
+//                      caller, and the new isProviderQualifiedModelId).
 //
 // makeStep().resolve(name) returns the old counterpart of a new name as
-// { old, how, layer, score?, overlap?, basis?, wl?, lcs?, split? } where how is
+// { old, how, layer, score?, overlap?, basis?, wl?, lcs?, split?, tieBreak?,
+// runnerUp? } where how is
 // "identical" | "identical (twin by order)" | "positional" | "similar" and
 // layer is 1..5; basis is "features" or "relaxed" for a layer-4 or layer-5
 // pair. { untraceable } says the walk must stop without meaning the name is
@@ -165,13 +201,22 @@ export function hungarian(cost) {
 }
 
 // A step: fp (fingerprint_match output), pairs (pair_changes output), FO/FN
-// (decl_features of old and new). Layers 1 to 3 are built once; layer 4 runs
-// per window the first time a name of that window is resolved.
+// (decl_features of old and new). Layers 1 to 3 are built once; the first
+// resolve() of a layer 4 or 5 name solves every window, layer 5 and the final
+// passes, in bundle order, so the result does not depend on the names asked.
 export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = CREATION, relaxedMin = RELAXED_MIN, movedMin = MOVED_MIN }) {
   const identical = new Map(), changed = new Map(), twins = new Map();
+  // a new declaration that several old ones match uniquely (two old copies of
+  // one body, one copy left) is a twin, not identical: which old copy it
+  // continues is decided by position in layer 2, never by iteration order
+  const uniqueOld = new Map();
   for (const [old, m] of Object.entries(fp.matched ?? {})) {
-    if (m.unique) identical.set(m.new, old);
+    if (m.unique) (uniqueOld.get(m.new) ?? uniqueOld.set(m.new, []).get(m.new)).push(old);
     else for (const nu of m.new) (twins.get(nu) ?? twins.set(nu, []).get(nu)).push(old);
+  }
+  for (const [nu, olds] of uniqueOld) {
+    if (olds.length === 1) identical.set(nu, olds[0]);
+    else for (const old of olds) (twins.get(nu) ?? twins.set(nu, []).get(nu)).push(old);
   }
   for (const [old, nu] of Object.entries(pairs?.pairs ?? {})) if (!identical.has(nu)) changed.set(nu, old);
   const claimedOld = new Set([...identical.values(), ...changed.values()]);
@@ -227,7 +272,9 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
   }
 
   // reverse reference indexes (who refers to a declaration), built on first use,
-  // and the new counterpart of an old declaration through the pairs settled so far
+  // and the new counterpart of an old declaration through the pairs layers 1
+  // to 3 fixed before any window is solved (not layer 4 or 5 pairs, so caller
+  // evidence does not depend on the order the windows are solved in)
   let CO = null, CN = null;
   const reverse = F => { const m = new Map(); for (const n of F.order) for (const x of F.decls[n].c ?? []) (m.get(x) ?? m.set(x, new Set()).get(x)).add(n); return m; };
   const callersOld = () => CO ??= reverse(FO);
@@ -235,8 +282,41 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
   let settledOld = null;
   const settledNew = o => {
     if (!settledOld) { settledOld = new Map(); for (const m of [identical, changed, twinOf]) for (const [n, x] of m) settledOld.set(x, n); }
-    for (const [n, r] of assigned) if (r.old === o) return n;
     return settledOld.get(o);
+  };
+  // caller evidence: the new images of O's old callers, and whether one of
+  // them refers to the new declaration A
+  const imagesOf = O => { const s = new Set(); for (const oc of callersOld().get(O) ?? []) { const n = settledNew(oc); if (n) s.add(n); } return s; };
+  const callerAgrees = (O, A) => { const im = imagesOf(O); return [...(callersNew().get(A) ?? [])].some(x => im.has(x)); };
+  // layer 2, caller fallback, to a fixpoint: a twin position cannot settle
+  // takes the one unclaimed old copy whose old callers' images refer to it,
+  // when no other open twin has caller evidence for that copy
+  {
+    const open = n => !identical.has(n) && !changed.has(n) && !twinOf.has(n);
+    let progress = true;
+    while (progress) {
+      progress = false;
+      for (const [name, olds] of twins) {
+        if (!open(name)) continue;
+        const cand = olds.filter(o => !claimedOld.has(o) && callerAgrees(o, name));
+        if (cand.length !== 1) continue;
+        const o = cand[0];
+        if ([...twins].some(([n2, o2]) => n2 !== name && open(n2) && o2.includes(o) && callerAgrees(o, n2))) continue;
+        twinOf.set(name, o); claimedOld.add(o); settledOld = null; progress = true;
+      }
+    }
+  }
+  // caller contradiction, judged once the whole step is paired (every layer):
+  // O has old callers, every one has a counterpart, none of them refers to A,
+  // and every new caller of A is the counterpart of an old declaration that
+  // did not refer to O (O's callers all survive and stopped using it, and A
+  // is used only by code that existed before without using O)
+  const callersContradict = (O, A, newOf, oldOf) => {
+    const oc = [...(callersOld().get(O) ?? [])];
+    if (!oc.length || oc.some(x => !newOf.get(x))) return false;
+    const ac = [...(callersNew().get(A) ?? [])];
+    if (!ac.length || oc.some(x => ac.includes(newOf.get(x)))) return false;
+    return ac.every(n => { const x = oldOf.get(n); return x && !(FO.decls[x]?.c ?? []).includes(O); });
   };
 
   // layer 4: one assignment per window
@@ -246,7 +326,10 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
   const sameBody = (n, o) => twins.get(n)?.includes(o);
   function similarity(f, of) {
     if (thin(f) || thin(of)) {
-      if (!f.r || !of.r) return null;
+      // one side thin, the other not: no relaxed profile to compare, so the
+      // features both carry are compared instead (a thin declaration that
+      // grew past the threshold, like an initialiser that gained constants)
+      if (!f.r || !of.r) return thin(f) && thin(of) ? null : { sim: score(f, of), overlap: overlap(f, of), basis: "features" };
       const r = relaxedSimilarity(f.r, of.r);
       return { sim: r.sim, basis: "relaxed", wl: r.wl, lcs: r.lcs };
     }
@@ -305,7 +388,17 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
       if (!feasible(s)) { abstain.set(cols[j], { best: rows[i], ...record(s), layer, reason: "below min" }); continue; }
       const runner = Math.max(rowRunner(i, j) ?? -1, colRunner(i, j) ?? -1);
       const leads = runner < 0 || s.eff - runner >= lead;
-      if (leads) { assigned.set(cols[j], { old: rows[i], how: "similar", layer, ...record(s) }); claimedOld.add(rows[i]); abstain.delete(cols[j]); }
+      // caller tie-break: a pair that does not lead by `lead` is accepted when
+      // an image of an old caller of its row refers to its column and no
+      // competitor within `lead` (in its row or its column) has that evidence
+      // (v0.8.0 -> v0.8.1: isMergeableDrainBatch, 0.615 against 0.556)
+      let tieBreak = false;
+      if (!leads && callerAgrees(rows[i], cols[j])) {
+        tieBreak = true;
+        for (let jj = 0; jj < C && tieBreak; jj++) if (jj !== j && S[i][jj] && S[i][jj].eff > s.eff - lead && callerAgrees(rows[i], cols[jj])) tieBreak = false;
+        for (let ii = 0; ii < R && tieBreak; ii++) if (ii !== i && S[ii][j] && S[ii][j].eff > s.eff - lead && callerAgrees(rows[ii], cols[j])) tieBreak = false;
+      }
+      if (leads || tieBreak) { assigned.set(cols[j], { old: rows[i], how: "similar", layer, ...record(s), ...(tieBreak ? { tieBreak: "callers", runnerUp: +(+runner).toFixed(3) } : {}) }); claimedOld.add(rows[i]); abstain.delete(cols[j]); }
       else abstain.set(cols[j], { best: rows[i], ...record(s), layer, reason: `runner-up too close (${(+runner).toFixed(3)})` });
     }
     // the split rule: upstream extracted a helper A (sometimes a chain of
@@ -417,6 +510,51 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
     assign(rows, cols, { strict: false, floor: movedMin, layer: 5, basisOnly: "features" });
     // the window's reason stays when it named a candidate and layer 5 did not
     for (const [n, a] of before) if (a?.best && !assigned.has(n) && !abstain.get(n)?.best) abstain.set(n, a);
+    // the contradiction rule, over the finished pairing: a layer 4 or 5 pair
+    // (not one the split rule moved) is refused when callersContradict holds
+    // (v0.7.1 -> v0.8.0: the old provider-prefix rewriter was inlined into its
+    // only caller normalizeNotifyChannelTarget, and the new
+    // isProviderQualifiedModelId scored 0.75 against it). Judged against the
+    // pairing as it stands before this pass, so the order of the pairs does
+    // not matter; the old declaration stays unclaimed and A is new code.
+    const newOf = new Map(), oldOf = new Map();
+    for (const m of [identical, changed, twinOf]) for (const [n, x] of m) { newOf.set(x, n); oldOf.set(n, x); }
+    for (const [n, r] of assigned) { newOf.set(r.old, n); oldOf.set(n, r.old); }
+    // the split rule once more, on caller evidence only, now that every caller
+    // has its counterpart: inside a window it sees only the counterparts of
+    // layers 1 to 3 (v0.4.2 -> v0.4.3: buildSdkConfigReport, whose old caller
+    // was itself paired by layer 4). Candidates are the unassigned new
+    // declarations that reach A through unassigned new declarations and share
+    // at least one feature with O (v0.8.3 -> v0.8.4, cli: the old `spine show`
+    // handler was split into a flag parser and an executor, and the subcommand
+    // dispatcher above them, which shares nothing with it, is no successor).
+    // Module initialisers too (v0.7.1 -> v0.8.0: without it, the initialiser
+    // holding "claudeDelivery" and "impliedModel" moved to an aggregator that
+    // imports the module now holding both strings).
+    const unassigned = n => !identical.has(n) && !changed.has(n) && !twinOf.has(n) && !assigned.has(n) && FN.decls[n] && family(FN.decls[n].kind) !== "data";
+    for (const [A, r] of [...assigned]) {
+      if (r.split || r.basis !== "features") continue;
+      const O = r.old, of = FO.decls[O];
+      const images = new Set(); for (const oc of callersOld().get(O) ?? []) { const n = newOf.get(oc); if (n) images.add(n); }
+      const imageCalls = n => [...(callersNew().get(n) ?? [])].some(x => images.has(x));
+      if (!images.size || imageCalls(A)) continue;
+      const reach = new Set([A]), queue = [A];
+      while (queue.length) { const x = queue.shift(); for (const B of callersNew().get(x) ?? []) if (!reach.has(B) && unassigned(B)) { reach.add(B); queue.push(B); } }
+      const cands = [...reach].filter(B => B !== A && comparable(FN.decls[B], of) && score(FN.decls[B], of) > 0 && imageCalls(B));
+      if (cands.length !== 1) continue;
+      const B = cands[0];
+      assigned.delete(A);
+      assigned.set(B, { old: O, how: "similar", layer: r.layer, score: +score(FN.decls[B], of).toFixed(3), basis: "features", split: { extracted: A, evidence: "callers" } });
+      abstain.delete(B);
+      abstain.set(A, { best: O, score: r.score, basis: r.basis, layer: r.layer, reason: `extracted from ${O}, whose successor is the wrapper ${B} (callers)` });
+      newOf.set(O, B); oldOf.delete(A); oldOf.set(B, O);
+    }
+    const refused = [...assigned].filter(([A, r]) => !r.split && callersContradict(r.old, A, newOf, oldOf));
+    for (const [A, r] of refused) {
+      assigned.delete(A); claimedOld.delete(r.old);
+      const { old: o, how, layer, ...rest } = r;
+      abstain.set(A, { best: o, ...rest, layer, reason: `call graph contradicts ${o}: its callers survive without using it, and the code that uses this declaration did not use it` });
+    }
   }
 
   // the old counterpart of a new name, or undefined; `untraceable` says why a
@@ -432,8 +570,9 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
       const f = FN.decls[name];
       if (!f || family(f.kind) === "data" || (thin(f) && !f.r)) r = { untraceable: `${f ? f.kind : "declaration"} with too few features to follow` };
       else {
-        solveWindow(name);
-        if (!assigned.has(name)) solveMoved();
+        // the whole step, in bundle order, so the result does not depend on
+        // which name is asked first and the contradiction pass has run
+        solveMoved();
         r = assigned.get(name);
         // a twin no layer settled is not new code: the walk stops without a birth
         if (!r && twins.has(name)) r = { untraceable: `a body shared with ${twins.get(name).length} old declaration${twins.get(name).length > 1 ? "s" : ""}, none settled by position` };
