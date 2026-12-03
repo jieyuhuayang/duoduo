@@ -5,6 +5,7 @@
 // locals: 104 renamed — 25 from the code at the binding (rule), 79 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.4 (high): **Claude Code's own auto memory is off** in every Claude session duoduo starts, because it would keep a second memory store beside duoduo's.
 // changelog v0.8.6 (high): Fork subagents stay off. Agent SDK 0.3.302 started offering "fork" subagents by default: a subagent that inherits the whole conversation and always runs on the parent session's model. duoduo turns them off for every Claude session in this release.
+// changelog v0.8.9 (medium): Every Claude process duoduo starts (foreground, jobs, subconscious) gets `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, `DISABLE_TELEMETRY` and `DISABLE_ERROR_REPORTING` set to `1`.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 

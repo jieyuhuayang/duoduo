@@ -5,6 +5,7 @@
 // locals: 121 renamed — 30 from the code at the binding (rule), 91 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.4.4 (high): feat(codex): Codex app-server adapter (Phase 1) for running job sessions on GPT-5.4
 // changelog v0.5.1 (high): The new behavior calls `thread/fork` from the parent rollout when one is available … Falls back to `thread/start` if the parent rollout has been GC'd.
+// changelog v0.8.10 (medium): A `/cancel` that landed while the turn was still being started never reached codex: the turn ran to its end, and the session's next message was folded into it. The interrupt is now sent at once.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
