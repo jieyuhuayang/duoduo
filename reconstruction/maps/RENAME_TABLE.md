@@ -117,7 +117,7 @@
 | `DU` | `describeSpineCatProblem` | inferred, published source (@openduo/protocol@0.8.4 system.ts) | 32949 | v0.8.4 |
 | `MU` | `describeSpineRecordProblem` | inferred, published source (@openduo/protocol@0.8.4 system.ts) | 32961 | v0.8.4 |
 | `jU` | `initProtocolSystemModule` | inferred, published source (@openduo/protocol@0.8.4 system.ts) | 32964 | v0.7.1 |
-| `LU` | `isModelRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32991 |  |
+| `LU` | `isModelRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32991 | v0.8.4 |
 | `UR` | `isChannelIngressParams` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32995 | v0.2.0 |
 | `qR` | `isChannelFileUploadParams` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32999 | v0.2.0 |
 | `BR` | `isChannelFileDownloadParams` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 33003 | v0.2.0 |
@@ -133,7 +133,7 @@
 | `GR` | `isJobCreateParams` | inferred | 33056 | v0.2.0 |
 | `KR` | `isJobGetParams` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33060 | v0.2.0 |
 | `ZR` | `isJobListParams` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33064 | v0.2.0 |
-| `YR` | `isJobArchiveParams` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33068 |  |
+| `YR` | `isJobArchiveParams` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33068 | v0.8.2 |
 | `XR` | `isJobRescheduleParams` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33072 | v0.8.2 |
 | `QR` | `isJobInterruptParams` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33076 | v0.8.2 |
 | `cle` | `initProtocolJobModule` | inferred, published source (@openduo/protocol@0.8.4 job.ts) | 33079 | v0.7.1 |
@@ -185,7 +185,7 @@
 | `PO` | `readLatestDeliveryCursorUpdate` | inferred | 66324 | v0.8.2 |
 | `Hc` | `hasNonEmptyDisplayName` | inferred | 66470 | v0.5.4 |
 | `Ipt` | `filterDeliverableSessions` | inferred | 66514 | v0.8.4 |
-| `Dpt` | `isPlainObjectRecord` | inferred | 66665 |  |
+| `Dpt` | `isPlainObjectRecord` | inferred | 66665 | v0.8.4 |
 | `zs` | `deliverRouteEventToSession` | inferred | 66668 | v0.2.0 |
 | `py` | `DAEMON_TOKEN_ENV_KEY` | __export | 70751 |  |
 | `qfe` | `lookupInjectionPrompt` | inferred | 89055 | v0.5.7 |
@@ -224,7 +224,7 @@
 | `RA` | `TAILCAT_PINNED_VERSION` | inferred | 91388 |  |
 | `aEe` | `DASHBOARD_SHARE_DEFAULT_TTL_MINUTES` | inferred | 91390 |  |
 | `Qgt` | `DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS` | inferred | 91391 |  |
-| `uo` | `DashboardShareError` | inferred | 91397 |  |
+| `uo` | `DashboardShareError` | inferred | 91397 | v0.8.9 |
 | `eyt` | `generateSharePin` | inferred | 91400 | v0.8.10 |
 | `tyt` | `buildTailcatServeArgs` | inferred | 91404 | v0.8.9 |
 | `ryt` | `buildDashboardShareLinks` | inferred | 91413 | v0.8.9 |
@@ -351,7 +351,7 @@
 | `NJ` | `resolveSessionDrainLockPath` | inferred | 71743 | v0.2.0 |
 | `J0e` | `readDrainLockFile` | inferred | 71746 | v0.2.0 |
 | `xRe` | `drainSessionMailbox` | inferred | 72203 | v0.2.0 |
-| `fo` | `classifySessionKeyOrUnknown` | inferred | 73287 |  |
+| `fo` | `classifySessionKeyOrUnknown` | inferred | 73287 | v0.3.0 |
 | `Ibt` | `clearPendingGatewayNotice` | inferred | 73640 | v0.2.0 |
 | `Tbt` | `setPendingInterruptedContext` | inferred | 73643 | v0.2.0 |
 | `Pbt` | `clearPendingInterruptedContext` | inferred | 73649 | v0.2.0 |
@@ -724,7 +724,7 @@
 | `b0e` | `migrateLegacyJobSessionKeys` | inferred | 70930 | v0.8.0 |
 | `k0e` | `retireListedPartitions` | inferred | 70983 | v0.8.0 |
 | `D_t` | `retirePartitionOnce` | inferred | 70996 | v0.8.0 |
-| `M_t` | `isPathAccessible` | inferred | 71033 |  |
+| `M_t` | `isPathAccessible` | inferred | 71033 | v0.8.0 |
 | `x0e` | `initPartitionRetirementModule` | inferred | 71048 | v0.8.0 |
 | `WTe` | `isAutoArchivedJobSchedule` | inferred | 82153 | v0.4.0 |
 | `jk` | `classifyJobScheduleType` | inferred | 82157 | v0.4.0 |
@@ -761,7 +761,7 @@
 | `uA` | `countNewlineChars` | inferred | 68341 | v0.5.5 |
 | `rs` | `splitLinesDropTrailingEmpty` | inferred | 68348 | v0.5.5 |
 | `Ao` | `recordUnreadableMemoryPath` | inferred | 68363 | v0.7.1 |
-| `Fke` | `countUnreadableMemoryPaths` | inferred | 68367 |  |
+| `Fke` | `countUnreadableMemoryPaths` | inferred | 68367 | v0.7.1 |
 | `Cn` | `readMemoryFileSyncOrNull` | inferred | 68375 | v0.5.5 |
 | `Gc` | `isMemoryPathFile` | inferred | 68383 | v0.5.5 |
 | `uy` | `isMemoryPathDirectory` | inferred | 68391 | v0.5.5 |
@@ -793,7 +793,7 @@
 | `Yke` | `initNodeLintModule` | inferred | 68874 | v0.5.5 |
 | `JS` | `initGapSpanModule` | inferred | 69010 | v0.8.4 |
 | `GS` | `readPartitionContract` | inferred | 69018 | v0.5.6 |
-| `exe` | `isPlainJsonObject` | inferred | 69095 |  |
+| `exe` | `isPlainJsonObject` | inferred | 69095 | v0.5.6 |
 | `mA` | `getCachedPartitionContract` | inferred | 69109 | v0.5.6 |
 | `hA` | `postMemorySignalsToInboxes` | inferred | 69115 | v0.5.6 |
 | `gA` | `enforceContractGate` | inferred | 69168 | v0.5.6 |
@@ -817,7 +817,7 @@
 | `Sxe` | `runBroadcastBudgetLint` | inferred | 69655 | v0.8.0 |
 | `$W` | `initBroadcastBudgetLintModule` | inferred | 69694 | v0.5.3 |
 | `rgt` | `listEventPartitionDates` | inferred | 69707 | v0.8.0 |
-| `kxe` | `escapeRegExpSource` | inferred | 69722 |  |
+| `kxe` | `escapeRegExpSource` | inferred | 69722 | v0.8.0 |
 | `ogt` | `scanActivationWindowTouches` | inferred | 69734 | v0.8.0 |
 | `sgt` | `renderActivationReportHeader` | inferred | 69811 | v0.8.0 |
 | `agt` | `renderBoardTemperatureSection` | inferred | 69816 | v0.8.0 |
@@ -873,7 +873,7 @@
 |---|---|---|---|---|
 | `ele` | `resolveRuntimePaths` | __export | 32709 | v0.2.0 |
 | `rf` | `SUN_PATH_MAX_BYTES` | __export | 32801 |  |
-| `Ai` | `isEffortLevel` | inferred | 32850 |  |
+| `Ai` | `isEffortLevel` | inferred | 32850 | v0.6.0 |
 | `zR` | `isAgentRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 32987 | v0.5.0 |
 | `sI` | `isKnownRuntimeValue` | inferred | 33131 |  |
 | `ev` | `isSupportedRuntime` | inferred | 33135 |  |
@@ -973,10 +973,10 @@
 
 | minified | 还原名 | 来源 | pretty 行 | 首见版本 |
 |---|---|---|---|---|
-| `x6` | `isGrokAvailable` | __export | 64883 |  |
-| `Tft` | `grokUnavailableReason` | __export | 64887 |  |
+| `x6` | `isGrokAvailable` | __export | 64883 | v0.7.1 |
+| `Tft` | `grokUnavailableReason` | __export | 64887 | v0.7.1 |
 | `Pft` | `primeGrokAvailability` | __export | 64890 | v0.7.1 |
-| `$ft` | `__setGrokAvailabilityForTests` | __export | 64895 |  |
+| `$ft` | `__setGrokAvailabilityForTests` | __export | 64895 | v0.7.1 |
 | `Vc` | `checkGrokAvailability` | __export | 64898 | v0.7.1 |
 | `bS` | `grokAcpExtMethod` | __export | 64919 | v0.7.1 |
 | `Li` | `coerceToPlainObject` | inferred | 64928 | v0.7.1 |

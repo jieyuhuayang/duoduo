@@ -4,8 +4,8 @@
  "counts": {
   "born": 371,
   "changed": 132,
-  "high": 196,
-  "medium": 305,
+  "high": 197,
+  "medium": 304,
   "low": 2,
   "unknownSymbol": 0
  },
@@ -1749,15 +1749,6 @@
     "why": "Holds \"This session never runs a model (runtime void).\", the refusal createModelCommandResolvers (changed) returns for model commands on a void session."
    }
   ],
-  "isAgentRuntime": [
-   {
-    "version": "0.8.4",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "From v0.8.4 the value is refused with a sentence that names it and lists the valid ones.",
-    "why": "Protocol-side test that a value is in the full runtime list (void included); isKnownRuntimeValue delegates to it."
-   }
-  ],
   "isAutoArchivedJobSchedule": [
    {
     "version": "0.4.0",
@@ -1907,6 +1898,15 @@
     "confidence": "high",
     "changelog": "Parallel worker-completion notifications are coalesced into one turn.",
     "why": "Allows a drain batch of >=2 items to merge into one turn when all are worker-task notify deliveries (or all channel messages) sharing one coalesce key."
+   }
+  ],
+  "isModelRuntime": [
+   {
+    "version": "0.8.4",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "`void` is not accepted as the default runtime, a job runtime or a partition runtime, and should not be set on an ordinary chat channel.",
+    "why": "New in @openduo/protocol 0.8.4 channel.ts: the membership test on MODEL_RUNTIMES (the four engines without void), added beside isAgentRuntime when void joined AGENT_RUNTIMES; isSupportedRuntime delegates to it."
    }
   ],
   "isOneShotJobSchedule": [

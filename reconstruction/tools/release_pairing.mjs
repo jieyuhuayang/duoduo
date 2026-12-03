@@ -131,7 +131,8 @@
 // layer is 1..5; basis is "features" or "relaxed" for a layer-4 or layer-5
 // pair. { untraceable } says the walk must stop without meaning the name is
 // new: a data declaration, a thin one with no relaxed profile, or a twin no
-// layer settled. undefined means no counterpart was found (new code, or a
+// layer settled while an old copy of its body has no successor. undefined
+// means no counterpart was found (new code, a new copy of a shared body, or a
 // rewrite below the thresholds); abstained(name) then gives the best
 // candidate, its score and why it was not accepted.
 import { declFeatures } from "./decl_features.mjs";
@@ -574,8 +575,16 @@ export function makeStep({ fp, pairs, FO, FN, min = 0.5, lead = 0.1, creation = 
         // which name is asked first and the contradiction pass has run
         solveMoved();
         r = assigned.get(name);
-        // a twin no layer settled is not new code: the walk stops without a birth
-        if (!r && twins.has(name)) r = { untraceable: `a body shared with ${twins.get(name).length} old declaration${twins.get(name).length > 1 ? "s" : ""}, none settled by position` };
+        // a twin no layer settled is not new code while an old copy of its body
+        // is left without a successor: the walk stops without a birth. When
+        // every old copy has its own successor, this one is a new copy (v0.8.3
+        // -> v0.8.4: isAgentRuntime kept the old copy and isModelRuntime, the
+        // same body over a new list, is new, as @openduo/protocol's source says)
+        if (!r && twins.has(name)) {
+          const olds = twins.get(name);
+          if (olds.every(o => claimedOld.has(o))) abstain.set(name, { reason: `a body shared with ${olds.length} old declaration${olds.length > 1 ? "s" : ""}, each paired with another new copy` });
+          else r = { untraceable: `a body shared with ${olds.length} old declaration${olds.length > 1 ? "s" : ""}, none settled by position` };
+        }
       }
     }
     cache.set(name, r);
