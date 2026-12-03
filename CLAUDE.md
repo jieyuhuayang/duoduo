@@ -45,7 +45,7 @@ Hand-maintained maps. Everything else in `maps/` is generated and enters the rep
 | `subsys_daemon.json` | the `NN-` directory of each renamed daemon symbol; must cover exactly the rename map or the build stops | `name_symbol.mjs` |
 | `locals_daemon.json` | LLM-proposed names for locals the rules cannot derive, keyed by real name + `ctx` hash + `occ`; a stale ctx gives `localNames=warn` | `name_locals.mjs tasks` → `record` (or `prune`, `rekey`); use sonnet or better for the naming pass |
 | `history_daemon.json` | per symbol `firstSeen`, `changedIn`, `untraceable` across every npm release | `tools/history.sh --write` (not part of `rebuild.sh`) |
-| `changelog_daemon.json` | upstream CHANGELOG entries paired with the symbols they describe, with confidence; a reading, not a proof | `changelog_merge.mjs`; a bump writes only the new release's pairing file and merges with `--keep maps/changelog_daemon.json` (`.build` does not outlive a session) |
+| `changelog_daemon.json` | upstream CHANGELOG entries paired with the symbols they describe, with confidence; a reading, not a proof | `changelog_tasks.mjs tasks` (the reading task and a skeleton pairing file per release) → `check` → `changelog_merge.mjs`; a bump writes only the new release's pairing file and merges with `--keep maps/changelog_daemon.json` (`.build` does not outlive a session) |
 | `bare_anchor_baseline.json` | per-doc ceilings on legacy line numbers; may only fall | `check_bare_anchors.mjs --write-baseline` |
 | `doc_acks.json` | per paragraph with citations: doc, `## ` section, normalised-text hash, cited symbols; per cited symbol a declaration profile (token-stream hash with identifiers as `_`; signature: parameter count, or for a class its constructor's and every method's; the top-level declarations it refers to, called or read, named by real name plus the number of distinct unnamed ones; hash of its string and number literals); the version it was read against. `unchanged` needs both the token hash and the reference set to agree. `impact_report.mjs` reads it (tier 4 → 3 when every cited declaration is unchanged) | `doc_acks.mjs record`, after the docs pass every check (last step of a bump, or after a doc edit) |
 
@@ -156,18 +156,30 @@ PKG_VERSION=v<new> node tools/verify_inferred.mjs record \
   .build/bump/pretty_new/daemon.pretty.js maps/inferred_daemon.json maps/inferred_daemon.shape.json
 # 2. check-mode run: produces the new index and pretty bundles. Expected here:
 #    committedInSync=retarget-pending, failing firstPartyTree/citations/lineAnchors, and
-#    daemon.localNames=warn for locals in changed code -> name_locals.mjs tasks/record on
-#    .build/daemon.recon.top.js + .build/rename_daemon.json, or prune, before step 4.
+#    daemon.localNames=warn for locals in changed code: leave it for step 3e (a local's key
+#    hashes the text around it, top-level names included, so locals come after the last name).
 PKG=<new dist/release> bash tools/rebuild.sh
 # 3. retarget the doc citations mechanically (order below)
 # 3b. bring the release's substance into the docs: split per `## ` section, then run the
-#     saved workflow upgrade-docs (args printed by bump.sh). Name new code with
-#     name_toplevel.mjs tasks (describe, then names into toplevel.proposals.json) ->
-#     name_toplevel.mjs tsv -> name_symbol.mjs --batch --build .build (dry-run first).
-#     The workflow ends with doc_acks.mjs record (maps/doc_acks.json); re-record after any later doc edit.
+#     saved workflow upgrade-docs (args printed by bump.sh). Name new code in this order:
+#     first upstream's spelling (bump.sh already matched @openduo/protocol's source:
+#     .build/bump/published_daemon.txt; register each match with name_symbol.mjs --published),
+#     then name_toplevel.mjs tasks --precheck .build (it leaves out what name_symbol.mjs refuses
+#     whatever the name, and marks what it takes only allow-unproven) -> describe, then names into
+#     toplevel.proposals.json -> name_toplevel.mjs tsv -> name_symbol.mjs --batch --build .build
+#     (dry-run first). The workflow ends with doc_acks.mjs record (maps/doc_acks.json); re-record
+#     after any later doc edit.
 node tools/doc_sections.mjs split .build/bump/chunks ../docs/*.md ../CLAUDE.md
 # 3c. after the last name_symbol.mjs, extend the release history from the step-2 run
 bash tools/history.sh --build .build --write
+# 3d. pair the release's CHANGELOG entries with the symbols 3c says were born or changed in it
+node tools/changelog_tasks.mjs tasks maps/history_daemon.json .build/xref_daemon.json maps/subsys_daemon.json ../CHANGELOG.md <X.Y.Z> .build/bump/changelog
+node tools/changelog_tasks.mjs check maps/history_daemon.json .build/bump/changelog/<X.Y.Z>.json   # after filling it
+node tools/changelog_merge.mjs .build/bump/changelog .build/rename_daemon.json maps/changelog_daemon.json --keep maps/changelog_daemon.json
+# 3e. local names, last: a check-mode run applies every top-level name; then
+#     name_locals.mjs tasks .build/daemon.recon.top.js .build/rename_daemon.json ... (one agent per
+#     subsystem file, sonnet or better) -> record -> prune what no longer locates
+PKG=<new dist/release> bash tools/rebuild.sh
 # 4. promote once every check passes
 PROMOTE=1 PKG=<new dist/release> bash tools/rebuild.sh
 ```
@@ -191,7 +203,7 @@ node tools/type_seed.mjs <daemon.recon.js|daemon.recon.top.js> <symbols_daemon.j
 # naming
 node tools/name_symbol.mjs [--bundle daemon|cli] [--maps <dir>] [--build <dir>] [--published <report.json>] [--dry-run] [--allow-unproven] <pretty.js> <short> <realName> <NN-subsystem|->
 node tools/name_symbol.mjs [--bundle daemon|cli] [--maps <dir>] [--build <dir>] [--historical <report.json>] [--dry-run] <pretty.js> --batch <list.tsv|list.json>
-node tools/name_toplevel.mjs tasks <pretty.js> <xref.json> <rename.json> maps/subsys_daemon.json <outdir> [--new <fp.json>] [--limit N] [--changelog maps/changelog_daemon.json] [--protocol <protocol src dir>] [--types <types_daemon.json>]   # unnamed code used by named code, leaf-first, grouped by subsystem, with vocabulary; describe, then up to 3 names into toplevel.proposals.json
+node tools/name_toplevel.mjs tasks <pretty.js> <xref.json> <rename.json> maps/subsys_daemon.json <outdir> [--new <fp.json>] [--limit N] [--changelog maps/changelog_daemon.json] [--protocol <protocol src dir>] [--types <types_daemon.json>] [--precheck <OUT>]   # unnamed code used by named code, leaf-first, grouped by subsystem, with vocabulary; describe, then up to 3 names into toplevel.proposals.json; --precheck runs name_symbol.mjs --dry-run first: what it refuses whatever the name is not offered, what it takes only allow-unproven is marked
 node tools/name_toplevel.mjs tsv <toplevel.proposals.json> <toplevel.tsv>        # first candidate of each -> the --batch list
 node tools/naming_bench.mjs make <pretty.js> <rename.json> <xref.json> maps/subsys_daemon.json <outdir> --n N --seed S [--mix fn,init,value] [--changelog <json>] [--protocol <dir>] [--exclude <file>...]   # hide N known names, write the task + answers.json + a rule baseline; exit 1 if an answer still appears in the task; --exclude ../CLAUDE.md ../docs/*.md *.md drops names the namer may have read (then only functions remain)
 node tools/naming_bench.mjs score <answers.json> <proposals.json|.tsv> [--embed "<cmd>"] [--label <name>] [--skip <short,...>]   # exact, token F1, optional embedding cosine; @1 and best-of-3
@@ -243,6 +255,8 @@ node tools/bundle_literals.mjs --old <dist/release> --new <dist/release> --out <
 node tools/module_owner_hint.mjs <unmatched.json> <pretty.js> <node_modules dir>...
 bash tools/history.sh [--build <OUT>] [--write]                    # every npm release -> .build/history (network)
 node tools/history_chain.mjs <history dir> <rename_daemon.json> <out.json> [--min 0.5] [--lead 0.1] [--slim]
+node tools/changelog_tasks.mjs tasks <history_daemon.json> <xref_daemon.json> <subsys_daemon.json> <CHANGELOG.md> <X.Y.Z> <outdir>   # the release's CHANGELOG section + every symbol born or changed in it, and a skeleton <X.Y.Z>.json to fill
+node tools/changelog_tasks.mjs check <history_daemon.json> <filled X.Y.Z.json>   # every symbol accounted for once, confidences valid
 node tools/changelog_merge.mjs <pairs dir> <rename_daemon.json> <out.json> [--keep <existing changelog_daemon.json>]   # releases with no pairing file keep their entries
 
 # pipeline steps (rebuild.sh runs these)
@@ -324,6 +338,8 @@ duoduo keeps a large language model running unattended. Runtime code does the de
 **Never hand-merge `reconstruction/maps/doc_acks.json`.** It records hashes of doc paragraphs and of the declarations they cite, so a textual merge of two sides yields entries that match neither doc. On a merge conflict, take either side whole (`git checkout --ours` or `--theirs`), finish merging the docs, make `bash reconstruction/tools/check_docs.sh` pass, then re-run `node tools/doc_acks.mjs record <OUT>/symbols_daemon.json,<OUT>/symbols_cli.json --bundle daemon=… --bundle cli=… --version v<X.Y.Z> ../docs/*.md ../CLAUDE.md` from `reconstruction/`, over all of `docs/*.md` and `CLAUDE.md`, and commit the result with the merge.
 
 **A bare short name (`` `jXe` ``) is never a citation**: nothing can check it, and the next release reuses it for unrelated code. **Local variable names are reading aids, not evidence**: rule-derived or LLM-proposed (`// locals:` in each first-party header); base a claim on property names, string literals, real names and call relations, and never quote a reconstructed local in a snippet (snippets are checked against the pretty bundle).
+
+**Snippets are checked against the pretty bundle, which has no real names in it.** Two mistakes cost a fix round at v0.8.10. A snippet copied from a readable diff or a first-party file carries real names (`atomicAppendEvent(g, H)`, `e[DAEMON_TOKEN_ENV_KEY]`) where the bundle has short names, so it never holds: copy snippets from `.build/beautified/v<X.Y.Z>/daemon.pretty.js`, or cite the callee as a pair beside a snippet without it. And a string the cited function uses often sits in an unnamed helper it calls (`"only YAML front matter is supported"` is thrown by a two-line function the module initialiser installs): run `locate_by_anchor.mjs` on the string first and bind it to the declaration that holds it, naming that declaration if it has no name, or quote it as plain text.
 
 **Start from the card, not the bundle.** `node reconstruction/tools/symbol_card.mjs <name>` (add `--build reconstruction/.build` right after a check-mode run) prints callers, callees, env vars, log prefixes, RPC methods and event types, name origin, first release, the CHANGELOG entry, and which doc sections cite it. `env:ALADUO_X`, `dotted:session.notify`, `string:text` answer the reverse questions; `unnamed` lists what to name next, `uncited:<NN-dir>` what no doc covers.
 

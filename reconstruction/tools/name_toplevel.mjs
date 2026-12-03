@@ -55,7 +55,13 @@
 //   node name_toplevel.mjs tasks <pretty.js> <xref.json> <rename.json> <subsys.json> <outdir>
 //        [--new <fp_<bundle>.json>] [--limit <N>] [--min-users <k>]
 //        [--changelog <changelog_daemon.json>] [--protocol <dir>] [--only <short,...|file.json>] [--body-lines <N>]
-//        [--types <types_daemon.json>]
+//        [--types <types_daemon.json>] [--precheck <OUT> [--maps <dir>]]
+// --precheck <OUT> (the check-mode run that name_symbol.mjs --build reads) runs
+// name_symbol.mjs --dry-run once with a placeholder name per candidate (gateVerdicts):
+// candidates it refuses for what the code is, or as vendor, are not offered (listed
+// at the end of the task file); those it would accept only allow-unproven are marked
+// with a `gate:` line and an `"allowUnproven": false` key the namer may flip after
+// reading the body.
 // --types (type_seed.mjs's output) adds a `signature:` line per candidate whose
 // parameters or return type the TypeScript checker knows.
 //   node name_toplevel.mjs tsv <toplevel.proposals.json> <toplevel.tsv>
@@ -67,6 +73,7 @@
 // and, when it reports every entry ok, the same without --dry-run.
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { parse } from "@babel/parser";
 import { topLevelDeclarations, isFunctionLike } from "./verify_inferred.mjs";
 import { topLevelReferences, refsIn, renderSpan, spanEvidence, loadProtocolVocab, protocolMatches,
@@ -172,6 +179,7 @@ export function buildTasks(opts) {
     if (via) c.via.push(via);
     cand.set(target, c);
   }
+  const dropped = [];
   let rows = [...cand].map(([short, c]) => {
     const users = [...c.users].sort();
     const dirs = new Map();
@@ -186,6 +194,9 @@ export function buildTasks(opts) {
     return { short, kind, line: d.kind === "var (uninitialised)" ? src.slice(0, a).split("\n").length : d.line, users, fnUsers, suggested, via: c.via,
       assignedIn: d.kind === "var (uninitialised)" ? realOf(assignedBy.get(short).init) : null, span: [a, b] };
   }).filter((r) => r.users.length >= minUsers)
+    // --precheck: name_symbol.mjs refuses some candidates whatever the name (gateVerdicts below);
+    // they are dropped here, before --limit, and listed at the end of the task file
+    .filter((r) => { const g = opts.gate?.get(r.short); if (g && g.drop) { dropped.push({ ...r, gate: g }); return false; } return true; })
     .sort((a, b) => b.fnUsers - a.fnUsers || b.users.length - a.users.length || a.line - b.line)
     .slice(0, limit);
 
@@ -267,6 +278,7 @@ export function buildTasks(opts) {
         ...(r.calls.length ? [`calls candidates: ${callNote(r)} (use the names you give them)`] : []),
         ...(r.assignedIn ? [`assigned in: ${r.assignedIn} (the body below is that assignment)`] : []),
         ...(r.via.length ? [`assigns: ${r.via.join(", ")} (uninitialised vars the code reads; cite their values through this initialiser)`] : []),
+        ...(opts.gate?.get(r.short)?.cls === "unproven" ? [`gate: name_symbol.mjs finds no first-party evidence (${opts.gate.get(r.short).why}); it registers a name here only with "allowUnproven": true, which you set only after reading the body and knowing the code is duoduo's`] : []),
         ...(literals(r.short).length ? [`strings: ${literals(r.short).map((s) => JSON.stringify(s)).join(", ")}`] : []),
         ...sharedState(r.short).map((x) => `shares ${x.name}: also used by ${x.users.join(", ")}`),
         ...signatureLine(r.short), // --types
@@ -275,10 +287,58 @@ export function buildTasks(opts) {
         ...cl.map((x) => `changelog: ${x}`),
         "", "```js", renderSpan(src, r.span[0], r.span[1], refs, rename, new Set(), bodyLines), "```", "");
       proposals[r.short] = { kind: KINDS[r.kind], subsystem: r.suggested, describe: "", names: [] };
+      if (opts.gate?.get(r.short)?.cls === "unproven") proposals[r.short].allowUnproven = false;
     }
   }
+  if (dropped.length) {
+    md.push(`## not offered: name_symbol.mjs refuses these whatever the name (${dropped.length})`, "",
+      "Do not name them here. A module initialiser with no literal, or a constant whose value another constant also holds, can",
+      "never be pinned by verify_inferred.mjs; cite such code through a named caller instead.", "");
+    for (const r of dropped.sort((a, b) => a.line - b.line)) md.push(`- ${r.short} (${r.kind}, line ${r.line}): ${r.gate.why}`);
+    md.push("");
+  }
   const tsv = ordered.map((r) => `${r.short}\t\t${r.suggested}`).join("\n") + "\n";
-  return { rows: ordered, md: md.join("\n"), tsv, proposals };
+  return { rows: ordered, dropped, md: md.join("\n"), tsv, proposals };
+}
+
+// --precheck: ask name_symbol.mjs, in one --dry-run batch with placeholder names
+// spelled for each kind, which candidates it would refuse whatever the name. At
+// v0.8.9 -> v0.8.10 the dry run refused 44 of the 59 names a naming pass proposed:
+// 24 module initialisers with no string literal and no literal constant, 2 constants
+// sharing their value, which no name can fix, and 18 with no first-party evidence,
+// which only a reader's allow-unproven can. Returns short -> {cls, why, drop}:
+//   structural  refused for what the code is (dropped from the tasks)
+//   vendor      vendor or inconsistent evidence (dropped)
+//   unproven    registrable only allow-unproven (kept, marked)
+//   other       any other refusal (kept, the reason shown)
+export function gateVerdicts(rows, { pretty, build, maps, bundle = "daemon", tmpDir, subsys = {} }) {
+  const placeholder = (r, i) => r.kind === "module initialiser" ? `initPrecheckCandidate${i}Module`
+    : r.kind === "literal constant" ? `PRECHECK_CANDIDATE_${i}` : `precheckCandidate${i}`;
+  const list = rows.filter((r) => !r.assignedIn);
+  const names = new Map(list.map((r, i) => [placeholder(r, i), r.short]));
+  fs.mkdirSync(tmpDir, { recursive: true });
+  const tsvPath = path.join(tmpDir, "precheck.tsv");
+  // a valid subsystem, so the dry run judges the code and not the placeholder line
+  const anyDir = Object.values(subsys)[0] ?? "-";
+  const dir = (r) => bundle !== "daemon" ? "-" : r.suggested && r.suggested !== "-" ? r.suggested : anyDir;
+  fs.writeFileSync(tsvPath, list.map((r, i) => `${r.short}\t${placeholder(r, i)}\t${dir(r)}`).join("\n") + "\n");
+  const tool = path.join(path.dirname(new URL(import.meta.url).pathname), "name_symbol.mjs");
+  const args = [tool, "--bundle", bundle, ...(maps ? ["--maps", maps] : []), ...(build ? ["--build", build] : []), "--dry-run", pretty, "--batch", tsvPath];
+  const res = spawnSync(process.execPath, args, { encoding: "utf8", maxBuffer: 64 << 20 });
+  const out = `${res.stdout}\n${res.stderr}`;
+  const verdicts = new Map();
+  for (const m of out.matchAll(/^\s*line \d+: (\S+) -> (\S+): (.*)$/gm)) {
+    const short = names.get(m[2]) ?? m[1], why = m[3].replace(/ -- mark the entry allow-unproven.*$/, "");
+    const cls = /holds no string literal and assigns no literal constant|could not tell which one the name is on|not made of literals only|is "var = /.test(why) ? "structural"
+      : /^(vendor|inconsistent)/.test(why) ? "vendor"
+      : /no reference evidence|asserted by hand, which is no evidence/.test(why) ? "unproven" : "other";
+    // an entry can draw several problems; a verdict about the code outranks any other
+    const rank = { structural: 3, vendor: 3, unproven: 2, other: 1 };
+    if ((rank[verdicts.get(short)?.cls] ?? 0) >= rank[cls]) continue;
+    verdicts.set(short, { cls, why, drop: cls === "structural" || cls === "vendor" });
+  }
+  if (res.status !== 0 && !verdicts.size) throw new Error(`--precheck: name_symbol.mjs failed without a per-entry verdict:\n${out.slice(-2000)}`);
+  return verdicts;
 }
 
 // proposals -> batch TSV: the first candidate of each entry that has one
@@ -297,7 +357,7 @@ if (isMain) {
   const [CMD, ...args] = process.argv.slice(2);
   const usage = () => {
     console.error("usage: node name_toplevel.mjs tasks <pretty.js> <xref.json> <rename.json> <subsys.json> <outdir> [--new <fp.json>] [--limit <N>] [--min-users <k>]\n" +
-      "            [--changelog <changelog_daemon.json>] [--protocol <dir>] [--only <short,...|file.json>] [--body-lines <N>] [--types <types_daemon.json>]\n" +
+      "            [--changelog <changelog_daemon.json>] [--protocol <dir>] [--only <short,...|file.json>] [--body-lines <N>] [--types <types_daemon.json>] [--precheck <OUT> [--maps <dir>]]\n" +
       "       node name_toplevel.mjs tsv <toplevel.proposals.json> <toplevel.tsv>");
     process.exit(2);
   };
@@ -318,7 +378,7 @@ if (isMain) {
       only = new Set(v.endsWith(".json") ? Object.keys(readJson(v)) : v.split(","));
     }
     const changelogPath = opt("--changelog") ?? path.join(path.dirname(SUBSYS), "changelog_daemon.json");
-    const res = buildTasks({
+    const taskOpts = {
       src: fs.readFileSync(PRETTY, "utf8"), xref: readJson(XREF), rename: readJson(RENAME),
       subsys: fs.existsSync(SUBSYS) ? readJson(SUBSYS) : {},
       changelog: fs.existsSync(changelogPath) ? readJson(changelogPath) : null,
@@ -327,11 +387,20 @@ if (isMain) {
       limit: Number(opt("--limit") ?? 60), minUsers: Number(opt("--min-users") ?? 1), only,
       bodyLines: Number(opt("--body-lines") ?? 60),
       types: opt("--types") ? (readJson(opt("--types")).unnamed ?? {}) : undefined, // --types (type_seed.mjs)
-    });
+    };
+    // --precheck <OUT>: the check-mode run name_symbol.mjs --build reads (rename map and index)
+    if (opt("--precheck")) {
+      const all = buildTasks({ ...taskOpts, limit: Infinity }).rows;
+      taskOpts.gate = gateVerdicts(all, { pretty: PRETTY, build: opt("--precheck"), maps: opt("--maps"), tmpDir: OUTDIR, subsys: taskOpts.subsys });
+      const by = {};
+      for (const v of taskOpts.gate.values()) by[v.cls] = (by[v.cls] ?? 0) + 1;
+      console.log(`name_toplevel --precheck: ${all.length} candidate(s), name_symbol.mjs would refuse ${taskOpts.gate.size}: ${Object.entries(by).map(([k, n]) => `${k} ${n}`).join(", ") || "none"} (structural and vendor are not offered)`);
+    }
+    const res = buildTasks(taskOpts);
     fs.mkdirSync(OUTDIR, { recursive: true });
     fs.writeFileSync(path.join(OUTDIR, "toplevel.md"), res.md);
     fs.writeFileSync(path.join(OUTDIR, "toplevel.tsv"), res.tsv);
     fs.writeFileSync(path.join(OUTDIR, "toplevel.proposals.json"), JSON.stringify(res.proposals, null, 2) + "\n");
-    console.log(`name_toplevel: ${res.rows.length} candidate(s) -> ${path.join(OUTDIR, "toplevel.md")}, toplevel.proposals.json, toplevel.tsv`);
+    console.log(`name_toplevel: ${res.rows.length} candidate(s)${res.dropped.length ? ` (${res.dropped.length} not offered)` : ""} -> ${path.join(OUTDIR, "toplevel.md")}, toplevel.proposals.json, toplevel.tsv`);
   } else usage();
 }
