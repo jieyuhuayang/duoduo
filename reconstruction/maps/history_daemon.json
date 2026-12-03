@@ -1,6 +1,6 @@
 {
  "generatedBy": "tools/history_chain.mjs (tools/history.sh)",
- "method": "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation 0.6) on feature similarity (decl_features.mjs, min 0.5, lead 0.1) or relaxed similarity (relaxed_signature.mjs, min 0.6) for declarations with fewer than three features; 5 the same assignment without a window (min 0.6) for moved code; a body several old declarations match counts as a twin, and a twin position leaves open goes to the one old copy whose old callers' new counterparts refer to it; a layer 4 pair short of the lead is accepted when only it has that caller evidence; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release; last, a layer 4 or 5 pair is refused when every old caller has a counterpart that does not refer to the new declaration and every new caller is the counterpart of old code that did not refer to the old one. firstSeen is where the walk ends; a data declaration or a twin no layer settles is untraceable",
+ "method": "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation 0.6) on feature similarity (decl_features.mjs, min 0.5, lead 0.1) or relaxed similarity (relaxed_signature.mjs, min 0.6) for declarations with fewer than three features; 5 the same assignment without a window (min 0.6) for moved code; a body several old declarations match counts as a twin, and a twin position leaves open goes to the one old copy whose old callers' new counterparts refer to it; a layer 4 pair short of the lead is accepted when only it has that caller evidence; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release; last, a layer 4 or 5 pair is refused when every old caller has a counterpart that does not refer to the new declaration and every new caller is the counterpart of old code that did not refer to the old one. firstSeen is where the walk ends; a data declaration, or a twin no layer settles while an old copy of its body has no successor, is untraceable",
  "package": "@openduo/duoduo",
  "current": "0.8.10",
  "versions": [
@@ -126,9 +126,8 @@
   },
   "DashboardShareError": {
    "mangled": "uo",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.8.9"
+   "firstSeen": "0.8.9",
+   "changedIn": []
   },
   "GROK_ACP_COMPACT": {
    "mangled": "Rwe",
@@ -252,9 +251,8 @@
   },
   "__setGrokAvailabilityForTests": {
    "mangled": "$ft",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.7.1"
+   "firstSeen": "0.7.1",
+   "changedIn": []
   },
   "accumulateDrainRecordIntoSummary": {
    "mangled": "Jq",
@@ -986,9 +984,8 @@
   },
   "classifySessionKeyOrUnknown": {
    "mangled": "fo",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.3.0"
+   "firstSeen": "0.3.0",
+   "changedIn": []
   },
   "classifySessionPlane": {
    "mangled": "tvt",
@@ -1305,9 +1302,8 @@
   },
   "countUnreadableMemoryPaths": {
    "mangled": "Fke",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.7.1"
+   "firstSeen": "0.7.1",
+   "changedIn": []
   },
   "createAbortErrorWithCause": {
    "mangled": "Cg",
@@ -1976,9 +1972,8 @@
   },
   "escapeRegExpSource": {
    "mangled": "kxe",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.8.0"
+   "firstSeen": "0.8.0",
+   "changedIn": []
   },
   "escapeXmlText": {
    "mangled": "jt",
@@ -2286,9 +2281,8 @@
   },
   "grokUnavailableReason": {
    "mangled": "Tft",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.7.1"
+   "firstSeen": "0.7.1",
+   "changedIn": []
   },
   "groupNotifyTargetCandidates": {
    "mangled": "j6",
@@ -3102,15 +3096,13 @@
   },
   "isEffortLevel": {
    "mangled": "Ai",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.6.0"
+   "firstSeen": "0.6.0",
+   "changedIn": []
   },
   "isGrokAvailable": {
    "mangled": "x6",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.7.1"
+   "firstSeen": "0.7.1",
+   "changedIn": []
   },
   "isGrokSkipToolCall": {
    "mangled": "Mft",
@@ -3134,9 +3126,8 @@
   },
   "isJobArchiveParams": {
    "mangled": "YR",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.8.2"
+   "firstSeen": "0.8.2",
+   "changedIn": []
   },
   "isJobCreateParams": {
    "mangled": "GR",
@@ -3290,9 +3281,8 @@
   },
   "isModelRuntime": {
    "mangled": "LU",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.8.4"
+   "firstSeen": "0.8.4",
+   "changedIn": []
   },
   "isNonEmptyText": {
    "mangled": "wQe",
@@ -3331,9 +3321,8 @@
   },
   "isPathAccessible": {
    "mangled": "M_t",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 1 old declaration, none settled by position past v0.8.0"
+   "firstSeen": "0.8.0",
+   "changedIn": []
   },
   "isPathWithinDir": {
    "mangled": "Zve",
@@ -3347,15 +3336,13 @@
   },
   "isPlainJsonObject": {
    "mangled": "exe",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.5.6"
+   "firstSeen": "0.5.6",
+   "changedIn": []
   },
   "isPlainObjectRecord": {
    "mangled": "Dpt",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.8.4"
+   "firstSeen": "0.8.4",
+   "changedIn": []
   },
   "isProcessAliveByPid": {
    "mangled": "jmt",
@@ -6869,6 +6856,7 @@
     "advanceOptimisticDeliveryCursor",
     "appendTelemetryRecord",
     "backfillOutboxByIdIndexFromReplay",
+    "classifySessionKeyOrUnknown",
     "computeHostBootId",
     "ensureOutboxRecordInReplay",
     "extractSdkMessageTextChunks",
@@ -7563,6 +7551,7 @@
     "initMemorySignalDeliveryModule",
     "initMemorySignalKindsModule",
     "isOrphanWarningDeliverable",
+    "isPlainJsonObject",
     "isSessionArchived",
     "listPendingInboxFiles",
     "moveFileIntoDirectory",
@@ -7745,6 +7734,7 @@
   "0.6.0": {
    "born": [
     "capitalizeFirstChar",
+    "isEffortLevel",
     "probeSessionPendingWork",
     "warnUnmappedCodexItemOnce"
    ],
@@ -7905,15 +7895,19 @@
   },
   "0.7.1": {
    "born": [
+    "__setGrokAvailabilityForTests",
     "buildCodexDirectOnlyToolConfig",
     "checkGrokAvailability",
     "coerceToPlainObject",
     "collectGrokToolCallNames",
+    "countUnreadableMemoryPaths",
     "createGrokAcpAdapter",
     "grokAcpExtMethod",
+    "grokUnavailableReason",
     "initGrokAcpRuntimeModule",
     "initProtocolJobModule",
     "initProtocolSystemModule",
+    "isGrokAvailable",
     "isGrokSkipToolCall",
     "mapGrokUsageToDrainUsage",
     "primeGrokAvailability",
@@ -7982,6 +7976,7 @@
     "deliverDaemonRestartWakes",
     "deliverScanGapSignal",
     "encodePiWorkerFrame",
+    "escapeRegExpSource",
     "extractJobCompletePayload",
     "extractJobCompletionJobId",
     "findBoardHeadingLines",
@@ -8003,6 +7998,7 @@
     "isClaudeRuntimeOrDefault",
     "isIndexLoadStillCurrent",
     "isLiveStreamRebuildRequired",
+    "isPathAccessible",
     "isProviderQualifiedModelId",
     "isSessionEffortParams",
     "isSessionModelParams",
@@ -8270,6 +8266,7 @@
     "initNotifyConsumerStalenessModule",
     "initRemindDuoduoToolModule",
     "initViewSessionsToolModule",
+    "isJobArchiveParams",
     "isJobInterruptParams",
     "isJobRescheduleParams",
     "isSessionWakeParams",
@@ -8386,7 +8383,9 @@
     "initGapSpanModule",
     "initRuntimeValidationModule",
     "initVoidRuntimeModule",
+    "isModelRuntime",
     "isNonEmptyText",
+    "isPlainObjectRecord",
     "isVoidRuntimeSession",
     "listVoidChannelSessions",
     "parseChannelRuntimeField",
@@ -8546,6 +8545,7 @@
   },
   "0.8.9": {
    "born": [
+    "DashboardShareError",
     "buildDashboardShareLinks",
     "buildTailcatServeArgs",
     "computeJobNextDue",
@@ -8621,7 +8621,6 @@
   "DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS",
   "DASHBOARD_SHARE_DEFAULT_TTL_MINUTES",
   "DASHBOARD_SHARE_PARAMS_ERROR",
-  "DashboardShareError",
   "GROK_ACP_COMPACT",
   "GROK_ACP_EXT_PREFIX",
   "GROK_ACP_SDK_CALL",
@@ -8637,28 +8636,16 @@
   "SESSION_SCHEMA_VERSION",
   "SUN_PATH_MAX_BYTES",
   "TAILCAT_PINNED_VERSION",
-  "__setGrokAvailabilityForTests",
   "buildJobSessionInputSchema",
   "buildManageJobInputSchema",
-  "classifySessionKeyOrUnknown",
   "codexUnavailableReason",
-  "countUnreadableMemoryPaths",
-  "escapeRegExpSource",
-  "grokUnavailableReason",
   "initChannelProtocolModule",
   "isAbortLikeError",
   "isAgentSdkPromptNotAcceptedAbortError",
   "isAgentSdkTurnInterruptedError",
   "isCodexPlainObject",
-  "isEffortLevel",
-  "isGrokAvailable",
-  "isJobArchiveParams",
   "isKnownRuntimeValue",
   "isMailboxMergeReadError",
-  "isModelRuntime",
-  "isPathAccessible",
-  "isPlainJsonObject",
-  "isPlainObjectRecord",
   "isSupportedRuntime",
   "isSystemConfigParams",
   "isSystemStatusParams",
