@@ -563,6 +563,12 @@
     },
     "since": "v0.8.7"
   },
+  "checkAgyPromptOverrideLayer": {
+    "id": "f_e69dd8cf30a34c71",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "checkChannelRuntimeRebindConflict": {
     "id": "f_8589fc072bdd86b8",
     "kind": "function",
@@ -3925,6 +3931,12 @@
   },
   "renderDrainErrorRuntimeHint": {
     "id": "f_61672b00b5796d20",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "renderEffortNoticeText": {
+    "id": "f_ae3a58853737b6ab",
     "kind": "function",
     "disamb": null,
     "since": "v0.9.0"

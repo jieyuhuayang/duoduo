@@ -838,5 +838,7 @@
   "PW": "initMcpBridgeModule",
   "Aht": "resolveAgyToolInput",
   "Pht": "writeAgyAgentDefinitions",
-  "Py": "initAgyAcpRuntimeModule"
+  "Py": "initAgyAcpRuntimeModule",
+  "Cxe": "checkAgyPromptOverrideLayer",
+  "Mmt": "renderEffortNoticeText"
 }

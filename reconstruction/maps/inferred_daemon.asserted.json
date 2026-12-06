@@ -179,6 +179,7 @@
   "releaseSessionDrainLock": "no reference evidence either way; position: first-party region (nearest export block above: @69362 archiveLegacyRegistrySessionsDir, initializeRuntime)",
   "renderBoardUpdatedHint": "no reference evidence either way; position: first-party region (nearest export block above: @69362 archiveLegacyRegistrySessionsDir, initializeRuntime)",
   "renderDashboardShareNotice": "no reference evidence either way; position: first-party region (nearest export block above: @88727 createOutboxDeliveryManager)",
+  "renderEffortNoticeText": "first-party only through a name asserted by hand, which is no evidence: its module (lines 63781-63810) holds normalizeTurnAbortReason (asserted by hand, allow-unproven)",
   "renderFormerMainSessionNotice": "no reference evidence either way; position: first-party region (nearest export block above: @88388 createOutboxDeliveryManager)",
   "renderNewMainSessionNotice": "no reference evidence either way; position: first-party region (nearest export block above: @88388 createOutboxDeliveryManager)",
   "replayIdempotentSessionNotify": "no reference evidence either way; position: first-party region (nearest export block above: @87071 createOutboxDeliveryManager)",

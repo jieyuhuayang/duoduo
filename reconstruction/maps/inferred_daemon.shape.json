@@ -14098,6 +14098,39 @@
         "d27b0bc407c66994",
         "f418b9272d4e611a"
       ]
+    },
+    "checkAgyPromptOverrideLayer": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "prompt_mode",
+        "runtime"
+      ]
+    },
+    "renderEffortNoticeText": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "\" is not available for ",
+        "\" was not confirmed by the runtime for ",
+        "Reasoning effort \"",
+        "model ",
+        "not-offered",
+        "offered levels: ",
+        "the current model",
+        "this turn runs at \""
+      ],
+      "props": [
+        "cause",
+        "inEffect",
+        "join",
+        "length",
+        "model",
+        "offered",
+        "push",
+        "requested"
+      ]
     }
   }
 }
