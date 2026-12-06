@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 04-cognition-prompt
-// symbol: stripBoardIncludeFrontmatter  (minified: Bkt, daemon.pretty.js:84194)
+// symbol: stripBoardIncludeFrontmatter  (minified: yRt, daemon.pretty.js:84785)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.2 — first release whose bundle holds this declaration; body changed in v0.7.0 (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 
 function stripBoardIncludeFrontmatter(text) {
     try {
-        return (0, _Pe.default)(text, rr).content
+        return (0, qCe.default)(text, ar).content
     } catch {
         return text
     }

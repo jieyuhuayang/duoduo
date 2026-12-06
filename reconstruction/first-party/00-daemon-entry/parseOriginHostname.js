@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: parseOriginHostname  (minified: uEt, daemon.pretty.js:94769)
+// symbol: parseOriginHostname  (minified: MIt, daemon.pretty.js:97010)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 2 renamed — 1 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 function parseOriginHostname(origin) {
     try {
         let hostname = new URL(origin).hostname;
-        return hostname ? ZK(hostname) : null
+        return hostname ? C3(hostname) : null
     } catch {
         return null
     }

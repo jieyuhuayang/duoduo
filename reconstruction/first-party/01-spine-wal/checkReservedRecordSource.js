@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: checkReservedRecordSource  (minified: w_t, daemon.pretty.js:93162)
+// symbol: checkReservedRecordSource  (minified: Okt, daemon.pretty.js:95400)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,13 +8,13 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function checkReservedRecordSource(source) {
-    return Gm.includes(source) ? {
+    return bh.includes(source) ? {
         ok: !1,
         reason: "reserved_source",
-        message: `"${source}" is one of duoduo's internal sources (${Gm.join(", ")}), which duoduo never learns from. Nothing was recorded. Record under your own name.`
-    } : LR.includes(source) ? {
+        message: `"${source}" is one of duoduo's internal sources (${bh.join(", ")}), which duoduo never learns from. Nothing was recorded. Record under your own name.`
+    } : SI.includes(source) ? {
         ok: !1,
         reason: "reserved_source",
-        message: `"${source}" is reserved on duoduo (${LR.join(", ")}): it begins duoduo's session keys. Nothing was recorded. Record under your own name.`
+        message: `"${source}" is reserved on duoduo (${SI.join(", ")}): it begins duoduo's session keys. Nothing was recorded. Record under your own name.`
     } : null
 }

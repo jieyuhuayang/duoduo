@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: readPartitionContract  (minified: GS, daemon.pretty.js:69018)
+// symbol: readPartitionContract  (minified: $k, daemon.pretty.js:69722)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.6 — first release whose bundle holds this declaration; body changed in v0.7.0 (maps/history_daemon.json)
 // locals: 12 renamed — 3 from the code at the binding (rule), 9 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,7 +10,7 @@
 function readPartitionContract(subconsciousDir, partition) {
     let content;
     try {
-        content = txe.readFileSync(Iht.join(subconsciousDir, partition, "CLAUDE.md"), "utf8")
+        content = ZEe.readFileSync(y_t.join(subconsciousDir, partition, "CLAUDE.md"), "utf8")
     } catch (err) {
         let code = err?.code;
         return code === "ENOENT" || code === "ENOTDIR" ? {
@@ -22,7 +22,7 @@ function readPartitionContract(subconsciousDir, partition) {
     }
     let frontmatter;
     try {
-        frontmatter = (0, nxe.default)(content, rr).data
+        frontmatter = (0, YEe.default)(content, ar).data
     } catch {
         return {
             state: "parse-fail",

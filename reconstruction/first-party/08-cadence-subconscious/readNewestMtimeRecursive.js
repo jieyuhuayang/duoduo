@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: readNewestMtimeRecursive  (minified: iD, daemon.pretty.js:87780)
+// symbol: readNewestMtimeRecursive  (minified: sM, daemon.pretty.js:88396)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.3 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 8 renamed — 3 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 async function readNewestMtimeRecursive(dir) {
     let dirEntries;
     try {
-        dirEntries = await Hk.readdir(dir, {
+        dirEntries = await Px.readdir(dir, {
             withFileTypes: !0
         })
     } catch {
@@ -17,16 +17,16 @@ async function readNewestMtimeRecursive(dir) {
     }
     let newestMtimeMs = 0;
     try {
-        let stats = await Hk.stat(dir);
+        let stats = await Px.stat(dir);
         stats.mtimeMs > newestMtimeMs && (newestMtimeMs = stats.mtimeMs)
     } catch {}
     for (let dirEntry of dirEntries) {
-        let entryPath = Vy.join(dir, dirEntry.name);
+        let entryPath = $_.join(dir, dirEntry.name);
         if (dirEntry.isDirectory()) {
             let newestMtimeRecursive = await readNewestMtimeRecursive(entryPath);
             newestMtimeRecursive > newestMtimeMs && (newestMtimeMs = newestMtimeRecursive)
         } else if (dirEntry.isFile() || dirEntry.isSymbolicLink()) try {
-            let stats = await Hk.stat(entryPath);
+            let stats = await Px.stat(entryPath);
             stats.mtimeMs > newestMtimeMs && (newestMtimeMs = stats.mtimeMs)
         } catch {}
     }

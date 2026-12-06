@@ -1,12 +1,12 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: initGapSpanModule  (minified: JS, daemon.pretty.js:69010)
+// symbol: initGapSpanModule  (minified: Pk, daemon.pretty.js:69714)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var ly, bht, vht, wht, Sht, kht, xht, HS, ba, initGapSpanModule = C(() => {
+var Vy, l_t, c_t, d_t, f_t, p_t, m_t, Ik, xa, initGapSpanModule = $(() => {
     "use strict";
-    gr();
-    ly = new Set(Gm), bht = /^\d{4}-\d{2}-\d{2}$/, vht = /^(\d{4}-\d{2}-\d{2})\[([^,\]]+),([^,\]]+)\]$/, wht = /^(\d{2}):(\d{2}):(\d{2})\.(\d{3})$/, Sht = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/, kht = /^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?/, xht = /(?:Z|[+-]\d{2}:?\d{2})$/, HS = 3600 * 1e3, ba = 24 * HS - 1
+    vr();
+    Vy = new Set(bh), l_t = /^\d{4}-\d{2}-\d{2}$/, c_t = /^(\d{4}-\d{2}-\d{2})\[([^,\]]+),([^,\]]+)\]$/, d_t = /^(\d{2}):(\d{2}):(\d{2})\.(\d{3})$/, f_t = /^(\d{1,2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/, p_t = /^\d{4}-\d{2}-\d{2}T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?/, m_t = /(?:Z|[+-]\d{2}:?\d{2})$/, Ik = 3600 * 1e3, xa = 24 * Ik - 1
 });

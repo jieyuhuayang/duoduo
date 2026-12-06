@@ -1,21 +1,21 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: initAgentSdkAdapterModule  (minified: $o, daemon.pretty.js:57352)
+// symbol: initAgentSdkAdapterModule  (minified: zi, daemon.pretty.js:57370)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.10 — first release whose bundle holds this declaration; body changed in v0.6.0, v0.8.0, v0.8.2, v0.8.4, v0.8.9 (maps/history_daemon.json)
 // locals: 2 renamed — 0 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var CLAUDE_CORE_TOOLS, PARTITION_CORE_TOOLS, B_e, ult, llt, AgentSdkTurnInterruptedError, AgentSdkPromptNotAcceptedAbortError, Ac, Zf, G_e, iH, H_e, ylt, initAgentSdkAdapterModule = C(() => {
+var CLAUDE_CORE_TOOLS, PARTITION_CORE_TOOLS, Eve, Pdt, $dt, AgentSdkTurnInterruptedError, AgentSdkPromptNotAcceptedAbortError, Yc, vp, $ve, s6, Ive, Ldt, initAgentSdkAdapterModule = $(() => {
     "use strict";
     initLogLevelModule();
-    Wu();
+    ul();
     initSkipToolModule();
     initCallerSessionEnvModule();
-    eH();
-    xC();
+    n6();
+    uA();
     CLAUDE_CORE_TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob", "Agent", "TaskStop", "Skill", "ToolSearch", "TaskCreate", "TaskGet", "TaskUpdate", "TaskList", "SendMessage"], PARTITION_CORE_TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob"];
-    B_e = "Codebase and user instructions are shown below. Be sure to adhere to these instructions. IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow them exactly as written.", ult = "The `[[slug]]` links in this board are dossier entry points, not footnotes. When a line's trigger fires in your current task and the inline summary is not enough to judge or act on that entity safely, read the linked dossier before committing — do not stitch a plausible judgment from the summary alone. Most turns resolve from the summary; expand only when it would otherwise leave you guessing on a consequential call.", llt = /\[\[[^\]]+\]\]/, AgentSdkTurnInterruptedError = class extends Error {
+    Eve = "Codebase and user instructions are shown below. Be sure to adhere to these instructions. IMPORTANT: These instructions OVERRIDE any default behavior and you MUST follow them exactly as written.", Pdt = "The `[[slug]]` links in this board are dossier entry points, not footnotes. When a line's trigger fires in your current task and the inline summary is not enough to judge or act on that entity safely, read the linked dossier before committing — do not stitch a plausible judgment from the summary alone. Most turns resolve from the summary; expand only when it would otherwise leave you guessing on a consequential call.", $dt = /\[\[[^\]]+\]\]/, AgentSdkTurnInterruptedError = class extends Error {
         constructor(message = "SDK turn interrupted during execution") {
             super(message), this.name = "AgentSdkTurnInterruptedError"
         }
@@ -24,6 +24,6 @@ var CLAUDE_CORE_TOOLS, PARTITION_CORE_TOOLS, B_e, ult, llt, AgentSdkTurnInterrup
             super(message), this.name = "AgentSdkPromptNotAcceptedAbortError"
         }
     };
-    G_e = () => verifyClaudeCodeRuntimeAvailable(), iH = G_e, H_e = 5e3;
-    ylt = 2147483647
+    $ve = () => verifyClaudeCodeRuntimeAvailable(), s6 = $ve, Ive = 5e3;
+    Ldt = 2147483647
 });

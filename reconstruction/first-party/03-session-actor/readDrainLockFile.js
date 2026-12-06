@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: readDrainLockFile  (minified: J0e, daemon.pretty.js:71746)
+// symbol: readDrainLockFile  (minified: zTe, daemon.pretty.js:73096)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.4, v0.3.5 (maps/history_daemon.json)
 // locals: 2 renamed — 1 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 
 async function readDrainLockFile(lockPath) {
     try {
-        let content = await B0e.readFile(lockPath, "utf8");
+        let content = await jTe.readFile(lockPath, "utf8");
         return JSON.parse(content)
     } catch {
         return null

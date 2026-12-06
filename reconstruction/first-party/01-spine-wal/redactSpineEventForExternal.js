@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: redactSpineEventForExternal  (minified: v_t, daemon.pretty.js:93117)
+// symbol: redactSpineEventForExternal  (minified: Akt, daemon.pretty.js:95355)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,9 +8,9 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function redactSpineEventForExternal(event, sessionKeys = new Set) {
-    if (event.type === a0e) return event;
+    if (event.type === tTe) return event;
     if (event.session_key === void 0 || classifySessionKey(event.session_key) !== "channel") return null;
-    if (__t.has(event.type) || shouldKeepRouteDeliverEvent(event, sessionKeys)) return event;
+    if ($kt.has(event.type) || shouldKeepRouteDeliverEvent(event, sessionKeys)) return event;
     if (event.type === "agent.tool_use" || event.type === "agent.tool_result") {
         let payload = isRecord(event.payload) ? event.payload : {};
         return {

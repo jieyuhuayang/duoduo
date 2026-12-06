@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: copyBootstrapIntoKernel  (minified: G_t, daemon.pretty.js:71337)
+// symbol: copyBootstrapIntoKernel  (minified: sxt, daemon.pretty.js:72687)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.3 (maps/history_daemon.json)
 // locals: 17 renamed — 4 from the code at the binding (rule), 13 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,38 +9,38 @@
 async function copyBootstrapIntoKernel(paths, env = process.env) {
     let bootstrapDir = paths.bootstrapDir;
     if (!bootstrapDir || !await pathExistsAsync(bootstrapDir)) return;
-    let resolvedKernelDir = fr.resolve(paths.kernelDir),
-        resolvedBootstrapDir = fr.resolve(bootstrapDir);
+    let resolvedKernelDir = yr.resolve(paths.kernelDir),
+        resolvedBootstrapDir = yr.resolve(bootstrapDir);
     if (resolvedKernelDir === resolvedBootstrapDir) return;
     if (env.NODE_ENV === "development") {
-        let dirEntries = await dr.readdir(bootstrapDir, {
+        let dirEntries = await gr.readdir(bootstrapDir, {
             withFileTypes: !0
         });
         for (let entry of dirEntries) {
-            if (RJ.has(entry.name) || entry.isFile() && IJ.has(entry.name)) continue;
-            let srcPath = fr.join(bootstrapDir, entry.name),
-                destPath = fr.join(paths.kernelDir, entry.name);
-            entry.isDirectory() ? W_t.has(entry.name) ? await copyDirTreeMissingOnly(srcPath, destPath) : await copyDirTreeOverwrite(srcPath, destPath) : entry.isFile() && await dr.copyFile(srcPath, destPath)
+            if (kK.has(entry.name) || entry.isFile() && xK.has(entry.name)) continue;
+            let srcPath = yr.join(bootstrapDir, entry.name),
+                destPath = yr.join(paths.kernelDir, entry.name);
+            entry.isDirectory() ? ixt.has(entry.name) ? await copyDirTreeMissingOnly(srcPath, destPath) : await copyDirTreeOverwrite(srcPath, destPath) : entry.isFile() && await gr.copyFile(srcPath, destPath)
         }
     } else if (await isDirEmptyOrMissing(paths.kernelDir)) {
-        let dirEntries = await dr.readdir(bootstrapDir, {
+        let dirEntries = await gr.readdir(bootstrapDir, {
             withFileTypes: !0
         });
         for (let entry of dirEntries) {
-            if (RJ.has(entry.name) || entry.isFile() && IJ.has(entry.name)) continue;
-            let srcPath = fr.join(bootstrapDir, entry.name),
-                destPath = fr.join(paths.kernelDir, entry.name);
-            entry.isDirectory() ? await copyDirTreeOverwrite(srcPath, destPath) : entry.isFile() && await dr.copyFile(srcPath, destPath)
+            if (kK.has(entry.name) || entry.isFile() && xK.has(entry.name)) continue;
+            let srcPath = yr.join(bootstrapDir, entry.name),
+                destPath = yr.join(paths.kernelDir, entry.name);
+            entry.isDirectory() ? await copyDirTreeOverwrite(srcPath, destPath) : entry.isFile() && await gr.copyFile(srcPath, destPath)
         }
     } else {
-        let dirEntries = await dr.readdir(bootstrapDir, {
+        let dirEntries = await gr.readdir(bootstrapDir, {
             withFileTypes: !0
         });
         for (let entry of dirEntries) {
-            if (RJ.has(entry.name) || entry.isFile() && IJ.has(entry.name)) continue;
-            let srcPath = fr.join(bootstrapDir, entry.name),
-                destPath = fr.join(paths.kernelDir, entry.name);
-            entry.isDirectory() ? await copyDirTreeMissingOnly(srcPath, destPath) : entry.isFile() && (await pathExistsAsync(destPath) || await dr.copyFile(srcPath, destPath))
+            if (kK.has(entry.name) || entry.isFile() && xK.has(entry.name)) continue;
+            let srcPath = yr.join(bootstrapDir, entry.name),
+                destPath = yr.join(paths.kernelDir, entry.name);
+            entry.isDirectory() ? await copyDirTreeMissingOnly(srcPath, destPath) : entry.isFile() && (await pathExistsAsync(destPath) || await gr.copyFile(srcPath, destPath))
         }
     }
 }

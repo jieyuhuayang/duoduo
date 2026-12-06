@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: removeDotEnvKeyLines  (minified: Xxe, daemon.pretty.js:70622)
+// symbol: removeDotEnvKeyLines  (minified: J0e, daemon.pretty.js:71326)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.1 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 5 renamed — 0 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,8 +9,8 @@
 
 function removeDotEnvKeyLines(content, keys) {
     let keySet = new Set(keys);
-    return Kxe(content).filter(line => {
-        let key = Zxe(line);
+    return H0e(content).filter(line => {
+        let key = V0e(line);
         return !key || !keySet.has(key)
     })
 }

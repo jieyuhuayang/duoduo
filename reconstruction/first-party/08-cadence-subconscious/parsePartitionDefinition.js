@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: parsePartitionDefinition  (minified: Vmt, daemon.pretty.js:68020)
+// symbol: parsePartitionDefinition  (minified: Nyt, daemon.pretty.js:68724)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.3, v0.5.10, v0.7.0, v0.7.1, v0.8.0, v0.8.4 (maps/history_daemon.json)
 // locals: 16 renamed — 3 from the code at the binding (rule), 13 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,13 +9,13 @@
 
 async function parsePartitionDefinition(name, dir, claudeMdPath) {
     try {
-        let content = await pl.readFile(claudeMdPath, "utf8"),
-            parsed = (0, Oke.default)(content, rr),
+        let content = await Tl.readFile(claudeMdPath, "utf8"),
+            parsed = (0, IEe.default)(content, ar),
             rawSchedule = parsed.data?.schedule ?? {},
             schedule = {
-                enabled: rawSchedule.enabled ?? lW.enabled,
-                cooldown_ticks: rawSchedule.cooldown_ticks ?? lW.cooldown_ticks,
-                max_duration_ms: rawSchedule.max_duration_ms ?? lW.max_duration_ms
+                enabled: rawSchedule.enabled ?? IJ.enabled,
+                cooldown_ticks: rawSchedule.cooldown_ticks ?? IJ.cooldown_ticks,
+                max_duration_ms: rawSchedule.max_duration_ms ?? IJ.max_duration_ms
             },
             runtimeCheck = validateRunnableRuntimeValue(parsed.data?.runtime, `Partition "${name}"`),
             runtime = runtimeCheck.ok ? runtimeCheck.runtime : void 0,

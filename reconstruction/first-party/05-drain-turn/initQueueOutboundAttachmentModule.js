@@ -1,16 +1,17 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: initQueueOutboundAttachmentModule  (minified: ak, daemon.pretty.js:75173)
+// symbol: initQueueOutboundAttachmentModule  (minified: mk, daemon.pretty.js:67357)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.0, v0.5.1, v0.8.2 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.0, v0.5.1, v0.8.2, v0.9.0 (maps/history_daemon.json)
+// changelog v0.9.0 (medium): **63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var KRe, wvt, gp, ZRe, GA, KA, initQueueOutboundAttachmentModule = C(() => {
+var Jke, ggt, jy, Gke, OO, NO, initQueueOutboundAttachmentModule = $(() => {
     "use strict";
-    Cc();
+    Zc();
     initLogLevelModule();
     initReservedMainAliasModule();
-    KRe = "application/octet-stream", wvt = {
+    Jke = "application/octet-stream", ggt = {
         ".png": "image/png",
         ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg",
@@ -34,16 +35,9 @@ var KRe, wvt, gp, ZRe, GA, KA, initQueueOutboundAttachmentModule = C(() => {
         ".mov": "video/quicktime",
         ".webm": "video/webm",
         ".avi": "video/x-msvideo"
-    }, gp = "QueueOutboundAttachment", ZRe = "mcp__aladuo__QueueOutboundAttachment", GA = `Queue a file to be sent to the user at the end of this turn.
-
-You MUST call this before ending any turn where the user asked you to send a file, image, or document.
-The file is delivered automatically when the turn ends — no further action needed after this call succeeds.
-Only tell the user the file was sent after this tool returns success.
-
-If the tool fails (unsupported MIME type or file too large), tell the user the channel limitation
-and offer a fallback (e.g. paste content as text, or ask the user to switch to a channel that supports files).`, KA = {
-        path: ht.string().describe("Absolute or relative path to the file to send. Relative paths are resolved from the current session's working directory (cwd). To find the current cwd, call ViewSessions with your own session_key first. The path must point to an existing regular file — directories are not supported."),
-        mime: ht.string().describe("MIME type of the file. If omitted, inferred from the file extension (e.g. '.png' → 'image/png', '.pdf' → 'application/pdf'). Override only when the extension is ambiguous or missing.").optional(),
-        session_key: ht.string().describe("Target session key. Defaults to the current running session when omitted. Call ViewSessions with no argument to get the current session_key — your own line is marked (you).").optional()
+    }, jy = "QueueOutboundAttachment", Gke = "mcp__aladuo__QueueOutboundAttachment", OO = "Queue a file to be sent to the user at the end of this turn. Call it whenever the user asked you to send a file, and tell them it was sent only after it succeeds.", NO = {
+        path: $t.string(),
+        mime: $t.string().optional(),
+        session_key: $t.string().optional()
     }
 });

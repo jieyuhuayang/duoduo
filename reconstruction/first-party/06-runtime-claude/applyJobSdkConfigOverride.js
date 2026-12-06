@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: applyJobSdkConfigOverride  (minified: q6, daemon.pretty.js:67495)
+// symbol: applyJobSdkConfigOverride  (minified: VO, daemon.pretty.js:68199)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.6.2 — first release whose bundle holds this declaration; body changed in v0.7.0, v0.8.0 (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -19,9 +19,9 @@ function applyJobSdkConfigOverride(config, override) {
             ...profile,
             source: "instance"
         })),
-        claudeModelProfileIssues: KO(config.claudeModelProfileIssues, override.claudeModelProfileIssues),
-        claudeModelAliases: ESe(config.claudeModelAliases, override.claudeModelAliases),
-        claudeModelAliasIssues: KO(config.claudeModelAliasIssues, override.claudeModelAliasIssues),
+        claudeModelProfileIssues: BO(config.claudeModelProfileIssues, override.claudeModelProfileIssues),
+        claudeModelAliases: bxe(config.claudeModelAliases, override.claudeModelAliases),
+        claudeModelAliasIssues: BO(config.claudeModelAliasIssues, override.claudeModelAliasIssues),
         piExtensions: override.piExtensions ?? config.piExtensions,
         piSkills: override.piSkills ?? config.piSkills,
         piConfigIssues: appendPiConfigIssues(config.piConfigIssues, override.piConfigIssues)

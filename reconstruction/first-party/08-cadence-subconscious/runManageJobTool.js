@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: runManageJobTool  (minified: ty, daemon.pretty.js:65727)
+// symbol: runManageJobTool  (minified: Cy, daemon.pretty.js:66400)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.12, v0.4.0, v0.4.4, v0.4.5, v0.5.0, v0.5.4, v0.5.6, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4 (maps/history_daemon.json)
-// locals: 30 renamed — 9 from the code at the binding (rule), 21 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.12, v0.4.0, v0.4.4, v0.4.5, v0.5.0, v0.5.4, v0.5.6, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.9.0 (maps/history_daemon.json)
+// locals: 34 renamed — 11 from the code at the binding (rule), 23 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.4.4 (medium): Add `runtime` parameter to job definitions (`"claude"` | `"codex"`)
 // changelog v0.4.5 (high): **`ManageJob(list)` improvements**: every entry now includes `session_key` (for notify routing) and `runtime` (claude/codex). Keepalive entries carry a `note` explaining the dormant-but-wakeable lifecycle.
 // changelog v0.5.4 (high): `stateless` is rejected on keepalive jobs, whose whole point is a persistent lifecycle.
@@ -11,7 +11,7 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function runManageJobTool(input, ctx) {
-    let jobManager = new Gr(ctx.paths);
+    let jobManager = new Xr(ctx.paths);
     await jobManager.init();
     try {
         let action = input.action;
@@ -19,24 +19,26 @@ async function runManageJobTool(input, ctx) {
         switch (input.action) {
             case "create": {
                 if (ctx.sessionKey?.startsWith("job:") === !0) {
-                    if (ctx.callerJobCron !== "keepalive") throw new Error(cpt);
-                    if (input.cron === "keepalive") throw new Error(dpt)
+                    if (ctx.callerJobCron !== "keepalive") throw new Error(Wht);
+                    if (input.cron === "keepalive") throw new Error(Jht)
                 }
-                if (!input.id || !input.cron || !input.instruction) throw new Error("Missing required arguments for 'create' action (id, cron, instruction)");
-                if (input.stateless === !0 && input.cron === "keepalive") throw new Error(R6);
+                let missingFields = ["id", "cron", "instruction"].filter(fieldName => !input[fieldName]);
+                if (missingFields.length > 0) throw new Error(`create is missing: ${missingFields.join(", ")}. Nothing was saved. Send the whole create call again with every argument, including the ones you already sent.`);
+                if (input.stateless === !0 && input.cron === "keepalive") throw new Error(VW);
                 let runtimeCheck = validateRunnableRuntimeValue(input.runtime, "This job");
                 if (!runtimeCheck.ok) throw new Error(runtimeCheck.reason);
                 let runtime = runtimeCheck.runtime ?? ctx.callerRuntime ?? resolveDefaultRuntime(),
                     model = input.model;
-                if (model === void 0 || model.trim().length === 0) throw new Error(upt);
+                if (model === void 0 || model.trim().length === 0) throw new Error(Hht);
                 if (containsWhitespaceChar(model)) throw new Error(`Invalid model id: ${JSON.stringify(model)}. A model id must not contain whitespace.`);
                 if (runtime === "pi" && !isProviderQualifiedModelId(model)) throw new Error(`Invalid pi model id: ${JSON.stringify(model)}. Pi model ids use the canonical "provider/modelId" form. List what this host serves with a pi channel session's \`/model\`, or \`duoduo session model <pi-channel-session>\`.`);
                 let effort = input.effort;
-                if (effort !== void 0 && !isEffortLevel(effort)) throw new Error(`Invalid effort: ${JSON.stringify(effort)}. Accepted values are ${Zi.join(", ")}.`);
+                if (effort !== void 0 && !isEffortLevel(effort)) throw new Error(`Invalid effort: ${JSON.stringify(effort)}. Accepted values are ${Xi.join(", ")}.`);
                 let acceptance = input.acceptance;
-                if (acceptance === void 0 || acceptance.trim().length === 0) throw new Error(lpt);
+                if (acceptance === void 0 || acceptance.trim().length === 0) throw new Error(Vht);
                 let promptMode = input.prompt_mode;
-                if (promptMode !== void 0 && runtime === "codex") throw new Error(Bft);
+                if (promptMode !== void 0 && runtime === "codex") throw new Error(Mht);
+                if (isAgyPromptOverrideRefused(runtime, promptMode)) throw new Error(tu);
                 if (runtime === "codex") {
                     let codexAvailability = await checkCodexAvailability();
                     if (!codexAvailability.ok) throw new Error(codexAvailability.reason)
@@ -45,7 +47,11 @@ async function runManageJobTool(input, ctx) {
                     let grokAvailability = await checkGrokAvailability();
                     if (!grokAvailability.ok) throw new Error(grokAvailability.reason)
                 }
-                let createResult = await jobManager.createJob(input.id, {
+                if (runtime === "agy") {
+                    let agyAvailability = await checkAgyAvailability();
+                    if (!agyAvailability.ok) throw new Error(agyAvailability.reason)
+                }
+                let job = await jobManager.createJob(input.id, {
                         cron: input.cron,
                         owner_session: ctx.sessionKey,
                         cwd_rel: input.cwd_rel,
@@ -62,9 +68,14 @@ async function runManageJobTool(input, ctx) {
                     }, input.instruction),
                     createdJob = await jobManager.getJob(input.id),
                     message = `Job '${input.id}' created successfully. Scheduled: ${input.cron}, Runtime: ${runtime}, Model: ${model}, Reports to: ${ctx.sessionKey??"(no owner)"}, Session: ${createdJob?.session_key??"unknown"}, CWD: ${createdJob?.execution_cwd??"unknown"}`;
-                return createResult.staleSidecarQuarantined && (message += `
-Warning: a stale state sidecar from a previous job with this id was found and quarantined at ${createResult.staleSidecarQuarantined}. The new job starts from fresh state (the old scheduling fields were not carried over).`), message += `
-${qft}`, ctx.bus?.emit("job.created", {
+                if (createdJob) {
+                    let cronUtcScheduleNote = renderCronUtcScheduleNote(createdJob);
+                    cronUtcScheduleNote && (message += `
+${cronUtcScheduleNote}`)
+                }
+                return job.staleSidecarQuarantined && (message += `
+Warning: a stale state sidecar from a previous job with this id was found and quarantined at ${job.staleSidecarQuarantined}. The new job starts from fresh state (the old scheduling fields were not carried over).`), message += `
+${Dht}`, ctx.bus?.emit("job.created", {
                     jobId: input.id
                 }), message
             }
@@ -136,13 +147,13 @@ ${qft}`, ctx.bus?.emit("job.created", {
                         last_result: job.state.last_result,
                         session_key: job.session_key
                     };
-                    return job.frontmatter.cron === "keepalive" && (entry.note = Uft), entry
+                    return job.frontmatter.cron === "keepalive" && (entry.note = Nht), entry
                 });
                 return JSON.stringify([...jobEntries, ...wakeEntries], null, 2)
             }
             default: {
                 let action = input.action;
-                throw action === "archive" ? new Error(fpt) : action === "reschedule" ? new Error(ppt) : new Error(`Unknown action: ${action??"unknown"}`)
+                throw action === "archive" ? new Error(Ght) : action === "reschedule" ? new Error(Kht) : new Error(`Unknown action: ${action??"unknown"}. ManageJob accepts create, list and read.`)
             }
         }
     } catch (err) {

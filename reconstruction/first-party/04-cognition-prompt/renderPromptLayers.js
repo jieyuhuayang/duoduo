@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 04-cognition-prompt
-// symbol: renderPromptLayers  (minified: X_e, daemon.pretty.js:56927)
+// symbol: renderPromptLayers  (minified: Nve, daemon.pretty.js:56939)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.7.1 — first release whose bundle holds this declaration; body changed in v0.8.0, v0.8.7 (maps/history_daemon.json)
 // locals: 13 renamed — 1 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -20,11 +20,11 @@ The channel through which this session receives and delivers messages, and the r
         boardSection;
     if (board && board.content.trim().length > 0) {
         let trimmed = board.content.trim();
-        boardSection = llt.test(trimmed) ? `${B_e}
+        boardSection = $dt.test(trimmed) ? `${Eve}
 
 ${trimmed}
 
-${ult}` : `${B_e}
+${Pdt}` : `${Eve}
 
 ${trimmed}`
     }

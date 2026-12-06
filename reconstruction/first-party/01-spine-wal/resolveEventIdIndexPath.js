@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: resolveEventIdIndexPath  (minified: tv, daemon.pretty.js:33472)
+// symbol: resolveEventIdIndexPath  (minified: zv, daemon.pretty.js:33468)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,5 +7,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function resolveEventIdIndexPath(paths) {
-    return fI.join(paths.eventsIndexDir, "by_id.jsonl")
+    return KI.join(paths.eventsIndexDir, "by_id.jsonl")
 }

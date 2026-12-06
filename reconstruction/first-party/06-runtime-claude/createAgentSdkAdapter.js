@@ -1,11 +1,12 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: createAgentSdkAdapter  (minified: Xf, daemon.pretty.js:57047)
+// symbol: createAgentSdkAdapter  (minified: Sp, daemon.pretty.js:57059)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.2, v0.2.3, v0.3.0, v0.3.2, v0.3.4, v0.3.5, v0.3.7, v0.4.0, v0.4.3, v0.5.0, v0.5.2, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.10, v0.6.0, v0.6.2, v0.7.0, v0.8.0, v0.8.1, v0.8.4, v0.8.6, v0.8.9 (maps/history_daemon.json)
-// locals: 104 renamed — 25 from the code at the binding (rule), 79 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.2, v0.2.3, v0.3.0, v0.3.2, v0.3.4, v0.3.5, v0.3.7, v0.4.0, v0.4.3, v0.5.0, v0.5.2, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.10, v0.6.0, v0.6.2, v0.7.0, v0.8.0, v0.8.1, v0.8.4, v0.8.6, v0.8.9, v0.9.0 (maps/history_daemon.json)
+// locals: 107 renamed — 26 from the code at the binding (rule), 81 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.4 (high): **Claude Code's own auto memory is off** in every Claude session duoduo starts, because it would keep a second memory store beside duoduo's.
 // changelog v0.8.6 (high): Fork subagents stay off. Agent SDK 0.3.302 started offering "fork" subagents by default: a subagent that inherits the whole conversation and always runs on the parent session's model. duoduo turns them off for every Claude session in this release.
 // changelog v0.8.9 (medium): Every Claude process duoduo starts (foreground, jobs, subconscious) gets `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, `DISABLE_TELEMETRY` and `DISABLE_ERROR_REPORTING` set to `1`.
+// changelog v0.9.0 (high): The runner now holds stdin open until top-level background shells complete and suspends the idle watchdog while they run.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -50,7 +51,7 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
         let env = {
             ...process.env
         };
-        delete env.CLAUDECODE, (input.additionalDirectories?.length ?? 0) > 0 && input.autoloadAdditionalDirectoryClaudeMd !== !1 ? env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD = "1" : input.autoloadAdditionalDirectoryClaudeMd === !1 && delete env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD, env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1", env.CLAUDE_CODE_FORK_SUBAGENT = "0", Object.assign(env, QV), input.callerSession ? env[ol] = input.callerSession : delete env[ol], options.env = env, "claudeSettingsPath" in input && input.claudeSettingsPath && (options.settings = input.claudeSettingsPath);
+        delete env.CLAUDECODE, (input.additionalDirectories?.length ?? 0) > 0 && input.autoloadAdditionalDirectoryClaudeMd !== !1 ? env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD = "1" : input.autoloadAdditionalDirectoryClaudeMd === !1 && delete env.CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD, env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1", env.CLAUDE_CODE_FORK_SUBAGENT = "0", Object.assign(env, t6), input.callerSession ? env[gu] = input.callerSession : delete env[gu], options.env = env, "claudeSettingsPath" in input && input.claudeSettingsPath && (options.settings = input.claudeSettingsPath);
         let CLAUDECODEEXECUTABLE = process.env.CLAUDE_CODE_EXECUTABLE;
         if (CLAUDECODEEXECUTABLE && CLAUDECODEEXECUTABLE.trim().length > 0 && (options.pathToClaudeCodeExecutable = CLAUDECODEEXECUTABLE), "hooks" in input && input.hooks && (options.hooks = input.hooks), queryFlags?.includePartialMessages && (options.includePartialMessages = !0), sdkDebug) {
             let debugOptions = {
@@ -69,7 +70,7 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
     };
     return {
         async run(runInput) {
-            V_e();
+            Rve();
             let sessionId = runInput.sessionId,
                 resultText, structured, streamedText = "",
                 turnStreamedText = "",
@@ -87,7 +88,7 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
                 let hooks = queryOptions.hooks ?? {},
                     preToolUseHooks = hooks.PreToolUse ?? [];
                 preToolUseHooks.push({
-                    matcher: Oc,
+                    matcher: Ms,
                     hooks: [async hookInput => (hookInput?.agent_id !== void 0 || (skipCalled = !0, skipActive = !0, logInfoMessage("[claude-sdk] Skip detected via PreToolUse hook (non-streaming)")), {
                         continue: !1,
                         stopReason: "The agent intentionally ended this turn silently by calling Skip."
@@ -148,29 +149,34 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
                 abortCloseTimer = null,
                 forceClosed = !1,
                 holdInputOpen = runInput.holdInputOpenForBackgroundAgents === !0,
-                inFlightAgentTaskIds = new Set,
+                map3 = new Map,
                 resultSeen = !1,
                 inputReleased = !holdInputOpen,
-                releaseInput = () => {},
-                inputHoldPromise = holdInputOpen ? new Promise(resolve => {
-                    releaseInput = resolve
+                releaseInputResolve = () => {},
+                inputHoldPromise = holdInputOpen ? new Promise(resolveHold => {
+                    releaseInputResolve = resolveHold
                 }) : Promise.resolve(),
                 positiveMsEnv2 = parsePositiveMsEnv(process.env.ALADUO_HOLD_INPUT_IDLE_TIMEOUT_MS, 6e5),
                 idleTimer = null,
                 clearIdleTimer = () => {
                     idleTimer && (clearTimeout(idleTimer), idleTimer = null)
                 },
+                hasLocalBashTask = () => {
+                    for (let taskKind of map3.values())
+                        if (taskKind === "local_bash") return !0;
+                    return !1
+                },
                 maybeReleaseInput = () => {
-                    inputReleased || resultSeen && inFlightAgentTaskIds.size === 0 && (inputReleased = !0, clearIdleTimer(), releaseInput())
+                    inputReleased || resultSeen && map3.size === 0 && (inputReleased = !0, clearIdleTimer(), releaseInputResolve())
                 },
                 forceReleaseInput = () => {
-                    inputReleased || (inputReleased = !0, clearIdleTimer(), releaseInput())
+                    inputReleased || (inputReleased = !0, clearIdleTimer(), releaseInputResolve())
                 },
                 armIdleWatchdog = () => {
-                    !holdInputOpen || inputReleased || (clearIdleTimer(), resultSeen && (idleTimer = setTimeout(() => {
-                        inputReleased || (logAlwaysAtLevel("warn", "[claude-sdk] hold-input idle watchdog fired — SDK went silent with background Agent task(s) still tracked; force-releasing stdin to avoid an unbounded hang. If this was a legitimate long-running task, its continuation's in-process MCP call may fail; investigate.", JSON.stringify({
+                    !holdInputOpen || inputReleased || (clearIdleTimer(), resultSeen && !hasLocalBashTask() && (idleTimer = setTimeout(() => {
+                        inputReleased || (logAlwaysAtLevel("warn", "[claude-sdk] hold-input idle watchdog fired — SDK went silent with background task(s) still tracked; force-releasing stdin to avoid an unbounded hang. If this was a legitimate long-running task, its continuation's in-process MCP call may fail; investigate.", JSON.stringify({
                             idleTimeoutMs: positiveMsEnv2,
-                            inFlightAgentTaskIds: Array.from(inFlightAgentTaskIds)
+                            inFlightTaskIds: Array.from(map3.keys())
                         })), forceReleaseInput())
                     }, positiveMsEnv2), typeof idleTimer == "object" && idleTimer?.unref && idleTimer.unref()))
                 };
@@ -179,7 +185,7 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
                 for await (let promptMessage of promptStream) yield promptMessage;
                 await inputHoldPromise
             }
-            let query = q_e({
+            let query = xve({
                     prompt: holdInputOpen ? heldPromptGenerator() : runInput.prompt,
                     options: queryOptions
                 }),
@@ -207,12 +213,13 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
                         if (msg.subtype === "init" && (sessionId = msg.session_id ?? sessionId), holdInputOpen && msg.subtype === "task_started") {
                             let taskStarted = msg,
                                 taskType = typeof taskStarted.task_type == "string" ? taskStarted.task_type : void 0,
-                                isAgentTask = taskStarted.subagent_type !== void 0 && taskStarted.subagent_type !== null || taskType !== void 0 && taskType !== "local_bash";
-                            typeof taskStarted.task_id == "string" && taskStarted.task_id.length > 0 && isAgentTask && inFlightAgentTaskIds.add(taskStarted.task_id)
+                                isAgentTask = taskStarted.subagent_type !== void 0 && taskStarted.subagent_type !== null,
+                                ownedBySubagent = taskStarted.owned_by_subagent === !0;
+                            typeof taskStarted.task_id == "string" && taskStarted.task_id.length > 0 && (taskType === "local_bash" ? ownedBySubagent || map3.set(taskStarted.task_id, "local_bash") : (isAgentTask || taskType !== void 0) && map3.set(taskStarted.task_id, "agent"))
                         }
                         if (holdInputOpen && msg.subtype === "task_notification") {
                             let taskNotification = msg;
-                            typeof taskNotification.task_id == "string" && inFlightAgentTaskIds.delete(taskNotification.task_id)
+                            typeof taskNotification.task_id == "string" && map3.delete(taskNotification.task_id)
                         }
                         emitExecutionEvent({
                             type: "system",
@@ -303,8 +310,8 @@ ${trimmed}` : optionalEnvString ? options.systemPrompt = optionalEnvString : tri
             }
         },
         createStreamingQuery(streamInput) {
-            return V_e(), {
-                query: q_e({
+            return Rve(), {
+                query: xve({
                     prompt: streamInput.prompt,
                     options: buildQueryOptions(streamInput, {
                         includePartialMessages: !0

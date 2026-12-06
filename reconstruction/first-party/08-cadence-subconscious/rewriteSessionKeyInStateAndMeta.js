@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: rewriteSessionKeyInStateAndMeta  (minified: $_t, daemon.pretty.js:70896)
+// symbol: rewriteSessionKeyInStateAndMeta  (minified: qkt, daemon.pretty.js:72246)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 9 renamed — 2 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,9 +10,9 @@
 async function rewriteSessionKeyInStateAndMeta(paths, oldSessionKey, newSessionKey) {
     let sessionStatePath = resolveSessionStatePath(paths, oldSessionKey),
         sessionMetaPath = resolveSessionMetaPath(paths, oldSessionKey),
-        stateSource = await _0e(sessionStatePath),
-        metaSource = await _0e(sessionMetaPath),
+        stateSource = await fTe(sessionStatePath),
+        metaSource = await fTe(sessionMetaPath),
         state = stateSource === null ? null : JSON.parse(stateSource),
-        meta = metaSource === null ? null : (0, AA.default)(metaSource, rr);
-    state && state.session_key !== newSessionKey && (state.session_key = newSessionKey, await writeJsonFileAtomic(sessionStatePath, state)), meta && meta.data.session_key !== newSessionKey && (meta.data.session_key = newSessionKey, await writeFileAtomic(sessionMetaPath, AA.default.stringify(meta.content, meta.data)))
+        meta = metaSource === null ? null : (0, sD.default)(metaSource, ar);
+    state && state.session_key !== newSessionKey && (state.session_key = newSessionKey, await writeJsonFileAtomic(sessionStatePath, state)), meta && meta.data.session_key !== newSessionKey && (meta.data.session_key = newSessionKey, await writeFileAtomic(sessionMetaPath, sD.default.stringify(meta.content, meta.data)))
 }

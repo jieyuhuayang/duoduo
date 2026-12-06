@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: removeHostModelEnvLines  (minified: Yxe, daemon.pretty.js:70615)
+// symbol: removeHostModelEnvLines  (minified: W0e, daemon.pretty.js:71319)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.4.3 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,8 +8,8 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function removeHostModelEnvLines(content) {
-    return Kxe(content).filter(line => {
-        let key = Zxe(line);
+    return H0e(content).filter(line => {
+        let key = V0e(line);
         return !key || !isHostModelEnvKey(key)
     })
 }

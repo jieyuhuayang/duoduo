@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: appendEventIdIndexEntry  (minified: LQe, daemon.pretty.js:33475)
+// symbol: appendEventIdIndexEntry  (minified: ant, daemon.pretty.js:33471)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
 // locals: 5 renamed — 1 from the code at the binding (rule), 4 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -12,7 +12,7 @@ async function appendEventIdIndexEntry(paths, entry) {
     let line = `${stringifyJsonlRecord(entry)}
 `,
         eventIdIndexPath = resolveEventIdIndexPath(paths);
-    await dI.appendFile(eventIdIndexPath, line);
-    let cache = cI.get(eventIdIndexPath);
+    await GI.appendFile(eventIdIndexPath, line);
+    let cache = JI.get(eventIdIndexPath);
     cache && await isIndexLoadStillCurrent(cache) && cache.map.set(entry.event_id, entry)
 }

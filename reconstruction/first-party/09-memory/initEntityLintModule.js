@@ -1,15 +1,15 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: initEntityLintModule  (minified: Kke, daemon.pretty.js:68778)
+// symbol: initEntityLintModule  (minified: HEe, daemon.pretty.js:69482)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.5 — first release whose bundle holds this declaration; body changed in v0.5.6, v0.8.0 (maps/history_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var Jke, initEntityLintModule = C(() => {
+var qEe, initEntityLintModule = $(() => {
     "use strict";
-    VS();
+    Rk();
     initMemorySignalKindsModule();
-    ao();
-    Wke();
-    Jke = ["What it is now", "Relationship", "Open variables"]
+    lo();
+    zEe();
+    qEe = ["What it is now", "Relationship", "Open variables"]
 });

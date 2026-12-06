@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: renderActiveSessionsListing  (minified: $pt, daemon.pretty.js:66538)
+// symbol: renderActiveSessionsListing  (minified: fgt, daemon.pretty.js:67152)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.2 — first release whose bundle holds this declaration; body changed in v0.8.4, v0.8.7 (maps/history_daemon.json)
 // locals: 14 renamed — 1 from the code at the binding (rule), 13 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 async function renderActiveSessionsListing(paths, finalSubscriberCount, callerSessionKey) {
     let sessionIndexFromDisk = await buildSessionIndexFromDisk(paths),
-        summaries = (await listSessionIndexSummaries(sessionIndexFromDisk, new Gr(paths), {
+        summaries = (await listSessionIndexSummaries(sessionIndexFromDisk, new Xr(paths), {
             include_orphans: !0
         }, paths, finalSubscriberCount)).map(summary => ({
             ...summary,

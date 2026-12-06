@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: readSpineIndexRetentionDays  (minified: _le, daemon.pretty.js:33614)
+// symbol: readSpineIndexRetentionDays  (minified: Qce, daemon.pretty.js:33610)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,8 +8,8 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function readSpineIndexRetentionDays(env = process.env) {
-    let rawValue = env[gle];
-    if (rawValue === void 0 || rawValue.trim() === "") return GU;
+    let rawValue = env[Yce];
+    if (rawValue === void 0 || rawValue.trim() === "") return Zq;
     let days = Number(rawValue);
-    return Number.isInteger(days) && days >= 1 ? days : (logWarnMessage(`[spine] ${gle}=${JSON.stringify(rawValue)} is not a positive integer; using ${GU}`), GU)
+    return Number.isInteger(days) && days >= 1 ? days : (logWarnMessage(`[spine] ${Yce}=${JSON.stringify(rawValue)} is not a positive integer; using ${Zq}`), Zq)
 }

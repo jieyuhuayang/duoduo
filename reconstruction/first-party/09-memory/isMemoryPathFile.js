@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: isMemoryPathFile  (minified: Gc, daemon.pretty.js:68383)
+// symbol: isMemoryPathFile  (minified: hd, daemon.pretty.js:69087)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.5 — first release whose bundle holds this declaration; body changed in v0.7.1 (maps/history_daemon.json)
 // locals: 2 renamed — 1 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 function isMemoryPathFile(filePath) {
     try {
-        return sA.statSync(filePath).isFile()
+        return nN.statSync(filePath).isFile()
     } catch (err) {
         return recordUnreadableMemoryPath(err), !1
     }

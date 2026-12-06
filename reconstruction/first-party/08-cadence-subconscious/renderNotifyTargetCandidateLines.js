@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: renderNotifyTargetCandidateLines  (minified: L6, daemon.pretty.js:67038)
+// symbol: renderNotifyTargetCandidateLines  (minified: rJ, daemon.pretty.js:67741)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 6 renamed — 0 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,19 +11,19 @@ function renderNotifyTargetCandidateLines(groups) {
     let lines = [];
     if (groups.closest.length > 0) {
         lines.push("", "Closest match:");
-        for (let match of groups.closest) lines.push(`${UO(match.entry)} — ${match.note}`)
+        for (let match of groups.closest) lines.push(`${MO(match.entry)} — ${match.note}`)
     }
     if (groups.otherForeground.length > 0) {
         lines.push("", "Other foreground candidates:");
-        for (let entry of groups.otherForeground) lines.push(UO(entry))
+        for (let entry of groups.otherForeground) lines.push(MO(entry))
     }
     if (groups.crossClassNearMisses.length > 0) {
         lines.push("", "Background near-miss (NOT user-visible — delivery to these sessions will not reach a user):");
-        for (let match of groups.crossClassNearMisses) lines.push(`${UO(match.entry)} — ${match.note}`)
+        for (let match of groups.crossClassNearMisses) lines.push(`${MO(match.entry)} — ${match.note}`)
     }
     if (groups.backgroundPeers.length > 0) {
         lines.push("", "Background sessions (jobs / meta):");
-        for (let entry of groups.backgroundPeers) lines.push(UO(entry))
+        for (let entry of groups.backgroundPeers) lines.push(MO(entry))
     }
     return lines
 }

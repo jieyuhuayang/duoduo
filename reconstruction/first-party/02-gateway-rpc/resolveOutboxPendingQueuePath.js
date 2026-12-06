@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: resolveOutboxPendingQueuePath  (minified: mc, daemon.pretty.js:37943)
+// symbol: resolveOutboxPendingQueuePath  (minified: Oc, daemon.pretty.js:37944)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.3.1 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,5 +7,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function resolveOutboxPendingQueuePath(paths) {
-    return Br.join(paths.outboxDir, ".pending_queue.jsonl")
+    return Gr.join(paths.outboxDir, ".pending_queue.jsonl")
 }

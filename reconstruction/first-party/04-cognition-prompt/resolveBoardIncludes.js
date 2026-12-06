@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 04-cognition-prompt
-// symbol: resolveBoardIncludes  (minified: wPe, daemon.pretty.js:84147)
+// symbol: resolveBoardIncludes  (minified: VCe, daemon.pretty.js:84738)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 14 renamed — 4 from the code at the binding (rule), 10 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,15 +8,15 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function resolveBoardIncludes(filePath, visited, depth = 0, parentPath) {
-    if (depth >= jkt) return [];
-    let resolvedPath = Ia.resolve(filePath),
+    if (depth >= dRt) return [];
+    let resolvedPath = Oa.resolve(filePath),
         includePathKey = normalizeIncludePathKey(resolvedPath);
     if (visited.has(includePathKey)) return [];
-    let extension = Ia.extname(resolvedPath).toLowerCase();
-    if (extension && !Lkt.has(extension)) return [];
+    let extension = Oa.extname(resolvedPath).toLowerCase();
+    if (extension && !fRt.has(extension)) return [];
     let realPath = await realpathOrSelf(resolvedPath);
     visited.add(includePathKey), visited.add(normalizeIncludePathKey(realPath));
-    let rawContent = await Ukt(resolvedPath);
+    let rawContent = await hRt(resolvedPath);
     if (rawContent === void 0) return [];
     let {
         content,

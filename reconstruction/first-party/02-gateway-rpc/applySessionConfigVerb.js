@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: applySessionConfigVerb  (minified: tEt, daemon.pretty.js:94179)
+// symbol: applySessionConfigVerb  (minified: PIt, daemon.pretty.js:96420)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.10 — first release whose bundle holds this declaration; body changed in v0.7.0, v0.8.1, v0.8.3, v0.8.4 (maps/history_daemon.json)
 // locals: 36 renamed — 8 from the code at the binding (rule), 28 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 
 async function applySessionConfigVerb(paths, sessionIndex, params) {
     let verb = params.verb;
-    if (verb === "profile_get" || verb === "profile_set" || verb === "profile_unset" || verb === "profile_alias_set" || verb === "profile_alias_unset") return oEt(paths, sessionIndex, params);
+    if (verb === "profile_get" || verb === "profile_set" || verb === "profile_unset" || verb === "profile_alias_set" || verb === "profile_alias_unset") return OIt(paths, sessionIndex, params);
     let patch = {},
         changedKeys = [];
     if (verb === "set") {
@@ -18,7 +18,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
             reason: "invalid",
             errors: ["set requires at least one key=value"]
         };
-        let setResult = CSe(params.set);
+        let setResult = Exe(params.set);
         if (!setResult.ok) return {
             ok: !1,
             reason: "invalid",
@@ -31,7 +31,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
             reason: "invalid",
             errors: ["unset requires at least one key"]
         };
-        let unsetResult = OSe(params.unset);
+        let unsetResult = Rxe(params.unset);
         if (!unsetResult.ok) return {
             ok: !1,
             reason: "invalid",
@@ -42,14 +42,14 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
         changedKeys = unsetResult.keys
     }
     if (params.global) {
-        let unsupportedKeys = changedKeys.filter(key => US(key) === null);
+        let unsupportedKeys = changedKeys.filter(key => kk(key) === null);
         if (unsupportedKeys.length > 0) return {
             ok: !1,
             reason: "invalid",
-            errors: unsupportedKeys.map(key => `--global does not support "${key}" (${ri}.md holds model profiles and the <runtime>.model / <runtime>.effort defaults only)`)
+            errors: unsupportedKeys.map(key => `--global does not support "${key}" (${oi}.md holds model profiles and the <runtime>.model / <runtime>.effort defaults only)`)
         };
         if (verb !== "get") {
-            let writeResult = await FSe(paths, patch);
+            let writeResult = await Nxe(paths, patch);
             if (!writeResult.ok) return {
                 ok: !1,
                 reason: "write_failed",
@@ -57,7 +57,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
             }
         }
         let globalRuntimeConfig = await loadGlobalRuntimeConfig(paths.channelConfigDir),
-            globalConfig = WK(null, null, globalRuntimeConfig),
+            globalConfig = I3(null, null, globalRuntimeConfig),
             globalEventId = verb === "get" ? void 0 : await appendConfigChangedEvent(paths, {
                 scope: "global",
                 changed: changedKeys
@@ -74,7 +74,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
     if (params.kind) {
         let channelKind = params.kind.trim().toLowerCase();
         if (verb !== "get") {
-            let writeResult = await LSe(paths, channelKind, patch);
+            let writeResult = await Oxe(paths, channelKind, patch);
             if (!writeResult.ok) return {
                 ok: !1,
                 reason: "write_failed",
@@ -82,7 +82,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
             }
         }
         let channelKindConfig = await loadChannelKindConfig(paths.channelConfigDir, channelKind),
-            kindConfig = WK(null, channelKindConfig),
+            kindConfig = I3(null, channelKindConfig),
             kindEventId = verb === "get" ? void 0 : await appendConfigChangedEvent(paths, {
                 scope: "kind",
                 kind: channelKind,
@@ -94,7 +94,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
             scope: "kind",
             kind: channelKind,
             config: kindConfig,
-            claude_tools: o$e(resolveLayeredChannelRuntime(null, channelKindConfig), channelKindConfig?.claudeTools, void 0),
+            claude_tools: TAe(resolveLayeredChannelRuntime(null, channelKindConfig), channelKindConfig?.claudeTools, void 0),
             changed: changedKeys,
             event_id: kindEventId
         }
@@ -142,7 +142,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
                 errors: [conflict]
             }
         }
-        let writeResult = await MSe(paths, channelId, patch);
+        let writeResult = await $xe(paths, channelId, patch);
         if (!writeResult.ok) return {
             ok: !1,
             reason: "write_failed",
@@ -152,8 +152,8 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
     let channelDescriptor = channelId ? await readChannelDescriptor(paths, channelId) : null,
         instanceKindConfig = channelDescriptor?.channel_kind ? await loadChannelKindConfig(paths.channelConfigDir, channelDescriptor.channel_kind) : null,
         globalRuntimeConfig = await loadGlobalRuntimeConfig(paths.channelConfigDir),
-        effectiveConfig = WK(channelDescriptor, instanceKindConfig, globalRuntimeConfig),
-        compactStats = eEt(sessionRuntimeState?.compact_stats, sessionRuntimeState?.last_compact_at),
+        effectiveConfig = I3(channelDescriptor, instanceKindConfig, globalRuntimeConfig),
+        compactStats = TIt(sessionRuntimeState?.compact_stats, sessionRuntimeState?.last_compact_at),
         eventId = verb === "get" ? void 0 : await appendConfigChangedEvent(paths, {
             scope: "instance",
             sessionKey,
@@ -167,7 +167,7 @@ async function applySessionConfigVerb(paths, sessionIndex, params) {
         session_key: sessionKey,
         display_name: sessionByKeyOrAlias.display_name ?? null,
         config: effectiveConfig,
-        claude_tools: o$e(resolveLayeredChannelRuntime(channelDescriptor, instanceKindConfig), instanceKindConfig?.claudeTools, channelDescriptor?.claudeTools),
+        claude_tools: TAe(resolveLayeredChannelRuntime(channelDescriptor, instanceKindConfig), instanceKindConfig?.claudeTools, channelDescriptor?.claudeTools),
         stats: compactStats,
         changed: changedKeys,
         event_id: eventId

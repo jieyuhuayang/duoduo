@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: createSessionManager  (minified: ixt, daemon.pretty.js:85605)
+// symbol: createSessionManager  (minified: ARt, daemon.pretty.js:86197)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.3, v0.2.12, v0.3.0, v0.3.2, v0.3.4, v0.3.5, v0.3.6, v0.3.7, v0.4.0, v0.4.1, v0.4.2, v0.4.3, v0.4.4, v0.4.5, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.10, v0.6.0, v0.6.1, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.8.7 (maps/history_daemon.json)
-// locals: 414 renamed — 89 from the code at the binding (rule), 325 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.3, v0.2.12, v0.3.0, v0.3.2, v0.3.4, v0.3.5, v0.3.6, v0.3.7, v0.4.0, v0.4.1, v0.4.2, v0.4.3, v0.4.4, v0.4.5, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.10, v0.6.0, v0.6.1, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.8.7, v0.9.0 (maps/history_daemon.json)
+// locals: 421 renamed — 97 from the code at the binding (rule), 324 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.7 (medium): **Every channel session gets a role.** The session aliased `main` reads a short main-role text, every other channel session a member-role text.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -14,7 +14,7 @@ function createSessionManager(options) {
         sdk,
         idleTimeoutMs = 36e5,
         heartbeatIntervalMs = 3e4
-    } = options, resolvedSdk = sdk ?? createAgentSdkAdapter(), jobManager = new Gr(paths), {
+    } = options, resolvedSdk = sdk ?? createAgentSdkAdapter(), jobManager = new Xr(paths), {
         listSessionInboxPendingNames,
         sessionInboxFreshNameVerdict,
         finalizeJobSession
@@ -24,7 +24,7 @@ function createSessionManager(options) {
         jobManager,
         resolveMain: options.resolveMain,
         finalSubscriberCount: options.finalSubscriberCount
-    }), codexAvailability = options.codexAvailability ?? checkCodexAvailability, codexAdapterFactory = options.codexAdapterFactory ?? createCodexAppServerAdapter, probeCodexAvailability = memoizeAvailabilityProbeUntilOk(codexAvailability), grokAvailability = options.grokAvailability ?? checkGrokAvailability, grokAdapterFactory = options.grokAdapterFactory ?? createGrokAcpAdapter, piAdapterFactory = options.piAdapterFactory ?? createPiWorkerAdapter, probeGrokAvailability = memoizeAvailabilityProbeUntilOk(grokAvailability), probeRuntimeAvailability = runtime => runtime === "codex" ? probeCodexAvailability() : runtime === "grok" ? probeGrokAvailability() : void 0, {
+    }), codexAvailability = options.codexAvailability ?? checkCodexAvailability, codexAdapterFactory = options.codexAdapterFactory ?? createCodexAppServerAdapter, probeCodexAvailability = memoizeAvailabilityProbeUntilOk(codexAvailability), grokAvailability = options.grokAvailability ?? checkGrokAvailability, grokAdapterFactory = options.grokAdapterFactory ?? createGrokAcpAdapter, sessionMcp = options.sessionMcp ?? createSessionMcpRegistry(), piAdapterFactory = options.piAdapterFactory ?? createPiWorkerAdapter, probeGrokAvailability = memoizeAvailabilityProbeUntilOk(grokAvailability), agyAvailability = options.agyAvailability ?? checkAgyAvailability, agyAdapterFactory = options.agyAdapterFactory ?? createAgyAcpAdapter, probeAgyAvailability = memoizeAvailabilityProbeUntilOk(agyAvailability), probeRuntimeAvailability = runtimeName => runtimeName === "codex" ? probeCodexAvailability() : runtimeName === "grok" ? probeGrokAvailability() : runtimeName === "agy" ? probeAgyAvailability() : void 0, {
         toModelOptions,
         resolveRuntimeForModelCommand,
         runtimeCommandRefusal,
@@ -443,7 +443,7 @@ function createSessionManager(options) {
                     })), job) {
                     jobScheduleType = classifyJobScheduleType(job.frontmatter.cron), jobCron = job.frontmatter.cron;
                     let stateless = job.frontmatter.stateless === !0;
-                    if (stateless && job.frontmatter.cron === "keepalive") throw new Error(R6);
+                    if (stateless && job.frontmatter.cron === "keepalive") throw new Error(VW);
                     jobStateless = stateless, actor.jobStateless = jobStateless, jobModel = job.frontmatter.model, jobEffort = job.frontmatter.effort, jobPiConfig = {
                         piExtensions: job.frontmatter.piExtensions,
                         piSkills: job.frontmatter.piSkills,
@@ -476,7 +476,7 @@ function createSessionManager(options) {
                         sessionKey,
                         sourceChannelId,
                         reason: sessionChannelRuntime.reason
-                    })), sessionChannelRuntime.ok && sessionChannelRuntime.runtime === "void" && (runtimeRefusal = `${Yu} A message queued before it became void was not run.`);
+                    })), sessionChannelRuntime.ok && sessionChannelRuntime.runtime === "void" && (runtimeRefusal = `${pl} A message queued before it became void was not run.`);
                     let runtime = sessionChannelRuntime.ok ? sessionChannelRuntime.runtime ?? resolveDefaultRuntime() : actor.runtime,
                         runtimeSource = sessionChannelRuntime.ok ? sessionChannelRuntime.source : "explicit";
                     actor.runtime = runtime;
@@ -541,7 +541,9 @@ function createSessionManager(options) {
                 }) : bus.emit("session.streaming_invalidated", {
                     sessionKey,
                     reason: "instructions_drift"
-                })), actor.origin === "job" && actor.jobId && (missionContent !== void 0 ? jobContext = {
+                })), fingerprintGuard.gate2Fired && actor.runtime === "agy" && !fingerprintGuard.boardOnlyDrift && actor.adapter && (logInfoMessage("[session-manager] agy instructions drift — recycling adapter", {
+                    sessionKey
+                }), await shutdownActorRuntimeAdapter(actor)), actor.origin === "job" && actor.jobId && (missionContent !== void 0 ? jobContext = {
                     content: missionContent,
                     jobId: actor.jobId,
                     cron: loopJobSnapshot?.frontmatter.cron ?? "",
@@ -560,8 +562,8 @@ function createSessionManager(options) {
                 actor.currentAbortController = abortController;
                 let drainResult;
                 try {
-                    let allowedTools = [...actor.origin === "system" ? [] : [Cwe, tSe], eSe, uSe];
-                    actor.origin === "channel" && (allowedTools.push(ZRe), allowedTools.push(Oc));
+                    let allowedTools = [...actor.origin === "system" ? [] : [Eke, Wke], Vke, txe];
+                    actor.origin === "channel" && (allowedTools.push(Gke), allowedTools.push(Ms));
                     let sessionContextKind = actor.origin === "job" ? "job" : actor.origin === "system" ? "system" : "foreground",
                         notifyDepth = 0,
                         defaultClaudeToolNames = listDefaultClaudeToolNames();
@@ -573,8 +575,8 @@ function createSessionManager(options) {
                                 await renderSessionMailboxFile(paths, sessionKey, mailboxPendingItems);
                                 let perf = {},
                                     drainBatch = await batchDrainItems(paths, mailboxPendingItems, {
-                                        fallbackBatchSize: WJ,
-                                        mergeWindowMs: JJ,
+                                        fallbackBatchSize: BK,
+                                        mergeWindowMs: HK,
                                         perf
                                     }),
                                     sessionRuntimeState = await readSessionRuntimeState(paths, sessionKey),
@@ -622,7 +624,7 @@ function createSessionManager(options) {
                                         daemonRestartHint: void 0
                                     }, perf, value => value),
                                     consumedEventIds = [...processedEventIds, ...admittedEntries.map(entry => entry.item.eventId).filter(eventId => !!eventId)];
-                                if (actor.runtime === "codex" || actor.runtime === "grok" || actor.runtime === "pi") {
+                                if (actor.runtime === "codex" || actor.runtime === "grok" || actor.runtime === "agy" || actor.runtime === "pi") {
                                     let steerActiveTurn = actor.adapter?.steerActiveTurn,
                                         trimmed = drainTurnContext.coalescedPromptText.trim(),
                                         activeTurnId = actor.adapter?.activeTurnId?.(),
@@ -752,7 +754,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                         sessionCwd && await ensureAgentsMdSymlink(sessionCwd).catch(() => {}), actor.adapter = codexAdapterFactory({
                             sandbox: resolveCodexSandbox(),
                             env: {
-                                [ol]: sessionKey
+                                [gu]: sessionKey
                             },
                             ephemeral: !1,
                             model: jobModel,
@@ -761,10 +763,10 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                                 sessionKey,
                                 bus,
                                 sessionContextKind,
-                                notifyDepth,
+                                getNotifyDepth: () => actor.lastNotifyDepth ?? 0,
                                 jobScheduleType,
                                 callerJobCron: jobCron,
-                                getSessionStatus: statusSessionKey => map.get(statusSessionKey)?.status,
+                                getSessionStatus: actorSessionKey => map.get(actorSessionKey)?.status,
                                 resolveMain: options.resolveMain,
                                 finalSubscriberCount: options.finalSubscriberCount,
                                 onNotifyCalled: () => {
@@ -773,36 +775,56 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                             })
                         })
                     }
+                    let sessionMcpConfig = {
+                        registry: sessionMcp,
+                        socketPath: paths.daemonSocketPath,
+                        factory: allowedTools => createAladuoMcpServer(paths, {
+                            tools: allowedTools,
+                            sessionKey,
+                            bus,
+                            sessionContextKind,
+                            notifyDepth: actor.lastNotifyDepth ?? 0,
+                            jobScheduleType,
+                            callerRuntime: actor.runtime,
+                            callerJobCron: jobCron,
+                            getSessionStatus: drainStatusSessionKey => map.get(drainStatusSessionKey)?.status,
+                            resolveMain: options.resolveMain,
+                            finalSubscriberCount: options.finalSubscriberCount,
+                            onNotifyCalled: () => {
+                                actor.agentNotifiedThisDrain = !0
+                            }
+                        }).instance
+                    };
                     if (actor.runtime === "grok" && !actor.adapter && !runtimeUnavailableReason) {
-                        let sessionState = await readSessionRuntimeState(paths, sessionKey).catch(() => null);
+                        let grokSavedState = await readSessionRuntimeState(paths, sessionKey).catch(() => null);
                         actor.adapter = grokAdapterFactory({
-                            cwd: sessionState?.cwd ?? paths.workDir,
+                            cwd: grokSavedState?.cwd ?? paths.workDir,
                             env: {
-                                [ol]: sessionKey
+                                [gu]: sessionKey
                             },
-                            sdkSessionId: jobStateless ? void 0 : sessionState?.sdk_session_id,
-                            mcpServerFactory: () => createAladuoMcpServer(paths, {
-                                sessionKey,
-                                bus,
-                                sessionContextKind,
-                                notifyDepth,
-                                jobScheduleType,
-                                callerRuntime: actor.runtime,
-                                callerJobCron: jobCron,
-                                getSessionStatus: drainStatusSessionKey => map.get(drainStatusSessionKey)?.status,
-                                resolveMain: options.resolveMain,
-                                finalSubscriberCount: options.finalSubscriberCount,
-                                onNotifyCalled: () => {
-                                    actor.agentNotifiedThisDrain = !0
-                                }
-                            }),
+                            sdkSessionId: jobStateless ? void 0 : grokSavedState?.sdk_session_id,
+                            sessionKind: "session",
+                            sessionMcp: sessionMcpConfig,
                             onDetachedTurn: ({
                                 text
                             }) => emitDetachedTurnOutput(sessionKey, text)
                         })
                     }
+                    if (actor.runtime === "agy" && !actor.adapter && !runtimeUnavailableReason) {
+                        let agySavedState = await readSessionRuntimeState(paths, sessionKey).catch(() => null);
+                        actor.adapter = agyAdapterFactory({
+                            cwd: agySavedState?.cwd ?? paths.workDir,
+                            runtimeDir: paths.runtimeDir,
+                            env: {
+                                [gu]: sessionKey
+                            },
+                            sdkSessionId: jobStateless ? void 0 : agySavedState?.sdk_session_id,
+                            sessionKind: "session",
+                            sessionMcp: sessionMcpConfig
+                        })
+                    }
                     if (actor.runtime === "pi" && !runtimeUnavailableReason) {
-                        let sessionState = await readSessionRuntimeState(paths, sessionKey).catch(() => null),
+                        let piSavedState = await readSessionRuntimeState(paths, sessionKey).catch(() => null),
                             piAgentDir = resolvePiAgentDir(),
                             {
                                 settingsSeed,
@@ -824,10 +846,10 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                             sessionKey,
                             issues: piConfig.piConfigIssues
                         });
-                        let piModel = (sessionState?.model_runtime === "pi" ? sessionState.model : void 0) ?? (loopJobSnapshot ? loopJobSnapshot.frontmatter.model : jobModel) ?? readRuntimeModelSetting(channelConfig ?? jobChannelConfig, "pi")?.model,
+                        let piModel = (piSavedState?.model_runtime === "pi" ? piSavedState.model : void 0) ?? (loopJobSnapshot ? loopJobSnapshot.frontmatter.model : jobModel) ?? readRuntimeModelSetting(channelConfig ?? jobChannelConfig, "pi")?.model,
                             piExtensions = piConfig?.piExtensions ?? "all",
                             piSkills = piConfig?.piSkills ?? "all",
-                            thinkingLevel = sessionState?.effort ?? (loopJobSnapshot ? loopJobSnapshot.frontmatter.effort : jobEffort) ?? readRuntimeEffortSetting(channelConfig ?? jobChannelConfig, "pi")?.effort,
+                            thinkingLevel = piSavedState?.effort ?? (loopJobSnapshot ? loopJobSnapshot.frontmatter.effort : jobEffort) ?? readRuntimeEffortSetting(channelConfig ?? jobChannelConfig, "pi")?.effort,
                             piConfigSignature = buildPiConfigSignature({
                                 model: piModel,
                                 thinkingLevel,
@@ -854,18 +876,18 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                         if (!actor.adapter)
                             if (!piModel) runtimeUnavailableReason = "pi binds its model when the worker is built, and this session has none. Send `/model <provider>/<modelId>` (channel sessions), or set `model: <provider>/<modelId>` in the job frontmatter, then send the message again.";
                             else {
-                                let piSessionDir = cd.join(resolveSessionDir(paths, sessionKey), "pi"),
+                                let piSessionDir = Od.join(resolveSessionDir(paths, sessionKey), "pi"),
                                     toolContext = {
                                         session_context_kind: sessionContextKind
                                     };
                                 actor.adapter = piAdapterFactory({
-                                    cwd: sessionState?.cwd ?? paths.workDir,
-                                    sdkSessionId: (jobStateless ? void 0 : sessionState?.sdk_session_id) ?? nxt(),
+                                    cwd: piSavedState?.cwd ?? paths.workDir,
+                                    sdkSessionId: (jobStateless ? void 0 : piSavedState?.sdk_session_id) ?? $Rt(),
                                     sessionDir: piSessionDir,
                                     agentDir: piAgentDir,
-                                    authPath: cd.join(piAgentDir, "auth.json"),
-                                    modelsPath: cd.join(piAgentDir, "models.json"),
-                                    modelsStorePath: cd.join(piSessionDir, "models-store.json"),
+                                    authPath: Od.join(piAgentDir, "auth.json"),
+                                    modelsPath: Od.join(piAgentDir, "models.json"),
+                                    modelsStorePath: Od.join(piSessionDir, "models-store.json"),
                                     settingsSeed,
                                     resources: {
                                         extensions: piExtensions,
@@ -876,15 +898,15 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                                     thinkingLevel,
                                     workerCommand: resolvePiWorkerCommand(),
                                     env: {
-                                        [ol]: sessionKey,
-                                        [PC]: paths.daemonSocketPath,
-                                        [$C]: issueWorkerToolContextToken({
+                                        [gu]: sessionKey,
+                                        [pA]: paths.daemonSocketPath,
+                                        [mA]: issueWorkerToolContextToken({
                                             session_key: sessionKey,
                                             job_cron: jobCron,
                                             job_schedule_type: jobScheduleType,
                                             ...toolContext
                                         }),
-                                        [CC]: JSON.stringify(toolContext)
+                                        [hA]: JSON.stringify(toolContext)
                                     },
                                     onToolEnd: observation => handlePiToolEndObservation(paths, sessionKey, observation),
                                     logDebug: message => logDebugMessage(message, {
@@ -919,7 +941,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                         rolePrompt,
                         boardHash: instructions.memoryBoard ? fingerprintGuard.boardLayerHash : void 0,
                         onBatchContext: batchContext => {
-                            if (notifyDepth = batchContext.maxNotifyDepth, batchContext.eventIds)
+                            if (notifyDepth = batchContext.maxNotifyDepth, actor.lastNotifyDepth = batchContext.maxNotifyDepth, batchContext.eventIds)
                                 for (let eventId of batchContext.eventIds) actor.inflightEventIds.add(eventId)
                         },
                         mcpServersFactory: () => ({
@@ -1222,7 +1244,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                     actor.status = "ended"
                 }
             } else actor.status = "ended";
-            if (actor.pendingWake = !1, running && Qkt(resolveSessionDir(paths, sessionKey)) && !isSessionArchiving(sessionKey)) {
+            if (actor.pendingWake = !1, running && IRt(resolveSessionDir(paths, sessionKey)) && !isSessionArchiving(sessionKey)) {
                 let inboxVerdict = await sessionInboxFreshNameVerdict(sessionKey, inboxSnapshotNames);
                 inboxVerdict === "fresh" ? (actor.consecutiveConservativeRedrive = !1, logSessionLifecycleMessage("[session-manager] post-finalize wake re-check: fresh inbox arrival — re-entering wake path", {
                     sessionKey,
@@ -1378,7 +1400,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
     async function fetchPiModelCatalog(sessionKey) {
         let tempDir;
         try {
-            tempDir = ext(cd.join(rxt(), "aladuo-pi-catalog-"));
+            tempDir = TRt(Od.join(CRt(), "aladuo-pi-catalog-"));
             let piAgentDir = resolvePiAgentDir(),
                 {
                     settingsSeed,
@@ -1389,9 +1411,9 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                 catalog = await requestPiWorkerCatalog({
                     cwd: sessionState?.cwd ?? paths.workDir,
                     agentDir: piAgentDir,
-                    authPath: cd.join(piAgentDir, "auth.json"),
-                    modelsPath: cd.join(piAgentDir, "models.json"),
-                    modelsStorePath: cd.join(tempDir, "models-store.json"),
+                    authPath: Od.join(piAgentDir, "auth.json"),
+                    modelsPath: Od.join(piAgentDir, "models.json"),
+                    modelsStorePath: Od.join(tempDir, "models-store.json"),
                     settingsSeed,
                     resources: {
                         extensions: channelConfig?.piExtensions ?? "all",
@@ -1409,7 +1431,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
             return
         } finally {
             try {
-                tempDir && txt(tempDir, {
+                tempDir && PRt(tempDir, {
                     recursive: !0,
                     force: !0
                 })
@@ -1585,7 +1607,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                     sdk_session_id: null,
                     sdk_session_runtime: null,
                     pending_fork_to: null
-                }), (actor?.runtime === "pi" || actor?.runtime === "grok") && actor.adapter) {
+                }), (actor?.runtime === "pi" || actor?.runtime === "grok" || actor?.runtime === "agy") && actor.adapter) {
                 let adapter = actor.adapter;
                 actor.adapter = null, actor.adapterFacts = void 0, await Promise.resolve(adapter.shutdown()).catch(err => {
                     logWarnMessage("[session-manager] runtime adapter shutdown on clear failed", {
@@ -1714,30 +1736,30 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                 model,
                 applied: "stored"
             });
-            if (runtime === "grok") {
-                let settableAdapter = narrowToModelSettableAdapter(actor?.adapter),
-                    hasLiveSession = !!(settableAdapter && (settableAdapter.hasSession?.() ?? !0));
-                if (model !== null && settableAdapter && hasLiveSession) try {
-                    await settableAdapter.setModel({
+            if (runtime === "grok" || runtime === "agy") {
+                let modelAdapter = narrowToModelSettableAdapter(actor?.adapter),
+                    hasLiveSession = !!(modelAdapter && (modelAdapter.hasSession?.() ?? !0));
+                if (model !== null && modelAdapter && hasLiveSession) try {
+                    await modelAdapter.setModel({
                         modelId: model
                     })
                 } catch (err) {
-                    let errorMessage = err instanceof Error ? err.message : String(err);
-                    return logWarnMessage("[session-manager] grok session/set_model failed", {
+                    let setModelError = err instanceof Error ? err.message : String(err);
+                    return logWarnMessage(`[session-manager] ${runtime} live model switch failed`, {
                         sessionKey,
                         model,
-                        error: errorMessage
+                        error: setModelError
                     }), {
                         ok: !1,
                         reason: "runtime_rejected",
-                        detail: errorMessage
+                        detail: setModelError
                     }
                 }
                 return await patchSessionRuntimeState(paths, sessionKey, {
                     model: model ?? null,
-                    model_runtime: model !== null ? "grok" : null,
+                    model_runtime: model !== null ? runtime : null,
                     pending_model_fork: null
-                }), logInfoMessage("[session-manager] grok session model override updated", {
+                }), logInfoMessage(`[session-manager] ${runtime} session model override updated`, {
                     sessionKey,
                     model: model ?? "(reset to default)",
                     applied: model !== null && hasLiveSession ? "live" : "stored"
@@ -1870,14 +1892,14 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                 effort,
                 applied: "stored"
             };
-            if (runtime === "grok") {
-                let settableAdapter = narrowToModelSettableAdapter(actor?.adapter),
-                    modelId = (await readSessionRuntimeState(paths, sessionKey).catch(() => null))?.model ?? settableAdapter?.currentModelId?.(),
-                    hasLiveSession = !!(settableAdapter && (settableAdapter.hasSession?.() ?? !0) && modelId);
+            if (runtime === "grok" || runtime === "agy") {
+                let effortModelAdapter = narrowToModelSettableAdapter(actor?.adapter),
+                    model = (await readSessionRuntimeState(paths, sessionKey).catch(() => null))?.model ?? effortModelAdapter?.currentModelId?.(),
+                    hasLiveSession = !!(effortModelAdapter && (effortModelAdapter.hasSession?.() ?? !0) && model);
                 if (effort !== null) {
-                    if (!hasLiveSession || !settableAdapter || !modelId) return await patchSessionRuntimeState(paths, sessionKey, {
+                    if (!hasLiveSession || !effortModelAdapter || !model) return await patchSessionRuntimeState(paths, sessionKey, {
                         effort
-                    }), logInfoMessage("[session-manager] grok session effort override updated", {
+                    }), logInfoMessage(`[session-manager] ${runtime} session effort override updated`, {
                         sessionKey,
                         effort,
                         applied: "stored"
@@ -1887,25 +1909,25 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                         applied: "stored"
                     };
                     try {
-                        await settableAdapter.setModel({
-                            modelId,
+                        await effortModelAdapter.setModel({
+                            modelId: model,
                             reasoningEffort: effort
                         })
                     } catch (err) {
-                        let errorMessage = err instanceof Error ? err.message : String(err);
-                        return logWarnMessage("[session-manager] grok session/set_model(effort) failed", {
+                        let effortSetError = err instanceof Error ? err.message : String(err);
+                        return logWarnMessage(`[session-manager] ${runtime} live effort switch failed`, {
                             sessionKey,
                             effort,
-                            error: errorMessage
+                            error: effortSetError
                         }), {
                             ok: !1,
                             reason: "runtime_rejected",
-                            detail: errorMessage
+                            detail: effortSetError
                         }
                     }
                     return await patchSessionRuntimeState(paths, sessionKey, {
                         effort
-                    }), logInfoMessage("[session-manager] grok session effort override updated", {
+                    }), logInfoMessage(`[session-manager] ${runtime} session effort override updated`, {
                         sessionKey,
                         effort,
                         applied: "live"
@@ -1915,10 +1937,10 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                         applied: "live"
                     }
                 }
-                if (settableAdapter && modelId && (settableAdapter.hasSession?.() ?? !0)) {
+                if (runtime === "grok" && effortModelAdapter && model && (effortModelAdapter.hasSession?.() ?? !0)) {
                     try {
-                        await settableAdapter.setModel({
-                            modelId
+                        await effortModelAdapter.setModel({
+                            modelId: model
                         })
                     } catch (err) {
                         let errorMessage = err instanceof Error ? err.message : String(err);
@@ -1933,7 +1955,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                     }
                     return await patchSessionRuntimeState(paths, sessionKey, {
                         effort: null
-                    }), logInfoMessage("[session-manager] grok session effort override updated", {
+                    }), logInfoMessage(`[session-manager] ${runtime} session effort override updated`, {
                         sessionKey,
                         effort: "(reset to default)",
                         applied: "live"
@@ -1945,7 +1967,7 @@ ${trimmed}`, pendingSteer.eventIds.push(...consumedEventIds), pendingSteer.claim
                 }
                 return await patchSessionRuntimeState(paths, sessionKey, {
                     effort: null
-                }), logInfoMessage("[session-manager] grok session effort override updated", {
+                }), logInfoMessage(`[session-manager] ${runtime} session effort override updated`, {
                     sessionKey,
                     effort: "(reset to default)",
                     applied: "stored"

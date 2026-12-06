@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: redactJobModelProfileTokens  (minified: sp, daemon.pretty.js:63710)
+// symbol: redactJobModelProfileTokens  (minified: Ap, daemon.pretty.js:63761)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 1 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 
 function redactJobModelProfileTokens(job) {
     let claudeModelProfiles = job.frontmatter.claudeModelProfiles,
-        redactedProfiles = afe(claudeModelProfiles);
+        redactedProfiles = qpe(claudeModelProfiles);
     return redactedProfiles === claudeModelProfiles ? job : {
         ...job,
         frontmatter: {

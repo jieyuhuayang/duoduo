@@ -1,82 +1,84 @@
 {
   "generatedBy": "reconstruction/tools/rebuild.sh",
-  "package": "v0.8.10",
+  "package": "v0.9.0",
   "note": "Generated. Do not hand-edit, and do not restate these numbers in prose — cite this file.",
   "bundles": {
     "daemon": {
-      "prettyLines": 96173,
-      "exportBlocks": 25,
-      "firstPartyBlocks": 15,
+      "prettyLines": 98432,
+      "exportBlocks": 26,
+      "firstPartyBlocks": 16,
       "vendorBlocks": 10,
-      "namesInBlocks": 1108,
-      "distinctNamesInBlocks": 810,
-      "firstPartyNamesFromBlocks": 112,
+      "namesInBlocks": 1117,
+      "distinctNamesInBlocks": 819,
+      "firstPartyNamesFromBlocks": 121,
       "namesFromEntryExports": 8,
-      "inferredNames": 810,
-      "renameEntries": 930,
-      "renamesApplied": 930,
-      "referencesRewritten": 4253,
+      "inferredNames": 842,
+      "renameEntries": 971,
+      "renamesApplied": 971,
+      "referencesRewritten": 4427,
       "renamesSkippedMissing": 0,
       "renamesSkippedCollision": 0,
-      "indexedSymbols": 930,
-      "localBindings": 6657,
-      "localNamesApplied": 6657,
+      "indexedSymbols": 971,
+      "localBindings": 6938,
+      "localNamesApplied": 6938,
       "localNamesBySource": {
-        "llm": 5353,
-        "rule:callee": 541,
-        "rule:member": 246,
-        "rule:catch": 158,
-        "rule:destructure": 282,
-        "rule:new": 71,
-        "rule:counter": 1,
+        "llm": 5563,
+        "rule:callee": 555,
+        "rule:member": 283,
+        "rule:catch": 165,
+        "rule:destructure": 290,
+        "rule:new": 73,
+        "rule:counter": 2,
         "rule:member-chain": 3,
+        "rule:method": 2,
         "rule:entries": 2
       }
     },
     "cli": {
-      "prettyLines": 79752,
-      "exportBlocks": 7,
-      "firstPartyBlocks": 7,
+      "prettyLines": 80145,
+      "exportBlocks": 8,
+      "firstPartyBlocks": 8,
       "vendorBlocks": 0,
-      "namesInBlocks": 44,
-      "distinctNamesInBlocks": 44,
-      "firstPartyNamesFromBlocks": 44,
+      "namesInBlocks": 51,
+      "distinctNamesInBlocks": 51,
+      "firstPartyNamesFromBlocks": 51,
       "namesFromEntryExports": 19,
       "inferredNames": 18,
-      "renameEntries": 81,
-      "renamesApplied": 81,
-      "referencesRewritten": 271,
+      "renameEntries": 88,
+      "renamesApplied": 88,
+      "referencesRewritten": 298,
       "renamesSkippedMissing": 0,
       "renamesSkippedCollision": 0,
-      "indexedSymbols": 81
+      "indexedSymbols": 88
     }
   },
   "sha256": {
     "daemon": {
-      "shipped": "0d515e08a2ef21e789db6530e03d76b4599d388058e01d9e2a092474fc9915dc",
-      "pretty": "38794e9663d798a572c493a457306359f99375848df5ce1cc57033a959e66080"
+      "shipped": "687eb5790d42d18cced88d96fc61fc4f6901ed509fa487db57d3fdae3a73087a",
+      "pretty": "75c93c71235610ff5ce7b0f6890cc5e6445f1a1a17a122ebadd4bb69ddf3c982"
     },
     "cli": {
-      "shipped": "87b00bd3509e508e480fdb6d2c396b5ee9ab18baf7ceb29c9a89fe46b4115b8c",
-      "pretty": "cc111f165be95a7ca89a00344eca1f7048092a7fa7a989d03dd3606124286b8e"
+      "shipped": "06393c06ad6804a742596ab952f28f89426ca9d79fb70bdc2265eb4a4056f3b4",
+      "pretty": "4c2d763178769e01281e7a653fe59230d143e1e6a370fae2144eafaff5392a9c"
     }
   },
   "firstPartyTree": {
-    "files": 930,
-    "subsystems": 12,
+    "files": 971,
+    "subsystems": 13,
     "bySubsystem": {
-      "00-daemon-entry": 32,
+      "00-daemon-entry": 35,
       "01-spine-wal": 42,
-      "02-gateway-rpc": 176,
-      "03-session-actor": 132,
+      "02-gateway-rpc": 181,
+      "03-session-actor": 136,
       "04-cognition-prompt": 43,
       "05-drain-turn": 84,
-      "06-runtime-claude": 56,
-      "07-runtime-codex": 30,
-      "08-cadence-subconscious": 102,
+      "06-runtime-claude": 57,
+      "07-runtime-codex": 31,
+      "08-cadence-subconscious": 99,
       "09-memory": 116,
-      "10-runtime-host": 97,
-      "11-runtime-grok": 20
+      "10-runtime-host": 100,
+      "11-runtime-grok": 21,
+      "12-runtime-agy": 26
     }
   },
   "verdicts": {
@@ -109,6 +111,6 @@
   },
   "totals": {
     "coveredBundles": 2,
-    "firstPartySymbols": 1011
+    "firstPartySymbols": 1059
   }
 }

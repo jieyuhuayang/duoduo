@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: listSessionDeliveryCursors  (minified: Gwe, daemon.pretty.js:66274)
+// symbol: listSessionDeliveryCursors  (minified: Fke, daemon.pretty.js:66888)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.2 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 11 renamed — 3 from the code at the binding (rule), 8 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,10 +7,10 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function listSessionDeliveryCursors(paths, sessionKey, options) {
-    let cursorsDir = Hwe.join(resolveSessionDir(paths, sessionKey), vpt),
+    let cursorsDir = Mke.join(resolveSessionDir(paths, sessionKey), ngt),
         fileNames;
     try {
-        fileNames = await Wwe.readdir(cursorsDir)
+        fileNames = await jke.readdir(cursorsDir)
     } catch {
         return []
     }
@@ -19,7 +19,7 @@ async function listSessionDeliveryCursors(paths, sessionKey, options) {
         if (!fileName.endsWith(".json")) continue;
         let consumerId;
         try {
-            let content = await Wwe.readFile(Hwe.join(cursorsDir, fileName), "utf8"),
+            let content = await jke.readFile(Mke.join(cursorsDir, fileName), "utf8"),
                 parsed = JSON.parse(content);
             if (typeof parsed.consumer_id != "string") continue;
             consumerId = parsed.consumer_id
@@ -30,7 +30,7 @@ async function listSessionDeliveryCursors(paths, sessionKey, options) {
         deliveryCursorWithTelemetry && cursors.push({
             consumerId,
             updatedAt: deliveryCursorWithTelemetry.updated_at,
-            effective: xS(deliveryCursorWithTelemetry)
+            effective: uk(deliveryCursorWithTelemetry)
         })
     }
     return cursors

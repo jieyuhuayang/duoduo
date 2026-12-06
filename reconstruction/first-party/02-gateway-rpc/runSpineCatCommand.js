@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: runSpineCatCommand  (minified: YEe, daemon.pretty.js:92593)
+// symbol: runSpineCatCommand  (minified: VIe, daemon.pretty.js:94831)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 5 renamed — 0 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,8 +9,8 @@
 
 async function runSpineCatCommand(paths, command, now, output, options = {}) {
     if (command.sub === "cat") {
-        await d_t(paths, command.flags, now, output, options.overRpc === !0, options.redact);
+        await kkt(paths, command.flags, now, output, options.overRpc === !0, options.redact);
         return
     }
-    await h_t(paths, command, output, options.redact)
+    await Ikt(paths, command, output, options.redact)
 }

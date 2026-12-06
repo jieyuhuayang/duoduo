@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: describeSpineRecordProblem  (minified: MU, daemon.pretty.js:32961)
+// symbol: describeSpineRecordProblem  (minified: Lq, daemon.pretty.js:32957)
 // name: INFERRED — upstream's own spelling, confirmed against the published source @openduo/protocol@0.8.4 system.ts (maps/published_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,5 +8,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function describeSpineRecordProblem(params) {
-    return isRecord(params) ? unknownKeyProblem(params, Xb["spine.record"]) ?? textKeysProblem(params, ["source", "conversation"], ["dedup_key"]) ?? (rle.test(params.source) ? null : `"source" must be lowercase letters, digits and '-', starting with a letter`) ?? describeConversationProblem("conversation", params.conversation) ?? (isRecord(params.payload) ? null : '"payload" must be one JSON object') : "params must be one JSON object"
+    return isRecord(params) ? unknownKeyProblem(params, jv["spine.record"]) ?? textKeysProblem(params, ["source", "conversation"], ["dedup_key"]) ?? (Lce.test(params.source) ? null : `"source" must be lowercase letters, digits and '-', starting with a letter`) ?? describeConversationProblem("conversation", params.conversation) ?? (isRecord(params.payload) ? null : '"payload" must be one JSON object') : "params must be one JSON object"
 }

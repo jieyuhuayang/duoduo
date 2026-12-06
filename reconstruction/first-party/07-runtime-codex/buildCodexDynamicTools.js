@@ -1,11 +1,12 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: buildCodexDynamicTools  (minified: zN, daemon.pretty.js:81980)
+// symbol: buildCodexDynamicTools  (minified: BD, daemon.pretty.js:82571)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.5.1, v0.5.4, v0.8.0, v0.8.2, v0.8.7 (maps/history_daemon.json)
+// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.5.1, v0.5.4, v0.8.0, v0.8.2, v0.8.7, v0.9.0 (maps/history_daemon.json)
 // locals: 18 renamed — 0 from the code at the binding (rule), 18 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.4.4 (high): Dynamic tools bridge: aladuo MCP tools available to Codex sessions
 // changelog v0.5.1 (high): Codex foreground: register missing tools (`Skip`, `QueueOutboundAttachment`)
 // changelog v0.8.7 (medium): **Skip texts name what was withheld.** The Skip tool and the notice after a skipped turn now say that the turn's text reply was not delivered, rather than everything the turn did; tool calls before Skip, such as a `send`, still take effect.
+// changelog v0.9.0 (medium): **Codex `Notify` loop guard reads live depth.** ... tool calls now read the current turn's depth each time.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -17,7 +18,7 @@ function buildCodexDynamicTools(ctx) {
     if (!isMetaOrSystem) {
         let jobInputSchema = isJob ? buildJobSessionInputSchema(runtime) : buildManageJobInputSchema(runtime);
         tools.push({
-            name: wS,
+            name: $y,
             description: isJob ? renderJobSessionToolDescription() : renderManageJobToolDescription(),
             inputSchema: buildCodexStringInputSchema(jobInputSchema),
             handler: async input => {
@@ -36,9 +37,9 @@ function buildCodexDynamicTools(ctx) {
         })
     }
     return tools.push({
-        name: TS,
-        description: NO,
-        inputSchema: buildCodexStringInputSchema(DO),
+        name: Ay,
+        description: IO,
+        inputSchema: buildCodexStringInputSchema(TO),
         handler: async input => {
             let output = await runViewSessionsTool(input, {
                 paths: ctx.paths,
@@ -52,7 +53,7 @@ function buildCodexDynamicTools(ctx) {
             }
         }
     }), tools.push({
-        name: AS,
+        name: Uy,
         description: renderNotifyToolDescription({
             sessionKey: ctx.sessionKey,
             sessionContextKind: ctx.sessionContextKind
@@ -67,7 +68,7 @@ function buildCodexDynamicTools(ctx) {
                 bus: ctx.bus,
                 sessionKey: ctx.sessionKey,
                 sessionContextKind: ctx.sessionContextKind,
-                notifyDepth: ctx.notifyDepth,
+                notifyDepth: ctx.getNotifyDepth?.() ?? 0,
                 jobScheduleType: ctx.jobScheduleType,
                 resolveMain: ctx.resolveMain,
                 finalSubscriberCount: ctx.finalSubscriberCount
@@ -78,9 +79,9 @@ function buildCodexDynamicTools(ctx) {
             }
         }
     }), ctx.sessionContextKind === "foreground" && (tools.push({
-        name: gp,
-        description: GA,
-        inputSchema: buildCodexStringInputSchema(KA),
+        name: jy,
+        description: OO,
+        inputSchema: buildCodexStringInputSchema(NO),
         handler: async input => {
             let output = await runQueueOutboundAttachmentTool(input, {
                 paths: ctx.paths,
@@ -92,9 +93,9 @@ function buildCodexDynamicTools(ctx) {
             }
         }
     }), tools.push({
-        name: Ns,
-        description: z_e,
-        inputSchema: buildCodexStringInputSchema(pC),
+        name: va,
+        description: Sve,
+        inputSchema: buildCodexStringInputSchema(YC),
         handler: async input => {
             let output = await runSkipTool(input, {
                 paths: ctx.paths,
@@ -107,9 +108,9 @@ function buildCodexDynamicTools(ctx) {
             }
         }
     })), isMetaOrSystem || tools.push({
-        name: $S,
-        description: isJob ? LO : MO,
-        inputSchema: buildCodexStringInputSchema(isJob ? FO : jO),
+        name: Ny,
+        description: isJob ? CO : PO,
+        inputSchema: buildCodexStringInputSchema(isJob ? AO : $O),
         handler: async input => {
             let output = await runRemindDuoduoTool(input, {
                 paths: ctx.paths,

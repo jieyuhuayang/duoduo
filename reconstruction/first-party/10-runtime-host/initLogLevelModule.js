@@ -1,13 +1,13 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: initLogLevelModule  (minified: pt, daemon.pretty.js:33412)
+// symbol: initLogLevelModule  (minified: ft, daemon.pretty.js:33408)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.3, v0.3.6 (maps/history_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var JU, initLogLevelModule = C(() => {
+var Kq, initLogLevelModule = $(() => {
     "use strict";
-    JU = {
+    Kq = {
         error: 0,
         warn: 1,
         info: 2,

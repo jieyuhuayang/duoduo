@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: isPathWithinDir  (minified: Zve, daemon.pretty.js:63042)
+// symbol: isPathWithinDir  (minified: CSe, daemon.pretty.js:63060)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.8.5 (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,6 +8,6 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function isPathWithinDir(baseDir, targetPath) {
-    let relativePath = u6.relative(baseDir, targetPath);
-    return relativePath !== ".." && !relativePath.startsWith(`..${u6.sep}`) && !u6.isAbsolute(relativePath)
+    let relativePath = cW.relative(baseDir, targetPath);
+    return relativePath !== ".." && !relativePath.startsWith(`..${cW.sep}`) && !cW.isAbsolute(relativePath)
 }
