@@ -5,6 +5,8 @@
 // locals: 300 renamed — 86 from the code at the binding (rule), 214 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.7.0 (high): That interface now lives on a socket file that carries owner-only permissions, so the operating system enforces what nothing was enforcing before.
 // changelog v0.8.7 (high): **Uploads over `/rpc` match WebSocket.** The full-access HTTP `/rpc` body limit now equals the WebSocket message limit, so an upload that works over WebSocket also works over `/rpc`.
+// changelog v0.8.9 (medium): `duoduo dashboard share [--ttl <min>]` opens a temporary tunnel through tailcat to the daemon's read-only port and prints a browser link plus Feishu and Lark sidebar links
+// changelog v0.8.10 (high): After Feishu accepts a message sent with `duoduo channel feishu send`, the daemon writes one `channel.sent` event under the sending session with the accepted text.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 

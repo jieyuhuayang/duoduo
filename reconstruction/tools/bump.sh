@@ -347,6 +347,29 @@ if [ -n "${PKG_OLD:-}" ] && [ -n "${PKG_NEW:-}" ]; then
   echo "==== literal delta of the bundles outside the pipeline ===="
   node --max-old-space-size=8192 "$HERE/bundle_literals.mjs" --old "$PKG_OLD" --new "$PKG_NEW" --out "$OUT/literals" "$DOCS"/*.md "$ROOT/CLAUDE.md" | sed 's/^/  /'
 fi
+# 5c. upstream's own spelling: @openduo/protocol ships its TypeScript source next to
+# the release, and match_published_source.mjs maps it onto NEW. Run here, before any
+# naming, because a name registered first and renamed to upstream's spelling later
+# changes the context hash of every local next to it (v0.8.10: one late rename,
+# isShareStopKindParams -> isDashboardShareStopParams, cost a third check-mode run).
+PROTO=""
+if [ -n "${PKG_NEW:-}" ]; then
+  for d in "$PKG_NEW/node_modules" "$PKG_NEW/../../node_modules" "$PKG_NEW/../../../.."; do
+    if [ -d "$d/@openduo/protocol/src" ]; then PROTO="$(cd "$d/@openduo/protocol/src" && pwd)"; break; fi
+  done
+fi
+rm -f "$OUT/published_daemon.json"
+if [ -n "$PROTO" ] && [ -f "$OUT/rename_daemon.new.json" ]; then
+  PROTO_VERSION="$(node -p 'require(process.argv[1]).version' "$PROTO/../package.json")"
+  echo "==== upstream spelling (@openduo/protocol@$PROTO_VERSION source) ===="
+  node --max-old-space-size=8192 "$HERE/match_published_source.mjs" --src "$PROTO" --package "@openduo/protocol@$PROTO_VERSION" \
+    --rename "$OUT/rename_daemon.new.json" --inferred "$OUT/inferred_daemon.json" --report "$OUT/published_daemon.json" \
+    "$NEW/daemon.pretty.js" > "$OUT/published_daemon.txt" 2>&1 || true
+  tail -1 "$OUT/published_daemon.txt" | sed 's/^/  /'
+  grep -E '^(conflict|unique|ordered) ' "$OUT/published_daemon.txt" | sed 's/^/  /' || true
+else
+  echo "==== upstream spelling: skipped (needs PKG_NEW with @openduo/protocol installed beside it, and the module gate passing) ===="
+fi
 echo "==== impact on the docs ===="
 node "$HERE/impact_report.mjs" --bump "$OUT" --old "$OLD" --new "$NEW" --maps "$MAPS" \
   --old-label "$COMMITTED_VERSION" --new-label "$NEW_LABEL" "$DOCS"/*.md "$ROOT/CLAUDE.md"
@@ -394,7 +417,9 @@ echo "     inferredNames=warn, which promote.mjs refuses):"
 echo "     PKG_VERSION=$V node $HERE/verify_inferred.mjs record $NEW/daemon.pretty.js $MAPS/inferred_daemon.json $MAPS/inferred_daemon.shape.json"
 [ -f "$MAPS/inferred_cli.json" ] && echo "     PKG_VERSION=$V node $HERE/verify_inferred.mjs record $NEW/cli.pretty.js $MAPS/inferred_cli.json $MAPS/inferred_cli.shape.json"
 echo "  2. a check-mode run; committedInSync=retarget-pending and failing citations/line anchors"
-echo "     are expected here -- it produces the index step 3 retargets the docs against:"
+echo "     are expected here -- it produces the index step 3 retargets the docs against. Leave a"
+echo "     daemon.localNames=warn for step 3e: local names are keyed by the text around them, top-level"
+echo "     names included, so they come after the last name_symbol.mjs:"
 echo "     OUT=$R PKG=$P bash $HERE/rebuild.sh"
 [ -n "${PKG_NEW:-}" ] || echo "     (BEAUTIFIED=$NEW alone would skip the beautify-fidelity proof and stamp the build \"unrecorded\")"
 echo "  3. retarget the docs to $V against that run (retarget_docs apply is one-shot, so it comes"
@@ -425,13 +450,34 @@ echo "     per section, then run the upgrade-docs workflow (.claude/workflows/up
 echo "     gives each agent its own sections and joins them back:"
 echo "     node $HERE/doc_sections.mjs split $OUT/chunks $DOCS/*.md $ROOT/CLAUDE.md"
 echo "     workflow args: {\"bump\": \"$OUT\", \"build\": \"$R\", \"pkg\": \"$P\", \"from\": \"$COMMITTED_VERSION\", \"to\": \"$V\"}"
-echo "     code this release added has no name yet; list it for one naming pass (an agent fills the TSV),"
-echo "     then check every proposal with name_symbol --dry-run before registering:"
-echo "     node $HERE/name_toplevel.mjs tasks $R/beautified/$V/daemon.pretty.js $R/xref_daemon.json $R/rename_daemon.json $MAPS/subsys_daemon.json $OUT/toplevel --new $OUT/fp_daemon.json"
-echo "     node $HERE/name_symbol.mjs --build $R --dry-run $R/beautified/$V/daemon.pretty.js --batch $OUT/toplevel/toplevel.tsv"
+echo "     code this release added has no name yet. Name it in this order, because a name that changes"
+echo "     later moves the context of every local next to it (v0.8.10: one late rename, a third check run):"
+echo "     (i) upstream's spelling first: $OUT/published_daemon.txt (match_published_source.mjs, run above)"
+echo "     lists every 'unique', 'ordered' and 'conflict' match of @openduo/protocol's source; register each with"
+echo "     node $HERE/name_symbol.mjs --build $R --published $OUT/published_daemon.json [--dry-run] $R/beautified/$V/daemon.pretty.js <short> <upstream name> <NN-subsystem>"
+if [ -n "$PROTO" ]; then PROTO_ARG=" --protocol $PROTO"; else PROTO_ARG=""; fi
+echo "     (ii) one naming pass over the rest; --precheck asks name_symbol.mjs first and leaves out what it refuses"
+echo "     whatever the name (module initialisers with no literal, constants sharing a value), and marks what it"
+echo "     accepts only allow-unproven (set \"allowUnproven\": true only after reading that body):"
+echo "     node $HERE/name_toplevel.mjs tasks $R/beautified/$V/daemon.pretty.js $R/xref_daemon.json $R/rename_daemon.json $MAPS/subsys_daemon.json $OUT/toplevel --new $OUT/fp_daemon.json --precheck $R --changelog $MAPS/changelog_daemon.json$PROTO_ARG"
+echo "     node $HERE/name_toplevel.mjs tsv $OUT/toplevel/toplevel.proposals.json $OUT/toplevel/toplevel.tsv"
+echo "     node $HERE/name_symbol.mjs --build $R --dry-run $R/beautified/$V/daemon.pretty.js --batch $OUT/toplevel/toplevel.tsv   # then without --dry-run"
 echo "  3c. after the last name_symbol.mjs of the bump, extend the release history from that run's"
 echo "     rename map, so the one PROMOTE below carries it into the first-party headers:"
 echo "     bash $HERE/history.sh --build $R --write"
+echo "  3d. pair the release's CHANGELOG entries with the symbols born or changed in it (reads 3c's history;"
+echo "     fill $OUT/changelog/${V#v}.json as the task file says, check it, merge it):"
+echo "     node $HERE/changelog_tasks.mjs tasks $MAPS/history_daemon.json $R/xref_daemon.json $MAPS/subsys_daemon.json $ROOT/CHANGELOG.md ${V#v} $OUT/changelog"
+echo "     node $HERE/changelog_tasks.mjs check $MAPS/history_daemon.json $OUT/changelog/${V#v}.json"
+echo "     node $HERE/changelog_merge.mjs $OUT/changelog $R/rename_daemon.json $MAPS/changelog_daemon.json --keep $MAPS/changelog_daemon.json"
+echo "  3e. local names, last: a check-mode run applies every top-level name, then name the locals of"
+echo "     changed code (one agent per subsystem file works; sonnet or better), record, and drop what is stale:"
+echo "     OUT=$R PKG=$P bash $HERE/rebuild.sh"
+echo "     node $HERE/name_locals.mjs tasks $R/daemon.recon.top.js $R/rename_daemon.json $MAPS/locals_daemon.json $MAPS/subsys_daemon.json $OUT/locals --changelog $MAPS/changelog_daemon.json$PROTO_ARG"
+echo "     node $HERE/name_locals.mjs record $R/daemon.recon.top.js $R/rename_daemon.json $MAPS/locals_daemon.json <answers.json>..."
+echo "     node $HERE/name_locals.mjs prune $R/daemon.recon.top.js $R/rename_daemon.json $MAPS/locals_daemon.json"
+echo "  3f. once bash $HERE/check_docs.sh passes, record what the docs were read against:"
+echo "     node $HERE/doc_acks.mjs record $R/symbols_daemon.json,$R/symbols_cli.json --bundle daemon=$R/beautified/$V/daemon.pretty.js --bundle cli=$R/beautified/$V/cli.pretty.js --version $V $DOCS/*.md $ROOT/CLAUDE.md"
 echo "  4. once the docs pass verify_citations and the line-anchor checks, promote. It runs every"
 echo "     gate against the candidate artifacts and writes nothing unless all of them pass:"
 echo "     PROMOTE=1 PKG=$P bash $HERE/rebuild.sh"

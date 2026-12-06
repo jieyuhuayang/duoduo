@@ -3,6 +3,8 @@
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.9 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 43 renamed — 5 from the code at the binding (rule), 38 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// changelog v0.8.9 (high): A share lasts 60 minutes by default, a new share replaces the old one, and a daemon restart ends it. The link carries its own key: send it only to the owner. Requires tailcat v0.7.0 on the host.
+// changelog v0.8.10 (medium): `duoduo dashboard share --public` opens a second link that may be given to others; both can run at once, and starting one kind replaces only the running share of that kind.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 

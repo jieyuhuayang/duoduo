@@ -2,10 +2,10 @@
  "generatedBy": "tools/changelog_merge.mjs",
  "source": "CHANGELOG.md of openduo/duoduo, read per release against maps/history_daemon.json",
  "counts": {
-  "born": 371,
-  "changed": 132,
-  "high": 197,
-  "medium": 304,
+  "born": 391,
+  "changed": 148,
+  "high": 208,
+  "medium": 329,
   "low": 2,
   "unknownSymbol": 0
  },
@@ -35,6 +35,15 @@
     "confidence": "medium",
     "changelog": "The dashboard streams usage summaries",
     "why": "Adds one drain record to the running summary per provider (\"anthropic\", \"codex\", \"grok\", \"pi\")."
+   }
+  ],
+  "accumulateNewLedgerBytes": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "A repeated call now reads only what was appended since the last one.",
+    "why": "Reads a usage ledger from the cached byte offset to its current size and folds only the new complete lines into the cached summary."
    }
   ],
   "acquireSessionDrainLock": [
@@ -317,6 +326,24 @@
     "why": "Maps attachments whose mime starts with \"image/\" to a {type: \"localImage\"} turn-input item next to the \"text\" item."
    }
   ],
+  "buildDashboardShareLinks": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "`duoduo dashboard share [--ttl <min>]` opens a temporary tunnel through tailcat to the daemon's read-only port and prints a browser link plus Feishu and Lark sidebar links",
+    "why": "Returns the web URL plus Feishu and Lark applink URLs with mode=sidebar-semi, i.e. the sidebar links the bullet names."
+   }
+  ],
+  "buildDashboardShareUrl": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "A public link shows the town only",
+    "why": "For kind \"public\" the URL points at the dashboard site's town/ page, otherwise at the owner page."
+   }
+  ],
   "buildDeveloperInstructions": [
    {
     "version": "0.4.4",
@@ -482,6 +509,22 @@
     "why": "Takes a `rolePrompt` argument passed into renderPromptLayers."
    }
   ],
+  "buildTailcatServeArgs": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "`duoduo dashboard share [--ttl <min>]` opens a temporary tunnel through tailcat to the daemon's read-only port and prints a browser link plus Feishu and Lark sidebar links",
+    "why": "Builds the `tailcat serve --key=new --full-address --json` argument list for the share tunnel."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "Each share has its own listener on a unix socket in the runtime directory, so a link no longer reaches the daemon's read-only port.",
+    "why": "The tailcat serve target changed from a port number to a prefixed socket path."
+   }
+  ],
   "buildTransientUserBlocks": [
    {
     "version": "0.3.0",
@@ -537,6 +580,13 @@
     "confidence": "high",
     "changelog": "Preflight check for codex CLI availability",
     "why": "Runs codex --version and codex login status and reports 'Codex CLI ... is not installed or not in PATH'."
+   },
+   {
+    "version": "0.8.9",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "A codex that is installed counts as available; one that is not signed in reports its own authentication error on the first turn.",
+    "why": "v0.8.8 ran `codex login status` (args [\"login\",\"status\"]); v0.8.9 runs only `codex --version`, the binary-only detection the bullet describes."
    }
   ],
   "checkGrokAvailability": [
@@ -810,6 +860,15 @@
     "why": "sha256 hex digest over the collected instruction inputs"
    }
   ],
+  "computeJobNextRunAt": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Jobs show their next run time.",
+    "why": "Computes the ISO next_run_at that createDaemon adds to each job in its job listing."
+   }
+  ],
   "computeMissionFingerprint": [
    {
     "version": "0.5.1",
@@ -837,6 +896,15 @@
     "why": "Computes a per-partition backoff deadline from the run outcome (\"success\", \"timeout\", \"invalid_output\"), so a failing partition no longer stalls the round-robin."
    }
   ],
+  "computeScheduleNextDue": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Jobs show their next run time.",
+    "why": "Changed from a boolean is-due check into a function returning the next due time ({kind:\"at\", ms}), which computeJobNextRunAt turns into next_run_at."
+   }
+  ],
   "createAgentSdkAdapter": [
    {
     "version": "0.8.4",
@@ -851,6 +919,13 @@
     "confidence": "high",
     "changelog": "Fork subagents stay off. Agent SDK 0.3.302 started offering \"fork\" subagents by default: a subagent that inherits the whole conversation and always runs on the parent session's model. duoduo turns them off for every Claude session in this release.",
     "why": "The only change in the body is `env.CLAUDE_CODE_FORK_SUBAGENT = \"0\"` in the environment every Claude session is started with."
+   },
+   {
+    "version": "0.8.9",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "Every Claude process duoduo starts (foreground, jobs, subconscious) gets `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, `DISABLE_TELEMETRY` and `DISABLE_ERROR_REPORTING` set to `1`.",
+    "why": "New Object.assign(env, ...) merges a frozen constant holding exactly these three env vars set to \"1\" into the SDK process env; the literals sit in that constant's module, not in this body."
    }
   ],
   "createCodexAppServerAdapter": [
@@ -867,6 +942,13 @@
     "confidence": "high",
     "changelog": "The new behavior calls `thread/fork` from the parent rollout when one is available … Falls back to `thread/start` if the parent rollout has been GC'd.",
     "why": "Body contains both thread/fork and thread/start"
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "A `/cancel` that landed while the turn was still being started never reached codex: the turn ran to its end, and the session's next message was folded into it. The interrupt is now sent at once.",
+    "why": "The abort path now sends turn/interrupt immediately with the known turn id instead of waiting up to 2 s for the turn id promise."
    }
   ],
   "createDaemon": [
@@ -883,6 +965,36 @@
     "confidence": "high",
     "changelog": "**Uploads over `/rpc` match WebSocket.** The full-access HTTP `/rpc` body limit now equals the WebSocket message limit, so an upload that works over WebSocket also works over `/rpc`.",
     "why": "`bodyLimit: maxPayload` with `maxPayload = wsDefaultMaxPayload()`."
+   },
+   {
+    "version": "0.8.9",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "`duoduo dashboard share [--ttl <min>]` opens a temporary tunnel through tailcat to the daemon's read-only port and prints a browser link plus Feishu and Lark sidebar links",
+    "why": "Gains the dashboard share RPC handling (DASHBOARD_SHARE_PARAMS_ERROR, [dashboard-share] log) together with spine activity and next_run_at in job listings."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "After Feishu accepts a message sent with `duoduo channel feishu send`, the daemon writes one `channel.sent` event under the sending session with the accepted text.",
+    "why": "Adds the channel.sent RPC method (validated by isChannelSentParams) alongside the owner/public share handling."
+   }
+  ],
+  "createDashboardShareManager": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "A share lasts 60 minutes by default, a new share replaces the old one, and a daemon restart ends it. The link carries its own key: send it only to the owner. Requires tailcat v0.7.0 on the host.",
+    "why": "Holds the share lifecycle (default TTL constant, ending the current share on a new start) and the `install tailcat <pinned version>` refusal message."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "`duoduo dashboard share --public` opens a second link that may be given to others; both can run at once, and starting one kind replaces only the running share of that kind.",
+    "why": "Now keeps one share slot each for \"owner\" and \"public\" with share/sharePublic, per-kind stop, PINs and max viewers."
    }
   ],
   "createEmptySessionIndex": [
@@ -973,6 +1085,15 @@
     "why": "Computes `rolePrompt = selectSessionRolePrompt(sessionKey, options.resolveMain)` and passes it on."
    }
   ],
+  "createUsageSummaryCache": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**`usage.get` totals read only new ledger bytes.** The dashboard polls usage totals every 5 seconds; each call used to re-read every usage ledger.",
+    "why": "Keeps a per-ledger offset+summary map and refreshes it through accumulateNewLedgerBytes to answer totals."
+   }
+  ],
   "createVoidAwareAttachmentCallbacks": [
    {
     "version": "0.8.4",
@@ -1059,6 +1180,15 @@
     "why": "Renders the source of the context profile (\"explicit-1m\", \"native-claude\", \"profiled-external\", \"unprofiled\") for status output."
    }
   ],
+  "describeShareSpineCatProblem": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "On an owner link a session's card opens a history drawer that reads its spine one UTC day at a time; a public link has no drawer.",
+    "why": "Restricts spine.cat on a share link to one session's JSON rows or one event by \"show\"+\"date\", the reads the history drawer needs."
+   }
+  ],
   "describeSpineCatProblem": [
    {
     "version": "0.8.4",
@@ -1066,6 +1196,13 @@
     "confidence": "high",
     "changelog": "`spine.cat` takes `redact: \"external\"` for readers outside duoduo.",
     "why": "Contains \"\\\"redact\\\" must be \\\"external\\\" or left out\", the validator of the new spine.cat redact parameter."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "**`duoduo spine cat --json` takes `--tool-input` and `--tool-gist`.**",
+    "why": "Adds the messages \"tool_input\"/\"tool_gist\" adds a field to JSON rows: send it with \"json\": true."
    }
   ],
   "describeSpineRecordProblem": [
@@ -1382,6 +1519,15 @@
     "why": "Formats one session line of the ViewSessions list; its \"orphan — job archived…\" literal already existed in v0.8.1 (predecessor under ManageSession)."
    }
   ],
+  "generateSharePin": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Every share asks for a PIN.**",
+    "why": "Generates the zero-padded numeric PIN given to each share."
+   }
+  ],
   "getCachedPartitionContract": [
    {
     "version": "0.5.6",
@@ -1535,6 +1681,15 @@
     "why": "Defines ALADUO_CALLER_SESSION, which the Claude spawn env sets per session and deliverExternalSessionNotify reads to record the calling session as sender (error text mentions the --source label)."
    }
   ],
+  "initChannelConfigFrontmatterModule": [
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "A `---js` or `---javascript` block at the top of a job, partition prompt, channel config or descriptor is no longer evaluated; that file fails to parse the way malformed YAML does.",
+    "why": "The front matter options now map engines javascript and js to a function that throws \"only YAML front matter is supported\"."
+   }
+  ],
   "initChannelProtocolModule": [
    {
     "version": "0.8.4",
@@ -1666,6 +1821,13 @@
     "confidence": "low",
     "changelog": "Elsewhere `duoduo session alias <key> main --move` sets or moves it. A channel session can no longer take `main` as its display name any other way.",
     "why": "Now calls initMainSessionAliasModule; protocol 0.8.6 carries the main alias."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "**`duoduo spine cat --json` takes `--tool-input` and `--tool-gist`.**",
+    "why": "Adds \"tool_input\" and \"tool_gist\" to the protocol's spine.cat parameter set."
    }
   ],
   "initRemindDuoduoToolModule": [
@@ -1794,6 +1956,15 @@
     "why": "Accepts advance: \"ack\"."
    }
   ],
+  "isChannelSentParams": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "After Feishu accepts a message sent with `duoduo channel feishu send`, the daemon writes one `channel.sent` event under the sending session with the accepted text.",
+    "why": "Validates the channel_id, session_key, text and attachments params of the channel.sent RPC that createDaemon dispatches."
+   }
+  ],
   "isChannelSpawnParams": [
    {
     "version": "0.5.0",
@@ -1826,6 +1997,31 @@
     "confidence": "medium",
     "changelog": "Hosts can expose whichever runtimes are actually installed and authenticated.",
     "why": "Reads the cached probe; consumed by the runtime list offered to jobs/setup"
+   }
+  ],
+  "isDashboardShareParams": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "`duoduo dashboard share [--ttl <min>]` opens a temporary tunnel through tailcat to the daemon's read-only port and prints a browser link plus Feishu and Lark sidebar links",
+    "why": "Validates the optional positive-integer ttl_minutes param that carries `--ttl <min>` to the daemon."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "`--max-viewers <n>` limits viewers at once",
+    "why": "Now also validates an optional positive-integer max_viewers next to ttl_minutes."
+   }
+  ],
+  "isDashboardShareStopParams": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "`--stop [--owner | --public]` ends all shares or one kind.",
+    "why": "Accepts an absent kind or kind \"owner\"/\"public\", the two kinds the stop flags select."
    }
   ],
   "isGrokSkipToolCall": [
@@ -2058,6 +2254,15 @@
     "why": "Validates the optional boolean `move` parameter."
    }
   ],
+  "isSpineActivityParams": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "The signal strip is replaced by one lane per actor that moved in the last 15 minutes or hour",
+    "why": "Accepts only window \"15m\" or \"1h\", the two lane windows the bullet names."
+   }
+  ],
   "isSpineTailParams": [
    {
     "version": "0.3.2",
@@ -2266,6 +2471,15 @@
     "why": "Its v0.7.0 body records claudeModelProfileIssues and \"claude.model_aliases\" issues for a channel-kind file (a [channel-config] predecessor existed in v0.6.2)."
    }
   ],
+  "loadDaemonHostDotEnv": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "The daemon now reads `ALADUO_DAEMON_TOKEN` from `~/.config/duoduo/.env` even when its launchd entry carries an older copy",
+    "why": "After loadHostDotEnv it overwrites env[DAEMON_TOKEN_ENV_KEY] with the .env file's value even when already set."
+   }
+  ],
   "loadGlobalRuntimeConfig": [
    {
     "version": "0.7.0",
@@ -2325,6 +2539,13 @@
     "confidence": "medium",
     "changelog": "**Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.",
     "why": "Boot now calls reconcileMainSession (log `[pid0] main session reconciliation error` on failure), which stamps or warns about the main session."
+   },
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**A rotated remote token takes effect at the next restart.**",
+    "why": "main now loads the host .env through loadDaemonHostDotEnv instead of loadHostDotEnv, which forces ALADUO_DAEMON_TOKEN from the file."
    }
   ],
   "mapClaudeResultToDrainUsage": [
@@ -2350,6 +2571,15 @@
     "confidence": "high",
     "changelog": "Token and cache accounting understands Grok's own reporting shape, so cost numbers stay comparable across the three.",
     "why": "Converts Grok's usage object into the drain usage record tagged \"grok\"."
+   }
+  ],
+  "mapItemStartedToExecEvent": [
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "Codex MCP and duoduo tool calls used to reach the spine with an empty input, so a codex `Skip` recorded no reason. They now carry their arguments",
+    "why": "mcpToolCall and dynamicToolCall items now map input to item.arguments instead of {}."
    }
   ],
   "matchNearMissSessionKey": [
@@ -2442,6 +2672,15 @@
     "why": "Folds per-runtime model maps over the ordered layers (foldConfigLayersByKey), later layers overwriting earlier ones."
    }
   ],
+  "migrateLegacyJobSessionKeys": [
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Front matter never runs code.**",
+    "why": "Now parses job front matter with the options object that disables the js/javascript engines."
+   }
+  ],
   "moveSessionDirToArchive": [
    {
     "version": "0.4.5",
@@ -2530,6 +2769,24 @@
     "confidence": "medium",
     "changelog": "The model is told when a human ended its turn",
     "why": "Keeps only the abort reasons \"user-cancel\" and \"preempt\" that decide which marker is shown."
+   }
+  ],
+  "openDashboardShareListener": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "Each share has its own listener on a unix socket in the runtime directory, so a link no longer reaches the daemon's read-only port. A share answers 403 once it ends or expires",
+    "why": "Opens a per-kind fastify listener on a socket path in socketDir, checks the PIN header, and replies 403 share_ended once the share is over or locked out."
+   }
+  ],
+  "openPublicShareListener": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "A public link shows the town only: message and tool text never leave the host, tools appear as categories, and job and session names are pseudonyms.",
+    "why": "Serves only an allowlist of methods on the public share and passes every result through redactors keyed by a family redactor."
    }
   ],
   "parseBoardFileContent": [
@@ -2969,6 +3226,15 @@
     "why": "Reads the per-runtime model default from a merged config layer."
    }
   ],
+  "readSpineActivityWindow": [
+   {
+    "version": "0.8.9",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "The signal strip is replaced by one lane per actor that moved in the last 15 minutes or hour",
+    "why": "Reads spine events from today's (and if needed yesterday's) file newer than the requested 15m/1h window for the activity lanes."
+   }
+  ],
   "readSpineIndexRetentionDays": [
    {
     "version": "0.8.0",
@@ -3174,6 +3440,15 @@
     "confidence": "medium",
     "changelog": "`-r \"<what changed>\"` reaches every session that wakes after the restart",
     "why": "The restart hint now renders the pending restart reason."
+   }
+  ],
+  "renderDashboardShareNotice": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "wrong PINs lock the link; the main session is told of lockouts and new viewers.",
+    "why": "Renders the session notice for pin_lockout (\"Five wrong PINs were entered...\"), tunnel_lost and probe events."
    }
   ],
   "renderEntityConvergeSignalBody": [
@@ -3899,6 +4174,15 @@
     "why": "Flips schedule.enabled to false once for a partition \"bootstrap no longer ships\", leaving re-enabled or unreadable charters alone."
    }
   ],
+  "rewriteSessionKeyInStateAndMeta": [
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Front matter never runs code.**",
+    "why": "Now parses session meta front matter with the options object that disables the js/javascript engines."
+   }
+  ],
   "routeContractDecision": [
    {
     "version": "0.5.5",
@@ -4078,6 +4362,15 @@
     "why": "Errors \"no calling session is bound, so there is no session to wake\" and tells the model \"`duoduo job archive …\" to cancel."
    }
   ],
+  "runSpineCatCommand": [
+   {
+    "version": "0.8.10",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**`spine.cat` streams.** A day's spine is read as a stream and only the rows the answer prints are kept",
+    "why": "Now awaits the cat handler, which became asynchronous for the streamed read."
+   }
+  ],
   "runSpineCatRpc": [
    {
     "version": "0.8.4",
@@ -4209,6 +4502,15 @@
     "confidence": "medium",
     "changelog": "`spine.cat` takes `redact: \"external\"` for readers outside duoduo.",
     "why": "Helper of redactSpineEventForExternal that decides which route.deliver events stay unredacted (those of the void session set)."
+   }
+  ],
+  "shutdownDaemon": [
+   {
+    "version": "0.8.10",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "A share answers 403 once it ends or expires and cannot outlive the daemon.",
+    "why": "The shutdown sequence (extracted from main) now starts with daemon.endShares()."
    }
   ],
   "splitDisallowedToolsForClaude": [
@@ -4621,6 +4923,28 @@
    "resolveSessionByExactKey",
    "textKeysProblem",
    "unknownKeyProblem"
+  ],
+  "0.8.9": [
+   "DashboardShareError",
+   "computeJobNextDue",
+   "initAgentSdkAdapterModule",
+   "initCodexAppServerModule",
+   "initJobScheduleModule",
+   "isJobScheduleDue",
+   "resolveJobScheduleAnchor",
+   "scanAndSpawnDueJobs"
+  ],
+  "0.8.10": [
+   "addUsageSummaryTotals",
+   "buildDashboardShareLinks",
+   "computeEarliestCreatedMonth",
+   "createShareRequestCoalescer",
+   "initDrainRecordModule",
+   "iterateDrainRecords",
+   "listSessionDeliveryCursors",
+   "loadDeliveryCursorWithTelemetry",
+   "readGlobalUsageTotals",
+   "readLatestDeliveryCursorUpdate"
   ]
  }
 }
