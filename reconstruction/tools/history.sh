@@ -81,7 +81,8 @@ xargs -P "${JOBS:-8}" -I{} bash -c 'fetch_one {}' < versions.txt
 # 3-5. pair consecutive releases, extract features
 prev=""
 while read -r v; do
-  [ -s "features/$v.json" ] || node --max-old-space-size=4096 "$HERE/decl_features.mjs" "pretty/$v.pretty.js" "features/$v.json" > /dev/null
+  # a features file from before format 2 lacks the references (`c`) release_pairing.mjs's split rule reads
+  { [ -s "features/$v.json" ] && head -c 20 "features/$v.json" | grep -q '"format":2'; } || node --max-old-space-size=4096 "$HERE/decl_features.mjs" "pretty/$v.pretty.js" "features/$v.json" > /dev/null
   if [ -n "$prev" ]; then
     [ -s "fp/${prev}__${v}.json" ] || node --max-old-space-size=8192 "$HERE/fingerprint_match.mjs" "pretty/$prev.pretty.js" "pretty/$v.pretty.js" "fp/${prev}__${v}.json" > /dev/null
     [ -s "pairs/${prev}__${v}.json" ] || node --max-old-space-size=8192 "$HERE/pair_changes.mjs" "pretty/$prev.pretty.js" "pretty/$v.pretty.js" "fp/${prev}__${v}.json" "pairs/${prev}__${v}.json" 2> /dev/null

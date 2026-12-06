@@ -2,10 +2,10 @@
  "generatedBy": "tools/changelog_merge.mjs",
  "source": "CHANGELOG.md of openduo/duoduo, read per release against maps/history_daemon.json",
  "counts": {
-  "born": 420,
-  "changed": 121,
-  "high": 207,
-  "medium": 332,
+  "born": 391,
+  "changed": 148,
+  "high": 208,
+  "medium": 329,
   "low": 2,
   "unknownSymbol": 0
  },
@@ -148,7 +148,7 @@
   "applyJobSdkConfigOverride": [
    {
     "version": "0.7.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "A model served through a gateway can now declare its real context window, its own endpoint and credential, and tier aliases, so a session on that model is no longer capped by whatever window the runtime assumed.",
     "why": "Overlays a job's claudeModelProfiles/claudeModelAliases onto the base config with source \"instance\"."
@@ -365,7 +365,7 @@
   "buildJobRuntimeSchemaField": [
    {
     "version": "0.8.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "pi joins Claude, Codex and Grok as a fourth agent runtime.",
     "why": "Builds the job runtime enum from listSelectableJobRuntimes, which in this release always appends \"pi\"."
@@ -444,7 +444,7 @@
   "buildSdkConfigReport": [
    {
     "version": "0.4.3",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "refactor: simplify host onboarding auth flow",
     "why": "Reports the auth source (default \"claude_code_local\") and ALADUO_PERMISSION_MODE in system.config's SDK section."
@@ -845,7 +845,7 @@
   "computeDedupKey": [
    {
     "version": "0.8.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "Identical text sent twice was silently suppressed as a duplicate. Ingress de-duplication now keys only on an explicit source id, so resending a message always gets an answer.",
     "why": "Returns a key only when dedup.source_id is present (`${source.kind}:${source_id}`), else null: de-duplication keyed only on an explicit source id."
@@ -854,7 +854,7 @@
   "computeInstructionsFingerprint": [
    {
     "version": "0.5.1",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "the legacy `mission_fingerprint` field is cleared, and the new `instructions_fingerprint` is stamped.",
     "why": "sha256 hex digest over the collected instruction inputs"
@@ -899,7 +899,7 @@
   "computeScheduleNextDue": [
    {
     "version": "0.8.9",
-    "kind": "changed",
+    "kind": "born",
     "confidence": "medium",
     "changelog": "Jobs show their next run time.",
     "why": "Changed from a boolean is-due check into a function returning the next due time ({kind:\"at\", ms}), which computeJobNextRunAt turns into next_run_at."
@@ -1549,7 +1549,7 @@
   "groupNotifyTargetCandidates": [
    {
     "version": "0.5.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Notify \"target not found\" error now matches candidates scope-aware (session_key prefix + channel kind)",
     "why": "Groups notify candidates by scope before rendering (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
@@ -1666,10 +1666,10 @@
   "initBroadcastLinkLintModule": [
    {
     "version": "0.8.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "The single memory weaver is now two partitions with separate jobs — one distils raw experience into fragments, one consolidates them into intuition.",
-    "why": "Re-targets the existing \"[memory:claude-lint]\" lint to the new \"intuition-weaver\" partition (the lint itself is from v0.5.5)."
+    "why": "Re-targets the existing \"[memory:claude-lint]\" lint to the new \"intuition-weaver\" partition (the lint itself is from v0.5.3)."
    }
   ],
   "initCallerSessionEnvModule": [
@@ -1810,7 +1810,7 @@
   "initProtocolSystemModule": [
    {
     "version": "0.8.4",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "`spine.record` appends an `external.record` event for writers outside duoduo, with optional per-source deduplication.",
     "why": "Protocol constants module that lists the new RPC methods spine.record, spine.cat and memory.read with their param keys (dedup_key, conversation, count_only)."
@@ -1909,15 +1909,6 @@
     "confidence": "high",
     "changelog": "Model commands (`/model`, `/effort`, `/compact`) refuse it.",
     "why": "Holds \"This session never runs a model (runtime void).\", the refusal createModelCommandResolvers (changed) returns for model commands on a void session."
-   }
-  ],
-  "isAgentRuntime": [
-   {
-    "version": "0.8.4",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "From v0.8.4 the value is refused with a sentence that names it and lists the valid ones.",
-    "why": "Protocol-side test that a value is in the full runtime list (void included); isKnownRuntimeValue delegates to it."
    }
   ],
   "isAutoArchivedJobSchedule": [
@@ -2063,19 +2054,10 @@
   "isJobScheduleDue": [
    {
     "version": "0.5.6",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "The loop runs as a job, paces itself via `ScheduleWakeup`",
-    "why": "CHAIN MIS-STEP: this function already existed in 0.5.5 (4 params); in 0.5.6 it gains a 5th re-arm-time parameter that makes a re-armed once/@in job due, matching the self-pacing loop."
-   }
-  ],
-  "isKnownRuntimeValue": [
-   {
-    "version": "0.8.4",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "From v0.8.4 the value is refused with a sentence that names it and lists the valid ones.",
-    "why": "The membership test validateKnownRuntimeValue uses to decide whether a written runtime value is known."
+    "why": "This function already existed in 0.5.5 (4 params); in 0.5.6 it gains a 5th re-arm-time parameter that makes a re-armed once/@in job due, matching the self-pacing loop."
    }
   ],
   "isLoopbackBindHost": [
@@ -2109,9 +2091,9 @@
    {
     "version": "0.8.4",
     "kind": "born",
-    "confidence": "medium",
+    "confidence": "high",
     "changelog": "`void` is not accepted as the default runtime, a job runtime or a partition runtime, and should not be set on an ordinary chat channel.",
-    "why": "Protocol-side test that a value is one of the model runtimes (the four engines without void); isSupportedRuntime delegates to it."
+    "why": "New in @openduo/protocol 0.8.4 channel.ts: the membership test on MODEL_RUNTIMES (the four engines without void), added beside isAgentRuntime when void joined AGENT_RUNTIMES; isSupportedRuntime delegates to it."
    }
   ],
   "isOneShotJobSchedule": [
@@ -2144,7 +2126,7 @@
   "isPathWithinDir": [
    {
     "version": "0.8.5",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "A job `cwd_rel` inside a directory whose name begins with two dots (such as `..x`) was treated as outside the work dir. It is now accepted.",
     "why": "The check rejects only a relative path that is exactly `..` or starts with `../` (or is absolute), so a directory named `..x` passes; the fix the entry describes."
@@ -2198,7 +2180,7 @@
   "isSessionConfigParams": [
    {
     "version": "0.7.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "A model served through a gateway can now declare its real context window, its own endpoint and credential, and tier aliases, so a session on that model is no longer capped by whatever window the runtime assumed.",
     "why": "Session-config RPC validator accepting the new verbs \"profile_set\", \"profile_unset\", \"profile_alias_set\", \"profile_alias_unset\"."
@@ -2296,7 +2278,7 @@
     "kind": "born",
     "confidence": "medium",
     "changelog": "`void` is not accepted as the default runtime, a job runtime or a partition runtime, and should not be set on an ordinary chat channel.",
-    "why": "Tests a value against the model-running runtimes; validateRunnableRuntimeValue and buildJobRuntimeSchemaField use it to exclude void."
+    "why": "New wrapper over the new isModelRuntime (the four engines without void); validateRunnableRuntimeValue and buildJobRuntimeSchemaField use it to exclude void. The older wrapper over isAgentRuntime continues as isKnownRuntimeValue."
    }
   ],
   "isSystemRuntimeInfo": [
@@ -2433,11 +2415,10 @@
   "listSessionIndexSummaries": [
    {
     "version": "0.8.4",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "`session.list` accepts `deliverable: true` to list only the sessions a `Notify` would deliver to.",
-    "why": "Applies n.deliverable ? await filterDeliverableSessions(...) to the session.list result; the rest of the body existed in 0.8.3 (see suspectChain).",
-    "note": "the release chain may have lost an older body of this symbol; the entry describes a change, not its first appearance"
+    "why": "Applies n.deliverable ? await filterDeliverableSessions(...) to the session.list result; the rest of the body existed in 0.8.3."
    },
    {
     "version": "0.8.7",
@@ -2520,7 +2501,7 @@
   "lookupEventIdIndexEntry": [
    {
     "version": "0.8.2",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "guards the by-id index against out-of-range lookups.",
     "why": "By-id lookup returning null \"as an index miss\" on load failure and checking isIndexLoadStillCurrent; a v0.8.1 predecessor with the same log text existed."
@@ -2570,7 +2551,7 @@
   "mapClaudeResultToDrainUsage": [
    {
     "version": "0.5.6",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "The footer also shows which model was actually billed (served model may differ from the requested model). The footer reflects per-turn deltas, not process-global accumulators.",
     "why": "Computes total_cost_usd as the delta against prevTotalCostUsd and picks the billed model from the modelUsage delta: per-turn cost and served model."
@@ -2658,7 +2639,7 @@
   "mergeInboxIntoMailbox": [
    {
     "version": "0.3.1",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Cross-cutting runtime I/O optimizations — caching, append-only mailbox, sharded registry, and lazy reads across hot paths.",
     "why": "Moves inbox files into mailbox/pending/*.item.json (with quarantine on parse failure), the ingest half of the per-item mailbox."
@@ -2757,7 +2738,7 @@
   "normalizeNotifyChannelTarget": [
    {
     "version": "0.8.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Job results went nowhere when the job had no explicit audience; the owner is now the default, and a job can no longer disappear without a trace.",
     "why": "Normalises a job's owner_session into a route target; used by resolveJobOwnerNotifyTarget and createJobSessionFinalizer to deliver results to the owner."
@@ -2838,7 +2819,7 @@
   "parseClaudeFrontmatterBlock": [
    {
     "version": "0.7.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "A model served through a gateway can now declare its real context window, its own endpoint and credential, and tier aliases, so a session on that model is no longer capped by whatever window the runtime assumed.",
     "why": "Parses the claude: frontmatter block (\"claude-block-malformed\") that holds model_profiles and model_aliases."
@@ -2935,7 +2916,7 @@
   "parseSdkConfigFrontmatter": [
    {
     "version": "0.5.10",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "anything else ... is off unless explicitly added via a new nested `claude.tools` key in a channel's kind or instance descriptor.",
     "why": "Parses allowedTools/disallowedTools and the nested claude block (parseClaudeFrontmatterBlock) from a descriptor."
@@ -3068,7 +3049,7 @@
   "readDrainLockFile": [
    {
     "version": "0.3.5",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "**runner**: Keep session lock heartbeat and release ownership inside the active drain so actors that never acquired the lock cannot renew or delete it.",
     "why": "Reads the drain lock file so acquireSessionDrainLock and refreshSessionDrainLockHeartbeat can check who owns the lock before renewing it."
@@ -3176,7 +3157,7 @@
   "readOutboxRecordsPastCursor": [
    {
     "version": "0.3.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "**replay**: Harden session-local cursor fallback and recovery when replay indexes are incomplete or stale.",
     "why": "Reads replay records past the consumer cursor, falls back to a scan strategy when the by_id index entry is missing or belongs to another session, and records strategy \"bootstrapped\"/\"repair\"."
@@ -3600,7 +3581,7 @@
   "renderMailboxEventPrompt": [
    {
     "version": "0.3.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "**runner**: Add configurable time-gap session context and upgrade runtime prompt assembly to structured content blocks.",
     "why": "The 0.3.0 version adds sent_at/delivered_at timestamps to the <job-status> prompt and takes a second (time-context) argument; note the function already existed in 0.2.12 (a5e), so this is a change, not a birth."
@@ -3711,7 +3692,7 @@
   "renderScanGapSignalBody": [
    {
     "version": "0.8.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "one distils raw experience into fragments",
     "why": "Signal body: \"dream over this bounded interval — judge each external event\", i.e. distil raw events of var/events/<date>.jsonl."
@@ -3878,7 +3859,7 @@
   "resolveDefaultRuntime": [
    {
     "version": "0.7.1",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "it fails closed: asking for Grok when Grok is not usable gives you a clear error, never a silent fall back to Claude.",
     "why": "Its v0.7.1 body validates ALADUO_DEFAULT_RUNTIME with validateRunnableRuntimeValue and throws; the v0.7.0 predecessor silently returned \"claude\" for an unlisted value."
@@ -4081,7 +4062,7 @@
   "resolveRuntimePaths": [
    {
     "version": "0.4.3",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "feat(daemon): launchd-based process management for macOS",
     "why": "Shared path resolver that now includes daemon.stdout.log/daemon.stderr.log (the log files a launchd job writes) and kernelDir (the kernel_dir the entry adds to system.runtime.info)."
@@ -4241,10 +4222,10 @@
   "runDrainQueryAndCollectOutboundAttachments": [
    {
     "version": "0.5.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Runtime image output delivery no longer duplicates attachments.",
-    "why": "Merges runtime-returned attachments with queued ones via mergeOutboundAttachmentLists and clears the pending queue (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
+    "why": "Now merges runtime-returned attachments with queued ones via mergeOutboundAttachmentLists and clears the pending queue (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
    }
   ],
   "runEntityLint": [
@@ -4402,7 +4383,7 @@
   "runViewSessionsTool": [
    {
     "version": "0.8.2",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "`ManageSession` is now `ViewSessions`.",
     "why": "Executor of the ViewSessions tool, logging \"[ViewSessions] Tool execution failed\"."
@@ -4411,7 +4392,7 @@
   "runWithSessionMutex": [
    {
     "version": "0.5.0",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "high",
     "changelog": "All session-dir writers consolidated on one per-session mutex: `ensureSessionDescriptor`, `writeSessionMeta`, `updateSessionRuntimeState`, and `enqueueMailboxItem` now take the same lock that `archiveSessionDir` takes.",
     "why": "The per-key async mutex itself, used by archiveSessionAndArtifacts and the state writers (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
@@ -4499,7 +4480,7 @@
    },
    {
     "version": "0.8.7",
-    "kind": "born",
+    "kind": "changed",
     "confidence": "medium",
     "changelog": "Elsewhere `duoduo session alias <key> main --move` sets or moves it. `duoduo session list` marks it",
     "why": "Sets display name and refreshes the session index entry."
@@ -4944,6 +4925,7 @@
    "unknownKeyProblem"
   ],
   "0.8.9": [
+   "DashboardShareError",
    "computeJobNextDue",
    "initAgentSdkAdapterModule",
    "initCodexAppServerModule",
