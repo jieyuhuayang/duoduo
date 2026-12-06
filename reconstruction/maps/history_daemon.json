@@ -2,7 +2,7 @@
  "generatedBy": "tools/history_chain.mjs (tools/history.sh)",
  "method": "release to release, five layers (release_pairing.mjs), each accepting only the pairs unique at that layer: 1 identical body unique on both sides (fingerprint_match.mjs); 2 a shared body settled by position between the settled neighbours; 3 positional pair (pair_changes.mjs); 4 per-window minimum-cost assignment (Hungarian, creation 0.6) on feature similarity (decl_features.mjs, min 0.5, lead 0.1) or relaxed similarity (relaxed_signature.mjs, min 0.6) for declarations with fewer than three features; 5 the same assignment without a window (min 0.6) for moved code; a body several old declarations match counts as a twin, and a twin position leaves open goes to the one old copy whose old callers' new counterparts refer to it, else to the one old copy referring to a declaration whose new counterpart it refers to; a layer 4 pair short of the lead is accepted when only it has that caller evidence; after layers 4 and 5 a split rule hands an accepted pair to the wrapper that reaches the paired declaration through references and keeps the old callers (or holds the old features and, with the extracted code, matches the old body better by lead), so an extracted helper is born in its release; last, a layer 4 or 5 pair is refused when every old caller has a counterpart that does not refer to the new declaration and every new caller is the counterpart of old code that did not refer to the old one. firstSeen is where the walk ends; a data declaration, or a twin no layer settles while an old copy of its body has no successor and is not contradicted by its callees, is untraceable",
  "package": "@openduo/duoduo",
- "current": "0.8.10",
+ "current": "0.9.0",
  "versions": [
   "0.2.0",
   "0.2.1",
@@ -58,214 +58,217 @@
   "0.8.7",
   "0.8.8",
   "0.8.9",
-  "0.8.10"
+  "0.8.10",
+  "0.9.0"
  ],
- "symbolCount": 930,
+ "symbolCount": 971,
  "symbols": {
-  "ALADUO_TOOL_NAMESPACE": {
-   "mangled": "_O",
+  "AGY_JOBS_SERVER_NAME": {
+   "mangled": "pO",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
+  },
+  "AGY_LAZY_JOBS_NOTE": {
+   "mangled": "Ske",
+   "firstSeen": null,
+   "changedIn": [],
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
+  },
+  "ALADUO_TOOL_NAMESPACE": {
+   "mangled": "iO",
+   "firstSeen": null,
+   "changedIn": [],
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "AgentSdkPromptNotAcceptedAbortError": {
-   "mangled": "Ar",
+   "mangled": "zr",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "AgentSdkTurnInterruptedError": {
-   "mangled": "Wr",
+   "mangled": "lr",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "CHANNEL_CONFIG_KEY_TYPES": {
-   "mangled": "J6",
+   "mangled": "dJ",
    "firstSeen": null,
    "changedIn": [
-    "0.8.1"
+    "0.8.1",
+    "0.9.0"
    ],
    "untraceable": "var with too few features to follow past v0.5.10"
   },
   "CLAUDE_CODE_EXECUTABLE_ENV_KEY": {
-   "mangled": "VW",
+   "mangled": "uG",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "CLAUDE_CORE_TOOLS": {
-   "mangled": "Ng",
+   "mangled": "oy",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "DAEMON_TOKEN_ENV_KEY": {
-   "mangled": "py",
+   "mangled": "Ky",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS": {
-   "mangled": "Qgt",
+   "mangled": "Bbt",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "var with too few features to follow past v0.8.10"
   },
   "DASHBOARD_SHARE_DEFAULT_TTL_MINUTES": {
-   "mangled": "aEe",
+   "mangled": "nRe",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "var with too few features to follow past v0.8.9"
   },
   "DASHBOARD_SHARE_PARAMS_ERROR": {
-   "mangled": "e$e",
+   "mangled": "kAe",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "var with too few features to follow past v0.8.10"
   },
   "DashboardShareError": {
-   "mangled": "uo",
+   "mangled": "co",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "GROK_ACP_COMPACT": {
-   "mangled": "Rwe",
+   "mangled": "dke",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "GROK_ACP_EXT_PREFIX": {
-   "mangled": "xwe",
+   "mangled": "cke",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
-  "GROK_ACP_SDK_CALL": {
-   "mangled": "Ewe",
+  "GROK_PARTITION_DISALLOWED_TOOLS": {
+   "mangled": "ake",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
-  "GROK_AGENT_PROFILE": {
-   "mangled": "kwe",
+  "GROK_SESSION_DISALLOWED_TOOLS": {
+   "mangled": "DW",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
-  },
-  "GROK_DISALLOWED_TOOLS": {
-   "mangled": "Swe",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
-  },
-  "GROK_MCP_SDK_META": {
-   "mangled": "Iwe",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
-  },
-  "GROK_MCP_SERVERS_META": {
-   "mangled": "Twe",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
-  },
-  "GROK_MCP_SERVER_NAME": {
-   "mangled": "Pwe",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "HOST_MODEL_ENV_KEYS": {
-   "mangled": "HW",
+   "mangled": "lG",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
+  },
+  "IDLE_COMPACT_FIRE_CAP_PER_SWEEP": {
+   "mangled": "Syt",
+   "firstSeen": null,
+   "changedIn": [],
+   "untraceable": "var with too few features to follow past v0.5.10"
   },
   "IN_PROCESS_BREAK_HIT_RATIO_FLOOR": {
-   "mangled": "epe",
+   "mangled": "Dme",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "JsonRpcInvalidParamsError": {
-   "mangled": "gt",
+   "mangled": "ht",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "MemoryReadRpcError": {
-   "mangled": "Xc",
+   "mangled": "bd",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "PARTITION_CORE_TOOLS": {
-   "mangled": "rH",
+   "mangled": "o6",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "READ_ONLY_METHOD_ERROR": {
-   "mangled": "t$e",
+   "mangled": "xAe",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "var with too few features to follow past v0.8.10"
   },
   "SESSION_SCHEMA_VERSION": {
-   "mangled": "By",
+   "mangled": "P_",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "SUN_PATH_MAX_BYTES": {
-   "mangled": "rf",
+   "mangled": "If",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "var (uninitialised) with too few features to follow past v0.8.10"
+   "untraceable": "var (uninitialised) with too few features to follow past v0.9.0"
   },
   "SpineRpcParamsError": {
-   "mangled": "pp",
+   "mangled": "zp",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "TAILCAT_PINNED_VERSION": {
-   "mangled": "RA",
+   "mangled": "SN",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "var with too few features to follow past v0.8.10"
   },
   "__resetClaudeProbeCacheForTest": {
-   "mangled": "dlt",
+   "mangled": "Adt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
+  "__setAgyAvailabilityForTests": {
+   "mangled": "Eht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "__setClaudeVerifierForTest": {
-   "mangled": "flt",
+   "mangled": "Odt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "__setCodexAvailabilityForTests": {
-   "mangled": "vft",
+   "mangled": "Hmt",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "__setGrokAvailabilityForTests": {
-   "mangled": "$ft",
+   "mangled": "lht",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "accumulateDrainRecordIntoSummary": {
-   "mangled": "Jq",
+   "mangled": "K2",
    "firstSeen": "0.8.2",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "accumulateNewLedgerBytes": {
-   "mangled": "wit",
+   "mangled": "qst",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "acquireRuntimeWriterLock": {
-   "mangled": "sW",
+   "mangled": "xJ",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -276,7 +279,7 @@
    ]
   },
   "acquireSessionDrainLock": {
-   "mangled": "V0e",
+   "mangled": "LTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.4",
@@ -284,22 +287,24 @@
    ]
   },
   "addToNumericField": {
-   "mangled": "zJ",
+   "mangled": "jK",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "addUsageSummaryTotals": {
-   "mangled": "ipe",
+   "mangled": "Fme",
    "firstSeen": "0.8.10",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "advanceConsumerWatermark": {
-   "mangled": "Ju",
+   "mangled": "ll",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "advanceOptimisticDeliveryCursor": {
-   "mangled": "I6",
+   "mangled": "WW",
    "firstSeen": "0.3.0",
    "changedIn": [
     "0.5.6",
@@ -310,17 +315,23 @@
    ]
   },
   "aggregateSessionDrainSummary": {
-   "mangled": "rpe",
+   "mangled": "Lme",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
+  "agyUnavailableReason": {
+   "mangled": "kht",
+   "firstSeen": null,
+   "changedIn": [],
+   "untraceable": "a body shared with 6 old declarations, none settled by position past v0.9.0"
+  },
   "announceMainSessionChange": {
-   "mangled": "oke",
+   "mangled": "eEe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "appendBeforeExecuteGateway": {
-   "mangled": "hpe",
+   "mangled": "Zme",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.6",
@@ -330,7 +341,7 @@
    ]
   },
   "appendConfigChangedEvent": {
-   "mangled": "Hy",
+   "mangled": "C_",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.7.0"
@@ -340,65 +351,72 @@
    ]
   },
   "appendDrainRecord": {
-   "mangled": "If",
+   "mangled": "Yf",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "appendEventIdIndexEntry": {
-   "mangled": "LQe",
+   "mangled": "ant",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "appendEventToPartition": {
-   "mangled": "jQe",
+   "mangled": "snt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "appendGapHandedSpan": {
-   "mangled": "lxe",
+   "mangled": "i0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "appendOutboxByEventIndexEntry": {
-   "mangled": "Yrt",
+   "mangled": "_st",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
+  "appendOutboxPendingQueueRecord": {
+   "mangled": "$st",
+   "firstSeen": "0.3.1",
+   "changedIn": [
+    "0.8.0"
+   ]
+  },
   "appendPartitionToolEvent": {
-   "mangled": "fxt",
+   "mangled": "URt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "appendPiConfigIssues": {
-   "mangled": "RSe",
+   "mangled": "vxe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "appendSessionMailboxNote": {
-   "mangled": "cv",
+   "mangled": "Zv",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "appendTelemetryRecord": {
-   "mangled": "uet",
+   "mangled": "Cnt",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "applyHostModelEnvVars": {
-   "mangled": "Qxe",
+   "mangled": "G0e",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "applyJobSdkConfigOverride": {
-   "mangled": "q6",
+   "mangled": "VO",
    "firstSeen": "0.6.2",
    "changedIn": [
     "0.7.0",
@@ -410,7 +428,7 @@
    ]
   },
   "applySessionConfigVerb": {
-   "mangled": "tEt",
+   "mangled": "PIt",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.7.0",
@@ -424,56 +442,56 @@
    ]
   },
   "archiveLegacyRegistrySessionsDir": {
-   "mangled": "O0e",
+   "mangled": "RTe",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "archiveSessionAndArtifacts": {
-   "mangled": "vke",
+   "mangled": "hEe",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.6.0"
    ]
   },
   "archiveSessionDirUnlessAlreadyArchiving": {
-   "mangled": "bke",
+   "mangled": "mEe",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "archiveSessionIfQuiescent": {
-   "mangled": "Bxt",
+   "mangled": "yIt",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.6.0"
    ]
   },
   "assertJobWorkspaceUsable": {
-   "mangled": "ewe",
+   "mangled": "DSe",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "assertScheduleDurationRepresentable": {
-   "mangled": "o6",
+   "mangled": "aW",
    "firstSeen": "0.6.1",
    "changedIn": []
   },
   "assertSessionNotArchiving": {
-   "mangled": "cc",
+   "mangled": "Tc",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "assertValidChannelId": {
-   "mangled": "Sh",
+   "mangled": "Jh",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "assertWsChannelIdentityParams": {
-   "mangled": "n$e",
+   "mangled": "EAe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "atomicAppendEvent": {
-   "mangled": "Qt",
+   "mangled": "sn",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1",
@@ -484,17 +502,17 @@
    ]
   },
   "attachStreamLineReader": {
-   "mangled": "uc",
+   "mangled": "il",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "backfillOutboxByIdIndexFromReplay": {
-   "mangled": "BI",
+   "mangled": "RT",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "batchDrainItems": {
-   "mangled": "YJ",
+   "mangled": "GK",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -504,70 +522,71 @@
    ]
   },
   "bindSessionSourceChannel": {
-   "mangled": "XPe",
+   "mangled": "wAe",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "buildBaseInstructions": {
-   "mangled": "fwe",
+   "mangled": "KSe",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.5.1"
    ]
   },
   "buildBoardLintTarget": {
-   "mangled": "uht",
+   "mangled": "Xyt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "buildClaudeCostBaseline": {
-   "mangled": "kC",
+   "mangled": "aA",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "buildClaudeSettingsEnvOverrides": {
-   "mangled": "Xpt",
+   "mangled": "qgt",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "buildCodexDirectOnlyToolConfig": {
-   "mangled": "h6",
+   "mangled": "_W",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "buildCodexDynamicTools": {
-   "mangled": "zN",
+   "mangled": "BD",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.5.1",
     "0.5.4",
     "0.8.0",
     "0.8.2",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.0:0.683"
    ]
   },
   "buildCodexStringInputSchema": {
-   "mangled": "qy",
+   "mangled": "T_",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.5.2"
    ]
   },
   "buildCodexTurnInput": {
-   "mangled": "g6",
+   "mangled": "bW",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "buildCompactStatsRecord": {
-   "mangled": "_Re",
+   "mangled": "dPe",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "buildDashboardShareLinks": {
-   "mangled": "ryt",
+   "mangled": "Jbt",
    "firstSeen": "0.8.9",
    "changedIn": [
     "0.8.10"
@@ -577,19 +596,19 @@
    ]
   },
   "buildDashboardShareUrl": {
-   "mangled": "iyt",
+   "mangled": "Gbt",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "buildDeveloperInstructions": {
-   "mangled": "pwe",
+   "mangled": "ZSe",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.7.1"
    ]
   },
   "buildEffectiveChannelConfig": {
-   "mangled": "ISe",
+   "mangled": "wxe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -608,27 +627,22 @@
    ]
   },
   "buildEffectiveRuntimeFields": {
-   "mangled": "amt",
+   "mangled": "Ygt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "buildGapReadFaultResult": {
-   "mangled": "_A",
+   "mangled": "mN",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "buildInitialStatus": {
-   "mangled": "tq",
+   "mangled": "r2",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
-  "buildJobPromptModeExtraToolsSchema": {
-   "mangled": "Nwe",
-   "firstSeen": "0.8.0",
-   "changedIn": []
-  },
   "buildJobRuntimeSchemaField": {
-   "mangled": "Mwe",
+   "mangled": "Ike",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.7.1",
@@ -640,13 +654,12 @@
    ]
   },
   "buildJobSessionInputSchema": {
-   "mangled": "xO",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.8.10"
+   "mangled": "yO",
+   "firstSeen": "0.9.0",
+   "changedIn": []
   },
   "buildJobSessionKey": {
-   "mangled": "Uc",
+   "mangled": "od",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
@@ -656,7 +669,7 @@
    ]
   },
   "buildKernelGitEnv": {
-   "mangled": "p0e",
+   "mangled": "aTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2"
@@ -666,28 +679,32 @@
    ]
   },
   "buildMainRoleContext": {
-   "mangled": "d$e",
+   "mangled": "NAe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "buildManageJobInputSchema": {
-   "mangled": "kO",
-   "firstSeen": null,
-   "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.8.10"
+   "mangled": "gO",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "buildMcpBridgeServerSpec": {
+   "mangled": "sO",
+   "firstSeen": "0.9.0",
+   "changedIn": []
   },
   "buildMemoryCheckStatus": {
-   "mangled": "qW",
+   "mangled": "sG",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "buildNodeSignalKey": {
-   "mangled": "cA",
+   "mangled": "sN",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "buildNotifyInputSchema": {
-   "mangled": "VO",
+   "mangled": "LO",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -696,14 +713,16 @@
     "0.8.0",
     "0.8.2",
     "0.8.4",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ],
    "similarSteps": [
+    "0.9.0:0.319 (overlap 0.763)",
     "0.3.0:0.469 (overlap 0.793)"
    ]
   },
   "buildOrphanIslandsSignal": {
-   "mangled": "Bxe",
+   "mangled": "L0e",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -711,7 +730,7 @@
    ]
   },
   "buildOrphanNewbornSignals": {
-   "mangled": "zxe",
+   "mangled": "D0e",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -719,32 +738,32 @@
    ]
   },
   "buildPiConfigSignature": {
-   "mangled": "GRe",
+   "mangled": "zPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "buildPiSystemPromptSpec": {
-   "mangled": "dvt",
+   "mangled": "wEt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "buildProfiledExternalRequirement": {
-   "mangled": "D0e",
+   "mangled": "PTe",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "buildSafeDirectoryGitArgs": {
-   "mangled": "m0e",
+   "mangled": "uTe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "buildScanGapSignal": {
-   "mangled": "Uht",
+   "mangled": "C_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "buildSdkConfigReport": {
-   "mangled": "Axt",
+   "mangled": "aIt",
    "firstSeen": "0.3.3",
    "changedIn": [
     "0.4.3",
@@ -755,14 +774,14 @@
    ]
   },
   "buildSessionExecutionPayload": {
-   "mangled": "VTe",
+   "mangled": "mCe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.2"
    ]
   },
   "buildSessionIndexEntry": {
-   "mangled": "Kfe",
+   "mangled": "$me",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.2",
@@ -772,12 +791,12 @@
    ]
   },
   "buildSessionIndexFromDisk": {
-   "mangled": "Rh",
+   "mangled": "Yh",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "buildSessionInfoFromState": {
-   "mangled": "yy",
+   "mangled": "c_",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.0",
@@ -795,7 +814,7 @@
    ]
   },
   "buildSystemConfigReport": {
-   "mangled": "Nxt",
+   "mangled": "uIt",
    "firstSeen": "0.3.3",
    "changedIn": [
     "0.4.3",
@@ -812,7 +831,7 @@
    ]
   },
   "buildSystemPromptForChannelConfig": {
-   "mangled": "Mg",
+   "mangled": "ay",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.5",
@@ -831,7 +850,7 @@
    ]
   },
   "buildTailcatServeArgs": {
-   "mangled": "tyt",
+   "mangled": "Vbt",
    "firstSeen": "0.8.9",
    "changedIn": [
     "0.8.10"
@@ -841,7 +860,7 @@
    ]
   },
   "buildTransientUserBlocks": {
-   "mangled": "PRe",
+   "mangled": "SPe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -860,7 +879,7 @@
    ]
   },
   "buildTurnSdkRunConfig": {
-   "mangled": "kRe",
+   "mangled": "gPe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.10",
@@ -871,12 +890,22 @@
    ]
   },
   "bytesToKibCeil": {
-   "mangled": "aA",
+   "mangled": "rN",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
+  "canonicalAgyToolName": {
+   "mangled": "FW",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "canonicalGrokToolName": {
+   "mangled": "pke",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "canonicalizeGatewayCommand": {
-   "mangled": "fpe",
+   "mangled": "Jme",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2",
@@ -891,68 +920,82 @@
    ]
   },
   "canonicalizeJsonValue": {
-   "mangled": "nG",
+   "mangled": "QK",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "capitalizeFirstChar": {
-   "mangled": "ywe",
+   "mangled": "eke",
    "firstSeen": "0.6.0",
    "changedIn": []
   },
   "channelKindFromSessionKey": {
-   "mangled": "Mk",
+   "mangled": "bx",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "checkAgyAvailability": {
+   "mangled": "dd",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "checkAgyPromptOverrideLayer": {
+   "mangled": "Cxe",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "checkChannelRuntimeRebindConflict": {
-   "mangled": "p$e",
+   "mangled": "MAe",
    "firstSeen": "0.8.3",
    "changedIn": []
   },
   "checkCodexAvailability": {
-   "mangled": "Bc",
+   "mangled": "ld",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.8.9"
    ]
   },
   "checkGrokAvailability": {
-   "mangled": "Vc",
+   "mangled": "cd",
    "firstSeen": "0.7.1",
    "changedIn": [
-    "0.8.0"
+    "0.8.0",
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.6"
    ]
   },
   "checkMainAliasCallerAuthority": {
-   "mangled": "vmt",
+   "mangled": "cyt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "checkReservedRecordSource": {
-   "mangled": "w_t",
+   "mangled": "Okt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "claimDaemonRestartReason": {
-   "mangled": "lke",
+   "mangled": "iEe",
    "firstSeen": "0.6.2",
    "changedIn": [
     "0.8.0"
    ]
   },
   "classifyConsumerStaleness": {
-   "mangled": "Ywe",
+   "mangled": "qke",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "classifyDrainBatchClass": {
-   "mangled": "hRe",
+   "mangled": "uPe",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "classifyGatewayCommandIntent": {
-   "mangled": "Xq",
+   "mangled": "eB",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2",
@@ -963,142 +1006,147 @@
    ]
   },
   "classifyJobScheduleType": {
-   "mangled": "jk",
+   "mangled": "vx",
    "firstSeen": "0.4.0",
    "changedIn": []
   },
   "classifyModelContextRequirement": {
-   "mangled": "CJ",
+   "mangled": "TK",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "classifyNotifySessionKind": {
-   "mangled": "lSe",
+   "mangled": "nxe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "classifySessionKey": {
-   "mangled": "Nt",
+   "mangled": "zt",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "classifySessionKeyOrUnknown": {
-   "mangled": "fo",
+   "mangled": "mo",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "classifySessionPlane": {
-   "mangled": "tvt",
+   "mangled": "dEt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "classifySessionPlaneByKey": {
-   "mangled": "zxt",
+   "mangled": "mIt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "classifySessionPoolKind": {
-   "mangled": "GTe",
+   "mangled": "_Ce",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "classifyTopicNodeFormat": {
-   "mangled": "tht",
+   "mangled": "Vyt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "classifyTopicNodeType": {
-   "mangled": "nht",
+   "mangled": "Wyt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "claudeUnavailableReason": {
-   "mangled": "Xw",
+   "mangled": "jS",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "clearHostModelEnvConfig": {
-   "mangled": "nEe",
+   "mangled": "Y0e",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "clearHostModelEnvVars": {
-   "mangled": "WW",
+   "mangled": "cG",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "clearModelOverrideOnRuntimeFlip": {
-   "mangled": "Kbt",
+   "mangled": "oEt",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.8.0"
    ]
   },
   "clearPendingGatewayNotice": {
-   "mangled": "Ibt",
+   "mangled": "jxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "clearPendingInterruptedContext": {
-   "mangled": "Pbt",
+   "mangled": "Fxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "clearPendingOutboundAttachments": {
-   "mangled": "BA",
+   "mangled": "hD",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "clearPendingSkipRewind": {
-   "mangled": "$bt",
+   "mangled": "Uxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "clearSessionArchiving": {
-   "mangled": "gI",
+   "mangled": "QI",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "clearSessionRuntimeStateField": {
-   "mangled": "ca",
+   "mangled": "ma",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.10"
    ]
   },
   "codexNotificationFilterDecision": {
-   "mangled": "lwe",
+   "mangled": "WSe",
    "firstSeen": "0.5.4",
    "changedIn": []
   },
   "codexUnavailableReason": {
-   "mangled": "_ft",
+   "mangled": "qmt",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "a body shared with 4 old declarations, none settled by position past v0.5.0"
   },
   "coerceToPlainObject": {
-   "mangled": "Li",
+   "mangled": "yn",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "collectBoardIncludePaths": {
-   "mangled": "Wkt",
+   "mangled": "vRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "collectBoardLintReport": {
-   "mangled": "Bke",
+   "mangled": "LEe",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "collectGrokToolCallNames": {
-   "mangled": "$we",
+   "mangled": "ght",
    "firstSeen": "0.7.1",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.826"
+   ]
   },
   "collectInstructionsInputs": {
-   "mangled": "IPe",
+   "mangled": "YCe",
    "firstSeen": "0.5.1",
    "changedIn": [
     "0.5.2",
@@ -1112,52 +1160,52 @@
    ]
   },
   "collectJobCompletionReceipts": {
-   "mangled": "Fbt",
+   "mangled": "Kxt",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "compareBoardLintTargets": {
-   "mangled": "rht",
+   "mangled": "Jyt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "compareStringsAscending": {
-   "mangled": "Dr",
+   "mangled": "Br",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "composeIdentityLayer": {
-   "mangled": "RC",
+   "mangled": "cA",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "computeBoardLayerHash": {
-   "mangled": "DK",
+   "mangled": "h3",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "computeBoundedEditDistance": {
-   "mangled": "qpt",
+   "mangled": "Agt",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "computeCacheHitRate": {
-   "mangled": "X0e",
+   "mangled": "WTe",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "computeCodexTurnUsage": {
-   "mangled": "cwe",
+   "mangled": "JSe",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "computeContextProfileSignature": {
-   "mangled": "DS",
+   "mangled": "yk",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "computeDedupKey": {
-   "mangled": "wI",
+   "mangled": "iT",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.7.0",
@@ -1168,22 +1216,22 @@
    ]
   },
   "computeDrainCoalesceKey": {
-   "mangled": "Mbt",
+   "mangled": "Wxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "computeEarliestCreatedMonth": {
-   "mangled": "wEe",
+   "mangled": "gRe",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "computeHostBootId": {
-   "mangled": "Lmt",
+   "mangled": "Tyt",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "computeInstructionsFingerprint": {
-   "mangled": "qk",
+   "mangled": "Ex",
    "firstSeen": "0.4.5",
    "changedIn": [
     "0.5.1",
@@ -1195,123 +1243,123 @@
    ]
   },
   "computeJobNextDue": {
-   "mangled": "Jve",
+   "mangled": "PSe",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "computeJobNextRunAt": {
-   "mangled": "Kve",
+   "mangled": "XA",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "computeLegacyJobSessionKey": {
-   "mangled": "P_t",
+   "mangled": "zkt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "computeMemoryLinkIndegree": {
-   "mangled": "Cgt",
+   "mangled": "wbt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "computeMissionFingerprint": {
-   "mangled": "EPe",
+   "mangled": "KCe",
    "firstSeen": "0.5.1",
    "changedIn": []
   },
   "computeNonBoardInstructionsFingerprint": {
-   "mangled": "MK",
+   "mangled": "g3",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "computeOrphanTopicNodes": {
-   "mangled": "Tgt",
+   "mangled": "_bt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "computePartitionBackoffUntil": {
-   "mangled": "pW",
+   "mangled": "CJ",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "computeRuntimeId": {
-   "mangled": "Fxt",
+   "mangled": "pIt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "computeScheduleNextDue": {
-   "mangled": "tft",
+   "mangled": "Smt",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "computeStreamEventDedupKey": {
-   "mangled": "BTe",
+   "mangled": "pCe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.2"
    ]
   },
   "computeStreamingConfigSignature": {
-   "mangled": "LK",
+   "mangled": "_3",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.1"
    ]
   },
   "computeTimeGapContext": {
-   "mangled": "TRe",
+   "mangled": "wPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "containsWhitespaceChar": {
-   "mangled": "WI",
+   "mangled": "PT",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "copyBootstrapIntoKernel": {
-   "mangled": "G_t",
+   "mangled": "sxt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.3"
    ]
   },
   "copyDirTreeMissingOnly": {
-   "mangled": "PJ",
+   "mangled": "RK",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "copyDirTreeOverwrite": {
-   "mangled": "TJ",
+   "mangled": "EK",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "countCompactGapIntervals": {
-   "mangled": "yRe",
+   "mangled": "cPe",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "countDatedStampLines": {
-   "mangled": "jke",
+   "mangled": "AEe",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "countNewlineChars": {
-   "mangled": "uA",
+   "mangled": "iN",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "countUnreadableMemoryPaths": {
-   "mangled": "Fke",
+   "mangled": "NEe",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "createAbortErrorWithCause": {
-   "mangled": "Cg",
+   "mangled": "ny",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "createAgentSdkAdapter": {
-   "mangled": "Xf",
+   "mangled": "Sp",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.2",
@@ -1337,7 +1385,8 @@
     "0.8.1",
     "0.8.4",
     "0.8.6",
-    "0.8.9"
+    "0.8.9",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.1:0.995",
@@ -1347,8 +1396,13 @@
     "0.3.0:0.799"
    ]
   },
+  "createAgyAcpAdapter": {
+   "mangled": "ok",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "createAladuoMcpServer": {
-   "mangled": "Uy",
+   "mangled": "I_",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -1358,7 +1412,8 @@
     "0.5.4",
     "0.8.0",
     "0.8.2",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.2:1",
@@ -1366,7 +1421,7 @@
    ]
   },
   "createClaudeStreamingSessionFactory": {
-   "mangled": "DPe",
+   "mangled": "oAe",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.1",
@@ -1379,7 +1434,7 @@
    ]
   },
   "createCodexAppServerAdapter": {
-   "mangled": "yS",
+   "mangled": "ek",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.5.0",
@@ -1404,7 +1459,7 @@
    ]
   },
   "createDaemon": {
-   "mangled": "fEt",
+   "mangled": "UIt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.10",
@@ -1433,7 +1488,8 @@
     "0.8.4",
     "0.8.7",
     "0.8.9",
-    "0.8.10"
+    "0.8.10",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.10:0.927",
@@ -1443,7 +1499,7 @@
    ]
   },
   "createDashboardShareManager": {
-   "mangled": "fEe",
+   "mangled": "aRe",
    "firstSeen": "0.8.9",
    "changedIn": [
     "0.8.10"
@@ -1453,7 +1509,7 @@
    ]
   },
   "createDrainExecutionEventRecorder": {
-   "mangled": "DRe",
+   "mangled": "TPe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.2",
@@ -1464,36 +1520,45 @@
     "0.8.0:1"
    ]
   },
+  "createEffortNoticeDeduper": {
+   "mangled": "nO",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "createEmptySessionIndex": {
-   "mangled": "Gfe",
+   "mangled": "Pme",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "createEmptyUsageSummary": {
-   "mangled": "Ph",
+   "mangled": "eg",
    "firstSeen": "0.8.2",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "createGrokAcpAdapter": {
-   "mangled": "vS",
+   "mangled": "rk",
    "firstSeen": "0.7.1",
    "changedIn": [
     "0.8.0",
-    "0.8.2"
+    "0.8.2",
+    "0.9.0"
    ],
    "similarSteps": [
+    "0.9.0:0.667",
     "0.8.0:0.924"
    ]
   },
   "createIdleCompactSweeper": {
-   "mangled": "wke",
+   "mangled": "gEe",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.8.4"
    ]
   },
   "createJobScheduler": {
-   "mangled": "Sxt",
+   "mangled": "ZRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0",
@@ -1505,7 +1570,7 @@
    ]
   },
   "createJobSessionFinalizer": {
-   "mangled": "ZTe",
+   "mangled": "vCe",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.1",
@@ -1516,17 +1581,17 @@
    ]
   },
   "createMapBackedSessionIndex": {
-   "mangled": "Zfe",
+   "mangled": "Cme",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "createMemorySlugReader": {
-   "mangled": "Kc",
+   "mangled": "gd",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "createMetaSession": {
-   "mangled": "yxt",
+   "mangled": "VRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -1543,7 +1608,8 @@
     "0.8.0",
     "0.8.1",
     "0.8.4",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.0:0.843",
@@ -1552,15 +1618,16 @@
    ]
   },
   "createModelCommandResolvers": {
-   "mangled": "PPe",
+   "mangled": "QCe",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.3",
-    "0.8.4"
+    "0.8.4",
+    "0.9.0"
    ]
   },
   "createOutboxDeliveryManager": {
-   "mangled": "xxt",
+   "mangled": "XRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1",
@@ -1574,12 +1641,12 @@
    ]
   },
   "createOutboxRecord": {
-   "mangled": "Za",
+   "mangled": "iu",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "createPiWorkerAdapter": {
-   "mangled": "JA",
+   "mangled": "bD",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.1",
@@ -1587,7 +1654,7 @@
    ]
   },
   "createSessionManager": {
-   "mangled": "ixt",
+   "mangled": "ARt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.3",
@@ -1624,15 +1691,21 @@
     "0.8.2",
     "0.8.3",
     "0.8.4",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.3:0.97",
     "0.8.0:0.604"
    ]
   },
+  "createSessionMcpRegistry": {
+   "mangled": "Np",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "createSessionSubscriptionRegistry": {
-   "mangled": "nW",
+   "mangled": "vJ",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.7",
@@ -1652,49 +1725,54 @@
    ]
   },
   "createShareRequestCoalescer": {
-   "mangled": "IA",
+   "mangled": "kN",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "createSpineEvent": {
-   "mangled": "Xt",
+   "mangled": "on",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "createUsageSummaryCache": {
-   "mangled": "Zq",
+   "mangled": "X2",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "createVoidAwareAttachmentCallbacks": {
-   "mangled": "Yfe",
+   "mangled": "Ame",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "daemonRestartReasonPath": {
-   "mangled": "Emt",
+   "mangled": "hyt",
    "firstSeen": "0.6.2",
    "changedIn": []
   },
   "decideBoardUpdatedInjection": {
-   "mangled": "nRe",
+   "mangled": "KTe",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
+  "decideGrokToolGate": {
+   "mangled": "mht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "decideRestartHintInjection": {
-   "mangled": "fke",
+   "mangled": "aEe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "deleteMailboxPendingItemsByEventIds": {
-   "mangled": "Bo",
+   "mangled": "Wo",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.5.4"
    ]
   },
   "deliverDaemonRestartWakes": {
-   "mangled": "Zxt",
+   "mangled": "xIt",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.2",
@@ -1705,7 +1783,7 @@
    ]
   },
   "deliverExternalSessionNotify": {
-   "mangled": "aD",
+   "mangled": "lM",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.2",
@@ -1718,12 +1796,12 @@
    ]
   },
   "deliverMainRoleNoticeSafely": {
-   "mangled": "X6",
+   "mangled": "gJ",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "deliverRouteEventToSession": {
-   "mangled": "zs",
+   "mangled": "qs",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.5",
@@ -1744,19 +1822,20 @@
    ]
   },
   "deliverScanGapSignal": {
-   "mangled": "yxe",
+   "mangled": "f0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "describeChannelInstance": {
-   "mangled": "qxt",
+   "mangled": "gIt",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.3",
     "0.5.4",
     "0.7.1",
     "0.8.0",
-    "0.8.4"
+    "0.8.4",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.4:0.947",
@@ -1764,7 +1843,7 @@
    ]
   },
   "describeContextProfileSource": {
-   "mangled": "NA",
+   "mangled": "aD",
    "firstSeen": "0.7.0",
    "changedIn": [
     "0.8.1"
@@ -1774,44 +1853,44 @@
    ]
   },
   "describeConversationProblem": {
-   "mangled": "ale",
+   "mangled": "qce",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "describeMemoryReadProblem": {
-   "mangled": "NU",
+   "mangled": "Mq",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "describeShareSpineCatProblem": {
-   "mangled": "NEe",
+   "mangled": "PRe",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "describeSpineCatProblem": {
-   "mangled": "DU",
+   "mangled": "jq",
    "firstSeen": "0.8.4",
    "changedIn": [
     "0.8.10"
    ]
   },
   "describeSpineRecordProblem": {
-   "mangled": "MU",
+   "mangled": "Lq",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "describeStandInJobOwner": {
-   "mangled": "RRe",
+   "mangled": "bPe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "describeWorkspaceProblem": {
-   "mangled": "Ybt",
+   "mangled": "aEt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "detectEmptyRequiredPartitionOutput": {
-   "mangled": "dxt",
+   "mangled": "FRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.8",
@@ -1819,32 +1898,32 @@
    ]
   },
   "detectInProcessBreak": {
-   "mangled": "Wq",
+   "mangled": "G2",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "detectOrphanMemory": {
-   "mangled": "Fxe",
+   "mangled": "N0e",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "diffStreamingConfigSignature": {
-   "mangled": "ZN",
+   "mangled": "QD",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "disableSystemPromptSnapshot": {
-   "mangled": "_lt",
+   "mangled": "Fdt",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "drainRecordPath": {
-   "mangled": "tu",
+   "mangled": "lu",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "drainSessionMailbox": {
-   "mangled": "xRe",
+   "mangled": "yPe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -1875,43 +1954,44 @@
     "0.8.2",
     "0.8.3",
     "0.8.4",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.7.0:0.971"
    ]
   },
   "emitDrainOutputRecords": {
-   "mangled": "ed",
+   "mangled": "xd",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.5"
    ]
   },
   "encodePiWorkerFrame": {
-   "mangled": "QJ",
+   "mangled": "ZK",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "enforceContractGate": {
-   "mangled": "gA",
+   "mangled": "fN",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "enqueuePartitionAppend": {
-   "mangled": "NQe",
+   "mangled": "rnt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "enqueueSessionCompactCommand": {
-   "mangled": "Qxt",
+   "mangled": "IIt",
    "firstSeen": "0.5.8",
    "changedIn": [
     "0.8.4"
    ]
   },
   "enqueueSessionInboxLine": {
-   "mangled": "la",
+   "mangled": "pa",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0",
@@ -1919,22 +1999,22 @@
    ]
   },
   "ensureAbsoluteWorkspaceDir": {
-   "mangled": "c$e",
+   "mangled": "OAe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "ensureAgentsMdSymlink": {
-   "mangled": "b6",
+   "mangled": "kW",
    "firstSeen": "0.4.4",
    "changedIn": []
   },
   "ensureDirectoryExists": {
-   "mangled": "Me",
+   "mangled": "De",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "ensureKernelGitRepo": {
-   "mangled": "h0e",
+   "mangled": "lTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.4",
@@ -1945,14 +2025,14 @@
    ]
   },
   "ensureOutboxRecordInReplay": {
-   "mangled": "rit",
+   "mangled": "xst",
    "firstSeen": "0.3.0",
    "changedIn": [
     "0.3.1"
    ]
   },
   "ensureSessionDescriptorAndStateFiles": {
-   "mangled": "yh",
+   "mangled": "qh",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.0",
@@ -1966,41 +2046,41 @@
    ]
   },
   "ensureSessionMailboxPendingDir": {
-   "mangled": "QU",
+   "mangled": "t2",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "escapeRegExpSource": {
-   "mangled": "kxe",
+   "mangled": "_0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "escapeXmlText": {
-   "mangled": "jt",
+   "mangled": "Bt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "evaluateNotifyConsumerRefusal": {
-   "mangled": "dl",
+   "mangled": "Rl",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.7"
    ]
   },
   "evaluatePredicateOrFalse": {
-   "mangled": "Mgt",
+   "mangled": "Rbt",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "eventToMessageGenerator": {
-   "mangled": "aH",
+   "mangled": "l6",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0"
    ]
   },
   "executeGatewayCommand": {
-   "mangled": "Cit",
+   "mangled": "Xst",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.0",
@@ -2015,7 +2095,8 @@
     "0.8.0",
     "0.8.1",
     "0.8.3",
-    "0.8.4"
+    "0.8.4",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.7.0:0.92",
@@ -2023,17 +2104,17 @@
    ]
   },
   "expandInjectionPromptCommand": {
-   "mangled": "ppe",
+   "mangled": "Gme",
    "firstSeen": "0.5.7",
    "changedIn": []
   },
   "extractBoardSlugLinks": {
-   "mangled": "hgt",
+   "mangled": "obt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "extractCodexGeneratedImageAttachment": {
-   "mangled": "gwe",
+   "mangled": "QSe",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.7"
@@ -2043,249 +2124,278 @@
    ]
   },
   "extractJobCompletePayload": {
-   "mangled": "HJ",
+   "mangled": "qK",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "extractJobCompletionJobId": {
-   "mangled": "ARe",
+   "mangled": "RPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "extractJobSdkConfig": {
-   "mangled": "swe",
+   "mangled": "zSe",
    "firstSeen": "0.6.2",
    "changedIn": [
     "0.7.0"
    ]
   },
   "extractPayloadMediaRefs": {
-   "mangled": "KJ",
+   "mangled": "WK",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "extractProfiledEndpointFields": {
-   "mangled": "DA",
+   "mangled": "uD",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "extractSdkMessageTextChunks": {
-   "mangled": "gC",
+   "mangled": "eA",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "extractServedModelFromUsage": {
-   "mangled": "cRe",
+   "mangled": "rPe",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "extractSessionKeyChannelKind": {
-   "mangled": "kvt",
+   "mangled": "_gt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "extractStandInOwnerInfo": {
-   "mangled": "qJ",
+   "mangled": "FK",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "extractStreamTextDeltas": {
-   "mangled": "yC",
+   "mangled": "tA",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "extractStreamThinkingText": {
-   "mangled": "_C",
+   "mangled": "nA",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "extractSystemPromptAppend": {
-   "mangled": "dwe",
+   "mangled": "GSe",
    "firstSeen": "0.4.4",
    "changedIn": []
   },
   "extractUrlHost": {
-   "mangled": "L0e",
+   "mangled": "ATe",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "filterDeliverableSessions": {
-   "mangled": "Ipt",
+   "mangled": "lgt",
    "firstSeen": "0.8.4",
    "changedIn": [
     "0.8.7"
    ]
   },
   "filterOrphanIslands": {
-   "mangled": "qxe",
+   "mangled": "j0e",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "findBoardHeadingLines": {
-   "mangled": "Egt",
+   "mangled": "hbt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "findDeadAllowedToolEntries": {
-   "mangled": "W_e",
+   "mangled": "Tve",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "findEventInPartitionFile": {
-   "mangled": "yle",
+   "mangled": "Xce",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "findNewestFragmentMtimeMs": {
-   "mangled": "cgt",
+   "mangled": "ebt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "findOutboxRecordByEventId": {
-   "mangled": "xh",
+   "mangled": "Kh",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "fireDueWakeRecords": {
-   "mangled": "vxt",
+   "mangled": "GRt",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "flagStreamRecreationOnModelReject": {
-   "mangled": "QN",
+   "mangled": "nM",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
+  "flattenAcpContentText": {
+   "mangled": "_u",
+   "firstSeen": "0.7.1",
+   "changedIn": [
+    "0.9.0"
+   ]
+  },
   "foldConfigLayersByKey": {
-   "mangled": "ZO",
+   "mangled": "HO",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "forgetMemoryEntry": {
-   "mangled": "Uxe",
+   "mangled": "M0e",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
+  "formatAgyAgentName": {
+   "mangled": "ik",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "formatElapsedDuration": {
-   "mangled": "IRe",
+   "mangled": "vPe",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "formatEventPartitionName": {
-   "mangled": "th",
+   "mangled": "Rh",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "formatForgetCommitMessage": {
-   "mangled": "Ngt",
+   "mangled": "xbt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "formatLayerModelAliases": {
-   "mangled": "a$e",
+   "mangled": "$Ae",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "formatLocalTimestampWithZone": {
-   "mangled": "qA",
+   "mangled": "wy",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.6.0"
    ]
   },
   "formatLogPrefix": {
-   "mangled": "CQe",
+   "mangled": "ent",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "formatModelConfigIssues": {
-   "mangled": "GK",
+   "mangled": "P3",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "formatSessionAliasCommand": {
-   "mangled": "ike",
+   "mangled": "Qxe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "formatSlugLinkLocations": {
-   "mangled": "_gt",
+   "mangled": "ubt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "formatViewSessionsListLine": {
-   "mangled": "Qwe",
+   "mangled": "Hke",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "formatYamlErrorMessage": {
-   "mangled": "eo",
+   "mangled": "no",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "generateAllPartitionCodexAgents": {
-   "mangled": "Z_t",
+   "mangled": "uxt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "generateOutboxRecordId": {
-   "mangled": "Wrt",
+   "mangled": "pst",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "generatePartitionCodexAgents": {
-   "mangled": "F_t",
+   "mangled": "Ykt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "generateSharePin": {
-   "mangled": "eyt",
+   "mangled": "Hbt",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "generateSpineEventId": {
-   "mangled": "DQe",
+   "mangled": "int",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "getCachedHostBootId": {
-   "mangled": "kke",
+   "mangled": "_Ee",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "getCachedPartitionContract": {
-   "mangled": "mA",
+   "mangled": "cN",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "getOrCreateEventIdIndexCache": {
-   "mangled": "UQe",
+   "mangled": "cnt",
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.8.0"
+   ]
+  },
+  "getOutboxByEventIndexCache": {
+   "mangled": "gst",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "getPendingRestartReason": {
-   "mangled": "dke",
+   "mangled": "sEe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "grokAcpExtMethod": {
-   "mangled": "bS",
+   "mangled": "nk",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
+  "grokAgentProfile": {
+   "mangled": "uke",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "grokClientHooks": {
+   "mangled": "lke",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "grokUnavailableReason": {
-   "mangled": "Tft",
+   "mangled": "aht",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "groupNotifyTargetCandidates": {
-   "mangled": "j6",
+   "mangled": "nJ",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.0",
@@ -2297,7 +2407,7 @@
    ]
   },
   "handleDrainError": {
-   "mangled": "nk",
+   "mangled": "Yk",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.4",
@@ -2310,77 +2420,82 @@
    ]
   },
   "handlePiToolEndObservation": {
-   "mangled": "QRe",
+   "mangled": "qPe",
    "firstSeen": "0.8.0",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.511"
+   ]
   },
   "hasAnyMemorySignalConsumer": {
-   "mangled": "sxe",
+   "mangled": "t0e",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "hasImageGenerationRecord": {
-   "mangled": "hwe",
+   "mangled": "XSe",
    "firstSeen": "0.5.7",
    "changedIn": []
   },
   "hasNonEmptyDisplayName": {
-   "mangled": "Hc",
+   "mangled": "fd",
    "firstSeen": "0.5.4",
    "changedIn": []
   },
   "hasParentToolUseId": {
-   "mangled": "Kf",
+   "mangled": "bp",
    "firstSeen": "0.5.7",
    "changedIn": []
   },
   "hasSkipRewindRecordSince": {
-   "mangled": "Cbt",
+   "mangled": "zxt",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "hasUniformDrainCoalesceKey": {
-   "mangled": "CRe",
+   "mangled": "xPe",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "hasUnqueuedPendingOutboxRecords": {
-   "mangled": "sit",
+   "mangled": "Ist",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "hashActivityFingerprint": {
-   "mangled": "pxt",
+   "mangled": "zRt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "hashDeliveryCursorKey": {
-   "mangled": "gpt",
+   "mangled": "Xht",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "hashSessionKey": {
-   "mangled": "Uo",
+   "mangled": "Ho",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "hostDotEnvPath": {
-   "mangled": "hl",
+   "mangled": "$l",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "indexOutboxRecordByEventId": {
-   "mangled": "Mq",
+   "mangled": "L2",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "inferActorOriginFromSessionKey": {
-   "mangled": "wK",
+   "mangled": "t3",
    "firstSeen": "0.4.0",
    "changedIn": []
   },
   "ingestChannelCommand": {
-   "mangled": "Ov",
+   "mangled": "yw",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2",
@@ -2390,7 +2505,7 @@
    ]
   },
   "ingestChannelMessage": {
-   "mangled": "mpe",
+   "mangled": "Kme",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.6",
@@ -2398,17 +2513,24 @@
    ]
   },
   "initAbortableAsyncQueueModule": {
-   "mangled": "OPe",
+   "mangled": "nAe",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
-  "initActivationLintModule": {
-   "mangled": "MW",
-   "firstSeen": "0.8.0",
+  "initAcpProcessConstantsModule": {
+   "mangled": "CW",
+   "firstSeen": "0.9.0",
    "changedIn": []
   },
+  "initActivationLintModule": {
+   "mangled": "eG",
+   "firstSeen": "0.8.0",
+   "changedIn": [
+    "0.9.0"
+   ]
+  },
   "initAgentSdkAdapterModule": {
-   "mangled": "$o",
+   "mangled": "zi",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.6.0",
@@ -2421,8 +2543,23 @@
     "0.8.0:1"
    ]
   },
+  "initAgyAcpRuntimeModule": {
+   "mangled": "Py",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "initAgyTelemetryArgsModule": {
+   "mangled": "hke",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "initAladuoMcpServerNameModule": {
+   "mangled": "Dp",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "initBoardLintModule": {
-   "mangled": "Vke",
+   "mangled": "FEe",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6"
@@ -2432,14 +2569,14 @@
    ]
   },
   "initBoardTransclusionModule": {
-   "mangled": "SPe",
+   "mangled": "WCe",
    "firstSeen": "0.5.2",
    "changedIn": [
     "0.7.0"
    ]
   },
   "initBroadcastBudgetLintModule": {
-   "mangled": "$W",
+   "mangled": "GJ",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.8.0"
@@ -2449,12 +2586,12 @@
    ]
   },
   "initBroadcastFlattenLintModule": {
-   "mangled": "Mxe",
+   "mangled": "C0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "initBroadcastLinkLintModule": {
-   "mangled": "Nxe",
+   "mangled": "P0e",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.8.0"
@@ -2464,19 +2601,20 @@
    ]
   },
   "initCallerSessionEnvModule": {
-   "mangled": "hC",
+   "mangled": "QC",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "initChannelConfigFrontmatterModule": {
-   "mangled": "qr",
+   "mangled": "hr",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.7.0",
     "0.7.1",
     "0.8.0",
     "0.8.1",
-    "0.8.10"
+    "0.8.10",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.0:1",
@@ -2484,17 +2622,18 @@
    ]
   },
   "initChannelConfigLoaderModule": {
-   "mangled": "eu",
+   "mangled": "uu",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "initChannelProtocolModule": {
-   "mangled": "ule",
+   "mangled": "Bce",
    "firstSeen": null,
    "changedIn": [
     "0.7.1",
     "0.8.0",
-    "0.8.4"
+    "0.8.4",
+    "0.9.0"
    ],
    "untraceable": "var with too few features to follow past v0.5.6",
    "similarSteps": [
@@ -2502,7 +2641,7 @@
    ]
   },
   "initCodexAppServerModule": {
-   "mangled": "up",
+   "mangled": "Op",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.4.6",
@@ -2513,16 +2652,23 @@
     "0.7.1",
     "0.8.0",
     "0.8.2",
-    "0.8.9"
+    "0.8.9",
+    "0.9.0"
    ],
    "similarSteps": [
+    "0.9.0:0.987",
     "0.7.1:0.961",
     "0.6.0:0.944",
     "0.5.3:0.925"
    ]
   },
+  "initCodexTelemetryArgsModule": {
+   "mangled": "HSe",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "initDrainRecordModule": {
-   "mangled": "Qu",
+   "mangled": "hl",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.8.0",
@@ -2530,7 +2676,7 @@
    ]
   },
   "initEntityLintModule": {
-   "mangled": "Kke",
+   "mangled": "HEe",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -2541,35 +2687,34 @@
    ]
   },
   "initFoldGapLintModule": {
-   "mangled": "Oxe",
+   "mangled": "I0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "initGapLintModule": {
-   "mangled": "_xe",
+   "mangled": "p0e",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.4"
    ]
   },
   "initGapSpanModule": {
-   "mangled": "JS",
+   "mangled": "Pk",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "initGrokAcpRuntimeModule": {
-   "mangled": "ey",
-   "firstSeen": "0.7.1",
-   "changedIn": [
-    "0.8.0",
-    "0.8.2"
-   ],
-   "similarSteps": [
-    "0.8.0:0.944"
-   ]
+   "mangled": "Iy",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "initGrokTelemetryEnvModule": {
+   "mangled": "ske",
+   "firstSeen": "0.9.0",
+   "changedIn": []
   },
   "initInstructionsFingerprintModule": {
-   "mangled": "Bk",
+   "mangled": "Rx",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -2598,12 +2743,12 @@
    ]
   },
   "initInterruptMarkerTextModule": {
-   "mangled": "hS",
+   "mangled": "Sy",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "initJobManagerModule": {
-   "mangled": "cl",
+   "mangled": "xl",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1",
@@ -2614,7 +2759,8 @@
     "0.7.0",
     "0.8.0",
     "0.8.1",
-    "0.8.2"
+    "0.8.2",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.7.0:0.956",
@@ -2622,17 +2768,17 @@
    ]
   },
   "initJobScheduleModule": {
-   "mangled": "pS",
+   "mangled": "by",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "initJobSchedulerModule": {
-   "mangled": "KPe",
+   "mangled": "_Ae",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "initKernelGitModule": {
-   "mangled": "g0e",
+   "mangled": "cTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.3",
@@ -2644,7 +2790,7 @@
    ]
   },
   "initLogLevelModule": {
-   "mangled": "pt",
+   "mangled": "ft",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.3",
@@ -2652,7 +2798,7 @@
    ]
   },
   "initMailboxDrainRunnerModule": {
-   "mangled": "rk",
+   "mangled": "Xk",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -2665,7 +2811,8 @@
     "0.6.2",
     "0.7.0",
     "0.8.0",
-    "0.8.1"
+    "0.8.1",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.0:1",
@@ -2673,26 +2820,35 @@
    ]
   },
   "initMainSessionAliasModule": {
-   "mangled": "$U",
+   "mangled": "Aq",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "initManageJobToolModule": {
-   "mangled": "SS",
+   "mangled": "sk",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.1",
     "0.8.2",
-    "0.8.3"
+    "0.8.3",
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.688"
    ]
   },
   "initMaterializedClaudeSettingsModule": {
-   "mangled": "MS",
+   "mangled": "_k",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
+  "initMcpBridgeModule": {
+   "mangled": "PW",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "initMemoryCheckTickModule": {
-   "mangled": "BW",
+   "mangled": "aG",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.5.8",
@@ -2701,7 +2857,7 @@
    ]
   },
   "initMemorySignalDeliveryModule": {
-   "mangled": "IW",
+   "mangled": "VJ",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.7.1",
@@ -2712,7 +2868,7 @@
    ]
   },
   "initMemorySignalKindsModule": {
-   "mangled": "is",
+   "mangled": "as",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.5.8",
@@ -2720,37 +2876,44 @@
    ]
   },
   "initMetaSessionModule": {
-   "mangled": "qPe",
+   "mangled": "dAe",
    "firstSeen": "0.8.0",
    "changedIn": [
-    "0.8.1"
+    "0.8.1",
+    "0.9.0"
    ]
   },
+  "initNodeExecPathModule": {
+   "mangled": "oO",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "initNodeLintModule": {
-   "mangled": "Yke",
+   "mangled": "WEe",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6"
    ]
   },
   "initNotifyConsumerStalenessModule": {
-   "mangled": "O6",
+   "mangled": "YW",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "initNotifyToolModule": {
-   "mangled": "NS",
+   "mangled": "gk",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
     "0.4.0",
     "0.5.0",
     "0.8.2",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ]
   },
   "initOrphanMemoryModule": {
-   "mangled": "Vxe",
+   "mangled": "F0e",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -2762,7 +2925,7 @@
    ]
   },
   "initOutboxStoreModule": {
-   "mangled": "Ho",
+   "mangled": "Go",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -2775,31 +2938,39 @@
    ]
   },
   "initPartitionRetirementModule": {
-   "mangled": "x0e",
+   "mangled": "_Te",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "initPartitionRunStateModule": {
-   "mangled": "iA",
+   "mangled": "eN",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.5.0"
    ]
   },
+  "initPiWorkerAdapterModule": {
+   "mangled": "XK",
+   "firstSeen": "0.8.0",
+   "changedIn": [
+    "0.8.2",
+    "0.9.0"
+   ]
+  },
   "initProtocolEffortModule": {
-   "mangled": "CU",
+   "mangled": "Oq",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.3"
    ]
   },
   "initProtocolJobModule": {
-   "mangled": "cle",
+   "mangled": "Vce",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "initProtocolSystemModule": {
-   "mangled": "jU",
+   "mangled": "Fq",
    "firstSeen": "0.7.1",
    "changedIn": [
     "0.8.0",
@@ -2812,21 +2983,30 @@
    ]
   },
   "initQueueOutboundAttachmentModule": {
-   "mangled": "ak",
+   "mangled": "mk",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0",
     "0.5.1",
-    "0.8.2"
+    "0.8.2",
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.921"
    ]
   },
   "initRemindDuoduoToolModule": {
-   "mangled": "CS",
+   "mangled": "pk",
    "firstSeen": "0.8.2",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.469 (overlap 0.833)"
+   ]
   },
   "initReservedMainAliasModule": {
-   "mangled": "Rr",
+   "mangled": "Or",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0",
@@ -2840,7 +3020,7 @@
    ]
   },
   "initRuntimeInitializationModule": {
-   "mangled": "N0e",
+   "mangled": "TTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.11",
@@ -2856,30 +3036,31 @@
    ]
   },
   "initRuntimeValidationModule": {
-   "mangled": "Bu",
+   "mangled": "rl",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "initSessionLockAndArchivingModule": {
-   "mangled": "aa",
+   "mangled": "da",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "initSkipToolModule": {
-   "mangled": "il",
+   "mangled": "hu",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.6",
-    "0.8.7"
+    "0.8.7",
+    "0.9.0"
    ]
   },
   "initSpineEventLogModule": {
-   "mangled": "Fo",
+   "mangled": "qo",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "initSubconsciousPlaylistModule": {
-   "mangled": "rA",
+   "mangled": "QO",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1",
@@ -2895,17 +3076,27 @@
    ]
   },
   "initViewSessionsToolModule": {
-   "mangled": "PS",
+   "mangled": "fk",
    "firstSeen": "0.8.2",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "initVoidRuntimeModule": {
-   "mangled": "Ef",
+   "mangled": "Kf",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
+  "initWorkerToolContextModule": {
+   "mangled": "yA",
+   "firstSeen": "0.8.0",
+   "changedIn": [
+    "0.8.2",
+    "0.9.0"
+   ]
+  },
   "initializeRuntime": {
-   "mangled": "K_t",
+   "mangled": "axt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.5",
@@ -2926,109 +3117,124 @@
    ]
   },
   "interruptActorQuery": {
-   "mangled": "nD",
+   "mangled": "oM",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "isAbortLikeError": {
-   "mangled": "Dg",
+   "mangled": "sy",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "a body shared with 2 old declarations, none settled by position past v0.3.0"
   },
   "isAgentRuntime": {
-   "mangled": "zR",
+   "mangled": "xI",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isAgentSdkPromptNotAcceptedAbortError": {
-   "mangled": "Yw",
+   "mangled": "MS",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.8.10"
+   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.9.0"
   },
   "isAgentSdkTurnInterruptedError": {
-   "mangled": "Zw",
+   "mangled": "DS",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.8.10"
+   "untraceable": "a body shared with 3 old declarations, none settled by position past v0.9.0"
+  },
+  "isAgyAvailable": {
+   "mangled": "qW",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "isAgyPromptOverrideRefused": {
+   "mangled": "Cc",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "isAgySubagentToolCall": {
+   "mangled": "wve",
+   "firstSeen": "0.9.0",
+   "changedIn": []
   },
   "isAllowedNodeSection": {
-   "mangled": "mht",
+   "mangled": "i_t",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "isAttachmentArray": {
-   "mangled": "kQe",
+   "mangled": "Wtt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isAutoArchivedJobSchedule": {
-   "mangled": "WTe",
+   "mangled": "gCe",
    "firstSeen": "0.4.0",
    "changedIn": []
   },
   "isAvailableWorkspacePath": {
-   "mangled": "KTe",
+   "mangled": "bCe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isBoardIncludePathCandidate": {
-   "mangled": "Gkt",
+   "mangled": "SRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "isBusinessSourceKind": {
-   "mangled": "FS",
+   "mangled": "wk",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "isChannelAckParams": {
-   "mangled": "HR",
+   "mangled": "PI",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isChannelCapabilities": {
-   "mangled": "xQe",
+   "mangled": "Jtt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.6"
    ]
   },
   "isChannelCommandParams": {
-   "mangled": "VR",
+   "mangled": "TI",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isChannelDescribeParams": {
-   "mangled": "WR",
+   "mangled": "$I",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isChannelFileDownloadParams": {
-   "mangled": "BR",
+   "mangled": "II",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isChannelFileUploadParams": {
-   "mangled": "qR",
+   "mangled": "RI",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isChannelIngressParams": {
-   "mangled": "UR",
+   "mangled": "EI",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.2"
    ]
   },
   "isChannelMessageEvent": {
-   "mangled": "VA",
+   "mangled": "gD",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "isChannelPullParams": {
-   "mangled": "Ym",
+   "mangled": "Sh",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.7",
@@ -3036,12 +3242,12 @@
    ]
   },
   "isChannelSentParams": {
-   "mangled": "zU",
+   "mangled": "qq",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "isChannelSpawnParams": {
-   "mangled": "JR",
+   "mangled": "CI",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.7.1",
@@ -3049,33 +3255,33 @@
    ]
   },
   "isClaudeAuthSource": {
-   "mangled": "Hgt",
+   "mangled": "Dbt",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "isClaudeAvailable": {
-   "mangled": "oH",
+   "mangled": "a6",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "isClaudeRuntimeOrDefault": {
-   "mangled": "tk",
+   "mangled": "Zk",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "isCodexAvailable": {
-   "mangled": "ap",
+   "mangled": "SW",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isCodexPlainObject": {
-   "mangled": "gS",
+   "mangled": "QS",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "a body shared with 2 old declarations, none settled by position past v0.5.0"
   },
   "isDashboardShareParams": {
-   "mangled": "iI",
+   "mangled": "qI",
    "firstSeen": "0.8.9",
    "changedIn": [
     "0.8.10"
@@ -3085,52 +3291,47 @@
    ]
   },
   "isDashboardShareStopParams": {
-   "mangled": "UU",
+   "mangled": "Bq",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "isDirEmptyOrMissing": {
-   "mangled": "H_t",
+   "mangled": "rxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isEffortLevel": {
-   "mangled": "Ai",
+   "mangled": "ji",
    "firstSeen": "0.6.0",
    "changedIn": []
   },
   "isGrokAvailable": {
-   "mangled": "x6",
-   "firstSeen": "0.7.1",
-   "changedIn": []
-  },
-  "isGrokSkipToolCall": {
-   "mangled": "Mft",
+   "mangled": "NW",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "isHostModelEnvKey": {
-   "mangled": "zgt",
+   "mangled": "$bt",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "isImageGenerationItemType": {
-   "mangled": "mwe",
+   "mangled": "YSe",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isIndexLoadStillCurrent": {
-   "mangled": "Hu",
+   "mangled": "al",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "isJobArchiveParams": {
-   "mangled": "YR",
+   "mangled": "DI",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "isJobCreateParams": {
-   "mangled": "GR",
+   "mangled": "AI",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
@@ -3140,32 +3341,32 @@
    ]
   },
   "isJobGetParams": {
-   "mangled": "KR",
+   "mangled": "OI",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isJobInterruptParams": {
-   "mangled": "QR",
+   "mangled": "jI",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "isJobListParams": {
-   "mangled": "ZR",
+   "mangled": "NI",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isJobOrMetaOutboxRecord": {
-   "mangled": "kxt",
+   "mangled": "YRt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isJobRescheduleParams": {
-   "mangled": "XR",
+   "mangled": "MI",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "isJobScheduleDue": {
-   "mangled": "Gve",
+   "mangled": "$Se",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.12",
@@ -3179,17 +3380,17 @@
    ]
   },
   "isJobSessionKeyKind": {
-   "mangled": "cSe",
+   "mangled": "rxe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isJsonRpcRequest": {
-   "mangled": "Yb",
+   "mangled": "Mv",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isKernelGitToplevel": {
-   "mangled": "I_t",
+   "mangled": "Fkt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2"
@@ -3199,19 +3400,19 @@
    ]
   },
   "isKnownRuntimeValue": {
-   "mangled": "sI",
+   "mangled": "Fv",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "isLiveStreamRebuildRequired": {
-   "mangled": "FK",
+   "mangled": "b3",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "isLogLevelEnabled": {
-   "mangled": "$Qe",
+   "mangled": "Qtt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.3"
@@ -3221,23 +3422,23 @@
    ]
   },
   "isLoopbackBindHost": {
-   "mangled": "lEt",
+   "mangled": "jIt",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "isMailboxMergeReadError": {
-   "mangled": "Tle",
+   "mangled": "lde",
    "firstSeen": null,
    "changedIn": [],
    "untraceable": "a body shared with 2 old declarations, none settled by position past v0.5.6"
   },
   "isMainSessionCandidate": {
-   "mangled": "nle",
+   "mangled": "jce",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "isMemoryPathDirectory": {
-   "mangled": "uy",
+   "mangled": "Hy",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.7.1"
@@ -3247,7 +3448,7 @@
    ]
   },
   "isMemoryPathFile": {
-   "mangled": "Gc",
+   "mangled": "hd",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.7.1"
@@ -3257,12 +3458,12 @@
    ]
   },
   "isMergeableChannelMessageBatch": {
-   "mangled": "Nbt",
+   "mangled": "Hxt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "isMergeableDrainBatch": {
-   "mangled": "Abt",
+   "mangled": "Bxt",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.8.0",
@@ -3274,57 +3475,62 @@
    ]
   },
   "isMimePattern": {
-   "mangled": "EQe",
+   "mangled": "Gtt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isModelRuntime": {
-   "mangled": "LU",
+   "mangled": "Uq",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "isNonEmptyText": {
-   "mangled": "wQe",
+   "mangled": "Htt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "isNonNullObject": {
-   "mangled": "co",
+   "mangled": "po",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isOneShotJobSchedule": {
-   "mangled": "s6",
+   "mangled": "uW",
    "firstSeen": "0.4.5",
    "changedIn": []
   },
   "isOptionalString": {
-   "mangled": "gi",
+   "mangled": "bi",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isOrphanJobSessionKey": {
-   "mangled": "dSe",
+   "mangled": "oxe",
    "firstSeen": "0.6.2",
    "changedIn": []
   },
   "isOrphanWarningDeliverable": {
-   "mangled": "axe",
+   "mangled": "n0e",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "isPartitionBackedOff": {
-   "mangled": "fW",
+   "mangled": "$J",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "isPathAccessible": {
-   "mangled": "M_t",
+   "mangled": "Gkt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
+  "isPathInsideBaseDir": {
+   "mangled": "eRe",
+   "firstSeen": "0.8.4",
+   "changedIn": []
+  },
   "isPathWithinDir": {
-   "mangled": "Zve",
+   "mangled": "CSe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.5"
@@ -3334,44 +3540,44 @@
    ]
   },
   "isPlainJsonObject": {
-   "mangled": "exe",
+   "mangled": "KEe",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "isPlainObjectRecord": {
-   "mangled": "Dpt",
+   "mangled": "Rgt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "isProcessAliveByPid": {
-   "mangled": "jmt",
+   "mangled": "Iyt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isProviderQualifiedModelId": {
-   "mangled": "JI",
+   "mangled": "$T",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "isRecord": {
-   "mangled": "Te",
+   "mangled": "$e",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isReservedMainAliasChange": {
-   "mangled": "xv",
+   "mangled": "lw",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "isRuntimeInfoParams": {
-   "mangled": "TR",
+   "mangled": "fI",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.10"
    ]
   },
   "isRuntimeWriterLockStale": {
-   "mangled": "Fmt",
+   "mangled": "Pyt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0"
@@ -3381,32 +3587,32 @@
    ]
   },
   "isSafeMemorySlug": {
-   "mangled": "_W",
+   "mangled": "MJ",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "isSessionArchiveParams": {
-   "mangled": "PR",
+   "mangled": "pI",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isSessionArchived": {
-   "mangled": "qo",
+   "mangled": "Vo",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "isSessionArchiving": {
-   "mangled": "nr",
+   "mangled": "sr",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isSessionCompactParams": {
-   "mangled": "MR",
+   "mangled": "vI",
    "firstSeen": "0.5.8",
    "changedIn": []
   },
   "isSessionConfigParams": {
-   "mangled": "jR",
+   "mangled": "wI",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.7.0"
@@ -3416,34 +3622,34 @@
    ]
   },
   "isSessionEffortParams": {
-   "mangled": "DR",
+   "mangled": "bI",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "isSessionLifecycleLoggingEnabled": {
-   "mangled": "OQe",
+   "mangled": "tnt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isSessionListKind": {
-   "mangled": "OU",
+   "mangled": "Nq",
    "firstSeen": "0.5.4",
    "changedIn": []
   },
   "isSessionListParams": {
-   "mangled": "$R",
+   "mangled": "mI",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.4"
    ]
   },
   "isSessionModelParams": {
-   "mangled": "NR",
+   "mangled": "_I",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "isSessionNotifyParams": {
-   "mangled": "AR",
+   "mangled": "yI",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.2",
@@ -3454,45 +3660,45 @@
    ]
   },
   "isSessionSetAliasParams": {
-   "mangled": "CR",
+   "mangled": "hI",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.7"
    ]
   },
   "isSessionWakeParams": {
-   "mangled": "OR",
+   "mangled": "gI",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "isSpineActivityParams": {
-   "mangled": "rI",
+   "mangled": "zI",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "isSpineTailParams": {
-   "mangled": "nI",
+   "mangled": "UI",
    "firstSeen": "0.3.2",
    "changedIn": []
   },
   "isStaleIdleCompactEvent": {
-   "mangled": "Bbt",
+   "mangled": "Qxt",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "isSupportedRuntime": {
-   "mangled": "ev",
+   "mangled": "Uv",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "isSystemConfigParams": {
-   "mangled": "tI",
+   "mangled": "FI",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.8.10"
+   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.9.0"
   },
   "isSystemRuntimeInfo": {
-   "mangled": "IR",
+   "mangled": "dI",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.3",
@@ -3501,53 +3707,53 @@
    ]
   },
   "isSystemStatusParams": {
-   "mangled": "eI",
+   "mangled": "LI",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.8.10"
+   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.9.0"
   },
   "isTelemetryEnabled": {
-   "mangled": "cet",
+   "mangled": "Ant",
    "firstSeen": "0.4.5",
    "changedIn": []
   },
   "isTruthyEnvFlag": {
-   "mangled": "FW",
+   "mangled": "rG",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "isUsableEventIndexEntry": {
-   "mangled": "qQe",
+   "mangled": "dnt",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "isUserVisibleSessionKey": {
-   "mangled": "Bq",
+   "mangled": "V2",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "isValidChannelId": {
-   "mangled": "wh",
+   "mangled": "Wh",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "isVoidRuntimeSession": {
-   "mangled": "Xu",
+   "mangled": "ml",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "isWorkerTaskNotifyDelivery": {
-   "mangled": "ORe",
+   "mangled": "EPe",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "issueWorkerToolContextToken": {
-   "mangled": "OC",
+   "mangled": "gA",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "iterateDrainRecords": {
-   "mangled": "npe",
+   "mangled": "jme",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.10"
@@ -3557,54 +3763,54 @@
    ]
   },
   "iteratePartitionLinesBackward": {
-   "mangled": "Pke",
+   "mangled": "xEe",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "iterateStreamLines": {
-   "mangled": "Es",
+   "mangled": "Is",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "listAllOutboxRecords": {
-   "mangled": "Pv",
+   "mangled": "mw",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "listArchivedCopiesNewestFirst": {
-   "mangled": "_ke",
+   "mangled": "pEe",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "listDefaultClaudeToolNames": {
-   "mangled": "JTe",
+   "mangled": "yCe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "listEventPartitionDates": {
-   "mangled": "rgt",
+   "mangled": "J_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "listFrontmatterKeyAliases": {
-   "mangled": "hh",
+   "mangled": "Uh",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "listMailboxPendingItems": {
-   "mangled": "lv",
+   "mangled": "Kv",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.8.0"
    ]
   },
   "listMainAliasHolderKeys": {
-   "mangled": "bmt",
+   "mangled": "lyt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "listMarkdownSlugsSync": {
-   "mangled": "du",
+   "mangled": "ku",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.7.1"
@@ -3614,47 +3820,49 @@
    ]
   },
   "listMemoryFragmentDates": {
-   "mangled": "Nht",
+   "mangled": "x_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "listMemorySlugReferrers": {
-   "mangled": "Ogt",
+   "mangled": "Sbt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "listPendingInboxFiles": {
-   "mangled": "ov",
+   "mangled": "Vv",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "listRetryableOutboxRecords": {
-   "mangled": "Ffe",
+   "mangled": "vme",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.8.0"
    ]
   },
   "listSelectableJobRuntimes": {
-   "mangled": "ipt",
+   "mangled": "Fht",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.7.1",
-    "0.8.0"
+    "0.8.0",
+    "0.9.0"
    ],
    "similarSteps": [
+    "0.9.0:0.85",
     "0.8.0:0.824"
    ]
   },
   "listSessionDeliveryCursors": {
-   "mangled": "Gwe",
+   "mangled": "Fke",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.10"
    ]
   },
   "listSessionIndexSummaries": {
-   "mangled": "OO",
+   "mangled": "EO",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.4",
@@ -3665,36 +3873,36 @@
    ]
   },
   "listSessionsWithRecentConsumer": {
-   "mangled": "Ept",
+   "mangled": "agt",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.7"
    ]
   },
   "listSortedAliasKeys": {
-   "mangled": "MA",
+   "mangled": "lD",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "listVoidChannelSessions": {
-   "mangled": "Xfe",
+   "mangled": "Ome",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "loadChannelKindConfig": {
-   "mangled": "Qa",
+   "mangled": "au",
    "firstSeen": "0.7.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "loadDaemonHostDotEnv": {
-   "mangled": "Vgt",
+   "mangled": "Nbt",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "loadDeliveryCursorWithTelemetry": {
-   "mangled": "kS",
+   "mangled": "ak",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -3707,7 +3915,7 @@
    ]
   },
   "loadDrainItemEventCached": {
-   "mangled": "$Re",
+   "mangled": "kPe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -3716,7 +3924,7 @@
    ]
   },
   "loadEventIdIndex": {
-   "mangled": "BQe",
+   "mangled": "fnt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0",
@@ -3727,28 +3935,28 @@
    ]
   },
   "loadGlobalRuntimeConfig": {
-   "mangled": "yi",
+   "mangled": "vi",
    "firstSeen": "0.7.0",
    "changedIn": [
     "0.8.1"
    ]
   },
   "loadHostDotEnv": {
-   "mangled": "rEe",
+   "mangled": "X0e",
    "firstSeen": "0.4.3",
    "changedIn": [
     "0.6.0"
    ]
   },
   "loadOutboxByEventIndex": {
-   "mangled": "Zrt",
+   "mangled": "yst",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "loadRegistryDedupStore": {
-   "mangled": "Cv",
+   "mangled": "gw",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.2"
@@ -3758,7 +3966,7 @@
    ]
   },
   "loadSubconsciousPartitions": {
-   "mangled": "BS",
+   "mangled": "Ek",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1",
@@ -3766,12 +3974,12 @@
    ]
   },
   "logAlwaysAtLevel": {
-   "mangled": "St",
+   "mangled": "xt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "logDebugMessage": {
-   "mangled": "Re",
+   "mangled": "Te",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
@@ -3786,7 +3994,7 @@
    "changedIn": []
   },
   "logLatencyStageTelemetry": {
-   "mangled": "ko",
+   "mangled": "Eo",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
@@ -3796,12 +4004,12 @@
    ]
   },
   "logSessionLifecycleMessage": {
-   "mangled": "ut",
+   "mangled": "lt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "logTraceMessage": {
-   "mangled": "mle",
+   "mangled": "Kce",
    "firstSeen": "0.3.6",
    "changedIn": []
   },
@@ -3811,7 +4019,7 @@
    "changedIn": []
   },
   "lookupEventIdIndexEntry": {
-   "mangled": "nv",
+   "mangled": "qv",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0",
@@ -3822,17 +4030,17 @@
    ]
   },
   "lookupInjectionPrompt": {
-   "mangled": "qfe",
+   "mangled": "kme",
    "firstSeen": "0.5.7",
    "changedIn": []
   },
   "lookupOutboxByIdIndexEntry": {
-   "mangled": "da",
+   "mangled": "ha",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "main": {
-   "mangled": "mEt",
+   "mangled": "qIt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.7",
@@ -3851,7 +4059,8 @@
     "0.8.0",
     "0.8.4",
     "0.8.7",
-    "0.8.10"
+    "0.8.10",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.10:0.921",
@@ -3860,8 +4069,13 @@
     "0.5.0:0.921"
    ]
   },
+  "mapAgyUsageToDrainUsage": {
+   "mangled": "Oht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "mapClaudeResultToDrainUsage": {
-   "mangled": "Og",
+   "mangled": "ry",
    "firstSeen": "0.3.0",
    "changedIn": [
     "0.5.0",
@@ -3875,14 +4089,14 @@
    ]
   },
   "mapGrokUsageToDrainUsage": {
-   "mangled": "jft",
+   "mangled": "yht",
    "firstSeen": "0.7.1",
    "changedIn": [
     "0.8.2"
    ]
   },
   "mapItemCompletedToExecEvent": {
-   "mangled": "vwe",
+   "mangled": "rke",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.6.0",
@@ -3893,7 +4107,7 @@
    ]
   },
   "mapItemStartedToExecEvent": {
-   "mangled": "bwe",
+   "mangled": "nke",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.6.0",
@@ -3905,59 +4119,59 @@
    ]
   },
   "markPlaylistItemExecuted": {
-   "mangled": "nA",
+   "mangled": "XO",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "markTurnSkippedFromSkipRecord": {
-   "mangled": "pRe",
+   "mangled": "sPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "matchNearMissSessionKey": {
-   "mangled": "Bpt",
+   "mangled": "Ogt",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "materializeClaudeSettingsFile": {
-   "mangled": "gSe",
+   "mangled": "cxe",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "measureUtf8ByteLength": {
-   "mangled": "lA",
+   "mangled": "oN",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "memoizeAvailabilityProbeUntilOk": {
-   "mangled": "jPe",
+   "mangled": "k3",
    "firstSeen": "0.8.3",
    "changedIn": []
   },
   "memoizeIndexLoad": {
-   "mangled": "Vu",
+   "mangled": "sl",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "mergeClaudeToolLists": {
-   "mangled": "vSe",
+   "mangled": "mxe",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "mergeContiguousHourRanges": {
-   "mangled": "fxe",
+   "mangled": "a0e",
    "firstSeen": "0.5.8",
    "changedIn": []
   },
   "mergeGlobalModelConfigLayers": {
-   "mangled": "uu",
+   "mangled": "vu",
    "firstSeen": "0.7.0",
    "changedIn": [
     "0.8.1"
    ]
   },
   "mergeInboxIntoMailbox": {
-   "mangled": "_I",
+   "mangled": "tT",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1",
@@ -3970,17 +4184,17 @@
    ]
   },
   "mergeInterruptedContextTexts": {
-   "mangled": "Rbt",
+   "mangled": "Mxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "mergeKernelGitignoreEntries": {
-   "mangled": "T_t",
+   "mangled": "Ukt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "mergeOutboundAttachmentLists": {
-   "mangled": "jRe",
+   "mangled": "$Pe",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.8.0"
@@ -3990,29 +4204,29 @@
    ]
   },
   "mergeRuntimeEffortLayers": {
-   "mangled": "xSe",
+   "mangled": "_xe",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "mergeRuntimeModelLayers": {
-   "mangled": "kSe",
+   "mangled": "yxe",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "migrateLegacyJobSessionKeys": {
-   "mangled": "b0e",
+   "mangled": "pTe",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.10"
    ]
   },
   "moveFileIntoDirectory": {
-   "mangled": "uf",
+   "mangled": "Cf",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "moveSessionDirToArchive": {
-   "mangled": "av",
+   "mangled": "Jv",
    "firstSeen": "0.4.5",
    "changedIn": [
     "0.5.0"
@@ -4022,7 +4236,7 @@
    ]
   },
   "mutateSessionRuntimeState": {
-   "mangled": "wf",
+   "mangled": "Vf",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.6",
@@ -4030,48 +4244,49 @@
    ]
   },
   "narrowToModelSettableAdapter": {
-   "mangled": "jK",
+   "mangled": "y3",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "normalizeBoardIncludeToken": {
-   "mangled": "Jkt",
+   "mangled": "wRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "normalizeChannelCapabilityDeclarations": {
-   "mangled": "jxt",
+   "mangled": "dIt",
    "firstSeen": "0.3.3",
    "changedIn": []
   },
   "normalizeDirPathForCompare": {
-   "mangled": "oRe",
+   "mangled": "XTe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "normalizeIncludePathKey": {
-   "mangled": "gPe",
+   "mangled": "UCe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "normalizeInputTokenTotals": {
-   "mangled": "Y0e",
+   "mangled": "VTe",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.7.1",
-    "0.8.0"
+    "0.8.0",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.0:0.88"
    ]
   },
   "normalizeJobCwdRelText": {
-   "mangled": "ift",
+   "mangled": "Emt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "normalizeNotifyChannelTarget": {
-   "mangled": "zO",
+   "mangled": "DO",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
@@ -4081,22 +4296,22 @@
    ]
   },
   "normalizeOptionalEnvString": {
-   "mangled": "Yf",
+   "mangled": "wp",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "normalizePartitionOutputText": {
-   "mangled": "zPe",
+   "mangled": "lAe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "normalizePromptMode": {
-   "mangled": "wv",
+   "mangled": "Bf",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "normalizeReturnMask": {
-   "mangled": "HK",
+   "mangled": "R3",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.3"
@@ -4106,61 +4321,66 @@
    ]
   },
   "normalizeSignalKindVersion": {
-   "mangled": "Uke",
+   "mangled": "MEe",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "normalizeTurnAbortReason": {
-   "mangled": "Yg",
+   "mangled": "ud",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "notifySessionFileChanged": {
-   "mangled": "gh",
+   "mangled": "zh",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "openDashboardShareListener": {
-   "mangled": "TA",
+   "mangled": "xN",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "openPublicShareListener": {
-   "mangled": "$Ee",
+   "mangled": "ERe",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "overlayConfigEntriesByKey": {
-   "mangled": "U6",
+   "mangled": "aJ",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "parseAgentMarkdown": {
-   "mangled": "T0e",
+   "mangled": "STe",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.7.0"
    ]
   },
+  "parseAgyConfigOptions": {
+   "mangled": "LW",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "parseBoardFileContent": {
-   "mangled": "Vkt",
+   "mangled": "_Rt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "parseChannelConfigFields": {
-   "mangled": "jI",
+   "mangled": "vT",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.8.4"
    ]
   },
   "parseChannelRuntimeField": {
-   "mangled": "Frt",
+   "mangled": "sst",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "parseClaudeFrontmatterBlock": {
-   "mangled": "Sv",
+   "mangled": "aw",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.7.0"
@@ -4170,52 +4390,52 @@
    ]
   },
   "parseDotEnv": {
-   "mangled": "SA",
+   "mangled": "_N",
    "firstSeen": "0.3.3",
    "changedIn": []
   },
   "parseEffectivenessCounts": {
-   "mangled": "Qmt",
+   "mangled": "Byt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "parseEffectivenessTrajectory": {
-   "mangled": "Xmt",
+   "mangled": "qyt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "parseEnvBooleanFlag": {
-   "mangled": "eh",
+   "mangled": "Eh",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "parseEventTimestampMs": {
-   "mangled": "mRe",
+   "mangled": "aPe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "parseGatewayCommandText": {
-   "mangled": "$v",
+   "mangled": "hw",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "parseHostHeaderHostname": {
-   "mangled": "aEt",
+   "mangled": "DIt",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "parseInjectionPromptCommand": {
-   "mangled": "ZI",
+   "mangled": "OT",
    "firstSeen": "0.5.7",
    "changedIn": []
   },
   "parseInputJsonDelta": {
-   "mangled": "vC",
+   "mangled": "iA",
    "firstSeen": "0.3.2",
    "changedIn": []
   },
   "parseJobFileFrontmatter": {
-   "mangled": "iwe",
+   "mangled": "FSe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.6.2",
@@ -4227,27 +4447,28 @@
    ]
   },
   "parseJobRearmTime": {
-   "mangled": "fS",
+   "mangled": "YS",
    "firstSeen": "0.5.6",
    "changedIn": [
-    "0.6.1"
+    "0.6.1",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.6.1:1"
    ]
   },
   "parseLogLevelName": {
-   "mangled": "ple",
+   "mangled": "Gce",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "parseOriginHostname": {
-   "mangled": "uEt",
+   "mangled": "MIt",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "parsePartitionDefinition": {
-   "mangled": "Vmt",
+   "mangled": "Nyt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.3",
@@ -4259,27 +4480,29 @@
    ]
   },
   "parsePiToolResultDetails": {
-   "mangled": "XRe",
+   "mangled": "$Et",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "parsePlaylistCurrentRound": {
-   "mangled": "Hmt",
+   "mangled": "Dyt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "parsePositiveMsEnv": {
-   "mangled": "tH",
+   "mangled": "r6",
    "firstSeen": "0.5.8",
    "changedIn": []
   },
   "parseScheduleDurationMs": {
-   "mangled": "dS",
+   "mangled": "ZS",
    "firstSeen": "0.6.1",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "parseSdkConfigFrontmatter": {
-   "mangled": "Eq",
+   "mangled": "I2",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.10",
@@ -4291,17 +4514,17 @@
    ]
   },
   "parseToolUseBlockStart": {
-   "mangled": "bC",
+   "mangled": "rA",
    "firstSeen": "0.3.2",
    "changedIn": []
   },
   "parseUpdaterGuidanceVerdict": {
-   "mangled": "eht",
+   "mangled": "Hyt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "partitionInboxDir": {
-   "mangled": "Kb",
+   "mangled": "Nv",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.5.6"
@@ -4311,12 +4534,12 @@
    ]
   },
   "partitionInboxDirFromVar": {
-   "mangled": "ac",
+   "mangled": "Ic",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "patchSessionRuntimeState": {
-   "mangled": "Qe",
+   "mangled": "Ye",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.5",
@@ -4328,19 +4551,19 @@
    ]
   },
   "pathExistsAsync": {
-   "mangled": "qs",
+   "mangled": "Ws",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "persistOutboxRecord": {
-   "mangled": "Ya",
+   "mangled": "ou",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0"
    ]
   },
   "postMemorySignalsToInboxes": {
-   "mangled": "hA",
+   "mangled": "dN",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.5.8",
@@ -4348,7 +4571,7 @@
    ]
   },
   "prepareClaudeContextProfile": {
-   "mangled": "FA",
+   "mangled": "fD",
    "firstSeen": "0.7.0",
    "changedIn": [
     "0.7.1",
@@ -4361,7 +4584,7 @@
    ]
   },
   "prepareDrainTurnContext": {
-   "mangled": "GJ",
+   "mangled": "VK",
    "firstSeen": "0.3.7",
    "changedIn": [
     "0.4.5",
@@ -4382,67 +4605,74 @@
    ]
   },
   "prepareJobExecutionWorkspace": {
-   "mangled": "nwe",
+   "mangled": "jSe",
    "firstSeen": "0.2.0",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "prependPendingInterruptMarker": {
-   "mangled": "APe",
+   "mangled": "rAe",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
+  "primeAgyAvailability": {
+   "mangled": "xht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "primeClaudeAvailability": {
-   "mangled": "clt",
+   "mangled": "Cdt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "primeCodexAvailability": {
-   "mangled": "bft",
+   "mangled": "Bmt",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "primeGrokAvailability": {
-   "mangled": "Pft",
+   "mangled": "uht",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "probeClaudeAvailability": {
-   "mangled": "K_e",
+   "mangled": "Cve",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "probeEventsAppendable": {
-   "mangled": "gpe",
+   "mangled": "Yme",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "probeSessionPendingWork": {
-   "mangled": "sv",
+   "mangled": "Wv",
    "firstSeen": "0.6.0",
    "changedIn": []
   },
   "projectJobPromptContext": {
-   "mangled": "SRe",
+   "mangled": "hPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "pruneEventIdIndexByRetention": {
-   "mangled": "ble",
+   "mangled": "ede",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "rankEffectivenessTrajectory": {
-   "mangled": "qke",
+   "mangled": "jEe",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "readAllSessionStateFiles": {
-   "mangled": "_h",
+   "mangled": "Bh",
    "firstSeen": "0.4.0",
    "changedIn": []
   },
   "readAllSessionSummaries": {
-   "mangled": "Gq",
+   "mangled": "Z2",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.2"
@@ -4452,7 +4682,7 @@
    ]
   },
   "readChannelDescriptor": {
-   "mangled": "Ps",
+   "mangled": "Cs",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0",
@@ -4460,17 +4690,17 @@
    ]
   },
   "readClaudeAuthSourceEnv": {
-   "mangled": "KW",
+   "mangled": "pG",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "readDeliveryCursorFile": {
-   "mangled": "Uwe",
+   "mangled": "Ake",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readDrainLockFile": {
-   "mangled": "J0e",
+   "mangled": "zTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.4",
@@ -4482,7 +4712,7 @@
    ]
   },
   "readDrainRecords": {
-   "mangled": "Ch",
+   "mangled": "ng",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0",
@@ -4493,38 +4723,38 @@
    ]
   },
   "readEnvIntegerOrFallback": {
-   "mangled": "l$e",
+   "mangled": "AAe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readEventAtIndexedOffset": {
-   "mangled": "FQe",
+   "mangled": "unt",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.8.0"
    ]
   },
   "readEventById": {
-   "mangled": "Lo",
+   "mangled": "zo",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.8.0"
    ]
   },
   "readFileAsBase64": {
-   "mangled": "bSe",
+   "mangled": "pxe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readGapLintDayEvents": {
-   "mangled": "cxe",
+   "mangled": "o0e",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.4"
    ]
   },
   "readGlobalUsageTotals": {
-   "mangled": "Kq",
+   "mangled": "Y2",
    "firstSeen": "0.4.4",
    "changedIn": [
     "0.5.0",
@@ -4538,44 +4768,44 @@
    ]
   },
   "readHostDaemonToken": {
-   "mangled": "qgt",
+   "mangled": "Abt",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "readHostDotEnvFile": {
-   "mangled": "JW",
+   "mangled": "dG",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "readIntuitionWeaverLastFinishedMs": {
-   "mangled": "$xe",
+   "mangled": "E0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readLatestDeliveryCursorUpdate": {
-   "mangled": "PO",
+   "mangled": "SO",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.10"
    ]
   },
   "readLatestExternalEventId": {
-   "mangled": "mxt",
+   "mangled": "qRt",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "readLiveStreamContextToken": {
-   "mangled": "XN",
+   "mangled": "tM",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readMemoryFileForRpc": {
-   "mangled": "sEe",
+   "mangled": "tRe",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "readMemoryFileSyncOrNull": {
-   "mangled": "Cn",
+   "mangled": "jn",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.7.1"
@@ -4585,7 +4815,7 @@
    ]
   },
   "readMemoryMaxLinesLimit": {
-   "mangled": "PW",
+   "mangled": "JJ",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.8.0"
@@ -4595,37 +4825,37 @@
    ]
   },
   "readNewestMtimeRecursive": {
-   "mangled": "iD",
+   "mangled": "sM",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "readNonNegativeNumberField": {
-   "mangled": "LJ",
+   "mangled": "DK",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "readOrSeedGapHandedDays": {
-   "mangled": "Lht",
+   "mangled": "T_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readOrSetSessionEffort": {
-   "mangled": "Xxt",
+   "mangled": "RIt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readOrSetSessionModel": {
-   "mangled": "Yxt",
+   "mangled": "EIt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readOutboxRecord": {
-   "mangled": "Xa",
+   "mangled": "su",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readOutboxRecordsPastCursor": {
-   "mangled": "ES",
+   "mangled": "lk",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0"
@@ -4635,19 +4865,19 @@
    ]
   },
   "readPartitionByteRange": {
-   "mangled": "aW",
+   "mangled": "EJ",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "readPartitionContract": {
-   "mangled": "GS",
+   "mangled": "$k",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.7.0"
    ]
   },
   "readPartitionInboxEntries": {
-   "mangled": "Nke",
+   "mangled": "PEe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.3",
@@ -4658,54 +4888,59 @@
    ]
   },
   "readPartitionRunState": {
-   "mangled": "cp",
+   "mangled": "jp",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "readPartitionTail": {
-   "mangled": "Eke",
+   "mangled": "vEe",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "readPendingOutboundAttachments": {
-   "mangled": "ZJ",
+   "mangled": "JK",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "readPiAgentSettings": {
-   "mangled": "sk",
+   "mangled": "tx",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readPlaylistRound": {
-   "mangled": "sy",
+   "mangled": "qy",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readRecentDrainRecords": {
-   "mangled": "Sit",
+   "mangled": "Bst",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readRoutingTarget": {
-   "mangled": "ape",
+   "mangled": "qme",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readRuntimeEffortSetting": {
-   "mangled": "LS",
+   "mangled": "vk",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "readRuntimeModelSetting": {
-   "mangled": "jS",
+   "mangled": "bk",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
+  "readRuntimeWriterLockFile": {
+   "mangled": "kJ",
+   "firstSeen": "0.2.0",
+   "changedIn": []
+  },
   "readSessionMetaFile": {
-   "mangled": "Vo",
+   "mangled": "Jo",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.4",
@@ -4716,22 +4951,22 @@
    ]
   },
   "readSessionRuntimeState": {
-   "mangled": "it",
+   "mangled": "nt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "readSpineActivityWindow": {
-   "mangled": "Cke",
+   "mangled": "REe",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "readSpineIndexRetentionDays": {
-   "mangled": "_le",
+   "mangled": "Qce",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "readSpineTail": {
-   "mangled": "$ke",
+   "mangled": "EEe",
    "firstSeen": "0.3.2",
    "changedIn": [
     "0.8.2"
@@ -4741,51 +4976,51 @@
    ]
   },
   "readStateSourceChannelId": {
-   "mangled": "gke",
+   "mangled": "dEe",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "readStatus": {
-   "mangled": "dv",
+   "mangled": "Yv",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0"
    ]
   },
   "readStringProperty": {
-   "mangled": "en",
+   "mangled": "an",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "realpathOrSelf": {
-   "mangled": "qkt",
+   "mangled": "gRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "rebuildPlaylistRound": {
-   "mangled": "Ake",
+   "mangled": "TEe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "reconcileMainSession": {
-   "mangled": "Wxt",
+   "mangled": "vIt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "reconcileMainSessionAtBoot": {
-   "mangled": "ake",
+   "mangled": "nEe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "reconcileMemorySignalInboxes": {
-   "mangled": "oxe",
+   "mangled": "e0e",
    "firstSeen": "0.7.1",
    "changedIn": [
     "0.8.0"
    ]
   },
   "recordChannelCapabilityDeclaration": {
-   "mangled": "Lxt",
+   "mangled": "fIt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.3"
@@ -4795,34 +5030,34 @@
    ]
   },
   "recordExternalSpineEvent": {
-   "mangled": "l0e",
+   "mangled": "rTe",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "recordIdleCompactFireMetric": {
-   "mangled": "Wbt",
+   "mangled": "nEt",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "recordOutboxDeliveryAttempt": {
-   "mangled": "xf",
+   "mangled": "Gf",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.1"
    ]
   },
   "recordOutboxSentId": {
-   "mangled": "Eh",
+   "mangled": "Zh",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "recordPendingInterruptMarker": {
-   "mangled": "Zkt",
+   "mangled": "xRt",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "recordTelemetryMetric": {
-   "mangled": "Is",
+   "mangled": "Ps",
    "firstSeen": "0.3.0",
    "changedIn": [
     "0.4.5",
@@ -4833,57 +5068,62 @@
    ]
   },
   "recordUnreadableMemoryPath": {
-   "mangled": "Ao",
+   "mangled": "No",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "recordUnreadableUnlessMissing": {
-   "mangled": "bA",
+   "mangled": "hN",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "redactJobModelProfileTokens": {
-   "mangled": "sp",
+   "mangled": "Ap",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "redactSpineEventForExternal": {
-   "mangled": "v_t",
+   "mangled": "Akt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "refreshBootstrapDuoduoMdFiles": {
-   "mangled": "J_t",
+   "mangled": "oxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "refreshRuntimeWriterLockHeartbeat": {
-   "mangled": "xke",
+   "mangled": "bEe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "refreshSessionDrainLockHeartbeat": {
-   "mangled": "H0e",
+   "mangled": "FTe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "refreshSessionIndexEntry": {
-   "mangled": "Ih",
+   "mangled": "Xh",
    "firstSeen": "0.5.4",
    "changedIn": []
   },
+  "registerSessionMcpRoute": {
+   "mangled": "TIe",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "rehydrateSessionState": {
-   "mangled": "xle",
+   "mangled": "ode",
    "firstSeen": "0.4.0",
    "changedIn": []
   },
   "releaseRuntimeWriterLock": {
-   "mangled": "eA",
+   "mangled": "ZO",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "releaseSessionDrainLock": {
-   "mangled": "W0e",
+   "mangled": "UTe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.4",
@@ -4891,32 +5131,32 @@
    ]
   },
   "removeDotEnvKeyLines": {
-   "mangled": "Xxe",
+   "mangled": "J0e",
    "firstSeen": "0.5.1",
    "changedIn": []
   },
   "removeHostModelEnvLines": {
-   "mangled": "Yxe",
+   "mangled": "W0e",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "removeOrphanMailboxItemFiles": {
-   "mangled": "$le",
+   "mangled": "dde",
    "firstSeen": "0.4.2",
    "changedIn": []
   },
   "renderActivationReportBody": {
-   "mangled": "lgt",
+   "mangled": "Q_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderActivationReportHeader": {
-   "mangled": "sgt",
+   "mangled": "Z_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderActiveSessionsListing": {
-   "mangled": "$pt",
+   "mangled": "fgt",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.4",
@@ -4924,94 +5164,97 @@
    ]
   },
   "renderAgentToml": {
-   "mangled": "P0e",
+   "mangled": "kTe",
    "firstSeen": "0.5.3",
    "changedIn": []
   },
   "renderAmbiguousMainAliasNotice": {
-   "mangled": "kmt",
+   "mangled": "pyt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "renderBoardTemperatureSection": {
-   "mangled": "agt",
+   "mangled": "Y_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderBoardUpdatedHint": {
-   "mangled": "rRe",
+   "mangled": "ZTe",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
-  "renderChannelNotifyModeGuidance": {
-   "mangled": "nSe",
-   "firstSeen": "0.3.0",
-   "changedIn": [
-    "0.8.2",
-    "0.8.7"
-   ]
-  },
   "renderCoalescedDrainPrompt": {
-   "mangled": "zbt",
+   "mangled": "Zxt",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
+  "renderCronUtcScheduleNote": {
+   "mangled": "Bht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "renderDaemonRestartHint": {
-   "mangled": "pke",
+   "mangled": "uEe",
    "firstSeen": "0.5.2",
    "changedIn": [
     "0.6.2"
    ]
   },
   "renderDashboardShareNotice": {
-   "mangled": "pEe",
+   "mangled": "uRe",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "renderDrainErrorRuntimeHint": {
-   "mangled": "Gbt",
+   "mangled": "iEt",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.6.0",
     "0.6.2",
     "0.7.1",
-    "0.8.0"
+    "0.8.0",
+    "0.9.0"
    ]
   },
+  "renderEffortNoticeText": {
+   "mangled": "Mmt",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "renderEntityConvergeSignalBody": {
-   "mangled": "fht",
+   "mangled": "n_t",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.8.0"
    ]
   },
   "renderFoldGapBody": {
-   "mangled": "dgt",
+   "mangled": "tbt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderForOwnerAttribute": {
-   "mangled": "BJ",
+   "mangled": "UK",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "renderFormerMainSessionNotice": {
-   "mangled": "Smt",
+   "mangled": "fyt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "renderHotOrphansSection": {
-   "mangled": "ugt",
+   "mangled": "X_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderJobAcceptanceBlock": {
-   "mangled": "plt",
+   "mangled": "Ndt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderJobCompleteReceiptGuidance": {
-   "mangled": "gbt",
+   "mangled": "Rxt",
    "firstSeen": "0.4.0",
    "changedIn": [
     "0.5.1",
@@ -5023,19 +5266,14 @@
    ]
   },
   "renderJobCompletionReceipt": {
-   "mangled": "Lbt",
+   "mangled": "Gxt",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.7"
    ]
   },
-  "renderJobExtraToolsDescription": {
-   "mangled": "ept",
-   "firstSeen": "0.8.0",
-   "changedIn": []
-  },
   "renderJobFailureNotification": {
-   "mangled": "ybt",
+   "mangled": "Ixt",
    "firstSeen": "0.4.0",
    "changedIn": [
     "0.5.1",
@@ -5049,7 +5287,7 @@
    ]
   },
   "renderJobFileMarkdown": {
-   "mangled": "cft",
+   "mangled": "Cmt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.4",
@@ -5065,7 +5303,7 @@
    ]
   },
   "renderJobMissionBlock": {
-   "mangled": "Y_e",
+   "mangled": "Ove",
    "firstSeen": "0.4.5",
    "changedIn": [
     "0.5.4",
@@ -5075,26 +5313,36 @@
     "0.8.0:0.977"
    ]
   },
-  "renderJobPromptModeDescription": {
-   "mangled": "Qft",
-   "firstSeen": "0.8.0",
+  "renderJobNotifyGuidance": {
+   "mangled": "Pgt",
+   "firstSeen": "0.9.0",
    "changedIn": []
   },
+  "renderJobRuntimeFieldDescription": {
+   "mangled": "zht",
+   "firstSeen": "0.8.0",
+   "changedIn": [
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.88"
+   ]
+  },
   "renderJobSessionToolDescription": {
-   "mangled": "SO",
+   "mangled": "hO",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "a body shared with 5 old declarations, none settled by position past v0.8.0"
+   "untraceable": "a body shared with 6 old declarations, none settled by position past v0.9.0"
   },
   "renderJobTickBlock": {
-   "mangled": "Ebt",
+   "mangled": "Dxt",
    "firstSeen": "0.4.5",
    "changedIn": [
     "0.5.0"
    ]
   },
   "renderMailboxEventPrompt": {
-   "mangled": "HA",
+   "mangled": "yD",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -5112,79 +5360,71 @@
    ]
   },
   "renderManageJobToolDescription": {
-   "mangled": "wO",
-   "firstSeen": "0.8.0",
-   "changedIn": [
-    "0.8.2"
-   ]
+   "mangled": "mO",
+   "firstSeen": null,
+   "changedIn": [],
+   "untraceable": "a body shared with 6 old declarations, none settled by position past v0.9.0"
   },
   "renderManualCompactNotice": {
-   "mangled": "qbt",
+   "mangled": "Xxt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
-  "renderMetaNotifyModeGuidance": {
-   "mangled": "Lpt",
-   "firstSeen": "0.3.0",
-   "changedIn": [
-    "0.4.0",
-    "0.8.2",
-    "0.8.7"
-   ]
-  },
   "renderNewMainSessionNotice": {
-   "mangled": "wmt",
+   "mangled": "dyt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "renderNodeConvergeSignalBody": {
-   "mangled": "ght",
+   "mangled": "s_t",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "renderNotifyDeliveryReport": {
-   "mangled": "aSe",
+   "mangled": "exe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "renderNotifyRefusalMessage": {
-   "mangled": "CO",
+   "mangled": "xO",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.7"
    ]
   },
   "renderNotifyTargetCandidateLines": {
-   "mangled": "L6",
+   "mangled": "rJ",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "renderNotifyToolDescription": {
-   "mangled": "BO",
+   "mangled": "jO",
    "firstSeen": "0.2.0",
    "changedIn": [
-    "0.3.0"
+    "0.3.0",
+    "0.9.0"
    ],
    "similarSteps": [
+    "0.9.0:1",
     "0.3.0:0.438 (overlap 1)"
    ]
   },
   "renderOrphanIslandsBody": {
-   "mangled": "$gt",
+   "mangled": "vbt",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.8.0"
    ]
   },
   "renderParamsProblem": {
-   "mangled": "Km",
+   "mangled": "vh",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "renderPartitionInboxSection": {
-   "mangled": "gxt",
+   "mangled": "HRt",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.5.8",
@@ -5195,7 +5435,7 @@
    ]
   },
   "renderPartitionRuntimeContext": {
-   "mangled": "hxt",
+   "mangled": "BRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.3",
@@ -5209,7 +5449,7 @@
    ]
   },
   "renderPromptLayers": {
-   "mangled": "X_e",
+   "mangled": "Nve",
    "firstSeen": "0.7.1",
    "changedIn": [
     "0.8.0",
@@ -5220,29 +5460,30 @@
    ]
   },
   "renderRestartWakeMessage": {
-   "mangled": "mke",
+   "mangled": "lEe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "renderRuntimeMismatchGuidance": {
-   "mangled": "evt",
+   "mangled": "cEt",
    "firstSeen": "0.8.3",
    "changedIn": []
   },
   "renderRuntimeUnavailableGuidance": {
-   "mangled": "Qbt",
+   "mangled": "lEt",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.7.1",
     "0.8.0",
-    "0.8.3"
+    "0.8.3",
+    "0.9.0"
    ],
    "similarSteps": [
     "0.8.3:0.78"
    ]
   },
   "renderScanGapSignalBody": {
-   "mangled": "zht",
+   "mangled": "$_t",
    "firstSeen": "0.5.8",
    "changedIn": [
     "0.8.0"
@@ -5252,12 +5493,12 @@
    ]
   },
   "renderSessionMailboxFile": {
-   "mangled": "bI",
+   "mangled": "nT",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "renderSkipRewindBlock": {
-   "mangled": "bbt",
+   "mangled": "Pxt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0",
@@ -5266,43 +5507,41 @@
    ]
   },
   "renderSmartCompactNoticeBlock": {
-   "mangled": "Sbt",
+   "mangled": "Axt",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
-  "renderSystemNotifyModeGuidance": {
-   "mangled": "Fpt",
-   "firstSeen": "0.3.0",
-   "changedIn": [
-    "0.4.0",
-    "0.8.2",
-    "0.8.7"
-   ]
-  },
   "renderTimeGapContextBlock": {
-   "mangled": "kbt",
+   "mangled": "Oxt",
    "firstSeen": "0.3.0",
    "changedIn": [
     "0.5.0"
    ]
   },
   "renderTranscludedFiles": {
-   "mangled": "zkt",
+   "mangled": "mRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "renderTurnOutputText": {
-   "mangled": "gRe",
+   "mangled": "lPe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "renderViewSessionDetail": {
+   "mangled": "pgt",
+   "firstSeen": "0.8.2",
+   "changedIn": [
+    "0.9.0"
+   ]
+  },
   "renderWorkspaceUnavailableNotice": {
-   "mangled": "Xbt",
+   "mangled": "uEt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "replaceSessionIndexEntry": {
-   "mangled": "Vq",
+   "mangled": "W2",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.5.4"
@@ -5312,17 +5551,17 @@
    ]
   },
   "replayIdempotentSessionNotify": {
-   "mangled": "Kxt",
+   "mangled": "kIt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "replayOutboxBacklogToSubscriber": {
-   "mangled": "Vwe",
+   "mangled": "Dke",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "replyToGatewayCommandEvent": {
-   "mangled": "Rit",
+   "mangled": "Jst",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.6.0",
@@ -5331,79 +5570,89 @@
    ]
   },
   "requestBoundaryAwarePreempt": {
-   "mangled": "Vk",
+   "mangled": "Ix",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "requestPiWorkerCatalog": {
-   "mangled": "BRe",
+   "mangled": "MPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "resolveAdditionalDirClaudeMdAutoload": {
-   "mangled": "sRe",
+   "mangled": "QTe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
+  "resolveAgyRuntimeDir": {
+   "mangled": "wke",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "resolveAgyToolInput": {
+   "mangled": "Aht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "resolveArchivedSessionDir": {
-   "mangled": "nh",
+   "mangled": "Ih",
    "firstSeen": "0.4.5",
    "changedIn": []
   },
   "resolveBoardIncludePath": {
-   "mangled": "Kkt",
+   "mangled": "kRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "resolveBoardIncludes": {
-   "mangled": "wPe",
+   "mangled": "VCe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "resolveCadenceIntervalMs": {
-   "mangled": "Wxe",
+   "mangled": "z0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "resolveChannelConfigBySession": {
-   "mangled": "cu",
+   "mangled": "Su",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "resolveClaudeContextRequirement": {
-   "mangled": "hy",
+   "mangled": "u_",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "resolveClaudeCostBaseline": {
-   "mangled": "SC",
+   "mangled": "sA",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "resolveCodexSandbox": {
-   "mangled": "Xg",
+   "mangled": "ky",
    "firstSeen": "0.4.4",
    "changedIn": []
   },
   "resolveCodexSandboxForPermissionMode": {
-   "mangled": "kft",
+   "mangled": "Jmt",
    "firstSeen": "0.4.4",
    "changedIn": []
   },
   "resolveConsumerOffsetPath": {
-   "mangled": "get",
+   "mangled": "Lnt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveContextCapToken": {
-   "mangled": "mp",
+   "mangled": "qp",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "resolveDefaultRuntime": {
-   "mangled": "So",
+   "mangled": "xo",
    "firstSeen": "0.5.3",
    "changedIn": [
     "0.7.1",
@@ -5415,17 +5664,17 @@
    ]
   },
   "resolveDeliveryCursorPath": {
-   "mangled": "zwe",
+   "mangled": "Cke",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveDrainContextProfileOrRefuse": {
-   "mangled": "dRe",
+   "mangled": "iPe",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "resolveEffectiveChannelConfig": {
-   "mangled": "lu",
+   "mangled": "wu",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.7.0",
@@ -5437,7 +5686,7 @@
    ]
   },
   "resolveEffectiveChannelConfigForEvent": {
-   "mangled": "B6",
+   "mangled": "WO",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.10",
@@ -5448,32 +5697,32 @@
    ]
   },
   "resolveEnvConfigEntry": {
-   "mangled": "Yn",
+   "mangled": "rr",
    "firstSeen": "0.3.3",
    "changedIn": []
   },
   "resolveEventIdIndexPath": {
-   "mangled": "tv",
+   "mangled": "zv",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveEventSourceChannelId": {
-   "mangled": "jbt",
+   "mangled": "Jxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveExistingDirRealpath": {
-   "mangled": "kp",
+   "mangled": "Kp",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveGitToplevelSync": {
-   "mangled": "Pgt",
+   "mangled": "bbt",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "resolveIngressWorkspace": {
-   "mangled": "r$e",
+   "mangled": "RAe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.0",
@@ -5488,24 +5737,24 @@
    ]
   },
   "resolveIsolatedPlaneKind": {
-   "mangled": "f$e",
+   "mangled": "DAe",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "resolveJobCwdRel": {
-   "mangled": "Qve",
+   "mangled": "NSe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveJobExecutionWorkspace": {
-   "mangled": "twe",
+   "mangled": "MSe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.5"
    ]
   },
   "resolveJobOwnerNotifyTarget": {
-   "mangled": "Hpt",
+   "mangled": "Dgt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -5513,52 +5762,52 @@
    ]
   },
   "resolveJobScheduleAnchor": {
-   "mangled": "a6",
+   "mangled": "lW",
    "firstSeen": "0.8.9",
    "changedIn": []
   },
   "resolveLayeredChannelRuntime": {
-   "mangled": "Ga",
+   "mangled": "nu",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "resolveLogLevel": {
-   "mangled": "PQe",
+   "mangled": "Xtt",
    "firstSeen": "0.3.3",
    "changedIn": []
   },
   "resolveMainSession": {
-   "mangled": "Zb",
+   "mangled": "Dv",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "resolveMainSessionFromIndex": {
-   "mangled": "Jc",
+   "mangled": "md",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "resolveMemoryCheckFlags": {
-   "mangled": "UW",
+   "mangled": "oG",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "resolveMemoryDirs": {
-   "mangled": "zi",
+   "mangled": "Hi",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "resolveMemoryLinkTargets": {
-   "mangled": "fp",
+   "mangled": "Fp",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "resolveMetaPromptText": {
-   "mangled": "Qw",
+   "mangled": "LS",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveNotifyTargetSessionKey": {
-   "mangled": "Wpt",
+   "mangled": "Mgt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -5569,92 +5818,94 @@
    ]
   },
   "resolveNotifyUnconsumedHours": {
-   "mangled": "C6",
+   "mangled": "ZW",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "resolveOutboxByEventIndexPath": {
-   "mangled": "jq",
+   "mangled": "F2",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveOutboxByIdIndexPath": {
-   "mangled": "Lq",
+   "mangled": "U2",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "resolveOutboxPendingQueuePath": {
-   "mangled": "mc",
+   "mangled": "Oc",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "resolveOutboxRecordPath": {
-   "mangled": "Tv",
+   "mangled": "pw",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveOutboxReplayDir": {
-   "mangled": "qI",
+   "mangled": "ET",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "resolveOutboxReplayFilePath": {
-   "mangled": "$s",
+   "mangled": "As",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "resolveOutboxSentIdsPath": {
-   "mangled": "Ife",
+   "mangled": "ume",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolvePartitionStatePath": {
-   "mangled": "Mke",
+   "mangled": "CEe",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "resolvePendingCompactNotice": {
-   "mangled": "wbt",
+   "mangled": "Cxt",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "resolvePendingModelFork": {
-   "mangled": "Zbt",
+   "mangled": "sEt",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "resolvePiAgentDir": {
-   "mangled": "ok",
+   "mangled": "ex",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "resolvePiWorkerCommand": {
-   "mangled": "ik",
+   "mangled": "Qk",
    "firstSeen": "0.8.0",
-   "changedIn": []
+   "changedIn": [
+    "0.9.0"
+   ]
   },
   "resolvePreemptFromCommandText": {
-   "mangled": "KK",
+   "mangled": "$3",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveRemoteListenerConfig": {
-   "mangled": "cEt",
+   "mangled": "LIt",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "resolveReplyTargetSessionKeys": {
-   "mangled": "MRe",
+   "mangled": "PPe",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveRolePromptText": {
-   "mangled": "sH",
+   "mangled": "u6",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "resolveRoutingTarget": {
-   "mangled": "Eit",
+   "mangled": "Wst",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2",
@@ -5664,7 +5915,7 @@
    ]
   },
   "resolveRuntimePaths": {
-   "mangled": "ele",
+   "mangled": "Dce",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.5",
@@ -5688,123 +5939,123 @@
    ]
   },
   "resolveRuntimeWriterLockPath": {
-   "mangled": "iW",
+   "mangled": "SJ",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionByExactKey": {
-   "mangled": "Jxt",
+   "mangled": "wIt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "resolveSessionByKeyOrAlias": {
-   "mangled": "xp",
+   "mangled": "Zp",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.7"
    ]
   },
   "resolveSessionChannelRuntime": {
-   "mangled": "Th",
+   "mangled": "Qh",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "resolveSessionDir": {
-   "mangled": "tr",
+   "mangled": "or",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionDrainLockPath": {
-   "mangled": "NJ",
+   "mangled": "CK",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionInboxDir": {
-   "mangled": "rv",
+   "mangled": "Bv",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionMailboxDir": {
-   "mangled": "kle",
+   "mangled": "ide",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "resolveSessionMailboxMarkdownPath": {
-   "mangled": "pI",
+   "mangled": "ZI",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionMailboxNotesPath": {
-   "mangled": "iv",
+   "mangled": "Hv",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "resolveSessionMailboxPendingDir": {
-   "mangled": "lf",
+   "mangled": "Af",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "resolveSessionMetaPath": {
-   "mangled": "Wa",
+   "mangled": "Qa",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionStatePath": {
-   "mangled": "Rs",
+   "mangled": "Ts",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "resolveSessionsArchiveRoot": {
-   "mangled": "JQe",
+   "mangled": "gnt",
    "firstSeen": "0.4.5",
    "changedIn": []
   },
   "resolveTailCursorEndOffset": {
-   "mangled": "zmt",
+   "mangled": "$yt",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "resolveTurnEffortWithLayer": {
-   "mangled": "uRe",
+   "mangled": "tPe",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "resolveTurnModelWithLayer": {
-   "mangled": "aRe",
+   "mangled": "ePe",
    "firstSeen": "0.8.1",
    "changedIn": []
   },
   "retireListedPartitions": {
-   "mangled": "k0e",
+   "mangled": "yTe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "retirePartitionOnce": {
-   "mangled": "D_t",
+   "mangled": "Jkt",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "rewriteSessionKeyInStateAndMeta": {
-   "mangled": "$_t",
+   "mangled": "qkt",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.10"
    ]
   },
   "routeContractDecision": {
-   "mangled": "jW",
+   "mangled": "tG",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.8.0"
    ]
   },
   "runActivationLint": {
-   "mangled": "Rxe",
+   "mangled": "w0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "runBoardLint": {
-   "mangled": "lht",
+   "mangled": "Qyt",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -5815,22 +6066,22 @@
    ]
   },
   "runBroadcastBudgetLint": {
-   "mangled": "Sxe",
+   "mangled": "y0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "runBroadcastFlattenLint": {
-   "mangled": "Dxe",
+   "mangled": "$0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "runBroadcastLinkLint": {
-   "mangled": "Axe",
+   "mangled": "T0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "runCadenceTick": {
-   "mangled": "bxt",
+   "mangled": "JRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.3",
@@ -5843,7 +6094,7 @@
    ]
   },
   "runDrainQueryAndCollectOutboundAttachments": {
-   "mangled": "bRe",
+   "mangled": "fPe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.0",
@@ -5856,7 +6107,7 @@
    ]
   },
   "runDrainTurnWithResumeFallback": {
-   "mangled": "svt",
+   "mangled": "gEt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -5872,7 +6123,7 @@
    ]
   },
   "runEntityLint": {
-   "mangled": "Gke",
+   "mangled": "BEe",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -5883,24 +6134,24 @@
    ]
   },
   "runFoldGapLint": {
-   "mangled": "Cxe",
+   "mangled": "R0e",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "runGapLint": {
-   "mangled": "qht",
+   "mangled": "A_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "runHistoryControlCommand": {
-   "mangled": "Jbt",
+   "mangled": "rEt",
    "firstSeen": "0.5.2",
    "changedIn": [
     "0.8.0"
    ]
   },
   "runInstructionsFingerprintGuard": {
-   "mangled": "YN",
+   "mangled": "eM",
    "firstSeen": "0.4.5",
    "changedIn": [
     "0.5.0",
@@ -5917,7 +6168,7 @@
    ]
   },
   "runKernelGitCommand": {
-   "mangled": "kJ",
+   "mangled": "vK",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.5.2"
@@ -5927,7 +6178,7 @@
    ]
   },
   "runManageJobTool": {
-   "mangled": "ty",
+   "mangled": "Cy",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.12",
@@ -5944,9 +6195,11 @@
     "0.8.1",
     "0.8.2",
     "0.8.3",
-    "0.8.4"
+    "0.8.4",
+    "0.9.0"
    ],
    "similarSteps": [
+    "0.9.0:0.915",
     "0.8.0:0.762",
     "0.5.4:0.989",
     "0.4.4:0.947",
@@ -5954,7 +6207,7 @@
    ]
   },
   "runMemoryCheckSubStep": {
-   "mangled": "zW",
+   "mangled": "iG",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.7.1"
@@ -5964,7 +6217,7 @@
    ]
   },
   "runMemoryCheckTick": {
-   "mangled": "Dgt",
+   "mangled": "Ebt",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6",
@@ -5978,7 +6231,7 @@
    ]
   },
   "runNodeLint": {
-   "mangled": "Zke",
+   "mangled": "VEe",
    "firstSeen": "0.5.5",
    "changedIn": [
     "0.5.6"
@@ -5988,7 +6241,7 @@
    ]
   },
   "runNotifyTool": {
-   "mangled": "oy",
+   "mangled": "zy",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -6000,33 +6253,27 @@
    ]
   },
   "runQueueOutboundAttachmentTool": {
-   "mangled": "by",
-   "firstSeen": "0.2.0",
-   "changedIn": [
-    "0.3.3",
-    "0.8.0"
-   ],
-   "similarSteps": [
-    "0.3.3:0.879"
-   ]
+   "mangled": "Ly",
+   "firstSeen": "0.9.0",
+   "changedIn": []
   },
   "runReadAuditedMemoryCheckStep": {
-   "mangled": "va",
+   "mangled": "Ea",
    "firstSeen": "0.7.1",
    "changedIn": []
   },
   "runRemindDuoduoTool": {
-   "mangled": "ry",
+   "mangled": "Dy",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "runSessionSetAliasRpc": {
-   "mangled": "Hxt",
+   "mangled": "bIt",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "runSkipTool": {
-   "mangled": "mC",
+   "mangled": "XC",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.3",
@@ -6035,24 +6282,24 @@
    ]
   },
   "runSpineCatCommand": {
-   "mangled": "YEe",
+   "mangled": "VIe",
    "firstSeen": "0.8.4",
    "changedIn": [
     "0.8.10"
    ]
   },
   "runSpineCatRpc": {
-   "mangled": "u0e",
+   "mangled": "nTe",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "runTimedDrainPhase": {
-   "mangled": "No",
+   "mangled": "Do",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "runViewSessionsTool": {
-   "mangled": "ny",
+   "mangled": "Oy",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.4.0",
@@ -6066,7 +6313,7 @@
    ]
   },
   "runWithSessionMutex": {
-   "mangled": "Xi",
+   "mangled": "eo",
    "firstSeen": "0.3.1",
    "changedIn": [
     "0.5.0"
@@ -6076,31 +6323,36 @@
    ]
   },
   "sanitizeDrainRecordSegment": {
-   "mangled": "bit",
+   "mangled": "Ust",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "sanitizeReplayFileSegment": {
+   "mangled": "bst",
+   "firstSeen": "0.3.0",
+   "changedIn": []
+  },
   "sanitizeUploadFileName": {
-   "mangled": "imt",
+   "mangled": "Ggt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.7.0"
    ]
   },
   "saveChannelUploadToInbox": {
-   "mangled": "_Se",
+   "mangled": "fxe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.7.0"
    ]
   },
   "scanActivationWindowTouches": {
-   "mangled": "ogt",
+   "mangled": "K_t",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "scanAndSpawnDueJobs": {
-   "mangled": "BK",
+   "mangled": "x3",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.2.12",
@@ -6118,19 +6370,19 @@
    ]
   },
   "scanPartitionsForEventId": {
-   "mangled": "zQe",
+   "mangled": "lnt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.0"
    ]
   },
   "scanWikiLinkOccurrences": {
-   "mangled": "dp",
+   "mangled": "Lp",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "scheduleSessionWakeRecord": {
-   "mangled": "Gxt",
+   "mangled": "SIt",
    "firstSeen": "0.8.2",
    "changedIn": [
     "0.8.4"
@@ -6140,42 +6392,47 @@
    ]
   },
   "selectDominantModelByInputTokens": {
-   "mangled": "olt",
+   "mangled": "Rdt",
    "firstSeen": "0.5.6",
    "changedIn": []
   },
   "selectInstructionsFingerprint": {
-   "mangled": "JRe",
+   "mangled": "UPe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "selectInterruptMarkerText": {
-   "mangled": "Zg",
+   "mangled": "ad",
    "firstSeen": "0.8.2",
    "changedIn": []
   },
   "selectProfileIssuesForModel": {
-   "mangled": "my",
+   "mangled": "a_",
    "firstSeen": "0.7.0",
    "changedIn": []
   },
   "selectSessionRolePrompt": {
-   "mangled": "RPe",
+   "mangled": "ZCe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
+  "sessionKeyChannelPrefix": {
+   "mangled": "lIt",
+   "firstSeen": "0.2.0",
+   "changedIn": []
+  },
   "setPendingInterruptedContext": {
-   "mangled": "Tbt",
+   "mangled": "Lxt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "setPendingRestartReason": {
-   "mangled": "cke",
+   "mangled": "oEe",
    "firstSeen": "0.6.2",
    "changedIn": []
   },
   "setSessionAliasAndReindex": {
-   "mangled": "XO",
+   "mangled": "GO",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.8.7"
@@ -6185,115 +6442,120 @@
    ]
   },
   "setSessionAliasWithMainRole": {
-   "mangled": "ske",
+   "mangled": "tEe",
    "firstSeen": "0.8.7",
    "changedIn": []
   },
   "setSessionArchivedListener": {
-   "mangled": "Sle",
+   "mangled": "rde",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "setSessionFileChangedListener": {
-   "mangled": "gfe",
+   "mangled": "Ype",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "shouldKeepRouteDeliverEvent": {
-   "mangled": "b_t",
+   "mangled": "Ckt",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "shutdownActorRuntimeAdapter": {
-   "mangled": "rD",
+   "mangled": "Tx",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "shutdownDaemon": {
-   "mangled": "pEt",
+   "mangled": "zIt",
    "firstSeen": "0.8.10",
    "changedIn": []
   },
   "snapshotInflightEventIds": {
-   "mangled": "NPe",
+   "mangled": "iAe",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
+  "spawnAcpJsonRpcProcess": {
+   "mangled": "uO",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "spineEventDedupStore": {
-   "mangled": "vI",
+   "mangled": "rT",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "splitDisallowedToolsForClaude": {
-   "mangled": "J_e",
+   "mangled": "Pve",
    "firstSeen": "0.5.10",
    "changedIn": []
   },
   "splitLinesDropTrailingEmpty": {
-   "mangled": "rs",
+   "mangled": "ss",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "statusPath": {
-   "mangled": "kI",
+   "mangled": "sT",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "stringToMessageGenerator": {
-   "mangled": "IC",
+   "mangled": "dA",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "stringifyExecutionToolInput": {
-   "mangled": "qTe",
+   "mangled": "fCe",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.3"
    ]
   },
   "stringifyJsonlRecord": {
-   "mangled": "Yi",
+   "mangled": "Qi",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "stringifyPartitionToolInput": {
-   "mangled": "lxt",
+   "mangled": "jRt",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.3"
    ]
   },
   "stringifyToolResultContent": {
-   "mangled": "wC",
+   "mangled": "oA",
    "firstSeen": "0.3.0",
    "changedIn": []
   },
   "stripBoardHtmlComments": {
-   "mangled": "Hkt",
+   "mangled": "bRt",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "stripBoardIncludeFrontmatter": {
-   "mangled": "Bkt",
+   "mangled": "yRt",
    "firstSeen": "0.5.2",
    "changedIn": [
     "0.7.0"
    ]
   },
   "stripSpineEventToEnvelope": {
-   "mangled": "s0e",
+   "mangled": "eTe",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "stripUndefinedFieldsDeep": {
-   "mangled": "vf",
+   "mangled": "Hf",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "summarizeDrainRecords": {
-   "mangled": "$h",
+   "mangled": "tg",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0",
@@ -6308,7 +6570,7 @@
    ]
   },
   "sweepTombstonedSessionRecords": {
-   "mangled": "_xt",
+   "mangled": "WRt",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.8.0"
@@ -6318,41 +6580,46 @@
    ]
   },
   "teardownStreamingSession": {
-   "mangled": "Sp",
+   "mangled": "Gp",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "textKeysProblem": {
-   "mangled": "sle",
+   "mangled": "zce",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "transcludeBroadcastBoard": {
-   "mangled": "vPe",
+   "mangled": "HCe",
    "firstSeen": "0.5.2",
    "changedIn": []
   },
   "triggerDeferredPreempt": {
-   "mangled": "zK",
+   "mangled": "v3",
    "firstSeen": "0.8.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "tryMarkSessionArchiving": {
-   "mangled": "hI",
+   "mangled": "XI",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "unknownKeyProblem": {
-   "mangled": "AU",
+   "mangled": "Dq",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
+  "unwrapAgyCallMcpTool": {
+   "mangled": "xke",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "updateDeliveryCursorFile": {
-   "mangled": "Lwe",
+   "mangled": "Pke",
    "firstSeen": "0.5.6",
    "changedIn": [
     "0.8.0"
@@ -6362,7 +6629,7 @@
    ]
   },
   "updateSessionDisplayName": {
-   "mangled": "Rq",
+   "mangled": "T2",
    "firstSeen": "0.5.4",
    "changedIn": [
     "0.7.0",
@@ -6370,12 +6637,12 @@
    ]
   },
   "updateStatus": {
-   "mangled": "Gu",
+   "mangled": "cl",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "upsertChannelSpawnDescriptor": {
-   "mangled": "sEt",
+   "mangled": "NIt",
    "firstSeen": "0.5.0",
    "changedIn": [
     "0.6.0",
@@ -6389,7 +6656,7 @@
    ]
   },
   "validateConfigValue": {
-   "mangled": "pmt",
+   "mangled": "ryt",
    "firstSeen": "0.5.10",
    "changedIn": [
     "0.8.0",
@@ -6397,64 +6664,74 @@
    ]
   },
   "validateJobScheduleExpression": {
-   "mangled": "Wve",
+   "mangled": "TSe",
    "firstSeen": "0.6.1",
    "changedIn": []
   },
   "validateKnownRuntimeValue": {
-   "mangled": "qU",
+   "mangled": "Hq",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "validateRunnableRuntimeValue": {
-   "mangled": "sf",
+   "mangled": "Pf",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "verifyClaudeCodeRuntimeAvailable": {
-   "mangled": "Z_e",
+   "mangled": "Ave",
    "firstSeen": "0.5.0",
    "changedIn": []
   },
   "waitForWakeOrIdleTimeout": {
-   "mangled": "UK",
+   "mangled": "w3",
    "firstSeen": "0.8.0",
    "changedIn": []
   },
   "walkReachableMemory": {
-   "mangled": "Zc",
+   "mangled": "yd",
    "firstSeen": "0.5.5",
    "changedIn": []
   },
   "warnUnmappedCodexItemOnce": {
-   "mangled": "_we",
+   "mangled": "tke",
    "firstSeen": "0.6.0",
    "changedIn": []
   },
+  "writeAgyAgentDefinitions": {
+   "mangled": "Pht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
+  "writeAgyAgentFiles": {
+   "mangled": "Tht",
+   "firstSeen": "0.9.0",
+   "changedIn": []
+  },
   "writeConsumerOffsetFile": {
-   "mangled": "yet",
+   "mangled": "Fnt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "writeFileAtomic": {
-   "mangled": "Dt",
+   "mangled": "kt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "writeHostClaudeCodeExecutableEnvConfig": {
-   "mangled": "tEe",
+   "mangled": "Z0e",
    "firstSeen": "0.5.1",
    "changedIn": []
   },
   "writeHostDaemonToken": {
-   "mangled": "Bgt",
+   "mangled": "Obt",
    "firstSeen": "0.7.0",
    "changedIn": [
     "0.8.2"
    ]
   },
   "writeHostDotEnvLines": {
-   "mangled": "kA",
+   "mangled": "bN",
    "firstSeen": "0.4.3",
    "changedIn": [
     "0.7.0",
@@ -6462,50 +6739,50 @@
    ]
   },
   "writeHostModelEnvConfig": {
-   "mangled": "eEe",
+   "mangled": "K0e",
    "firstSeen": "0.4.3",
    "changedIn": []
   },
   "writeIngressSnapshot": {
-   "mangled": "Oit",
+   "mangled": "Qst",
    "firstSeen": "0.2.0",
    "changedIn": [
     "0.3.0"
    ]
   },
   "writeInstanceModelAlias": {
-   "mangled": "tke",
+   "mangled": "Zxe",
    "firstSeen": null,
    "changedIn": [],
-   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.8.10"
+   "untraceable": "a body shared with 2 old declarations, none settled by position past v0.9.0"
   },
   "writeJsonFileAtomic": {
-   "mangled": "qt",
+   "mangled": "Zt",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "writeLogLine": {
-   "mangled": "af",
+   "mangled": "$f",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "writePartitionRunState": {
-   "mangled": "dW",
+   "mangled": "PJ",
    "firstSeen": "0.3.1",
    "changedIn": []
   },
   "writeStatus": {
-   "mangled": "nq",
+   "mangled": "i2",
    "firstSeen": "0.2.0",
    "changedIn": []
   },
   "writeVoidSessionOutboxRecord": {
-   "mangled": "KI",
+   "mangled": "AT",
    "firstSeen": "0.8.4",
    "changedIn": []
   },
   "wsDefaultMaxPayload": {
-   "mangled": "dEt",
+   "mangled": "FIt",
    "firstSeen": "0.8.7",
    "changedIn": []
   }
@@ -6590,6 +6867,7 @@
     "generateOutboxRecordId",
     "generateSpineEventId",
     "getOrCreateEventIdIndexCache",
+    "getOutboxByEventIndexCache",
     "groupNotifyTargetCandidates",
     "hashActivityFingerprint",
     "hashDeliveryCursorKey",
@@ -6694,6 +6972,7 @@
     "readPlaylistRound",
     "readRecentDrainRecords",
     "readRoutingTarget",
+    "readRuntimeWriterLockFile",
     "readSessionMetaFile",
     "readSessionRuntimeState",
     "readStatus",
@@ -6750,7 +7029,6 @@
     "runKernelGitCommand",
     "runManageJobTool",
     "runNotifyTool",
-    "runQueueOutboundAttachmentTool",
     "runSkipTool",
     "runViewSessionsTool",
     "sanitizeDrainRecordSegment",
@@ -6758,6 +7036,7 @@
     "saveChannelUploadToInbox",
     "scanAndSpawnDueJobs",
     "scanPartitionsForEventId",
+    "sessionKeyChannelPrefix",
     "setPendingInterruptedContext",
     "spineEventDedupStore",
     "statusPath",
@@ -6866,14 +7145,12 @@
     "lookupOutboxByIdIndexEntry",
     "mapClaudeResultToDrainUsage",
     "recordTelemetryMetric",
-    "renderChannelNotifyModeGuidance",
-    "renderMetaNotifyModeGuidance",
-    "renderSystemNotifyModeGuidance",
     "renderTimeGapContextBlock",
     "resolveOutboxByIdIndexPath",
     "resolveOutboxReplayDir",
     "resolveOutboxReplayFilePath",
     "runTimedDrainPhase",
+    "sanitizeReplayFileSegment",
     "stringifyToolResultContent"
    ],
    "changed": [
@@ -6914,6 +7191,7 @@
   },
   "0.3.1": {
    "born": [
+    "appendOutboxPendingQueueRecord",
     "appendSessionMailboxNote",
     "computePartitionBackoffUntil",
     "deleteMailboxPendingItemsByEventIds",
@@ -6988,7 +7266,6 @@
     "recordChannelCapabilityDeclaration",
     "renderPartitionRuntimeContext",
     "resolveRuntimePaths",
-    "runQueueOutboundAttachmentTool",
     "stringifyExecutionToolInput",
     "stringifyPartitionToolInput"
    ]
@@ -7069,8 +7346,6 @@
     "initNotifyToolModule",
     "initRuntimeInitializationModule",
     "renderMailboxEventPrompt",
-    "renderMetaNotifyModeGuidance",
-    "renderSystemNotifyModeGuidance",
     "resolveIngressWorkspace",
     "resolveNotifyTargetSessionKey",
     "runManageJobTool",
@@ -7900,13 +8175,12 @@
     "collectGrokToolCallNames",
     "countUnreadableMemoryPaths",
     "createGrokAcpAdapter",
+    "flattenAcpContentText",
     "grokAcpExtMethod",
     "grokUnavailableReason",
-    "initGrokAcpRuntimeModule",
     "initProtocolJobModule",
     "initProtocolSystemModule",
     "isGrokAvailable",
-    "isGrokSkipToolCall",
     "isKnownRuntimeValue",
     "mapGrokUsageToDrainUsage",
     "primeGrokAvailability",
@@ -7960,7 +8234,6 @@
     "appendPiConfigIssues",
     "attachStreamLineReader",
     "buildGapReadFaultResult",
-    "buildJobPromptModeExtraToolsSchema",
     "buildPiConfigSignature",
     "buildPiSystemPromptSpec",
     "buildScanGapSignal",
@@ -7991,8 +8264,10 @@
     "initManageJobToolModule",
     "initMetaSessionModule",
     "initPartitionRetirementModule",
+    "initPiWorkerAdapterModule",
     "initProtocolEffortModule",
     "initSpineEventLogModule",
+    "initWorkerToolContextModule",
     "interruptActorQuery",
     "isClaudeRuntimeOrDefault",
     "isIndexLoadStillCurrent",
@@ -8029,9 +8304,7 @@
     "renderHotOrphansSection",
     "renderJobAcceptanceBlock",
     "renderJobCompletionReceipt",
-    "renderJobExtraToolsDescription",
-    "renderJobPromptModeDescription",
-    "renderManageJobToolDescription",
+    "renderJobRuntimeFieldDescription",
     "renderRestartWakeMessage",
     "requestBoundaryAwarePreempt",
     "requestPiWorkerCatalog",
@@ -8064,6 +8337,7 @@
     "appendEventIdIndexEntry",
     "appendEventToPartition",
     "appendOutboxByEventIndexEntry",
+    "appendOutboxPendingQueueRecord",
     "applyJobSdkConfigOverride",
     "atomicAppendEvent",
     "batchDrainItems",
@@ -8106,6 +8380,7 @@
     "extractPayloadMediaRefs",
     "findOutboxRecordByEventId",
     "getOrCreateEventIdIndexCache",
+    "getOutboxByEventIndexCache",
     "initAgentSdkAdapterModule",
     "initBroadcastBudgetLintModule",
     "initBroadcastLinkLintModule",
@@ -8114,7 +8389,6 @@
     "initCodexAppServerModule",
     "initDrainRecordModule",
     "initEntityLintModule",
-    "initGrokAcpRuntimeModule",
     "initInstructionsFingerprintModule",
     "initJobManagerModule",
     "initKernelGitModule",
@@ -8187,7 +8461,6 @@
     "runManageJobTool",
     "runMemoryCheckTick",
     "runNotifyTool",
-    "runQueueOutboundAttachmentTool",
     "scanAndSpawnDueJobs",
     "scanPartitionsForEventId",
     "summarizeDrainRecords",
@@ -8282,6 +8555,7 @@
     "recordPendingInterruptMarker",
     "renderActiveSessionsListing",
     "renderNotifyRefusalMessage",
+    "renderViewSessionDetail",
     "resolveIsolatedPlaneKind",
     "resolveNotifyUnconsumedHours",
     "resolveTailCursorEndOffset",
@@ -8307,11 +8581,12 @@
     "drainSessionMailbox",
     "initAgentSdkAdapterModule",
     "initCodexAppServerModule",
-    "initGrokAcpRuntimeModule",
     "initJobManagerModule",
     "initManageJobToolModule",
     "initNotifyToolModule",
+    "initPiWorkerAdapterModule",
     "initQueueOutboundAttachmentModule",
+    "initWorkerToolContextModule",
     "isLiveStreamRebuildRequired",
     "isSessionNotifyParams",
     "loadEventIdIndex",
@@ -8322,13 +8597,9 @@
     "readDrainRecords",
     "readGlobalUsageTotals",
     "readSpineTail",
-    "renderChannelNotifyModeGuidance",
     "renderJobFailureNotification",
     "renderMailboxEventPrompt",
-    "renderManageJobToolDescription",
-    "renderMetaNotifyModeGuidance",
     "renderNotifyDeliveryReport",
-    "renderSystemNotifyModeGuidance",
     "requestBoundaryAwarePreempt",
     "runManageJobTool",
     "runNotifyTool",
@@ -8384,6 +8655,7 @@
     "initVoidRuntimeModule",
     "isModelRuntime",
     "isNonEmptyText",
+    "isPathInsideBaseDir",
     "isPlainObjectRecord",
     "isSupportedRuntime",
     "isVoidRuntimeSession",
@@ -8520,16 +8792,13 @@
     "main",
     "prepareDrainTurnContext",
     "renderActiveSessionsListing",
-    "renderChannelNotifyModeGuidance",
     "renderJobCompleteReceiptGuidance",
     "renderJobCompletionReceipt",
     "renderJobFailureNotification",
     "renderMailboxEventPrompt",
-    "renderMetaNotifyModeGuidance",
     "renderNotifyRefusalMessage",
     "renderPromptLayers",
     "renderSkipRewindBlock",
-    "renderSystemNotifyModeGuidance",
     "resolveNotifyTargetSessionKey",
     "resolveSessionByKeyOrAlias",
     "runNotifyTool",
@@ -8608,9 +8877,106 @@
     "rewriteSessionKeyInStateAndMeta",
     "runSpineCatCommand"
    ]
+  },
+  "0.9.0": {
+   "born": [
+    "__setAgyAvailabilityForTests",
+    "buildJobSessionInputSchema",
+    "buildManageJobInputSchema",
+    "buildMcpBridgeServerSpec",
+    "canonicalAgyToolName",
+    "canonicalGrokToolName",
+    "checkAgyAvailability",
+    "checkAgyPromptOverrideLayer",
+    "createAgyAcpAdapter",
+    "createEffortNoticeDeduper",
+    "createSessionMcpRegistry",
+    "decideGrokToolGate",
+    "formatAgyAgentName",
+    "grokAgentProfile",
+    "grokClientHooks",
+    "initAcpProcessConstantsModule",
+    "initAgyAcpRuntimeModule",
+    "initAgyTelemetryArgsModule",
+    "initAladuoMcpServerNameModule",
+    "initCodexTelemetryArgsModule",
+    "initGrokAcpRuntimeModule",
+    "initGrokTelemetryEnvModule",
+    "initMcpBridgeModule",
+    "initNodeExecPathModule",
+    "isAgyAvailable",
+    "isAgyPromptOverrideRefused",
+    "isAgySubagentToolCall",
+    "mapAgyUsageToDrainUsage",
+    "parseAgyConfigOptions",
+    "primeAgyAvailability",
+    "registerSessionMcpRoute",
+    "renderCronUtcScheduleNote",
+    "renderEffortNoticeText",
+    "renderJobNotifyGuidance",
+    "resolveAgyRuntimeDir",
+    "resolveAgyToolInput",
+    "runQueueOutboundAttachmentTool",
+    "spawnAcpJsonRpcProcess",
+    "unwrapAgyCallMcpTool",
+    "writeAgyAgentDefinitions",
+    "writeAgyAgentFiles"
+   ],
+   "changed": [
+    "CHANNEL_CONFIG_KEY_TYPES",
+    "accumulateDrainRecordIntoSummary",
+    "addUsageSummaryTotals",
+    "buildCodexDynamicTools",
+    "buildNotifyInputSchema",
+    "checkGrokAvailability",
+    "collectGrokToolCallNames",
+    "createAgentSdkAdapter",
+    "createAladuoMcpServer",
+    "createDaemon",
+    "createEmptyUsageSummary",
+    "createGrokAcpAdapter",
+    "createMetaSession",
+    "createModelCommandResolvers",
+    "createSessionManager",
+    "describeChannelInstance",
+    "drainSessionMailbox",
+    "executeGatewayCommand",
+    "flattenAcpContentText",
+    "handlePiToolEndObservation",
+    "initActivationLintModule",
+    "initChannelConfigFrontmatterModule",
+    "initChannelProtocolModule",
+    "initCodexAppServerModule",
+    "initJobManagerModule",
+    "initMailboxDrainRunnerModule",
+    "initManageJobToolModule",
+    "initMetaSessionModule",
+    "initNotifyToolModule",
+    "initPiWorkerAdapterModule",
+    "initQueueOutboundAttachmentModule",
+    "initRemindDuoduoToolModule",
+    "initSkipToolModule",
+    "initViewSessionsToolModule",
+    "initWorkerToolContextModule",
+    "listSelectableJobRuntimes",
+    "main",
+    "normalizeInputTokenTotals",
+    "parseJobRearmTime",
+    "parseScheduleDurationMs",
+    "prepareJobExecutionWorkspace",
+    "renderDrainErrorRuntimeHint",
+    "renderJobRuntimeFieldDescription",
+    "renderNotifyToolDescription",
+    "renderRuntimeUnavailableGuidance",
+    "renderViewSessionDetail",
+    "resolvePiWorkerCommand",
+    "runManageJobTool"
+   ]
   }
  },
  "untraceable": [
+  "AGY_JOBS_SERVER_NAME",
+  "AGY_LAZY_JOBS_NOTE",
   "ALADUO_TOOL_NAMESPACE",
   "AgentSdkPromptNotAcceptedAbortError",
   "AgentSdkTurnInterruptedError",
@@ -8623,21 +8989,17 @@
   "DASHBOARD_SHARE_PARAMS_ERROR",
   "GROK_ACP_COMPACT",
   "GROK_ACP_EXT_PREFIX",
-  "GROK_ACP_SDK_CALL",
-  "GROK_AGENT_PROFILE",
-  "GROK_DISALLOWED_TOOLS",
-  "GROK_MCP_SDK_META",
-  "GROK_MCP_SERVERS_META",
-  "GROK_MCP_SERVER_NAME",
+  "GROK_PARTITION_DISALLOWED_TOOLS",
+  "GROK_SESSION_DISALLOWED_TOOLS",
   "HOST_MODEL_ENV_KEYS",
+  "IDLE_COMPACT_FIRE_CAP_PER_SWEEP",
   "IN_PROCESS_BREAK_HIT_RATIO_FLOOR",
   "PARTITION_CORE_TOOLS",
   "READ_ONLY_METHOD_ERROR",
   "SESSION_SCHEMA_VERSION",
   "SUN_PATH_MAX_BYTES",
   "TAILCAT_PINNED_VERSION",
-  "buildJobSessionInputSchema",
-  "buildManageJobInputSchema",
+  "agyUnavailableReason",
   "codexUnavailableReason",
   "initChannelProtocolModule",
   "isAbortLikeError",
@@ -8648,6 +9010,7 @@
   "isSystemConfigParams",
   "isSystemStatusParams",
   "renderJobSessionToolDescription",
+  "renderManageJobToolDescription",
   "writeInstanceModelAlias"
  ]
 }

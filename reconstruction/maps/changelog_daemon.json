@@ -2,12 +2,12 @@
  "generatedBy": "tools/changelog_merge.mjs",
  "source": "CHANGELOG.md of openduo/duoduo, read per release against maps/history_daemon.json",
  "counts": {
-  "born": 391,
-  "changed": 148,
-  "high": 208,
-  "medium": 329,
-  "low": 2,
-  "unknownSymbol": 0
+  "born": 416,
+  "changed": 167,
+  "high": 218,
+  "medium": 361,
+  "low": 4,
+  "unknownSymbol": 4
  },
  "symbols": {
   "CHANNEL_CONFIG_KEY_TYPES": [
@@ -17,6 +17,13 @@
     "confidence": "high",
     "changelog": "enable and tune per conversation with `duoduo session config <session> set auto_compact_idle_minutes=50 auto_compact_min_context_tokens=100000`.",
     "why": "Declares auto_compact_idle_minutes and auto_compact_min_context_tokens as nonneg_number config keys."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Adds agy.model and agy.effort config keys."
    }
   ],
   "SpineRpcParamsError": [
@@ -28,6 +35,15 @@
     "why": "Error class thrown by recordExternalSpineEvent and runSpineCatRpc for invalid spine.record / spine.cat params."
    }
   ],
+  "__setAgyAvailabilityForTests": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "low",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Test hook for the agy availability cache."
+   }
+  ],
   "accumulateDrainRecordIntoSummary": [
    {
     "version": "0.8.2",
@@ -35,6 +51,13 @@
     "confidence": "medium",
     "changelog": "The dashboard streams usage summaries",
     "why": "Adds one drain record to the running summary per provider (\"anthropic\", \"codex\", \"grok\", \"pi\")."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "`/model`, `/effort`, ... dashboard cache rates ... support `agy`.",
+    "why": "Usage summary adds an \"agy\" provider."
    }
   ],
   "accumulateNewLedgerBytes": [
@@ -306,6 +329,13 @@
     "confidence": "medium",
     "changelog": "**Skip texts name what was withheld.** The Skip tool and the notice after a skipped turn now say that the turn's text reply was not delivered, rather than everything the turn did; tool calls before Skip, such as a `send`, still take effect.",
     "why": "Codex Skip tool uses the `s_e` description."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Codex `Notify` loop guard reads live depth.** ... tool calls now read the current turn's depth each time.",
+    "why": "Codex tool builder where Notify depth is read per call."
    }
   ],
   "buildCodexStringInputSchema": [
@@ -394,6 +424,13 @@
     "confidence": "high",
     "changelog": "**Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.",
     "why": "Description says `main` is the main session as a target_session_key."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Notify input schema descriptions shortened."
    }
   ],
   "buildOrphanIslandsSignal": [
@@ -548,6 +585,15 @@
     "why": "Passes getPendingRestartReason() to renderDaemonRestartHint for the daemon-restart-hint block."
    }
   ],
+  "canonicalAgyToolName": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Sessions run with code-owned agent allowlists that remove scheduling, workflow, swarm and self-defined subagent built-ins while keeping one shipped helper subagent; ... subagents cannot call `Skip`.",
+    "why": "Normalises agy tool names (mcp__ prefix) used for allowlist and Skip handling."
+   }
+  ],
   "canonicalizeGatewayCommand": [
    {
     "version": "0.5.2",
@@ -562,6 +608,24 @@
     "confidence": "high",
     "changelog": "Type `/model` to list available models ... Kick off a self-pacing loop with `/loop <task>`.",
     "why": "Gains the \"/model\" case in 0.5.6; the literal does not exist in 0.5.5."
+   }
+  ],
+  "checkAgyAvailability": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Probes `agy` with \"--version\" and reports it not installed or not in PATH."
+   }
+  ],
+  "checkAgyPromptOverrideLayer": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Agy rejects `prompt_mode: override` and loads `ManageJob` lazily.** Choosing `prompt_mode: override` with `runtime: agy` is refused at job creation, config write and run time.",
+    "why": "Layer check that refuses prompt_mode: override on agy."
    }
   ],
   "checkChannelRuntimeRebindConflict": [
@@ -603,6 +667,13 @@
     "confidence": "low",
     "changelog": "A failed Grok availability probe reported a login problem regardless of the real cause.",
     "why": "Body changed in this release; the fix concerns its failure reason, but the diff was not inspected."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "Both Grok release channels (2.x and 1.0.x) are accepted — availability checks only that `grok --version` answers.",
+    "why": "Probes \"--version\" only, with no major-version gate."
    }
   ],
   "checkMainAliasCallerAuthority": [
@@ -926,6 +997,22 @@
     "confidence": "medium",
     "changelog": "Every Claude process duoduo starts (foreground, jobs, subconscious) gets `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, `DISABLE_TELEMETRY` and `DISABLE_ERROR_REPORTING` set to `1`.",
     "why": "New Object.assign(env, ...) merges a frozen constant holding exactly these three env vars set to \"1\" into the SDK process env; the literals sit in that constant's module, not in this body."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "The runner now holds stdin open until top-level background shells complete and suspends the idle watchdog while they run.",
+    "why": "Holds ALADUO_HOLD_INPUT_IDLE_TIMEOUT_MS env for the held-open stdin idle watchdog."
+   }
+  ],
+  "createAgyAcpAdapter": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "ACP adapter that runs `agy` sessions, including the (offered: ...) effort refusal and lazy jobs note."
    }
   ],
   "createCodexAppServerAdapter": [
@@ -997,6 +1084,15 @@
     "why": "Now keeps one share slot each for \"owner\" and \"public\" with share/sharePublic, per-kind stop, PINs and max viewers."
    }
   ],
+  "createEffortNoticeDeduper": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "**Unsupported stored effort levels no longer block turns.** On Grok and Agy, when a session's stored effort level is not offered by the runtime, the turn runs at the runtime's own default and the session is told once per model and level.",
+    "why": "Deduplicates the effort notice to once per model and level."
+   }
+  ],
   "createEmptySessionIndex": [
    {
     "version": "0.5.0",
@@ -1013,6 +1109,13 @@
     "confidence": "high",
     "changelog": "It sits behind the same seam as Claude and Codex rather than beside it: one long-lived agent process per session, duoduo's own tools reachable from it, mid-turn steering, and the same kind/instance/job/partition prompt fields",
     "why": "The Grok ACP adapter: spawns one grok process (\"--always-approve\", \"--no-leader\") and drives \"session/new\", \"session/load\", \"session/prompt\", \"session/cancel\", \"session/set_model\"."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "Grok's 1-hour turn cap and 30-second request timeout are removed; ... Grok and Agy turn-lifecycle hardening.",
+    "why": "Grok ACP adapter where turn timeouts and lifecycle were changed."
    }
   ],
   "createIdleCompactSweeper": [
@@ -1065,6 +1168,13 @@
     "confidence": "high",
     "changelog": "Model commands (`/model`, `/effort`, `/compact`) refuse it.",
     "why": "Returns the void-runtime refusal text (initVoidRuntimeModule's constant) for model commands on a void session."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "`/model`, `/effort`, `/compact`, `/clear`, `/cancel`, dashboard cache rates and Feishu runtime badges support `agy`.",
+    "why": "Model/effort command resolvers handle \"agy\"."
    }
   ],
   "createPiWorkerAdapter": [
@@ -1083,6 +1193,15 @@
     "confidence": "medium",
     "changelog": "**Every channel session gets a role.** The session aliased `main` reads a short main-role text, every other channel session a member-role text.",
     "why": "Computes `rolePrompt = selectSessionRolePrompt(sessionKey, options.resolveMain)` and passes it on."
+   }
+  ],
+  "createSessionMcpRegistry": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Grok runtime over standard MCP and client hook enforcement.** Grok tools now run through a per-session MCP endpoint on the daemon's unix socket instead of the removed x.ai reverse channel",
+    "why": "Registry of per-session MCP endpoints."
    }
   ],
   "createUsageSummaryCache": [
@@ -1110,6 +1229,15 @@
     "confidence": "high",
     "changelog": "`duoduo daemon restart` takes a reason, and can wake what it interrupted. `-r \"<what changed>\"` reaches every session that wakes after the restart; `--wake <session-or-alias>` (repeatable) notifies a specific session",
     "why": "Returns the path of daemon-restart-reason.json, the file that carries the restart reason."
+   }
+  ],
+  "decideGrokToolGate": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Tool policy is enforced via ACP PreToolUse hooks (blocking goals, account-synced tether relays, subagent `Skip`, and subagents in partitions)",
+    "why": "Decides which Grok tool calls are blocked."
    }
   ],
   "deleteMailboxPendingItemsByEventIds": [
@@ -1169,6 +1297,13 @@
     "confidence": "medium",
     "changelog": "Setup cards only show runtime choices the daemon can actually run.",
     "why": "channel.describe handler now reports runtime availability (\"available\") to the channel"
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Describes channel runtime now including \"agy\"."
    }
   ],
   "describeContextProfileSource": [
@@ -1546,6 +1681,15 @@
     "why": "Builds Grok ACP extension method names from GROK_ACP_EXT_PREFIX (\"_x.ai\"), used for compact and MCP calls."
    }
   ],
+  "grokClientHooks": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Tool policy is enforced via ACP PreToolUse hooks (blocking goals, account-synced tether relays, subagent `Skip`, and subagents in partitions)",
+    "why": "Client PreToolUse hooks for Grok."
+   }
+  ],
   "groupNotifyTargetCandidates": [
    {
     "version": "0.5.0",
@@ -1645,6 +1789,24 @@
     "why": "Module initialiser of the activation lint, routing it to \"intuition-weaver\" and listing write tool names whose touches are excluded."
    }
   ],
+  "initAgyAcpRuntimeModule": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Module holding the agy ACP runtime constants and helpers."
+   }
+  ],
+  "initAgyTelemetryArgsModule": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Vendor telemetry is off for every spawned runtime.** Codex, Grok and Agy processes are now spawned with vendor telemetry disabled, matching Claude.",
+    "why": "Telemetry-disabling spawn args for agy."
+   }
+  ],
   "initBoardTransclusionModule": [
    {
     "version": "0.5.2",
@@ -1688,6 +1850,13 @@
     "confidence": "high",
     "changelog": "A `---js` or `---javascript` block at the top of a job, partition prompt, channel config or descriptor is no longer evaluated; that file fails to parse the way malformed YAML does.",
     "why": "The front matter options now map engines javascript and js to a function that throws \"only YAML front matter is supported\"."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "**Agy rejects `prompt_mode: override` and loads `ManageJob` lazily.** Choosing `prompt_mode: override` with `runtime: agy` is refused at job creation, config write and run time.",
+    "why": "Holds the 'The agy runtime cannot replace its system prompt, so prompt_mode: override is re...' refusal."
    }
   ],
   "initChannelProtocolModule": [
@@ -1697,6 +1866,22 @@
     "confidence": "high",
     "changelog": "A new runtime value, `void`, for channel plugins whose sessions never run a model. A message to a void session is written to the spine and the outbox and wakes nothing.",
     "why": "The runtime value list now contains \"void\"."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Runtime value list now includes \"agy\"."
+   }
+  ],
+  "initCodexTelemetryArgsModule": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Vendor telemetry is off for every spawned runtime.** Codex, Grok and Agy processes are now spawned with vendor telemetry disabled, matching Claude.",
+    "why": "Telemetry-disabling spawn args for codex."
    }
   ],
   "initFoldGapLintModule": [
@@ -1724,6 +1909,22 @@
     "confidence": "high",
     "changelog": "one long-lived agent process per session, duoduo's own tools reachable from it",
     "why": "Defines the Grok MCP meta keys \"x.ai/mcp/servers\", \"x.ai/mcp/sdk\", \"mcp/sdk_call\" with server name \"aladuo\", through which duoduo's tools reach Grok."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "Tool policy is enforced via ACP PreToolUse hooks (blocking goals, account-synced tether relays, subagent `Skip`, and subagents in partitions)",
+    "why": "Holds the CreateGoal / subagent-in-partition refusal texts and Grok effort handling."
+   }
+  ],
+  "initGrokTelemetryEnvModule": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Vendor telemetry is off for every spawned runtime.** Codex, Grok and Agy processes are now spawned with vendor telemetry disabled, matching Claude.",
+    "why": "Telemetry-disabling environment for grok."
    }
   ],
   "initInterruptMarkerTextModule": [
@@ -1735,6 +1936,15 @@
     "why": "Defines the marker texts \"[Request interrupted by user]\" and \"[Tool call did not complete: the turn was ended to deliver the message that foll…\"."
    }
   ],
+  "initManageJobToolModule": [
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Trimmed ManageJob tool text."
+   }
+  ],
   "initMaterializedClaudeSettingsModule": [
    {
     "version": "0.7.0",
@@ -1742,6 +1952,15 @@
     "confidence": "high",
     "changelog": "A model served through a gateway can now declare its real context window, its own endpoint and credential, and tier aliases, so a session on that model is no longer capped by whatever window the runtime assumed.",
     "why": "Lists the env keys materialized into a per-session Claude settings file: ANTHROPIC_BASE_URL/ANTHROPIC_AUTH_TOKEN (endpoint and credential), ANTHROPIC_DEFAULT_*_MODEL (tier aliases) and CLAUDE_CODE_MAX_CONTEXT_TOKENS (context window)."
+   }
+  ],
+  "initMcpBridgeModule": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "low",
+    "changelog": "`ManageJob` is served through a lazy MCP server that starts on the first prompt; it may not be callable until the second turn of a fresh agy process.",
+    "why": "MCP bridge module plausibly backing the lazy agy server."
    }
   ],
   "initMemorySignalDeliveryModule": [
@@ -1771,6 +1990,15 @@
     "why": "Assigns the two new partition names \"gradient-distiller\" and \"intuition-weaver\"."
    }
   ],
+  "initNodeExecPathModule": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Stable Homebrew Node path on macOS.** The daemon's launchd plist and child-process spawns ... now record Homebrew's unversioned `opt` link when it resolves to the running Node binary",
+    "why": "Node exec path resolution for plist and spawns."
+   }
+  ],
   "initNotifyConsumerStalenessModule": [
    {
     "version": "0.8.2",
@@ -1778,6 +2006,15 @@
     "confidence": "high",
     "changelog": "Delivering into a foreground session whose last consumer take is older than `ALADUO_NOTIFY_UNCONSUMED_HOURS` (default off until set) now fails",
     "why": "Defines the env key \"ALADUO_NOTIFY_UNCONSUMED_HOURS\" and the \"delivery_cursors\" store it reads."
+   }
+  ],
+  "initNotifyToolModule": [
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Trimmed Notify tool description."
    }
   ],
   "initPartitionRetirementModule": [
@@ -1830,6 +2067,15 @@
     "why": "Adds \"tool_input\" and \"tool_gist\" to the protocol's spine.cat parameter set."
    }
   ],
+  "initQueueOutboundAttachmentModule": [
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Trimmed QueueOutboundAttachment tool description."
+   }
+  ],
   "initRemindDuoduoToolModule": [
    {
     "version": "0.8.2",
@@ -1837,6 +2083,13 @@
     "confidence": "high",
     "changelog": "`Wake` is now `RemindDuoduo`",
     "why": "Defines the tool \"RemindDuoduo\" (\"mcp__aladuo__RemindDuoduo\") with the description \"Schedule one future turn of this session\"."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Trimmed RemindDuoduo tool description."
    }
   ],
   "initReservedMainAliasModule": [
@@ -1882,6 +2135,13 @@
     "confidence": "high",
     "changelog": "**Skip texts name what was withheld.** The Skip tool and the notice after a skipped turn now say that the turn's text reply was not delivered, rather than everything the turn did; tool calls before Skip, such as a `send`, still take effect.",
     "why": "Defines `s_e` replacing the description with `After you call Skip, nothing further you produce this turn will be delivered.`"
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Trimmed Skip tool description."
    }
   ],
   "initSpineEventLogModule": [
@@ -1900,6 +2160,13 @@
     "confidence": "high",
     "changelog": "`ManageSession` is now `ViewSessions`.",
     "why": "Defines the tool \"ViewSessions\" (\"mcp__aladuo__ViewSessions\"), \"Read-only view of the sessions this daemon runs.\""
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Trimmed ViewSessions tool description."
    }
   ],
   "initVoidRuntimeModule": [
@@ -1909,6 +2176,33 @@
     "confidence": "high",
     "changelog": "Model commands (`/model`, `/effort`, `/compact`) refuse it.",
     "why": "Holds \"This session never runs a model (runtime void).\", the refusal createModelCommandResolvers (changed) returns for model commands on a void session."
+   }
+  ],
+  "isAgyAvailable": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Reports the cached result of the agy auto-detection."
+   }
+  ],
+  "isAgyPromptOverrideRefused": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "**Agy rejects `prompt_mode: override` and loads `ManageJob` lazily.** Choosing `prompt_mode: override` with `runtime: agy` is refused at job creation, config write and run time.",
+    "why": "Decides refusal of prompt_mode: override for runtime agy."
+   }
+  ],
+  "isAgySubagentToolCall": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Sessions run with code-owned agent allowlists that remove scheduling, workflow, swarm and self-defined subagent built-ins while keeping one shipped helper subagent; ... subagents cannot call `Skip`.",
+    "why": "Identifies agy subagent tool calls so Skip can be refused to subagents."
    }
   ],
   "isAutoArchivedJobSchedule": [
@@ -2022,15 +2316,6 @@
     "confidence": "high",
     "changelog": "`--stop [--owner | --public]` ends all shares or one kind.",
     "why": "Accepts an absent kind or kind \"owner\"/\"public\", the two kinds the stop flags select."
-   }
-  ],
-  "isGrokSkipToolCall": [
-   {
-    "version": "0.7.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "duoduo's own tools reachable from it",
-    "why": "Detects a call to duoduo's Skip tool in a Grok tool call (via collectGrokToolCallNames)."
    }
   ],
   "isJobInterruptParams": [
@@ -2410,6 +2695,13 @@
     "confidence": "high",
     "changelog": "pi joins Claude, Codex and Grok as a fourth agent runtime.",
     "why": "Always pushes \"pi\" into the selectable job runtimes."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Job-selectable runtimes now include agy."
    }
   ],
   "listSessionIndexSummaries": [
@@ -2733,6 +3025,13 @@
     "confidence": "medium",
     "changelog": "Every finalized turn now appends a one-line footer: `↑ in · cache% · ↓ out · $cost` for Claude turns",
     "why": "Normalises total and cached input tokens per protocol, the two numbers a cache% figure needs."
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "... dashboard cache rates ... support `agy`.",
+    "why": "Input-token normalisation adds \"agy\"."
    }
   ],
   "normalizeNotifyChannelTarget": [
@@ -2787,6 +3086,15 @@
     "confidence": "medium",
     "changelog": "A public link shows the town only: message and tool text never leave the host, tools appear as categories, and job and session names are pseudonyms.",
     "why": "Serves only an allowlist of methods on the public share and passes every result through redactors keyed by a family redactor."
+   }
+  ],
+  "parseAgyConfigOptions": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Unsupported stored effort levels no longer block turns.** On Grok and Agy, when a session's stored effort level is not offered by the runtime, the turn runs at the runtime's own default and the session is told once per model and level.",
+    "why": "Parses agy's offered model/effort config options used to decide whether a stored effort is offered."
    }
   ],
   "parseBoardFileContent": [
@@ -2972,6 +3280,15 @@
     "confidence": "medium",
     "changelog": "instead of the turn simply stopping and the next one starting from a gap it cannot explain.",
     "why": "Injects the pending marker into the first message of the next turn's prompt stream, then clears it."
+   }
+  ],
+  "primeAgyAvailability": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Runs the agy availability probe up front so detection is automatic."
    }
   ],
   "primeClaudeAvailability": [
@@ -3352,6 +3669,15 @@
     "why": "Re-reads meta and state to refresh one index entry after alias change"
    }
   ],
+  "registerSessionMcpRoute": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "**Grok runtime over standard MCP and client hook enforcement.** Grok tools now run through a per-session MCP endpoint on the daemon's unix socket instead of the removed x.ai reverse channel",
+    "why": "Registers the per-session MCP route on the daemon."
+   }
+  ],
   "rehydrateSessionState": [
    {
     "version": "0.4.0",
@@ -3424,15 +3750,6 @@
     "why": "Lists board [[slug]] lines with touch counts and says a 0-touch line is evidence for retirement (dead weight)."
    }
   ],
-  "renderChannelNotifyModeGuidance": [
-   {
-    "version": "0.8.7",
-    "kind": "changed",
-    "confidence": "high",
-    "changelog": "**Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.",
-    "why": "Guidance says `main` reaches the main session."
-   }
-  ],
   "renderDaemonRestartHint": [
    {
     "version": "0.6.2",
@@ -3449,6 +3766,24 @@
     "confidence": "high",
     "changelog": "wrong PINs lock the link; the main session is told of lockouts and new viewers.",
     "why": "Renders the session notice for pin_lockout (\"Five wrong PINs were entered...\"), tunnel_lost and probe events."
+   }
+  ],
+  "renderDrainErrorRuntimeHint": [
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Adds the Antigravity (agy) backend error hint."
+   }
+  ],
+  "renderEffortNoticeText": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "**Unsupported stored effort levels no longer block turns.** On Grok and Agy, when a session's stored effort level is not offered by the runtime, the turn runs at the runtime's own default and the session is told once per model and level.",
+    "why": "Renders the notice told to the session when its effort level is unsupported."
    }
   ],
   "renderEntityConvergeSignalBody": [
@@ -3601,15 +3936,6 @@
     "why": "Calls extractStandInOwnerInfo and renderForOwnerAttribute for job complete/fail receipts."
    }
   ],
-  "renderMetaNotifyModeGuidance": [
-   {
-    "version": "0.8.7",
-    "kind": "changed",
-    "confidence": "high",
-    "changelog": "**Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.",
-    "why": "Guidance says `main` reaches the main session."
-   }
-  ],
   "renderNewMainSessionNotice": [
    {
     "version": "0.8.7",
@@ -3653,6 +3979,15 @@
     "why": "Renders \"Closest match:\", \"Other foreground candidates:\", \"Background near-miss (NOT user-visible…\" suggestion lines (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
    }
   ],
+  "renderNotifyToolDescription": [
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
+    "why": "Notify tool description shortened."
+   }
+  ],
   "renderOrphanIslandsBody": [
    {
     "version": "0.5.5",
@@ -3687,6 +4022,13 @@
     "confidence": "high",
     "changelog": "the daemon now boots healthy and surfaces a per-session \"runtime unavailable\" error instead of failing silently.",
     "why": "Literal \"Agent runtime 'claude' is unavailable. Request was not executed.\" with install guidance; called from drainSessionMailbox (runtime_unavailable)"
+   },
+   {
+    "version": "0.9.0",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.",
+    "why": "Adds the 'Install the agy CLI, sign in once' guidance."
    }
   ],
   "renderScanGapSignalBody": [
@@ -3730,15 +4072,6 @@
     "confidence": "high",
     "changelog": "A one-line notice on the session's next reply reports what was compacted and its measured stats, so retuning is based on real numbers rather than guesswork. See the `smart-compaction` skill",
     "why": "Renders <smart-compact-notice> with \"compacted\", ctx before/after, \"suggested\" and \"re-calibrate via smart-compaction skill\"."
-   }
-  ],
-  "renderSystemNotifyModeGuidance": [
-   {
-    "version": "0.8.7",
-    "kind": "changed",
-    "confidence": "high",
-    "changelog": "**Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.",
-    "why": "Guidance says `main` reaches the main session."
    }
   ],
   "renderTimeGapContextBlock": [
@@ -4344,6 +4677,15 @@
     "why": "Passes `t.finalSubscriberCount` to evaluateNotifyConsumerRefusal and `t.resolveMain` to resolveNotifyTargetSessionKey."
    }
   ],
+  "runQueueOutboundAttachmentTool": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "On the pi runtime, `QueueOutboundAttachment` now queues synchronously so channel refusals reach the model in the same turn.",
+    "why": "Returns 'Nothing was queued' refusals (size limit, type) as the tool result."
+   }
+  ],
   "runReadAuditedMemoryCheckStep": [
    {
     "version": "0.7.1",
@@ -4660,6 +5002,24 @@
     "why": "Reads CLAUDE_CODE_EXECUTABLE and throws \"…not found in node_modules. This usually means the install ran with --omit=optional\" (entry v0.5.0-rc.1; the chain steps 0.4.6→0.5.0 directly, so rc deltas land in 0.5.0)"
    }
   ],
+  "writeAgyAgentDefinitions": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "Sessions run with code-owned agent allowlists that remove scheduling, workflow, swarm and self-defined subagent built-ins while keeping one shipped helper subagent; ... subagents cannot call `Skip`.",
+    "why": "Defines the agent allowlists and helper subagent written for agy."
+   }
+  ],
+  "writeAgyAgentFiles": [
+   {
+    "version": "0.9.0",
+    "kind": "born",
+    "confidence": "high",
+    "changelog": "Sessions run with code-owned agent allowlists that remove scheduling, workflow, swarm and self-defined subagent built-ins while keeping one shipped helper subagent; ... subagents cannot call `Skip`.",
+    "why": "Writes the code-owned agent files under an \"agents\" directory, failing with 'agy is unavailable' otherwise."
+   }
+  ],
   "writeHostClaudeCodeExecutableEnvConfig": [
    {
     "version": "0.5.1",
@@ -4945,6 +5305,49 @@
    "loadDeliveryCursorWithTelemetry",
    "readGlobalUsageTotals",
    "readLatestDeliveryCursorUpdate"
+  ],
+  "0.9.0": [
+   "addUsageSummaryTotals",
+   "buildJobSessionInputSchema",
+   "buildManageJobInputSchema",
+   "buildMcpBridgeServerSpec",
+   "canonicalGrokToolName",
+   "collectGrokToolCallNames",
+   "createAladuoMcpServer",
+   "createDaemon",
+   "createEmptyUsageSummary",
+   "createMetaSession",
+   "createSessionManager",
+   "drainSessionMailbox",
+   "executeGatewayCommand",
+   "flattenAcpContentText",
+   "formatAgyAgentName",
+   "grokAgentProfile",
+   "handlePiToolEndObservation",
+   "initAcpProcessConstantsModule",
+   "initActivationLintModule",
+   "initAladuoMcpServerNameModule",
+   "initCodexAppServerModule",
+   "initJobManagerModule",
+   "initMailboxDrainRunnerModule",
+   "initMetaSessionModule",
+   "initPiWorkerAdapterModule",
+   "initWorkerToolContextModule",
+   "main",
+   "mapAgyUsageToDrainUsage",
+   "parseJobRearmTime",
+   "parseScheduleDurationMs",
+   "prepareJobExecutionWorkspace",
+   "renderCronUtcScheduleNote",
+   "renderJobNotifyGuidance",
+   "renderJobRuntimeFieldDescription",
+   "renderViewSessionDetail",
+   "resolveAgyRuntimeDir",
+   "resolveAgyToolInput",
+   "resolvePiWorkerCommand",
+   "runManageJobTool",
+   "spawnAcpJsonRpcProcess",
+   "unwrapAgyCallMcpTool"
   ]
  }
 }
