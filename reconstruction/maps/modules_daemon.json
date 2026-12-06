@@ -331,12 +331,12 @@
     },
     {
       "marker": [
-        "GROK_DISALLOWED_TOOLS",
-        "GROK_MCP_SERVERS_META",
-        "__setGrokAvailabilityForTests"
+        "__setGrokAvailabilityForTests",
+        "checkGrokAvailability",
+        "createGrokAcpAdapter"
       ],
-      "names": 15,
-      "note": "Grok ACP runtime adapter"
+      "names": 14,
+      "note": "Grok ACP runtime adapter. v0.9.0 removed GROK_DISALLOWED_TOOLS, GROK_MCP_SERVERS_META (and the x.ai reverse-channel exports) when Grok moved to standard MCP over the daemon socket, so the marker moved to names the block kept."
     },
     {
       "marker": [
@@ -426,6 +426,15 @@
       ],
       "names": 1,
       "note": "outbox delivery"
+    },
+    {
+      "marker": [
+        "__setAgyAvailabilityForTests",
+        "checkAgyAvailability",
+        "createAgyAcpAdapter"
+      ],
+      "names": 10,
+      "note": "Agy (Google Antigravity CLI) ACP runtime adapter, new in v0.9.0. First-party: no installed package exports these names, and the block refers to first-party bindings (coerceToPlainObject, AgentSdkTurnInterruptedError, normalizeTurnAbortReason, the log helpers)."
     }
   ]
 }
