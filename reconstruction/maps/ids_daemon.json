@@ -32,6 +32,15 @@
     },
     "since": "v0.8.9"
   },
+  "IDLE_COMPACT_FIRE_CAP_PER_SWEEP": {
+    "id": "v_44eaead5c11ac894+c:dda5717729aa",
+    "kind": "value",
+    "disamb": {
+      "by": "c",
+      "value": "c:dda5717729aa"
+    },
+    "since": "v0.9.0"
+  },
   "JsonRpcInvalidParamsError": {
     "id": "f_b8c3418a7cfeb2d8",
     "kind": "function",
@@ -163,6 +172,15 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "appendOutboxPendingQueueRecord": {
+    "id": "f_3715724da24368fd+c:eb3352452817+p:2/2",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:eb3352452817+p:2/2"
+    },
+    "since": "v0.9.0"
   },
   "appendPartitionToolEvent": {
     "id": "f_8597ac14d0d700b7",
@@ -396,6 +414,12 @@
       "by": "p",
       "value": "c:f4aa5e542229+p:1/2"
     },
+    "since": "v0.9.0"
+  },
+  "buildMcpBridgeServerSpec": {
+    "id": "f_35ff244cbbcf059a",
+    "kind": "function",
+    "disamb": null,
     "since": "v0.9.0"
   },
   "buildNodeSignalKey": {
@@ -932,6 +956,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "createEffortNoticeDeduper": {
+    "id": "f_496b7aedb0998a32",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "createEmptySessionIndex": {
     "id": "f_ecb7e8f645a788e4",
     "kind": "function",
@@ -986,6 +1016,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "createSessionMcpRegistry": {
+    "id": "f_b796cde40b27ce54",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "createSessionSubscriptionRegistry": {
     "id": "f_985b1d20f0a04097",
     "kind": "function",
@@ -1021,6 +1057,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "decideGrokToolGate": {
+    "id": "f_8343df91e53bfdc3",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "decideRestartHintInjection": {
     "id": "f_b529304345ceda01",
@@ -1376,6 +1418,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "flattenAcpContentText": {
+    "id": "f_c8e221909f0e9453",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "foldConfigLayersByKey": {
     "id": "f_b3f0038fa3b61f34",
     "kind": "function",
@@ -1387,6 +1435,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "formatAgyAgentName": {
+    "id": "f_2742bfbe39c9e5b5",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "formatElapsedDuration": {
     "id": "f_6f727ea48072bf43",
@@ -1498,6 +1552,15 @@
       "value": "c:343ffb66ae5e"
     },
     "since": "v0.8.7"
+  },
+  "getOutboxByEventIndexCache": {
+    "id": "f_ee4795340bb128aa+c:3f8073f3547f",
+    "kind": "function",
+    "disamb": {
+      "by": "c",
+      "value": "c:3f8073f3547f"
+    },
+    "since": "v0.9.0"
   },
   "getPendingRestartReason": {
     "id": "f_b511e31d1af43c5a",
@@ -1613,6 +1676,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "initAcpProcessConstantsModule": {
+    "id": "m_baf2a6737233ebb9",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "initActivationLintModule": {
     "id": "m_2a78b52b158df548",
     "kind": "moduleInit",
@@ -1624,6 +1693,24 @@
     "kind": "moduleInit",
     "disamb": null,
     "since": "v0.8.9"
+  },
+  "initAgyAcpRuntimeModule": {
+    "id": "m_9fe5665dec932a76",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "initAgyTelemetryArgsModule": {
+    "id": "m_112b56170597854c",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "initAladuoMcpServerNameModule": {
+    "id": "m_94a55a029fe685c0",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "initBoardLintModule": {
     "id": "m_1b8f48d6a3ead917",
@@ -1685,6 +1772,12 @@
     "disamb": null,
     "since": "v0.9.0"
   },
+  "initCodexTelemetryArgsModule": {
+    "id": "m_36ec559e7411cd82",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "initDrainRecordModule": {
     "id": "m_5f0eadf34b25f543",
     "kind": "moduleInit",
@@ -1717,6 +1810,12 @@
   },
   "initGrokAcpRuntimeModule": {
     "id": "m_7b9b7f106988c30f",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "initGrokTelemetryEnvModule": {
+    "id": "m_a31a281136222027",
     "kind": "moduleInit",
     "disamb": null,
     "since": "v0.9.0"
@@ -1787,6 +1886,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "initMcpBridgeModule": {
+    "id": "m_bead88f8c8e30a28",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "initMemoryCheckTickModule": {
     "id": "m_4b975a17de086666",
     "kind": "moduleInit",
@@ -1807,6 +1912,12 @@
   },
   "initMetaSessionModule": {
     "id": "m_f2f64e8a6c1c6452",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "initNodeExecPathModule": {
+    "id": "m_45cebedc246eba77",
     "kind": "moduleInit",
     "disamb": null,
     "since": "v0.9.0"
@@ -1852,6 +1963,12 @@
     "kind": "moduleInit",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "initPiWorkerAdapterModule": {
+    "id": "m_7b0d89846d289e9f",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "initProtocolEffortModule": {
     "id": "m_f5c9aaa836d7c52d",
@@ -1937,6 +2054,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "initWorkerToolContextModule": {
+    "id": "m_73d86bd97b672a56",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "interruptActorQuery": {
     "id": "f_ba1fe733726a54b1",
     "kind": "function",
@@ -1951,6 +2074,18 @@
       "value": "c:4f53cda18c2b+p:1/2"
     },
     "since": "v0.8.7"
+  },
+  "isAgyPromptOverrideRefused": {
+    "id": "f_2882cabec43e18de",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "isAgySubagentToolCall": {
+    "id": "f_96d2e15e248e9053",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "isAllowedNodeSection": {
     "id": "f_70ab2fde3a8028c5",
@@ -2320,6 +2455,15 @@
       "value": "c:4f53cda18c2b+p:2/2"
     },
     "since": "v0.8.10"
+  },
+  "isPathInsideBaseDir": {
+    "id": "f_9d7732a6e910d341+c:4f53cda18c2b+p:2/2",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:4f53cda18c2b+p:2/2"
+    },
+    "since": "v0.9.0"
   },
   "isPathWithinDir": {
     "id": "f_9d7732a6e910d341+c:4f53cda18c2b+p:1/2",
@@ -2810,6 +2954,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "mapAgyUsageToDrainUsage": {
+    "id": "f_fbe3eeb94b1907bb",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "mapClaudeResultToDrainUsage": {
     "id": "f_f7290a027345f5af",
     "kind": "function",
@@ -3061,6 +3211,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "parseAgyConfigOptions": {
+    "id": "f_db691d719b132b9b",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "parseBoardFileContent": {
     "id": "f_9d175f6dd3848b3d",
@@ -3494,6 +3650,15 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readRuntimeWriterLockFile": {
+    "id": "f_7d504001d7ebbbf6+c:4f53cda18c2b+p:2/2",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:4f53cda18c2b+p:2/2"
+    },
+    "since": "v0.9.0"
+  },
   "readSessionMetaFile": {
     "id": "f_fffc985d42f5436d",
     "kind": "function",
@@ -3656,6 +3821,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "registerSessionMcpRoute": {
+    "id": "f_0394636b1cc130d5",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "rehydrateSessionState": {
     "id": "f_9bd5e9bfafa2129a",
     "kind": "function",
@@ -3734,6 +3905,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "renderCronUtcScheduleNote": {
+    "id": "f_c26393943ab5de43",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "renderDaemonRestartHint": {
     "id": "f_63b1978f9a6921a3",
     "kind": "function",
@@ -3811,6 +3988,18 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "renderJobNotifyGuidance": {
+    "id": "f_eb1145e37dac6176",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "renderJobRuntimeFieldDescription": {
+    "id": "f_aa6324e9961cfdd7",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "renderJobSessionToolDescription": {
     "id": "f_8ca000545cca4712+c:4f53cda18c2b+p:6/8",
@@ -3968,6 +4157,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "renderViewSessionDetail": {
+    "id": "f_a7ebdb840f60e942",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "renderWorkspaceUnavailableNotice": {
     "id": "f_64f3e551afdc1a2e",
     "kind": "function",
@@ -4015,6 +4210,18 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "resolveAgyRuntimeDir": {
+    "id": "f_e00fa276e68422d2",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
+  "resolveAgyToolInput": {
+    "id": "f_ea1a2f0df995d690",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "resolveArchivedSessionDir": {
     "id": "f_af481fa10c2944b5",
@@ -4598,6 +4805,15 @@
     },
     "since": "v0.8.7"
   },
+  "sanitizeReplayFileSegment": {
+    "id": "f_2ee544ced4520e6a+c:4f53cda18c2b+p:1/2",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:4f53cda18c2b+p:1/2"
+    },
+    "since": "v0.9.0"
+  },
   "sanitizeUploadFileName": {
     "id": "f_b002972d99138d8e",
     "kind": "function",
@@ -4664,6 +4880,15 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "sessionKeyChannelPrefix": {
+    "id": "f_a08576e63726cf2b+c:4f53cda18c2b+p:4/4",
+    "kind": "function",
+    "disamb": {
+      "by": "p",
+      "value": "c:4f53cda18c2b+p:4/4"
+    },
+    "since": "v0.9.0"
+  },
   "setPendingInterruptedContext": {
     "id": "f_287ec4023ff3416a",
     "kind": "function",
@@ -4723,6 +4948,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "spawnAcpJsonRpcProcess": {
+    "id": "f_b1cdb4df19b125d2",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "spineEventDedupStore": {
     "id": "f_f81c22f8dfce5d44",
@@ -4832,6 +5063,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "unwrapAgyCallMcpTool": {
+    "id": "f_b1edf442e233a1ca",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
+  },
   "updateDeliveryCursorFile": {
     "id": "f_8b61497694f1206b",
     "kind": "function",
@@ -4897,6 +5134,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "writeAgyAgentDefinitions": {
+    "id": "f_0aa69d4a5d259933",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "writeConsumerOffsetFile": {
     "id": "f_691d8c7164a6e257",

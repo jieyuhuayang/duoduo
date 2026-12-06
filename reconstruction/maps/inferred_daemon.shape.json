@@ -13470,6 +13470,634 @@
         "total_tool_errors",
         "unsupported_drains"
       ]
+    },
+    "readRuntimeWriterLockFile": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "utf8"
+      ],
+      "props": [
+        "parse",
+        "readFile"
+      ]
+    },
+    "createSessionMcpRegistry": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "base64url"
+      ],
+      "props": [
+        "delete",
+        "get",
+        "set",
+        "toString"
+      ]
+    },
+    "registerSessionMcpRoute": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "/mcp",
+        "close"
+      ],
+      "props": [
+        "authorization",
+        "body",
+        "close",
+        "code",
+        "connect",
+        "handleRequest",
+        "headers",
+        "hijack",
+        "on",
+        "post",
+        "raw",
+        "resolve",
+        "send"
+      ]
+    },
+    "getOutboxByEventIndexCache": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "get",
+        "set"
+      ]
+    },
+    "isPathInsideBaseDir": {
+      "kind": "function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "isAbsolute",
+        "relative",
+        "sep",
+        "startsWith"
+      ]
+    },
+    "sessionKeyChannelPrefix": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "unknown"
+      ],
+      "props": [
+        "indexOf",
+        "slice"
+      ]
+    },
+    "appendOutboxPendingQueueRecord": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "appendFile",
+        "dirname",
+        "get",
+        "map",
+        "record_id",
+        "set",
+        "totalAppends"
+      ]
+    },
+    "sanitizeReplayFileSegment": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "replace"
+      ]
+    },
+    "initWorkerToolContextModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "ALADUO_WORKER_RPC_TOKEN",
+        "ALADUO_WORKER_RPC_URL",
+        "ALADUO_WORKER_TOOL_CONTEXT",
+        "attachment.queue",
+        "job.manage",
+        "notify.send",
+        "session.manage",
+        "wake.set"
+      ],
+      "props": [],
+      "values": [
+        "1d8fdbd02eb07bd9",
+        "7b5867fe07ae657d",
+        "8a7af273672d5557"
+      ]
+    },
+    "IDLE_COMPACT_FIRE_CAP_PER_SWEEP": {
+      "kind": "value",
+      "params": null,
+      "value": "2c624232cdd22177",
+      "preview": "8",
+      "readers": [
+        "lit:/compact",
+        "lit:[idle-compact] /compact not enqueued",
+        "lit:[idle-compact] fired",
+        "lit:[idle-compact] fuse: threshold ≤ measured floor, skipping",
+        "lit:[idle-compact] fuse: threshold ≤ measured floor, skipping (repeat)",
+        "lit:[idle-compact] per-session sweep error",
+        "lit:[idle-compact] per-sweep fire cap reached",
+        "lit:[idle-compact] skip: archiving",
+        "lit:[idle-compact] skip: archiving (marker write)",
+        "lit:[idle-compact] started",
+        "lit:[idle-compact] stopped",
+        "lit:[idle-compact] sweep complete",
+        "lit:[idle-compact] sweep error",
+        "lit:[idle-compact] sweep skipped: previous sweep still running",
+        "lit:channel",
+        "lit:codex",
+        "lit:idle-compact",
+        "lit:info",
+        "lit:never",
+        "lit:number",
+        "lit:session.wake",
+        "lit:void",
+        "prop:NaN",
+        "prop:add",
+        "prop:auto_compact_idle_minutes",
+        "prop:auto_compact_min_context_tokens",
+        "prop:catch",
+        "prop:channel_kind",
+        "prop:compact_measured_at",
+        "prop:compact_measured_floor",
+        "prop:context_used_tokens",
+        "prop:delete",
+        "prop:emit",
+        "prop:enqueued",
+        "prop:fireCapPerSweep",
+        "prop:get",
+        "prop:getSweeperActorState",
+        "prop:has",
+        "prop:intervalMs",
+        "prop:isFinite",
+        "prop:isNaN",
+        "prop:keys",
+        "prop:lastActivityAt",
+        "prop:last_compact_at",
+        "prop:last_event_at",
+        "prop:listByKind",
+        "prop:max",
+        "prop:message",
+        "prop:midTurn",
+        "prop:now",
+        "prop:parse",
+        "prop:routing",
+        "prop:runtime",
+        "prop:runtimeRefusal",
+        "prop:session_key",
+        "prop:set",
+        "prop:source_channel_id",
+        "prop:toISOString"
+      ]
+    },
+    "isAgyPromptOverrideRefused": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "override"
+      ],
+      "props": []
+    },
+    "renderViewSessionDetail": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        "(default work root)",
+        "- To inspect scheduled jobs, use ManageJob(list) or ManageJob(read).",
+        "- channels_root: ",
+        "- cwd: ",
+        "- ingress_snapshots: ",
+        "- jobs_active: ",
+        "- jobs_archive: ",
+        "- kind: ",
+        "- sdk_session_id: ",
+        "- session_key: ",
+        "- session_meta: ",
+        "- session_state: ",
+        "- status: ",
+        "- workspace_rel: ",
+        ". If you want to",
+        "Filesystem Pointers",
+        "No state.json, meta.md, or archive tombstone was found for",
+        "Session Overview",
+        "Session not found (archived): ",
+        "Session not found: ",
+        "Suggested Next Steps",
+        "The session has been archived to ",
+        "active",
+        "archive"
+      ],
+      "props": [
+        "access",
+        "channelsDir",
+        "cwd",
+        "jobsDir",
+        "join",
+        "kind",
+        "sdk_session_id",
+        "status",
+        "varIngressDir",
+        "workDir",
+        "workspace_rel"
+      ]
+    },
+    "isAgySubagentToolCall": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "antigravity.google/parent_conversation_id"
+      ],
+      "props": []
+    },
+    "initCodexTelemetryArgsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "analytics.enabled=false",
+        "feedback.enabled=false"
+      ],
+      "props": [
+        "freeze"
+      ],
+      "values": []
+    },
+    "renderJobRuntimeFieldDescription": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        " Switching runtimes is ordinary — pick what fits the work. Available here: ",
+        "Omit it to run on this session's own runtime ('",
+        "Omit it to run on this session's own runtime."
+      ],
+      "props": [
+        "join",
+        "map"
+      ]
+    },
+    "renderJobNotifyGuidance": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "A Notify anywhere in the run replaces that run's automatic success delivery, so if the result still matters after a mid-run signal, send the result too.",
+        "At the end of the run, if your instruction says the result must reach someone as soon as it is ready, call Notify with it; otherwise a failure wakes your owner and a success waits for their next turn."
+      ],
+      "props": [
+        "join"
+      ]
+    },
+    "renderCronUtcScheduleNote": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "\" is a standard cron expression, evaluated in UTC, not in local time. Next run: ",
+        "). If that is not the time you meant, edit the cron line in ",
+        "; the scheduler reads the file on every scan.",
+        "@every ",
+        "@in ",
+        "Schedule \"",
+        "keepalive",
+        "once"
+      ],
+      "props": [
+        "cron",
+        "frontmatter",
+        "path",
+        "startsWith",
+        "state"
+      ]
+    },
+    "initAcpProcessConstantsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [],
+      "props": [],
+      "values": [
+        "0f8eb4b72b6e0c9e",
+        "81a83544cf93c245",
+        "9df3045ffb4e98e9"
+      ]
+    },
+    "initGrokTelemetryEnvModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "false"
+      ],
+      "props": [
+        "freeze"
+      ],
+      "values": []
+    },
+    "decideGrokToolGate": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "Skip",
+        "continue",
+        "deny",
+        "partition",
+        "string"
+      ],
+      "props": [
+        "goal",
+        "includes",
+        "relay",
+        "startsWith",
+        "subagent",
+        "subagentSkip",
+        "subagentType",
+        "toolName"
+      ]
+    },
+    "initNodeExecPathModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [],
+      "props": [
+        "execPath"
+      ],
+      "values": [
+        "52c76106b8fba066"
+      ]
+    },
+    "initPiWorkerAdapterModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "compact_result",
+        "init_error",
+        "ready",
+        "run_ack",
+        "settled",
+        "steer_result"
+      ],
+      "props": [],
+      "values": [
+        "81a83544cf93c245",
+        "d9470c6b3069cf13"
+      ]
+    },
+    "initAladuoMcpServerNameModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "aladuo"
+      ],
+      "props": [],
+      "values": [
+        "a4b3daf428a0e4f0",
+        "e29c9c180c6279b0"
+      ]
+    },
+    "unwrapAgyCallMcpTool": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "Arguments",
+        "ServerName",
+        "ToolName",
+        "includes",
+        "name",
+        "rawInput"
+      ]
+    },
+    "createEffortNoticeDeduper": {
+      "kind": "function",
+      "params": 0,
+      "literals": [],
+      "props": [
+        "model",
+        "requested",
+        "stringify"
+      ]
+    },
+    "buildMcpBridgeServerSpec": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "socketPath",
+        "token"
+      ]
+    },
+    "flattenAcpContentText": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "object",
+        "string"
+      ],
+      "props": [
+        "content",
+        "isArray",
+        "join",
+        "map",
+        "text"
+      ]
+    },
+    "spawnAcpJsonRpcProcess": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        " does not implement ",
+        " process exited",
+        " spawn pid=",
+        " stdin error: ",
+        " stdin is closed",
+        "SIGKILL",
+        "SIGTERM",
+        "abort",
+        "error",
+        "exit",
+        "number",
+        "pipe",
+        "string",
+        "unknown"
+      ],
+      "props": [
+        "aborted",
+        "addEventListener",
+        "args",
+        "clear",
+        "command",
+        "cwd",
+        "delete",
+        "env",
+        "error",
+        "get",
+        "id",
+        "kill",
+        "method",
+        "on",
+        "onExit",
+        "onNotification",
+        "onRequest",
+        "params",
+        "parse",
+        "pid",
+        "reject",
+        "removeEventListener",
+        "resolve",
+        "resume",
+        "set",
+        "stderr",
+        "stdin",
+        "stdout",
+        "stringify",
+        "trim",
+        "values",
+        "writable",
+        "write"
+      ]
+    },
+    "initAgyTelemetryArgsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "--disable-telemetry"
+      ],
+      "props": [
+        "freeze"
+      ],
+      "values": []
+    },
+    "formatAgyAgentName": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "duoduo-"
+      ],
+      "props": []
+    },
+    "resolveAgyRuntimeDir": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "join"
+      ]
+    },
+    "parseAgyConfigOptions": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "model",
+        "string",
+        "thought_level"
+      ],
+      "props": [
+        "configOptions",
+        "currentValue",
+        "filter",
+        "id",
+        "isArray",
+        "map",
+        "model",
+        "offeredLevels",
+        "options",
+        "result",
+        "thoughtLevel",
+        "value"
+      ]
+    },
+    "mapAgyUsageToDrainUsage": {
+      "kind": "function",
+      "params": 3,
+      "literals": [
+        "cachedReadTokens",
+        "cachedWriteTokens",
+        "inputTokens",
+        "outputTokens"
+      ],
+      "props": [
+        "usage"
+      ]
+    },
+    "initMcpBridgeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "DUODUO_MCP_SOCKET",
+        "DUODUO_MCP_TOKEN",
+        "mcp-bridge"
+      ],
+      "props": [],
+      "values": [
+        "25d715311adab004",
+        "4ee0f7e7202c969a",
+        "8d98dee92a99e7ac"
+      ]
+    },
+    "resolveAgyToolInput": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "args",
+        "rawInput"
+      ]
+    },
+    "writeAgyAgentDefinitions": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "General helper subagent for delegated tasks.",
+        "agent.md",
+        "duoduo channel, job and system session agent.",
+        "duoduo subconscious partition agent.",
+        "helper",
+        "partition",
+        "session"
+      ],
+      "props": [
+        "args",
+        "command",
+        "join"
+      ]
+    },
+    "initAgyAcpRuntimeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "ManageJob",
+        "On this runtime `ManageJob` is loaded lazily: it may not be callable in the first turn after each agy process start (a new session or a resume). If it is missing in such a turn, that is not a fault: it is reachable from the next turn through `call_mcp_tool` on the `",
+        "` server. If it is present, use it.",
+        "aladuo-jobs",
+        "ask_question",
+        "call_mcp_tool",
+        "edit_file",
+        "helper.md",
+        "invoke_subagent",
+        "manage_task",
+        "mcp_",
+        "read_file",
+        "run_command",
+        "search_web",
+        "send_message",
+        "write_file"
+      ],
+      "props": [
+        "filter",
+        "includes"
+      ],
+      "values": [
+        "160fa7d3aed7855a",
+        "1d1064b9c26ddab7",
+        "2cd5ddebf2e40d49",
+        "8a03d80199266aae",
+        "d27b0bc407c66994",
+        "f418b9272d4e611a"
+      ]
     }
   }
 }
