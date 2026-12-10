@@ -3102,7 +3102,7 @@
    "innerAnonymous": 0,
    "refs": [
     "coerceToPlainObject",
-    "collectGrokToolCallNames"
+    "resolveGrokToolCallName"
    ],
    "refsUnnamed": [
     "fke"
@@ -4106,13 +4106,13 @@
    "refsUnnamed": [],
    "refBy": [
     "canonicalGrokToolName",
-    "collectGrokToolCallNames",
     "createAgyAcpAdapter",
     "createGrokAcpAdapter",
     "decideGrokToolGate",
     "mapAgyUsageToDrainUsage",
     "mapGrokUsageToDrainUsage",
     "parseAgyConfigOptions",
+    "resolveGrokToolCallName",
     "unwrapAgyCallMcpTool"
    ],
    "refByUnnamed": [
@@ -4201,30 +4201,6 @@
     ".md"
    ],
    "strings": []
-  },
-  "collectGrokToolCallNames": {
-   "mangled": "ght",
-   "line": 65293,
-   "kind": "function",
-   "inner": [],
-   "innerAnonymous": 1,
-   "refs": [
-    "coerceToPlainObject"
-   ],
-   "refsUnnamed": [],
-   "refBy": [
-    "canonicalGrokToolName"
-   ],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [
-    "x.ai/tool"
-   ],
-   "strings": [
-    "string"
-   ]
   },
   "collectInstructionsInputs": {
    "mangled": "YCe",
@@ -26029,6 +26005,30 @@
     "utf8"
    ]
   },
+  "resolveGrokToolCallName": {
+   "mangled": "ght",
+   "line": 65293,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "coerceToPlainObject"
+   ],
+   "refsUnnamed": [],
+   "refBy": [
+    "canonicalGrokToolName"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [
+    "x.ai/tool"
+   ],
+   "strings": [
+    "string"
+   ]
+  },
   "resolveIngressWorkspace": {
    "mangled": "RAe",
    "line": 95697,
@@ -32366,7 +32366,7 @@
    "createGrokAcpAdapter"
   ],
   "x.ai/tool": [
-   "collectGrokToolCallNames"
+   "resolveGrokToolCallName"
   ],
   "~/": [
    "isBoardIncludePathCandidate",
@@ -42562,7 +42562,7 @@
    "createGrokAcpAdapter"
   ],
   "x.ai/tool": [
-   "collectGrokToolCallNames"
+   "resolveGrokToolCallName"
   ],
   "xhigh": [
    "initProtocolEffortModule"

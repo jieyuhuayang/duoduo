@@ -836,15 +836,6 @@
     "why": "Measures every board-reachable target (buildBoardLintTarget) and feeds runBoardLint."
    }
   ],
-  "collectGrokToolCallNames": [
-   {
-    "version": "0.7.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "duoduo's own tools reachable from it",
-    "why": "Reads tool names from Grok's \"x.ai/tool\" metadata on a tool call so duoduo's own tools can be recognised."
-   }
-  ],
   "collectInstructionsInputs": [
    {
     "version": "0.5.1",
@@ -4223,6 +4214,15 @@
     "why": "Returns each entry with source \"env\", \"default\" or \"unset\" (and masks secrets as \"***\"), the source tracking the entry names."
    }
   ],
+  "resolveGrokToolCallName": [
+   {
+    "version": "0.7.1",
+    "kind": "born",
+    "confidence": "medium",
+    "changelog": "duoduo's own tools reachable from it",
+    "why": "Reads tool names from Grok's \"x.ai/tool\" metadata on a tool call so duoduo's own tools can be recognised."
+   }
+  ],
   "resolveIsolatedPlaneKind": [
    {
     "version": "0.8.2",
@@ -5312,7 +5312,6 @@
    "buildManageJobInputSchema",
    "buildMcpBridgeServerSpec",
    "canonicalGrokToolName",
-   "collectGrokToolCallNames",
    "createAladuoMcpServer",
    "createDaemon",
    "createEmptyUsageSummary",
@@ -5344,6 +5343,7 @@
    "renderViewSessionDetail",
    "resolveAgyRuntimeDir",
    "resolveAgyToolInput",
+   "resolveGrokToolCallName",
    "resolvePiWorkerCommand",
    "runManageJobTool",
    "spawnAcpJsonRpcProcess",

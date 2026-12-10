@@ -999,7 +999,7 @@
 | `lke` | `grokClientHooks` | __export | 65259 | v0.9.0 |
 | `mht` | `decideGrokToolGate` | inferred | 65268 | v0.9.0 |
 | `nk` | `grokAcpExtMethod` | __export | 65288 | v0.7.1 |
-| `ght` | `collectGrokToolCallNames` | inferred | 65293 | v0.7.1 |
+| `ght` | `resolveGrokToolCallName` | inferred | 65293 | v0.7.1 |
 | `pke` | `canonicalGrokToolName` | __export | 65298 | v0.9.0 |
 | `yht` | `mapGrokUsageToDrainUsage` | inferred | 65305 | v0.7.1 |
 | `rk` | `createGrokAcpAdapter` | __export | 65364 | v0.7.1 |

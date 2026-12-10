@@ -7405,7 +7405,7 @@
     "mangled": "pke",
     "origLine": 65298,
     "inferred": false,
-    "bytes": 388
+    "bytes": 387
   },
   {
     "subsystem": "11-runtime-grok",
@@ -7422,14 +7422,6 @@
     "origLine": 65025,
     "inferred": true,
     "bytes": 122
-  },
-  {
-    "subsystem": "11-runtime-grok",
-    "symbol": "collectGrokToolCallNames",
-    "mangled": "ght",
-    "origLine": 65293,
-    "inferred": true,
-    "bytes": 293
   },
   {
     "subsystem": "11-runtime-grok",
@@ -7558,6 +7550,14 @@
     "origLine": 65219,
     "inferred": false,
     "bytes": 203
+  },
+  {
+    "subsystem": "11-runtime-grok",
+    "symbol": "resolveGrokToolCallName",
+    "mangled": "ght",
+    "origLine": 65293,
+    "inferred": true,
+    "bytes": 292
   },
   {
     "subsystem": "12-runtime-agy",

@@ -7173,7 +7173,7 @@
       "bytes": 17959,
       "signature": "1974dbc86c194a816656"
     },
-    "collectGrokToolCallNames": {
+    "resolveGrokToolCallName": {
       "mangled": "ght",
       "line": 65293,
       "endLine": 65296,

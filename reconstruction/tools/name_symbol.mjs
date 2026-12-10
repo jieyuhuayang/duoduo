@@ -161,7 +161,7 @@
 // review).
 //
 // Usage:
-//   node name_symbol.mjs [--maps <dir>] [--build <dir>] [--dry-run] [--allow-unproven] \
+//   node name_symbol.mjs [--maps <dir>] [--build <dir>] [--dry-run] [--allow-unproven] [--rename] \
 //        <daemon.pretty.js|daemon.recon.js> <shortName> <realName> <subsystem>
 //   node name_symbol.mjs [--maps <dir>] [--build <dir>] [--dry-run] <bundle.js> --batch <list.tsv|list.json>
 // A TSV line is `short<TAB>realName<TAB>subsystem[<TAB>allow-unproven]` (# comments
@@ -210,6 +210,13 @@ const GEN = opt("--build") ?? MAPS; // where the generated maps come from (heade
 const BATCH = opt("--batch");
 const DRY = flag("--dry-run");
 const ALLOW_UNPROVEN = flag("--allow-unproven");
+// --rename: give a short name that already carries one of OUR inferred names
+// (never an upstream name) a better spelling, e.g. when upstream changed what
+// the code does (v0.9.0: collectGrokToolCallNames came to return one name).
+// The new name passes every check a fresh one does, its first-party evidence
+// is judged again (an asserted name stays asserted), and the entries keyed by
+// real name follow it, exactly as for a rename to upstream's spelling.
+const RENAME_OWN = flag("--rename");
 // --published <report.json>: a match_published_source.mjs report. An entry whose
 // short name that report matched to a published declaration OF THE SAME NAME
 // (verdict unique, ordered or picked), or whose short name is the module
@@ -239,7 +246,7 @@ const PUBLISHED = opt("--published");
 // releases that exported it, its short name in the last of them, and the
 // releases where the body changed since).
 const HISTORICAL = opt("--historical");
-const USAGE = "usage: node name_symbol.mjs [--bundle daemon|cli] [--maps <dir>] [--build <dir>] [--published <report.json>] [--historical <report.json>] [--dry-run] [--allow-unproven] <bundle.js> <shortName> <realName> <subsystem|->\n" +
+const USAGE = "usage: node name_symbol.mjs [--bundle daemon|cli] [--maps <dir>] [--build <dir>] [--published <report.json>] [--historical <report.json>] [--dry-run] [--allow-unproven] [--rename] <bundle.js> <shortName> <realName> <subsystem|->\n" +
               "       node name_symbol.mjs [--bundle daemon|cli] [--maps <dir>] [--build <dir>] [--historical <report.json>] [--dry-run] <bundle.js> --batch <list.tsv|list.json>";
 const [BUNDLE, ...rest] = argv;
 if (!BUNDLE || (BATCH ? rest.length : rest.length !== 3)) { console.error(USAGE); process.exit(2); }
@@ -572,7 +579,8 @@ for (const e of entries) {
   const histOk = hist && hist.name === e.name;
   const pubRen = pubRenameByShort.get(e.short);
   const pubRenOk = !!pubRen && pubRen.name === e.name && inferredKeys.has(e.short) && inferred[e.short] === pubRen.replaces;
-  if (inferredKeys.has(e.short) && (histOk || pubRenOk)) e.replaces = inferred[e.short];
+  const ownRenOk = RENAME_OWN && inferredKeys.has(e.short) && inferred[e.short] !== e.name;
+  if (inferredKeys.has(e.short) && (histOk || pubRenOk || ownRenOk)) e.replaces = inferred[e.short];
   else if (Object.hasOwn(rename, e.short) || inferredKeys.has(e.short)) { bad(`${e.short} is already named ${rename[e.short] ?? inferred[e.short]}${hist ? ` (the historical report names it ${hist.name})` : ""}${pubRen ? ` (the published report names it ${pubRen.name})` : ""}`); continue; }
   if (hist && !histOk) { bad(`the historical report follows ${e.short} to ${hist.name} (exported ${hist.exportedFirst}..${hist.exportedLast}), not ${e.name}`); continue; }
   if (seenShort.has(e.short)) { bad(`${e.short} is also named at ${seenShort.get(e.short)}`); continue; }
@@ -595,7 +603,11 @@ for (const e of entries) {
   const histWhy = histOk ? `historical export: ${hist.name} in the __export block of ${hist.exportedFirst}..${hist.exportedLast} (as ${hist.lastShort}), followed to ${index.version} by the release pairing${hist.changedSince?.length ? `, body changed in ${hist.changedSince.join(", ")}` : ", body unchanged"}` : null;
   const historical = histOk ? { exportedFirst: hist.exportedFirst, exportedLast: hist.exportedLast, lastShort: hist.lastShort, block: hist.block, blockClass: hist.blockClass, changedSince: hist.changedSince ?? [] } : null;
   const pubRenWhy = pubRenOk ? `published source: ${report.package} ${pubRen.file}:${pubRen.line} ${pubRen.exported ? "export " : ""}${pubRen.name} (score ${pubRen.score}, matched code this repository had named ${pubRen.replaces})` : null;
-  const o = e.replaces
+  const ownRen = e.replaces && !histOk && !pubRenOk ? origin(e.short, d, e.name) : null;
+  const o = ownRen
+    ? { ok: !Object.hasOwn(asserted, e.replaces) && ownRen.ok, keepsAsserted: Object.hasOwn(asserted, e.replaces), unproven: ownRen.unproven,
+        why: `renames ${e.replaces} (--rename); ${ownRen.why}${Object.hasOwn(asserted, e.replaces) ? "; first-party still only asserted by hand, as when it was registered" : ""}`, published: null }
+    : e.replaces
     ? { ok: !Object.hasOwn(asserted, e.replaces), keepsAsserted: Object.hasOwn(asserted, e.replaces), why: `renames ${e.replaces}; ${histWhy ?? pubRenWhy}${Object.hasOwn(asserted, e.replaces) ? "; first-party still only asserted by hand, as when it was registered" : ""}`,
         published: pubRenOk && !histOk ? { package: report.package, file: pubRen.file, line: pubRen.line, verdict: "renamed" } : null }
     : histOk && hist.blockClass === "first-party" ? (() => { const r = origin(e.short, d, e.name); return r.ok || r.unproven ? { ok: true, why: histWhy } : r; })()
