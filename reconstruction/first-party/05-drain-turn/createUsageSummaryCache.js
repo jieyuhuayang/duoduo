@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: createUsageSummaryCache  (minified: Zq, daemon.pretty.js:38590)
+// symbol: createUsageSummaryCache  (minified: X2, daemon.pretty.js:38597)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.8.10 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 22 renamed — 3 from the code at the binding (rule), 19 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,17 +13,17 @@ function createUsageSummaryCache(paths) {
         await ensureDirectoryExists(paths.usageDir);
         let dirEntries;
         try {
-            dirEntries = await Rf.readdir(paths.usageDir)
+            dirEntries = await Zf.readdir(paths.usageDir)
         } catch {
             return []
         }
-        let ledgerNames = dirEntries.filter(dirEntryName => dirEntryName.endsWith(Qfe)),
-            fileStats = await Promise.all(ledgerNames.map(ledgerName => Rf.stat(Hq.join(paths.usageDir, ledgerName)).catch(() => null))),
+        let ledgerNames = dirEntries.filter(dirEntryName => dirEntryName.endsWith(Nme)),
+            fileStats = await Promise.all(ledgerNames.map(ledgerName => Zf.stat(J2.join(paths.usageDir, ledgerName)).catch(() => null))),
             map2 = new Map,
             entries = [];
         for (let i = 0; i < ledgerNames.length; i += 1) {
             let fileName = ledgerNames[i],
-                sessionKey = fileName.slice(0, -Qfe.length),
+                sessionKey = fileName.slice(0, -Nme.length),
                 cachedEntry = map.get(fileName),
                 fileStat = fileStats[i],
                 nextEntry = null;
@@ -32,7 +32,7 @@ function createUsageSummaryCache(paths) {
                     offset: 0,
                     summary: createEmptyUsageSummary()
                 };
-                nextEntry = fileStat.size > baseEntry.offset ? await accumulateNewLedgerBytes(Hq.join(paths.usageDir, fileName), baseEntry, fileStat.size).catch(() => null) : baseEntry
+                nextEntry = fileStat.size > baseEntry.offset ? await accumulateNewLedgerBytes(J2.join(paths.usageDir, fileName), baseEntry, fileStat.size).catch(() => null) : baseEntry
             }
             if (nextEntry === null) {
                 cachedEntry !== void 0 && map2.set(fileName, cachedEntry), entries.push([sessionKey, createEmptyUsageSummary()]);

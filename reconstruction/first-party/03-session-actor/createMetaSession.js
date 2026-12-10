@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: createMetaSession  (minified: yxt, daemon.pretty.js:87823)
+// symbol: createMetaSession  (minified: VRt, daemon.pretty.js:88439)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.3.1, v0.3.3, v0.5.0, v0.5.2, v0.5.3, v0.5.4, v0.5.7, v0.5.8, v0.5.10, v0.7.1, v0.8.0, v0.8.1, v0.8.4, v0.8.7 (maps/history_daemon.json)
-// locals: 154 renamed — 44 from the code at the binding (rule), 110 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.3.1, v0.3.3, v0.5.0, v0.5.2, v0.5.3, v0.5.4, v0.5.7, v0.5.8, v0.5.10, v0.7.1, v0.8.0, v0.8.1, v0.8.4, v0.8.7, v0.9.0 (maps/history_daemon.json)
+// locals: 162 renamed — 51 from the code at the binding (rule), 111 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.3.1 (medium): **cadence**: Settle subconscious partition scheduling — fix round-robin stalls and idle-tick fanout.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -23,7 +23,7 @@ function createMetaSession(options) {
             resolveMain: options.resolveMain,
             finalSubscriberCount: options.finalSubscriberCount
         })
-    })), grokAvailability = options.grokAvailability ?? checkGrokAvailability, grokAdapterFactory = options.grokAdapterFactory, piAdapterFactory = options.piAdapterFactory ?? (({
+    })), grokAvailability = options.grokAvailability ?? checkGrokAvailability, grokAdapterFactory = options.grokAdapterFactory, agyAvailability = options.agyAvailability ?? checkAgyAvailability, sessionMcp = options.sessionMcp ?? createSessionMcpRegistry(), piAdapterFactory = options.piAdapterFactory ?? (({
         cwd,
         model,
         thinkingLevel
@@ -33,7 +33,7 @@ function createMetaSession(options) {
                 settingsSeed,
                 defaultProjectTrust
             } = readPiAgentSettings(piAgentDir),
-            piSessionDir = sxt(Vy.join(uxt(), "aladuo-pi-partition-")),
+            piSessionDir = NRt($_.join(MRt(), "aladuo-pi-partition-")),
             workerToolContext = {
                 session_context_kind: "system"
             },
@@ -42,9 +42,9 @@ function createMetaSession(options) {
                 sdkSessionId: crypto.randomUUID(),
                 sessionDir: piSessionDir,
                 agentDir: piAgentDir,
-                authPath: Vy.join(piAgentDir, "auth.json"),
-                modelsPath: Vy.join(piAgentDir, "models.json"),
-                modelsStorePath: Vy.join(piSessionDir, "models-store.json"),
+                authPath: $_.join(piAgentDir, "auth.json"),
+                modelsPath: $_.join(piAgentDir, "models.json"),
+                modelsStorePath: $_.join(piSessionDir, "models-store.json"),
                 settingsSeed,
                 resources: {
                     extensions: "all",
@@ -56,12 +56,12 @@ function createMetaSession(options) {
                 inMemorySession: !0,
                 workerCommand: resolvePiWorkerCommand(),
                 env: {
-                    [PC]: paths.daemonSocketPath,
-                    [$C]: issueWorkerToolContextToken({
+                    [pA]: paths.daemonSocketPath,
+                    [mA]: issueWorkerToolContextToken({
                         session_key: sessionKey,
                         ...workerToolContext
                     }),
-                    [CC]: JSON.stringify(workerToolContext)
+                    [hA]: JSON.stringify(workerToolContext)
                 },
                 logDebug: message => logDebugMessage(message, {
                     sessionKey
@@ -73,14 +73,14 @@ function createMetaSession(options) {
                 try {
                     await piWorkerAdapter.shutdown()
                 } finally {
-                    axt(piSessionDir, {
+                    DRt(piSessionDir, {
                         recursive: !0,
                         force: !0
                     })
                 }
             }
         }
-    }), maxPartitionsPerIdleTick = options.maxPartitionsPerIdleTick ?? 2, cadenceIntervalMs = options.cadenceIntervalMs ?? ay, processing = !1, stopRequested = !1, inFlightTick = null, listening = !1, lastActivityFingerprint = null, tickCount = 0, map = new Map;
+    }), maxPartitionsPerIdleTick = options.maxPartitionsPerIdleTick ?? 2, cadenceIntervalMs = options.cadenceIntervalMs ?? By, processing = !1, stopRequested = !1, inFlightTick = null, listening = !1, lastActivityFingerprint = null, tickCount = 0, map = new Map;
     async function runNextPartition(partitions, runtimeContext, currentTick) {
         let runStateEntries = await Promise.all(partitions.map(async partition => [partition.name, await readPartitionRunState(paths, partition.name)])),
             map = new Map(runStateEntries);
@@ -129,7 +129,7 @@ function createMetaSession(options) {
             requestedRuntime: runtime ?? null,
             sdkInjected: !!sdk
         });
-        let adapter, shutdownCodex, shutdownGrok, shutdownPi, skipUnavailable = async (reason, skipOutcome = "runtime_unavailable") => {
+        let runAdapter, shutdownCodex, shutdownGrok, shutdownAgy, shutdownPi, skipUnavailable = async (reason, skipOutcome = "runtime_unavailable") => {
             let durationMs = Date.now() - now,
                 spineEvent = createSpineEvent({
                     type: "agent.error",
@@ -170,12 +170,27 @@ function createMetaSession(options) {
             }
         };
         if (partition.runtimeRefusal) return await skipUnavailable(partition.runtimeRefusal, "runtime_refused");
+        if (isAgyPromptOverrideRefused(effectiveRuntime, partition.prompt_mode)) return await skipUnavailable(tu, "runtime_refused");
         let claudeUnavailable = claudeUnavailableReason();
         if (effectiveRuntime === "claude" && !sdk && claudeUnavailable) return await skipUnavailable(claudeUnavailable);
         let globalModelConfigLayers = mergeGlobalModelConfigLayers(await loadGlobalRuntimeConfig(paths.channelConfigDir)),
             model = partition.model ?? globalModelConfigLayers.runtimeModels?.[effectiveRuntime]?.model,
-            effort = partition.effort ?? globalModelConfigLayers.runtimeEfforts?.[effectiveRuntime]?.effort;
-        if (sdk && effectiveRuntime === "claude") adapter = sdk;
+            effort = partition.effort ?? globalModelConfigLayers.runtimeEfforts?.[effectiveRuntime]?.effort,
+            sessionMcpConfig = {
+                registry: sessionMcp,
+                socketPath: paths.daemonSocketPath,
+                factory: allowedTools => createAladuoMcpServer(paths, {
+                    tools: allowedTools,
+                    sessionKey,
+                    bus,
+                    sessionContextKind: "meta",
+                    notifyDepth: 0,
+                    callerRuntime: effectiveRuntime,
+                    resolveMain: options.resolveMain,
+                    finalSubscriberCount: options.finalSubscriberCount
+                }).instance
+            };
+        if (sdk && effectiveRuntime === "claude") runAdapter = sdk;
         else if (effectiveRuntime === "codex") {
             let codexProbe = await codexAvailability();
             if (logInfoMessage("[v12-observe] codex probe result", {
@@ -188,7 +203,7 @@ function createMetaSession(options) {
                 sandbox: resolveCodexSandbox()
             });
             let codexAdapter = codexAdapterFactory();
-            adapter = codexAdapter, shutdownCodex = () => codexAdapter.shutdown()
+            runAdapter = codexAdapter, shutdownCodex = () => codexAdapter.shutdown()
         } else if (effectiveRuntime === "grok") {
             let grokProbe = await grokAvailability();
             if (logInfoMessage("[v12-observe] grok probe result", {
@@ -201,16 +216,20 @@ function createMetaSession(options) {
             });
             let grokAdapter = grokAdapterFactory ? grokAdapterFactory() : createGrokAcpAdapter({
                 cwd: partition.dir,
-                mcpServerFactory: () => createAladuoMcpServer(paths, {
-                    sessionKey,
-                    bus,
-                    sessionContextKind: "meta",
-                    callerRuntime: effectiveRuntime,
-                    resolveMain: options.resolveMain,
-                    finalSubscriberCount: options.finalSubscriberCount
-                })
+                sessionKind: "partition",
+                sessionMcp: sessionMcpConfig
             });
-            adapter = grokAdapter, shutdownGrok = () => grokAdapter.shutdown()
+            runAdapter = grokAdapter, shutdownGrok = () => grokAdapter.shutdown()
+        } else if (effectiveRuntime === "agy") {
+            let agyProbe = await agyAvailability();
+            if (!agyProbe.ok) return await skipUnavailable(agyProbe.reason);
+            let agyAcpAdapter = createAgyAcpAdapter({
+                cwd: partition.dir,
+                runtimeDir: paths.runtimeDir,
+                sessionKind: "partition",
+                sessionMcp: sessionMcpConfig
+            });
+            runAdapter = agyAcpAdapter, shutdownAgy = () => agyAcpAdapter.shutdown()
         } else if (effectiveRuntime === "pi") {
             if (!model) return await skipUnavailable("pi partition has no model: set `model: provider/modelId` in the partition CLAUDE.md frontmatter, or `pi.model` in the global runtime config");
             logInfoMessage("[v12-observe] pi adapter spawn", {
@@ -221,20 +240,24 @@ function createMetaSession(options) {
                 model,
                 thinkingLevel: effort
             });
-            adapter = piAdapter, shutdownPi = () => piAdapter.shutdown()
-        } else adapter = createAgentSdkAdapter();
+            runAdapter = piAdapter, shutdownPi = () => piAdapter.shutdown()
+        } else runAdapter = createAgentSdkAdapter();
         let pendingToolEventWrites = [],
             settled = !1,
-            inboxDir = partitionInboxDir(paths, partition.name),
-            partitionInboxEntries = await readPartitionInboxEntries(paths, partition.name),
-            partitionInboxSection = renderPartitionInboxSection(inboxDir, partitionInboxEntries),
-            partitionSection = `### Partition
+            maxDurationMs = Math.max(1, partition.schedule.max_duration_ms),
+            errorMessage, error = new Error(`partition timeout: ${partition.name} exceeded ${maxDurationMs}ms`),
+            timeoutTimer, abortController = new AbortController;
+        try {
+            let inboxDir = partitionInboxDir(paths, partition.name),
+                partitionInboxEntries = await readPartitionInboxEntries(paths, partition.name),
+                partitionInboxSection = renderPartitionInboxSection(inboxDir, partitionInboxEntries),
+                partitionSection = `### Partition
 - Name: ${partition.name}
 - cwd: ${partition.dir}/
 - Inbox: ${inboxDir}/
 - runtime: ${effectiveRuntime}
 `,
-            prompt = partitionInboxSection ? `${partition.promptContent}
+                prompt = partitionInboxSection ? `${partition.promptContent}
 
 ${partitionSection}
 ${runtimeContext}
@@ -243,34 +266,29 @@ ${partitionInboxSection}` : `${partition.promptContent}
 
 ${partitionSection}
 ${runtimeContext}`,
-            aladuoMcpServer = createAladuoMcpServer(paths, {
-                sessionKey,
-                bus,
-                sessionContextKind: "meta",
-                callerRuntime: effectiveRuntime,
-                resolveMain: options.resolveMain,
-                finalSubscriberCount: options.finalSubscriberCount
-            }),
-            partitionTools = [...new Set([...PARTITION_CORE_TOOLS, ...partition.claudeTools ?? []])],
-            abortController = new AbortController;
-        logInfoMessage("[meta-session] executing partition", {
-            partition: partition.name
-        });
-        let systemPrompt = effectiveRuntime === "grok" ? buildSystemPromptForChannelConfig({
-                channel_kind: "meta",
-                prompt_mode: partition.prompt_mode ?? "append"
-            }, sessionKey, void 0, void 0, effectiveRuntime) : void 0,
-            maxDurationMs = Math.max(1, partition.schedule.max_duration_ms),
-            errorMessage, error = new Error(`partition timeout: ${partition.name} exceeded ${maxDurationMs}ms`),
-            timeoutHandle;
-        try {
-            let claudeContextProfile = await prepareClaudeContextProfile(paths, {
+                aladuoMcpServer = createAladuoMcpServer(paths, {
+                    sessionKey,
+                    bus,
+                    sessionContextKind: "meta",
+                    callerRuntime: effectiveRuntime,
+                    resolveMain: options.resolveMain,
+                    finalSubscriberCount: options.finalSubscriberCount
+                }),
+                partitionTools = [...new Set([...PARTITION_CORE_TOOLS, ...partition.claudeTools ?? []])];
+            logInfoMessage("[meta-session] executing partition", {
+                partition: partition.name
+            });
+            let systemPrompt = effectiveRuntime === "grok" || effectiveRuntime === "agy" ? buildSystemPromptForChannelConfig({
+                    channel_kind: "meta",
+                    prompt_mode: partition.prompt_mode ?? "append"
+                }, sessionKey, void 0, void 0, effectiveRuntime) : void 0,
+                claudeContextProfile = await prepareClaudeContextProfile(paths, {
                     runtime: effectiveRuntime,
                     model,
                     cwd: partition.dir,
                     effective: null
                 }),
-                runPromise = adapter.run({
+                runPromise = runAdapter.run({
                     prompt: effectiveRuntime === "pi" ? prompt : stringToMessageGenerator(prompt),
                     cwd: partition.dir,
                     model: effectiveRuntime === "claude" ? claudeContextProfile.effectiveModel ?? model : effectiveRuntime === "pi" ? void 0 : model,
@@ -307,7 +325,7 @@ ${runtimeContext}`,
                     }
                 }),
                 promise = new Promise((resolve, reject) => {
-                    timeoutHandle = setTimeout(() => {
+                    timeoutTimer = setTimeout(() => {
                         runPromise.catch(err => {
                             logWarnMessage("[meta-session] late sdk completion after timeout", {
                                 partition: partition.name,
@@ -320,7 +338,7 @@ ${runtimeContext}`,
         } catch (err) {
             settled = !0, err === error ? (outcome = "timeout", abortController.abort()) : (outcome = "error", errorMessage = err instanceof Error ? err.message : String(err))
         } finally {
-            timeoutHandle && clearTimeout(timeoutHandle)
+            timeoutTimer && clearTimeout(timeoutTimer)
         }
         if (!outcome) {
             let partitionOutputText = normalizePartitionOutputText(runResult?.text);
@@ -356,6 +374,14 @@ ${runtimeContext}`,
                     error: err instanceof Error ? err.message : String(err)
                 })
             }
+        }
+        if (shutdownAgy) try {
+            await shutdownAgy()
+        } catch (err) {
+            logWarnMessage("[meta-session] agy adapter shutdown threw", {
+                partition: partition.name,
+                error: err instanceof Error ? err.message : String(err)
+            })
         }
         if (shutdownPi) {
             logInfoMessage("[v12-observe] pi adapter shutdown", {

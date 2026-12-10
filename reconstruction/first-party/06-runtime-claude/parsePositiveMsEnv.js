@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: parsePositiveMsEnv  (minified: tH, daemon.pretty.js:57030)
+// symbol: parsePositiveMsEnv  (minified: r6, daemon.pretty.js:57042)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.5.8 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,5 +10,5 @@
 function parsePositiveMsEnv(rawValue, fallback) {
     if (rawValue === void 0) return fallback;
     let parsed = Number(rawValue);
-    return Number.isInteger(parsed) && parsed >= 1 && parsed <= ylt ? parsed : fallback
+    return Number.isInteger(parsed) && parsed >= 1 && parsed <= Ldt ? parsed : fallback
 }

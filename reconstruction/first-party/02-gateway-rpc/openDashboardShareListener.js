@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: openDashboardShareListener  (minified: TA, daemon.pretty.js:91958)
+// symbol: openDashboardShareListener  (minified: xN, daemon.pretty.js:92619)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.10 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 30 renamed — 4 from the code at the binding (rule), 26 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,16 +8,16 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function openDashboardShareListener(options) {
-    let socketPath = Ryt(options.socketDir, options.kind),
-        app = (0, PEe.default)({
+    let socketPath = gvt(options.socketDir, options.kind),
+        app = (0, xRe.default)({
             logger: !1,
             forceCloseConnections: !0,
-            keepAliveTimeout: Pyt
+            keepAliveTimeout: bvt
         }),
         ended = !1,
         lockedOut = !1,
         pinWrong = 0,
-        pinDigest = IEe(options.pin),
+        pinDigest = SRe(options.pin),
         viewers = 0,
         peakViewers = 0,
         connectionsTotal = 0,
@@ -28,7 +28,7 @@ async function openDashboardShareListener(options) {
         weakSet = new WeakSet,
         onConnection = connSocket => {
             if (connectionsTotal++, viewers >= options.maxViewers) {
-                weakSet.add(connSocket), connSocket.end(Tyt, () => connSocket.destroy());
+                weakSet.add(connSocket), connSocket.end(_vt, () => connSocket.destroy());
                 return
             }
             viewers++, peakViewers = Math.max(peakViewers, viewers), connSocket.once("close", () => {
@@ -50,15 +50,15 @@ async function openDashboardShareListener(options) {
     app.addHook("onRequest", async (request, reply) => {
         if (weakSet.has(request.raw.socket)) return reply.hijack();
         if (isShareOver()) return reply.code(403).send(shareEndedBody());
-        let pinHeader = request.headers[kyt];
+        let pinHeader = request.headers[pvt];
         if (typeof pinHeader != "string") return reply.code(401).send({
             error: "pin_required"
         });
-        if (eJ.timingSafeEqual(IEe(pinHeader), pinDigest)) {
+        if (_G.timingSafeEqual(SRe(pinHeader), pinDigest)) {
             pinPasses++, lastRequestAt = new Date().toISOString(), firstPinPassAt ??= lastRequestAt;
             return
         }
-        return pinWrong++, pinWrong < xyt ? reply.code(401).send({
+        return pinWrong++, pinWrong < mvt ? reply.code(401).send({
             error: "pin_wrong"
         }) : (lockedOut = !0, ended = !0, options.onLockout(), reply.code(403).send(shareEndedBody()))
     }), app.post("/rpc", async (rpcRequest, rpcReply) => {
@@ -88,7 +88,7 @@ async function openDashboardShareListener(options) {
     try {
         await app.listen({
             path: socketPath
-        }), await vyt.chmod(socketPath, 384)
+        }), await cvt.chmod(socketPath, 384)
     } catch (err) {
         throw await app.close().catch(() => {}), err
     }

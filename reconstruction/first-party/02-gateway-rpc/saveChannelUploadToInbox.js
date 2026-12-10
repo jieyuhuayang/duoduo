@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: saveChannelUploadToInbox  (minified: _Se, daemon.pretty.js:89895)
+// symbol: saveChannelUploadToInbox  (minified: fxe, daemon.pretty.js:90541)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.7.0 (maps/history_daemon.json)
 // locals: 12 renamed — 0 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,13 +8,13 @@
 
 async function saveChannelUploadToInbox(paths, sessionKey, fileName, mime, contentBase64, options = {}) {
     let safeName = sanitizeUploadFileName(fileName),
-        inboxDir = lp.join(paths.workDir, "inbox", safeName);
+        inboxDir = Mp.join(paths.workDir, "inbox", safeName);
     await ensureDirectoryExists(inboxDir);
     let content = Buffer.from(contentBase64, "base64"),
-        digest = rmt.createHash("sha256").update(content).digest("hex"),
-        ext = lp.extname(safeName),
-        filePath = lp.join(inboxDir, `${digest}${ext}`);
-    return await writeFileAtomic(filePath, content), await smt({
+        digest = Jgt.createHash("sha256").update(content).digest("hex"),
+        ext = Mp.extname(safeName),
+        filePath = Mp.join(inboxDir, `${digest}${ext}`);
+    return await writeFileAtomic(filePath, content), await Zgt({
         dir: inboxDir,
         safeName,
         digest,

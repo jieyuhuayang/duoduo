@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: updateSessionDisplayName  (minified: Rq, daemon.pretty.js:36995)
+// symbol: updateSessionDisplayName  (minified: T2, daemon.pretty.js:36996)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.4 — first release whose bundle holds this declaration; body changed in v0.7.0, v0.8.7 (maps/history_daemon.json)
 // locals: 11 renamed — 2 from the code at the binding (rule), 9 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,20 +9,20 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function updateSessionDisplayName(paths, sessionKey, displayName, options = {}) {
-    if (assertSessionNotArchiving(sessionKey), !options.mainAuthorized && isReservedMainAliasChange(sessionKey, displayName)) throw new FI(sessionKey);
+    if (assertSessionNotArchiving(sessionKey), !options.mainAuthorized && isReservedMainAliasChange(sessionKey, displayName)) throw new ST(sessionKey);
     let updatedMeta = null;
     return await runWithSessionMutex(sessionKey, async () => {
         let sessionMetaPath = resolveSessionMetaPath(paths, sessionKey),
             raw;
         try {
-            raw = await Ka.readFile(sessionMetaPath, "utf8")
+            raw = await ru.readFile(sessionMetaPath, "utf8")
         } catch {
             return
         }
-        let parsedMatter = (0, kv.default)(raw, rr),
+        let parsedMatter = (0, uw.default)(raw, ar),
             data = parsedMatter.data;
         if (data.session_key !== sessionKey || typeof data.kind != "string" || data.display_name !== void 0 && typeof data.display_name != "string") return;
-        if (!options.mainAuthorized && isReservedMainAliasChange(sessionKey, null, data.display_name)) throw new FI(sessionKey);
+        if (!options.mainAuthorized && isReservedMainAliasChange(sessionKey, null, data.display_name)) throw new ST(sessionKey);
         let trimmedName = displayName === null ? "" : displayName.trim(),
             nextMeta = {
                 ...data,
@@ -30,6 +30,6 @@ async function updateSessionDisplayName(paths, sessionKey, displayName, options 
                 kind: data.kind,
                 display_name: trimmedName.length > 0 ? trimmedName : void 0
             };
-        await writeFileAtomic(sessionMetaPath, kv.default.stringify(parsedMatter.content, stripUndefinedFieldsDeep(nextMeta))), updatedMeta = stripUndefinedFieldsDeep(nextMeta)
+        await writeFileAtomic(sessionMetaPath, uw.default.stringify(parsedMatter.content, stripUndefinedFieldsDeep(nextMeta))), updatedMeta = stripUndefinedFieldsDeep(nextMeta)
     }), updatedMeta && notifySessionFileChanged(sessionKey, "meta"), updatedMeta
 }

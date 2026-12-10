@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: postMemorySignalsToInboxes  (minified: hA, daemon.pretty.js:69115)
+// symbol: postMemorySignalsToInboxes  (minified: dN, daemon.pretty.js:69819)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.6 — first release whose bundle holds this declaration; body changed in v0.5.8, v0.8.0 (maps/history_daemon.json)
 // locals: 9 renamed — 2 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -26,11 +26,11 @@ function postMemorySignalsToInboxes(signals, ctx) {
             }
         }
         let inboxDir = partitionInboxDirFromVar(ctx.varDir, signal.partition);
-        fu.mkdirSync(inboxDir, {
+        xu.mkdirSync(inboxDir, {
             recursive: !0
         });
-        let pendingPath = dy.join(inboxDir, signal.pendingFilename);
-        if (!ctx.force && fu.existsSync(pendingPath)) {
+        let pendingPath = Jy.join(inboxDir, signal.pendingFilename);
+        if (!ctx.force && xu.existsSync(pendingPath)) {
             result.withheld.push({
                 kind: signal.kind,
                 partition: signal.partition,
@@ -38,9 +38,9 @@ function postMemorySignalsToInboxes(signals, ctx) {
             });
             continue
         }
-        if (ctx.force) fu.writeFileSync(pendingPath, signal.pendingBody, "utf8");
+        if (ctx.force) xu.writeFileSync(pendingPath, signal.pendingBody, "utf8");
         else try {
-            fu.writeFileSync(pendingPath, signal.pendingBody, {
+            xu.writeFileSync(pendingPath, signal.pendingBody, {
                 encoding: "utf8",
                 flag: "wx"
             })

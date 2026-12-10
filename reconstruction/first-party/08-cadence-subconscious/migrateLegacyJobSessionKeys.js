@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: migrateLegacyJobSessionKeys  (minified: b0e, daemon.pretty.js:70930)
+// symbol: migrateLegacyJobSessionKeys  (minified: pTe, daemon.pretty.js:72280)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 11 renamed — 3 from the code at the binding (rule), 8 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -15,10 +15,10 @@ async function migrateLegacyJobSessionKeys(paths) {
         errors: 0
     };
     for (let scope of ["active", "archive"]) {
-        let dir = y0e.join(paths.jobsDir, scope),
+        let dir = dTe.join(paths.jobsDir, scope),
             fileNames;
         try {
-            fileNames = await OA.readdir(dir)
+            fileNames = await oD.readdir(dir)
         } catch {
             continue
         }
@@ -26,9 +26,9 @@ async function migrateLegacyJobSessionKeys(paths) {
             if (!fileName.endsWith(".md")) continue;
             let jobId = fileName.slice(0, -3);
             try {
-                let content = await OA.readFile(y0e.join(dir, fileName), "utf8"),
-                    data = (0, AA.default)(content, rr).data,
-                    outcome = await C_t(paths, jobId, data, scope);
+                let content = await oD.readFile(dTe.join(dir, fileName), "utf8"),
+                    data = (0, sD.default)(content, ar).data,
+                    outcome = await Bkt(paths, jobId, data, scope);
                 outcome === "migrated" ? summary.migrated++ : outcome === "collision" ? summary.collisions++ : summary.skipped++
             } catch (err) {
                 summary.errors++, logWarnMessage("[job-key-migration] failed to migrate job session key", {

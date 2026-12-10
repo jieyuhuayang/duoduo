@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: runSpineCatRpc  (minified: u0e, daemon.pretty.js:93137)
+// symbol: runSpineCatRpc  (minified: nTe, daemon.pretty.js:95375)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 9 renamed — 1 from the code at the binding (rule), 8 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -16,7 +16,7 @@ async function runSpineCatRpc(paths, params) {
             stderr: ""
         };
     try {
-        let catArgs = ZEe(XEe(catParams)),
+        let catArgs = HIe(WIe(catParams)),
             voidSessionKeys = catParams.redact === "external" ? await listVoidChannelSessions(paths) : null;
         await runSpineCatCommand(paths, catArgs, new Date, output, {
             overRpc: !0,
@@ -25,7 +25,7 @@ async function runSpineCatRpc(paths, params) {
             } : {}
         })
     } catch (err) {
-        throw err instanceof XS && err.isUsage ? new SpineRpcParamsError(err.message) : err
+        throw err instanceof Jk && err.isUsage ? new SpineRpcParamsError(err.message) : err
     }
     return {
         text: output.stdout

@@ -1,33 +1,36 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: initMetaSessionModule  (minified: qPe, daemon.pretty.js:88380)
+// symbol: initMetaSessionModule  (minified: dAe, daemon.pretty.js:89022)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1 (maps/history_daemon.json)
+// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.9.0 (maps/history_daemon.json)
 // changelog v0.8.0 (medium): The single memory weaver is now two partitions with separate jobs — one distils raw experience into fragments, one consolidates them into intuition.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var cxt, initMetaSessionModule = C(() => {
+var LRt, initMetaSessionModule = $(() => {
     "use strict";
     initAgentSdkAdapterModule();
     initCodexAppServerModule();
     initGrokAcpRuntimeModule();
-    tG();
-    rG();
-    AC();
+    initAgyAcpRuntimeModule();
+    initChannelConfigFrontmatterModule();
+    initAladuoMcpServerNameModule();
+    initPiWorkerAdapterModule();
+    eZ();
+    initWorkerToolContextModule();
     initRuntimeValidationModule();
-    ih();
+    Ph();
     initSpineEventLogModule();
     initGapSpanModule();
-    bK();
-    vK();
-    DJ();
+    QZ();
+    e3();
+    AK();
     initChannelConfigLoaderModule();
-    fl();
+    Il();
     initLogLevelModule();
-    SI();
+    oT();
     initDrainRecordModule();
     initSubconsciousPlaylistModule();
-    qu();
+    nl();
     initPartitionRunStateModule();
-    cxt = new Set(["gradient-distiller", "intuition-weaver"])
+    LRt = new Set(["gradient-distiller", "intuition-weaver"])
 });

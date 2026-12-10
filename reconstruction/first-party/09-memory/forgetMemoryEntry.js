@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: forgetMemoryEntry  (minified: Uxe, daemon.pretty.js:70226)
+// symbol: forgetMemoryEntry  (minified: M0e, daemon.pretty.js:70930)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.5 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 17 renamed — 1 from the code at the binding (rule), 16 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,30 +11,30 @@ function forgetMemoryEntry(states, kernelDir, options = {}) {
     let staleNodes = states.filter(entry => entry.state === "STALE").sort((left, b) => compareStringsAscending(left.rel, b.rel)),
         relPaths = staleNodes.map(node => node.rel);
     if (relPaths.length === 0 || options.dryRun) return relPaths;
-    let memoryDir = KS.join(kernelDir, "memory"),
+    let memoryDir = Ck.join(kernelDir, "memory"),
         gitToplevel = resolveGitToplevelSync(memoryDir);
-    if (gitToplevel !== null && jxe.existsSync(KS.join(gitToplevel, ".git", "index.lock"))) return [];
+    if (gitToplevel !== null && A0e.existsSync(Ck.join(gitToplevel, ".git", "index.lock"))) return [];
     try {
-        let rmResult = fy("git", ["rm", "--ignore-unmatch", "--", ...relPaths], {
+        let rmResult = Gy("git", ["rm", "--ignore-unmatch", "--", ...relPaths], {
             cwd: memoryDir,
             encoding: "utf8"
         });
         if (rmResult.error || rmResult.status !== 0) return [];
-        let diffResult = fy("git", ["diff", "--cached", "--name-only", "--diff-filter=D", "--", ...relPaths], {
+        let diffResult = Gy("git", ["diff", "--cached", "--name-only", "--diff-filter=D", "--", ...relPaths], {
                 cwd: memoryDir,
                 encoding: "utf8"
             }),
             deletedPaths = diffResult.status === 0 && !diffResult.error ? diffResult.stdout.split(`
 `).map(line => line.trim()).filter(filePath => filePath.length > 0) : relPaths;
         if (deletedPaths.length === 0) return [];
-        let commitResult = fy("git", ["-c", "user.name=aladuo", "-c", "user.email=aladuo@local", "commit", "-m", formatForgetCommitMessage(staleNodes), "--", ...deletedPaths], {
+        let commitResult = Gy("git", ["-c", "user.name=aladuo", "-c", "user.email=aladuo@local", "commit", "-m", formatForgetCommitMessage(staleNodes), "--", ...deletedPaths], {
             cwd: memoryDir,
             encoding: "utf8"
         });
-        return commitResult.error || commitResult.status !== 0 ? (fy("git", ["reset", "--quiet", "--", ...deletedPaths], {
+        return commitResult.error || commitResult.status !== 0 ? (Gy("git", ["reset", "--quiet", "--", ...deletedPaths], {
             cwd: memoryDir,
             encoding: "utf8"
-        }), fy("git", ["checkout", "--", ...deletedPaths], {
+        }), Gy("git", ["checkout", "--", ...deletedPaths], {
             cwd: memoryDir,
             encoding: "utf8"
         }), []) : deletedPaths

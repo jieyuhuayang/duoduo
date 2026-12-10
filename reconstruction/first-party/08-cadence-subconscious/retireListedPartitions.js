@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: retireListedPartitions  (minified: k0e, daemon.pretty.js:70983)
+// symbol: retireListedPartitions  (minified: yTe, daemon.pretty.js:72333)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 4 renamed — 1 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 
 async function retireListedPartitions(paths) {
     let results = [];
-    for (let partition of A_t) try {
+    for (let partition of Vkt) try {
         results.push(await retirePartitionOnce(paths, partition))
     } catch (err) {
         logWarnMessage(`[init] retiring partition '${partition.name}' failed: ${formatYamlErrorMessage(err)}`), results.push({

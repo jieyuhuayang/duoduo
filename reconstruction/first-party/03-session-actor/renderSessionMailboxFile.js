@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: renderSessionMailboxFile  (minified: bI, daemon.pretty.js:34146)
+// symbol: renderSessionMailboxFile  (minified: nT, daemon.pretty.js:34142)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.3.1 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 10 renamed — 3 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,8 +13,8 @@ async function renderSessionMailboxFile(paths, sessionKey, items) {
     lines.push("", "## Notes", "");
     let sessionMailboxNotesPath = resolveSessionMailboxNotesPath(paths, sessionKey);
     try {
-        let noteLines = (await Er.readFile(sessionMailboxNotesPath, "utf8")).trim().split(`
-`).filter(Boolean).slice(-QQe);
+        let noteLines = (await Ar.readFile(sessionMailboxNotesPath, "utf8")).trim().split(`
+`).filter(Boolean).slice(-Snt);
         for (let noteLine of noteLines) try {
             let parsed = JSON.parse(noteLine);
             lines.push(`- ${parsed.ts} ${parsed.note}`)

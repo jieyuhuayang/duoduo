@@ -60,6 +60,15 @@
       ],
       "names": 6,
       "note": "dashboard subcommand (new in v0.8.9): `duoduo dashboard share [--ttl] | --status | --stop`, a temporary tailcat tunnel to the read-only port. First-party: no installed package exports these names, and the block refers to the first-party renderRpcError."
+    },
+    {
+      "marker": [
+        "MCP_BRIDGE_SUBCOMMAND",
+        "resolveMcpBridgeCommand",
+        "runMcpBridgeCommand"
+      ],
+      "names": 7,
+      "note": "mcp-bridge subcommand, new in v0.9.0: `duoduo mcp-bridge`, spawned by the daemon ACP runtimes (env DUODUO_MCP_SOCKET / DUODUO_MCP_TOKEN) to bridge stdio MCP to the daemon unix socket. First-party: its own error text names `duoduo mcp-bridge`, and the cli entry dispatches command \"mcp-bridge\" to runMcpBridgeCommand."
     }
   ]
 }

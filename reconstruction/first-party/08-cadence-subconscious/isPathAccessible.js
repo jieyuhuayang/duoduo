@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: isPathAccessible  (minified: M_t, daemon.pretty.js:71033)
+// symbol: isPathAccessible  (minified: Gkt, daemon.pretty.js:72383)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 async function isPathAccessible(targetPath) {
     try {
-        return await S0e.access(targetPath), !0
+        return await gTe.access(targetPath), !0
     } catch {
         return !1
     }

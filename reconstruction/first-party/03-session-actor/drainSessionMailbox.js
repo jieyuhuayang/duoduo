@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: drainSessionMailbox  (minified: xRe, daemon.pretty.js:72203)
+// symbol: drainSessionMailbox  (minified: yPe, daemon.pretty.js:73523)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.3.1, v0.3.4, v0.3.5, v0.3.7, v0.4.0, v0.4.2, v0.4.3, v0.4.5, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.10, v0.6.0, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.8.7 (maps/history_daemon.json)
-// locals: 239 renamed — 64 from the code at the binding (rule), 175 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.3.1, v0.3.4, v0.3.5, v0.3.7, v0.4.0, v0.4.2, v0.4.3, v0.4.5, v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.5.10, v0.6.0, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.8.7, v0.9.0 (maps/history_daemon.json)
+// locals: 241 renamed — 67 from the code at the binding (rule), 174 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.5.4 (medium): surfaces a per-session "runtime unavailable" error instead of failing silently.
 // changelog v0.5.5 (medium): Parallel worker-completion notifications are coalesced into one turn.
 // changelog v0.8.7 (medium): **Every channel session gets a role.** The session aliased `main` reads a short main-role text, every other channel session a member-role text.
@@ -49,7 +49,7 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
             let currentStreamGeneration = options.getStreamGeneration?.(),
                 inProcessBreak = detectInProcessBreak(usageTotals, initialStreamGeneration !== void 0 && currentStreamGeneration !== void 0 && currentStreamGeneration !== initialStreamGeneration);
             await appendDrainRecord(paths, {
-                id: vRe.randomUUID(),
+                id: pPe.randomUUID(),
                 session_key: sessionKey,
                 sdk_session_id: sdkSessionId,
                 drain_started_at: new Date(now).toISOString(),
@@ -142,8 +142,8 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
             }
         }
         await runTimedDrainPhase(perf, "mailbox_render_ms", async () => renderSessionMailboxFile(paths, sessionKey, pendingItems));
-        let batchSize = options.batchSize ?? WJ,
-            mergeWindowMs = options.mergeWindowMs ?? JJ,
+        let batchSize = options.batchSize ?? BK,
+            mergeWindowMs = options.mergeWindowMs ?? HK,
             sdk = options.sdk ?? createAgentSdkAdapter(),
             batch = await batchDrainItems(paths, pendingItems, {
                 fallbackBatchSize: batchSize,
@@ -200,7 +200,7 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
                 lastOutboxRecord,
                 outboxRecords
             }), sessionState = await runTimedDrainPhase(perf, "session_state_ms", async () => readSessionRuntimeState(paths, sessionKey)), sessionInfoFromState = buildSessionInfoFromState(paths, sessionKey, sessionState ?? void 0), statelessJob = options.jobContext?.stateless === !0, pendingGatewayNotice = sessionState?.pending_gateway_notice, pendingInterruptedContext = sessionState?.pending_interrupted_context, pendingSkipRewind = sessionState?.pending_skip_rewind, gatewayNoticeCleared = !1, interruptedContextCleared = !1, skipRewindCleared = !1, costBaseline = sessionState?.claude_cost_baseline, timeGapConsumed = !1, pendingCompactNotice = resolvePendingCompactNotice(sessionState), compactNoticeInjected = !1, restartHintDecision = decideRestartHintInjection({
-                currentDaemonStartedAt: jJ,
+                currentDaemonStartedAt: NK,
                 sessionKey,
                 lastEventAt: sessionState?.last_event_at,
                 lastSeenDaemonStartedAt: sessionState?.last_seen_daemon_started_at
@@ -209,7 +209,7 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
             last_seen_daemon_started_at: restartHintDecision.writeLastSeenAtEntry
         }).catch(() => {});
         let daemonRestartHint = restartHintDecision.inject ? {
-                startedAt: jJ
+                startedAt: NK
             } : void 0,
             writeLastSeenOnInjectSuccess = restartHintDecision.writeLastSeenOnInjectSuccess,
             daemonRestartHintInjected = !1,
@@ -369,12 +369,25 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
             },
             noteSuffix: `runtime_unavailable=${activeRuntime}`
         });
-        let boundSdkSessionId = sessionState?.sdk_session_id,
-            boundRuntime = sessionState?.sdk_session_runtime;
-        if (resolvedItems.length > 0 && !statelessJob && boundSdkSessionId && boundRuntime && boundRuntime !== activeRuntime) return refuseBatch({
+        if (resolvedItems.length > 0 && activeRuntime === "agy")
+            for (let resolvedItem of resolvedItems) {
+                let promptMode = applyJobSdkConfigOverride(await resolveEffectiveChannelConfigForEvent(paths, resolvedItem.event), options.jobContext?.sdkConfig)?.prompt_mode ?? options.jobContext?.sdkConfig?.prompt_mode;
+                if (isAgyPromptOverrideRefused(activeRuntime, promptMode)) return refuseBatch({
+                    guidance: `${tu} Request was not executed.`,
+                    stage: "runtime_refused",
+                    payloadExtra: {
+                        outcome: "runtime_refused",
+                        runtime: activeRuntime
+                    },
+                    noteSuffix: "runtime_refused=agy_prompt_override"
+                })
+            }
+        let sdkSessionId2 = sessionState?.sdk_session_id,
+            sdkSessionRuntime = sessionState?.sdk_session_runtime;
+        if (resolvedItems.length > 0 && !statelessJob && sdkSessionId2 && sdkSessionRuntime && sdkSessionRuntime !== activeRuntime) return refuseBatch({
             guidance: renderRuntimeMismatchGuidance({
-                boundRuntime,
-                sdkSessionId: boundSdkSessionId,
+                boundRuntime: sdkSessionRuntime,
+                sdkSessionId: sdkSessionId2,
                 requestedRuntime: activeRuntime,
                 isChannel: classifySessionKeyOrUnknown(sessionKey) === "channel"
             }),
@@ -382,10 +395,10 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
             payloadExtra: {
                 outcome: "runtime_mismatch",
                 runtime: activeRuntime,
-                bound_runtime: boundRuntime,
-                sdk_session_id: boundSdkSessionId
+                bound_runtime: sdkSessionRuntime,
+                sdk_session_id: sdkSessionId2
             },
-            noteSuffix: `runtime_mismatch=${boundRuntime}->${activeRuntime}`
+            noteSuffix: `runtime_mismatch=${sdkSessionRuntime}->${activeRuntime}`
         });
         sessionInfoFromState.forkFrom && (options.runtime !== "codex" || statelessJob) && (sessionInfoFromState.forkFrom = void 0, await clearSessionRuntimeStateField(paths, sessionKey, "pending_fork_to").catch(() => {})), await clearModelOverrideOnRuntimeFlip(paths, sessionKey, {
             snapshotModel: sessionState?.model,
@@ -447,7 +460,7 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
                     systemPrompt,
                     sdkRunConfig
                 } = drainTurnContext,
-                kindlessConfig = await lRe(paths, drainTurnContext.anchorChannelConfig, options.jobContext?.sdkConfig),
+                kindlessConfig = await nPe(paths, drainTurnContext.anchorChannelConfig, options.jobContext?.sdkConfig),
                 turnModelWithLayer = resolveTurnModelWithLayer({
                     jobModel: options.jobContext?.model,
                     sessionModel: sessionInfoFromState.model,
@@ -711,7 +724,7 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
                     eventPayload = isNonNullObject(resolvedItem.event.payload) ? resolvedItem.event.payload : void 0,
                     payloadMediaRefs = extractPayloadMediaRefs(resolvedItem.event.payload),
                     effectiveConfig = applyJobSdkConfigOverride(await runTimedDrainPhase(perf, "effective_config_ms", async () => resolveEffectiveChannelConfigForEvent(paths, resolvedItem.event)), options.jobContext?.sdkConfig),
-                    kindlessConfig = await lRe(paths, effectiveConfig, options.jobContext?.sdkConfig),
+                    kindlessConfig = await nPe(paths, effectiveConfig, options.jobContext?.sdkConfig),
                     turnModelWithLayer = resolveTurnModelWithLayer({
                         jobModel: options.jobContext?.model,
                         sessionModel: sessionInfoFromState.model,
@@ -766,7 +779,7 @@ async function drainSessionMailbox(paths, sessionKey, options = {}) {
                             cron: options.jobContext.cron
                         })
                     }
-                    jobTick && (prompt = xbt)
+                    jobTick && (prompt = Nxt)
                 }
                 let daemonRestartHintForTurn = !daemonRestartHintInjected && daemonRestartHint ? daemonRestartHint : void 0,
                     compactNoticeForTurn = (effectiveConfig?.auto_compact_idle_minutes ?? 0) > 0 && !compactNoticeInjected && pendingCompactNotice ? pendingCompactNotice : void 0,

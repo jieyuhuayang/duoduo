@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: acquireRuntimeWriterLock  (minified: sW, daemon.pretty.js:91083)
+// symbol: acquireRuntimeWriterLock  (minified: xJ, daemon.pretty.js:91743)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.8.0 (maps/history_daemon.json)
 // locals: 11 renamed — 2 from the code at the binding (rule), 9 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -18,21 +18,21 @@ async function acquireRuntimeWriterLock(paths, options = {}) {
             started_at: now.toISOString(),
             last_heartbeat_at: now.toISOString()
         };
-    await qS.mkdir(paths.runLocksDir, {
+    await xk.mkdir(paths.runLocksDir, {
         recursive: !0
     });
-    let tempPath = `${runtimeWriterLockPath}.${pid}-${Nmt.randomUUID()}`,
+    let tempPath = `${runtimeWriterLockPath}.${pid}-${xyt.randomUUID()}`,
         linked = !1;
     try {
         await writeJsonFileAtomic(tempPath, lock);
         try {
-            await qS.link(tempPath, runtimeWriterLockPath), linked = !0
+            await xk.link(tempPath, runtimeWriterLockPath), linked = !0
         } catch (err) {
             if (err.code !== "EEXIST") throw err
         }
     } finally {
         try {
-            await qS.unlink(tempPath)
+            await xk.unlink(tempPath)
         } catch {}
     }
     if (linked) return {
@@ -41,7 +41,7 @@ async function acquireRuntimeWriterLock(paths, options = {}) {
         lock,
         lockPath: runtimeWriterLockPath
     };
-    let existingLock = await oW(runtimeWriterLockPath);
+    let existingLock = await readRuntimeWriterLockFile(runtimeWriterLockPath);
     return existingLock && !isRuntimeWriterLockStale(existingLock, now, ttlMs) ? {
         acquired: !1,
         stale: !1,

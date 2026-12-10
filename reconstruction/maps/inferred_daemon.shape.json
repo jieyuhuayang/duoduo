@@ -1,7 +1,7 @@
 {
   "source": "daemon.pretty.js",
-  "recorded": "2026-11-28",
-  "package": "v0.8.10",
+  "recorded": "2026-12-06",
+  "package": "v0.9.0",
   "shapes": {
     "createSpineEvent": {
       "kind": "function",
@@ -736,27 +736,6 @@
         "open"
       ]
     },
-    "renderRuntimeUnavailableGuidance": {
-      "kind": "function",
-      "params": 2,
-      "literals": [
-        "- Install the codex CLI, run `codex login`, then send the message again.",
-        "- Install the grok CLI, run `grok login`, then send the message again.",
-        "- Model ids are canonical `provider/modelId`, and the providers are whatever your pi agent dir configures — `models.json`, or an extension that registers them.",
-        "- Nothing to install: the pi runtime ships inside duoduo.",
-        "- The Claude Code native binary ships via the SDK's npm optional dependency. A failed/omitted download leaves it missing. Reinstall without --omit=optional (or set NPM_CONFIG_OPTIONAL=true), or install the matching `@anthropic-ai/claude-agent-sdk-<platform>-<arch>` package, then restart the daemon.",
-        "- reason: ",
-        "Agent runtime 'claude' is unavailable. Request was not executed.",
-        "Agent runtime 'codex' is unavailable. Request was not executed.",
-        "Agent runtime 'grok' is unavailable. Request was not executed.",
-        "This pi session has no model yet. Request was not executed.",
-        "codex",
-        "grok"
-      ],
-      "props": [
-        "join"
-      ]
-    },
     "renderRuntimeMismatchGuidance": {
       "kind": "function",
       "params": 1,
@@ -777,95 +756,6 @@
       ],
       "props": [
         "join"
-      ]
-    },
-    "runManageJobTool": {
-      "kind": "async function",
-      "params": 2,
-      "literals": [
-        "\nWarning: a stale state sidecar from a previous job with this id was found and quarantined at ",
-        "' created successfully. Scheduled: ",
-        "' is archived — it is no longer scheduled. To run it again, create a new job (same or new id) with the instruction below; it starts with fresh state and a fresh session, and the archived session is not restored.\n",
-        "' not found.",
-        "': active job file exists but is invalid: ",
-        "(no owner)",
-        ", CWD: ",
-        ", Model: ",
-        ", Reports to: ",
-        ", Runtime: ",
-        ", Session: ",
-        ". A model id must not contain whitespace.",
-        ". Accepted values are ",
-        ". Pi model ids use the canonical \"provider/modelId\" form. List what this host serves with a pi channel session's `/model`, or `duoduo session model <pi-channel-session>`.",
-        ". The new job starts from fresh state (the old scheduling fields were not carried over).",
-        ".state.json",
-        "Error: ",
-        "Invalid effort: ",
-        "Invalid model id: ",
-        "Invalid pi model id: ",
-        "Job '",
-        "Missing required argument 'id' for 'read' action",
-        "Missing required arguments for 'create' action (id, cron, instruction)",
-        "No active jobs found."
-      ],
-      "props": [
-        "acceptance",
-        "action",
-        "additionalDirectories",
-        "allowedTools",
-        "bus",
-        "callerJobCron",
-        "callerRuntime",
-        "catch",
-        "classifyActiveJob",
-        "context",
-        "createJob",
-        "created_at",
-        "cron",
-        "cwd_rel",
-        "disallowedTools",
-        "effort",
-        "emit",
-        "execution_cwd",
-        "extra_tools",
-        "frontmatter",
-        "getArchivedJob",
-        "getJob",
-        "getWakeRecord",
-        "id",
-        "init",
-        "instruction",
-        "job",
-        "join",
-        "kind",
-        "last_result",
-        "last_run_at",
-        "last_scheduled_at",
-        "length",
-        "listJobs",
-        "listWakeRecords",
-        "map",
-        "message",
-        "model",
-        "note",
-        "ok",
-        "owner_session",
-        "path",
-        "paths",
-        "prompt_mode",
-        "reason",
-        "replace",
-        "run_at",
-        "runtime",
-        "runtime_workspace_dir",
-        "sessionKey",
-        "session_key",
-        "staleSidecarQuarantined",
-        "startsWith",
-        "state",
-        "stateless",
-        "stringify",
-        "trim"
       ]
     },
     "validateConfigValue": {
@@ -931,22 +821,6 @@
         "runtime_mode",
         "version",
         "work_dir"
-      ]
-    },
-    "initChannelProtocolModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "claude",
-        "codex",
-        "grok",
-        "void"
-      ],
-      "props": [],
-      "values": [
-        "70c9fbc6c844ee1d",
-        "891937cb335016e9",
-        "8daa3ee8ffbe307e"
       ]
     },
     "isJobCreateParams": {
@@ -1582,78 +1456,6 @@
         "ad57366865126e55"
       ]
     },
-    "accumulateDrainRecordIntoSummary": {
-      "kind": "function",
-      "params": 2,
-      "literals": [
-        "anthropic",
-        "codex",
-        "grok",
-        "number"
-      ],
-      "props": [
-        "anthropic",
-        "cache",
-        "cache_create_tokens",
-        "cache_creation_input_tokens",
-        "cache_eligible_drains",
-        "cache_eligible_input_tokens",
-        "cache_read_input_tokens",
-        "cache_read_tokens",
-        "cached_tokens",
-        "codex",
-        "drain_duration_ms",
-        "drain_started_at",
-        "drains",
-        "effective_config_ms",
-        "event_read_ms",
-        "fresh_input_tokens",
-        "grok",
-        "input_tokens",
-        "last_drain_at",
-        "mailbox_finalize_ms",
-        "mailbox_merge_ms",
-        "mailbox_parse_ms",
-        "mailbox_render_ms",
-        "outbox_emit_ms",
-        "outbox_lookup_ms",
-        "output_chars",
-        "output_tokens",
-        "perf",
-        "pi",
-        "protocol",
-        "sdk_duration_ms",
-        "sdk_ttft_ms_total",
-        "sdk_ttft_samples",
-        "session_snapshot_ms",
-        "session_state_ms",
-        "session_upsert_ms",
-        "tool_calls",
-        "tool_errors",
-        "total_cache_creation_tokens",
-        "total_cache_read_tokens",
-        "total_cost_usd",
-        "total_drain_duration_ms",
-        "total_drains",
-        "total_effective_config_ms",
-        "total_event_read_ms",
-        "total_input_tokens",
-        "total_mailbox_finalize_ms",
-        "total_mailbox_merge_ms",
-        "total_mailbox_parse_ms",
-        "total_mailbox_render_ms",
-        "total_outbox_emit_ms",
-        "total_outbox_lookup_ms",
-        "total_output_chars",
-        "total_output_tokens",
-        "total_sdk_duration_ms",
-        "total_sdk_ttft_ms",
-        "total_session_snapshot_ms",
-        "total_session_state_ms",
-        "total_session_upsert_ms",
-        "total_tool_calls"
-      ]
-    },
     "runSkipTool": {
       "kind": "async function",
       "params": 2,
@@ -1704,17 +1506,6 @@
         "prevTotalCostUsd",
         "total_cost_usd",
         "usage"
-      ]
-    },
-    "parseScheduleDurationMs": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "Invalid duration format: "
-      ],
-      "props": [
-        "exec",
-        "length"
       ]
     },
     "assertScheduleDurationRepresentable": {
@@ -1808,102 +1599,6 @@
         "type"
       ]
     },
-    "initJobManagerModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        " (finalize auto-archive, not re-armed)",
-        " (no active .md): ",
-        " already exists",
-        " has an unparsable cron schedule \"",
-        " has invalid cron schedule",
-        " is archived — no longer active. It is already off the schedule.",
-        " is archived — no longer active. Reschedule only applies to active jobs.",
-        " is missing ",
-        " is not active (archived or removed) — state writes are active-only",
-        " job file(s) failed to parse and are NOT scheduled: ",
-        " not found",
-        " on immediate retry",
-        " while listing wakes",
-        " — .md archived anyway (degraded cancel), orphan sidecar left at ",
-        " — it cannot be delivered.",
-        " — the other jobs still load",
-        ".corrupt-",
-        ".orphan",
-        ".state.json",
-        ": missing type=job",
-        "; sidecar moved to ",
-        "A wake record needs an owner session — the caller is always the target.",
-        "ENOENT",
-        "Wake record "
-      ],
-      "props": [
-        "NaN",
-        "access",
-        "activeDir",
-        "archiveDir",
-        "archiveJobHoldingLock",
-        "buildJobDefinition",
-        "buildSessionKey",
-        "claudeModelProfiles",
-        "code",
-        "consumeRunAt",
-        "context",
-        "created_at",
-        "cron",
-        "cwd",
-        "cwdRel",
-        "cwd_rel",
-        "dirname",
-        "endsWith",
-        "error",
-        "exists",
-        "expectedClaimCursor",
-        "filter",
-        "getArchiveJobPath",
-        "getArchiveStatePath",
-        "getJob",
-        "getJobPath",
-        "getStatePath",
-        "getTime",
-        "getWakeRecord",
-        "init",
-        "isFinite",
-        "join",
-        "last_result",
-        "last_scheduled_at",
-        "length",
-        "message",
-        "notify",
-        "now",
-        "ownerSession",
-        "owner_session",
-        "parse",
-        "pathExists",
-        "paths",
-        "push",
-        "quarantineOrphanSidecarIfPresent",
-        "readFile",
-        "readJobByPath",
-        "readStateStrict",
-        "readdir",
-        "rename",
-        "renameSidecarOrRollback",
-        "replace",
-        "run_at",
-        "run_count",
-        "runtimeWorkspaceDir",
-        "slice",
-        "state",
-        "success",
-        "toISOString",
-        "toString"
-      ],
-      "values": [
-        "ae0629bebb631637",
-        "f8a2563c3d6855f5"
-      ]
-    },
     "normalizeTurnAbortReason": {
       "kind": "function",
       "params": 1,
@@ -1919,117 +1614,6 @@
       "literals": [],
       "props": []
     },
-    "collectGrokToolCallNames": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "string",
-        "x.ai/tool"
-      ],
-      "props": [
-        "_meta",
-        "filter",
-        "kind",
-        "length",
-        "name",
-        "title",
-        "toolName"
-      ]
-    },
-    "initGrokAcpRuntimeModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        " timed out after ",
-        "_x.ai",
-        "aladuo",
-        "aladuo MCP transport closed",
-        "compact_conversation",
-        "duoduo",
-        "duoduo session",
-        "mcp/sdk_call",
-        "method",
-        "monitor",
-        "request",
-        "scheduler_create",
-        "scheduler_delete",
-        "scheduler_list",
-        "update_goal",
-        "workflow",
-        "x.ai/mcp/sdk",
-        "x.ai/mcp/servers"
-      ],
-      "props": [
-        "clear",
-        "delete",
-        "get",
-        "id",
-        "method",
-        "onclose",
-        "onmessage",
-        "reject",
-        "replies",
-        "resolve",
-        "set",
-        "values"
-      ],
-      "values": [
-        "0eedc70da4cc19bd",
-        "0f8eb4b72b6e0c9e",
-        "7eda9408516ac31c",
-        "93c50251e7c6a628",
-        "97ac85fb03e9a405",
-        "a4b3daf428a0e4f0"
-      ]
-    },
-    "renderJobPromptModeDescription": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        "\n- 'append' (default): the runtime coding preset, then the identity / kind / instance prompt layers.\n- 'override': drops the runtime coding preset/persona; on pi the harness's resident operating floor (tool list + guidelines) is retained.\nUse 'override' for a job whose work is not software engineering and that does not need the coding-agent preset.",
-        " Combining it with runtime:'codex' is rejected, because codex has no Claude Code preset and would receive identical text either way.",
-        "How this job's system prompt is assembled."
-      ],
-      "props": []
-    },
-    "renderJobExtraToolsDescription": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        " (codex built-ins are not restrictable)",
-        ". Unioned with kernel/config/job.md, and stored in the job file under the nested key `claude: { tools }`.",
-        "EXTRA built-in tools to ADD for this job. This is NOT the job's tool list — the job already has the standard core (file, shell, Agent and task tools), and this only appends to it. ADDITIVE ONLY: it can add a tool, never remove one, so it cannot take Edit or Write away from a job; passing a short list does not narrow anything. In practice the useful additions are web/retrieval tools. Claude runtime only"
-      ],
-      "props": []
-    },
-    "buildJobPromptModeExtraToolsSchema": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        "append",
-        "override"
-      ],
-      "props": [
-        "array",
-        "describe",
-        "enum",
-        "optional",
-        "string"
-      ]
-    },
-    "listSelectableJobRuntimes": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        "claude",
-        "codex",
-        "grok"
-      ],
-      "props": [
-        "length",
-        "push"
-      ]
-    },
     "buildJobRuntimeSchemaField": {
       "kind": "function",
       "params": 1,
@@ -2040,57 +1624,6 @@
         "enum",
         "includes",
         "optional"
-      ]
-    },
-    "initManageJobToolModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "                                              already in progress finishes",
-        "  duoduo job archive <id>                     stop future scheduling; a run",
-        "  duoduo job interrupt <id> -r \"<reason>\"     ask the run in progress to end",
-        "  model.",
-        "  move files) — a cheap/fast model. The value is in your instruction, not in",
-        "  the worker's judgment.",
-        "  writing) — a flagship model.",
-        " On codex, the model is guaranteed for stateless/fresh-thread jobs; a thread-resuming codex job keeps its start model (codex freezes model at thread/start; probe-verified).",
-        " Only used by create.",
-        "\"stateless\" to suppress. Applying it would make every follow-up message start a",
-        "- Judgment your instruction cannot encode (open-ended research, design,",
-        "- Multi-file refactor or sustained multi-step debugging — a large-context",
-        "- Steps you already specified (run commands, verify against a checklist,",
-        "<session-key>` lists what this host can serve.",
-        "A Notify with no target reaches the owner.",
-        "A job can also carry its own SDK config on create: prompt_mode ('override' drops the",
-        "A keepalive job may create jobs, but not another keepalive job.",
-        "Action to perform.\n- create: register a new job\n- list: show all active jobs with status\n- read: show a job's full definition, instruction, and last outcome (success, or failure with its error)\nStopping a job and re-arming one are not actions here: `duoduo job archive <id>` and `duoduo job interrupt <id> -r \"<reason>\"` are shell commands, and a job that wants another run of itself calls `RemindDuoduo`.",
-        "Additive only: adds to the standard core (file, shell, Agent and task tools) and can never remove a tool. In practice the useful additions are web/retrieval tools. Claude runtime only. Unioned with kernel/config/job.md, and stored in the job file under the nested key `claude: { tools }`.",
-        "Claude Code",
-        "Codex, GPT",
-        "Conditions someone can check, not an aspiration: the file that must exist,",
-        "Create and inspect background jobs that run on a schedule.\n\nUse this when:\n- A user asks to set up a recurring or one-time automated task (create)\n- You need to check what jobs are currently active (list)\n- You need a job's instruction and its last outcome — success, or failure with its error (read)\n\nStopping a job is a shell command, not an action here: `duoduo job archive <id>` takes it off\nthe schedule while a run already in progress finishes, and `duoduo job interrupt <id> -r\n\"<reason>\"` asks the run in progress to end.\n\nA job is delegation with its own session: its own runtime, its own model, its own working\ndirectory, durable on disk, separately accounted, and — on cron='keepalive' — able to be\nre-engaged later. Reach for one when the work needs a different harness or model than yours,\nmust outlive this turn, or should be accounted separately. An in-session subagent is the\ncheaper choice for fan-out on your own runtime within one turn; pi ships no subagent tool, so\nunless one has been added there, a job is your delegation mechanism.\n\nCreating a job starts a scheduler scan immediately, unless one is already running — then it\nwaits for the next cycle. A new 'once', 'keepalive', '@every', or elapsed '@in' job is due on\nthat scan; a standard cron job waits for its first calendar boundary.\n\nThe job's result comes back to you: a failure wakes you, a success waits and reaches you on\nyour next turn, and a run cut off by a restart that will run again delivers nothing. If a\nperson needs the result as soon as a run finishes, rather than on your next turn, or it must\ngo to someone else, say so in the instruction and have the job call `Notify` with the result.\n\nFor work you may want to follow up on or iterate interactively, use cron='keepalive' —\ndetails on the cron field.",
-        "Creation stops here rather than falling back to a host default. That pause"
-      ],
-      "props": [
-        "array",
-        "boolean",
-        "describe",
-        "enum",
-        "join",
-        "optional",
-        "string"
-      ],
-      "values": [
-        "3d2c21ee34dcf02d",
-        "4a239b88140498a3",
-        "4c80d1e3e324421d",
-        "6b8befe04fab87bc",
-        "89b9ee7b24dc7218",
-        "9cf8b41d0c2a9a31",
-        "a4e9eaa44c162282",
-        "d01ed979c7f5666e",
-        "d4d90374fb92623d",
-        "e2e949302663f020"
       ]
     },
     "classifySessionKey": {
@@ -2157,50 +1690,6 @@
         "orphan",
         "push",
         "session_key"
-      ]
-    },
-    "initViewSessionsToolModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "Read-only view of the sessions this daemon runs.\n\nCall it with no argument to list every active session — key, alias, kind, and your own\nline marked (you). That listing is how you find a target for Notify and the session_key\na job or an attachment needs.\n\nPass session_key to inspect one session instead: its status, cwd, workspace and the\nfilesystem paths behind it. This tool never creates, restores or modifies anything.",
-        "Session to inspect. Omit it to list every active session, including your own marked (you).",
-        "ViewSessions",
-        "mcp__aladuo__ViewSessions"
-      ],
-      "props": [
-        "describe",
-        "optional",
-        "string"
-      ],
-      "values": [
-        "3171f80f309683b2",
-        "6aa60ea033ebb711",
-        "e0604407d523d582"
-      ]
-    },
-    "initRemindDuoduoToolModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "Give this job one more run at `when` (`@in 30m`, or a future ISO timestamp with an explicit\nzone). Your schedule class does not change: a recurring job keeps its cadence alongside\nthis extra run, a one-shot job stays alive for it. Call it before this run ends. A second\ncall replaces the pending time. Write anything you want the next run to look at into your\nworking directory, or rely on your thread; nothing else is carried.",
-        "RemindDuoduo",
-        "Schedule one future turn of this session when your current work needs a later check\nor action and no existing job or callback will bring you back in time. Provide `when`\n(`@in 30m`, or an ISO timestamp with an explicit zone; for a fixed event, confirm its\nactual date and zone first) and a `context` written for a turn that remembers nothing:\nwhy you must return, the first action, where the current evidence lives, who is waiting,\nand what to do if this turn arrives late. This does not delegate work, start another\nsession, or remind the user: at or after the requested time your context is delivered to\nthis session without interrupting a turn already in progress. It fires once; call\nRemindDuoduo again from the woken turn if you still need to check later. The daemon\nreturns an id; `ManageJob(list)` shows it and `duoduo job archive <id>` cancels it before\nit fires. Use `ManageJob(create)` for separate work and `Notify` to reach another session\nnow.",
-        "What the woken turn should inspect and where the current evidence lives. It is the only input that turn has — write it for a version of you that remembers nothing about this moment.",
-        "When to come back: \"@in <duration>\" (e.g. \"@in 30m\", \"@in 1d6h\") or an ISO 8601 timestamp with an explicit timezone (e.g. \"2026-09-11T02:00:00Z\"). \"@in 0s\" means the next scan, i.e. right after this turn.",
-        "When to run once more: \"@in <duration>\" (e.g. \"@in 30m\") or a FUTURE ISO 8601 timestamp with an explicit timezone (e.g. \"2026-09-11T02:00:00Z\"). A time at or before now is rejected — it would be consumed as already spent when this run finalizes, silently ending the loop.",
-        "mcp__aladuo__RemindDuoduo"
-      ],
-      "props": [
-        "describe",
-        "string"
-      ],
-      "values": [
-        "08cdcc5575862e94",
-        "42a5e2c32909f7e5",
-        "54e60627e0bae85b",
-        "d1f4b2cb36502c80",
-        "fe2600590c2a64b6"
       ]
     },
     "deliverRouteEventToSession": {
@@ -3328,28 +2817,6 @@
         "values"
       ]
     },
-    "initActivationLintModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "Edit",
-        "NotebookEdit",
-        "Write",
-        "apply_patch",
-        "edit",
-        "intuition-weaver",
-        "search_replace",
-        "strreplace",
-        "write"
-      ],
-      "props": [],
-      "values": [
-        "04380c26337918f5",
-        "4a44dc15364204a8",
-        "624b60c58c9d8bfb",
-        "ed52f94248fc081c"
-      ]
-    },
     "readIntuitionWeaverLastFinishedMs": {
       "kind": "async function",
       "params": 1,
@@ -4060,36 +3527,6 @@
         "sessionId"
       ]
     },
-    "renderDrainErrorRuntimeHint": {
-      "kind": "function",
-      "params": 2,
-      "literals": [
-        "If this error is from your model endpoint (HTTP 4xx, validation errors, etc.), the endpoint likely doesn't accept the exact wire format Claude Code uses for this version. For third-party compatible endpoints, the most common cause is the `thinking` feature; setting DISABLE_ADAPTIVE=1 DISABLE_THINKING=1 DISABLE_INTERLEAVED_THINKING=1 MAX_THINKING_TOKENS=0 in ~/.config/duoduo/.env and restarting the daemon is the usual fix. If this error recurs on an official Anthropic endpoint, please file an issue at github.com/openduo/duoduo.",
-        "The error above came from the Codex backend in its own words — it is not a duoduo message. Codex runs under the account you authorized with `codex login`, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
-        "The error above came from the Grok backend in its own words — it is not a duoduo message. Grok runs under the account you authorized with `grok login`, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
-        "The error above came from the model provider in pi's own words — it is not a duoduo message. pi talks to the providers configured in your pi agent dir — `models.json`, `auth.json`, or an extension that registers them — and a model id has to be one those credentials can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
-        "The local Claude runtime process exited abnormally. The two common causes are a broken/partial install — the Claude Code native binary (shipped via the SDK's npm optional dependency) failed to download or is corrupt — or a flaky model endpoint that reset the connection mid-request. If you have not changed endpoints, a reinstall/upgrade is the usual fix; adjust the command for how you installed duoduo (npm -g shown here; use your manager/prefix if that is how you installed it), then restart the daemon:\n  npm install -g @openduo/duoduo@latest\n  duoduo daemon restart -r \"reinstalled duoduo after a claude runtime crash\"\n\nIf it persists after reinstalling, or recurs on an official Anthropic endpoint, please file an issue at github.com/openduo/duoduo.",
-        "The local Codex runtime process exited abnormally. duoduo shells out to the `codex` CLI it finds on PATH — reinstalling duoduo will not help. The common causes are a missing/upgraded/broken `codex` install or an expired login. Check both, then restart the daemon:\n  codex --version\n  codex login status\n  duoduo daemon restart -r \"recovering from a codex runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
-        "The local Grok runtime process exited abnormally. duoduo shells out to the `grok` CLI it finds on PATH — reinstalling duoduo or Claude will not help. The common causes are a missing/upgraded/broken `grok` install or a lapsed login. Check both, then restart the daemon:\n  grok --version\n  grok login\n  duoduo daemon restart -r \"recovering from a grok runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
-        "The local pi worker process exited abnormally. The pi runtime is embedded in duoduo — there is no separate CLI to probe — so a broken/partial duoduo install is the usual cause (a provider error would have been reported in the provider's own words instead of a worker exit). Reinstall/upgrade duoduo (npm -g shown here; use your manager/prefix if that is how you installed it), then restart the daemon:\n  npm install -g @openduo/duoduo@latest\n  duoduo daemon restart -r \"reinstalled duoduo after a pi worker crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
-        "This session runs under a /model override (`",
-        "`). If that is the id being rejected, `/model reset` puts the session back on the runtime default, starting with your next message.\n\n",
-        "codex",
-        "enoent",
-        "failed to spawn",
-        "grok",
-        "pi worker exited",
-        "process exited with code",
-        "process terminated by signal",
-        "spawn"
-      ],
-      "props": [
-        "includes",
-        "modelOverride",
-        "runtime",
-        "toLowerCase"
-      ]
-    },
     "clearModelOverrideOnRuntimeFlip": {
       "kind": "async function",
       "params": 3,
@@ -4154,90 +3591,12 @@
         "attachments"
       ]
     },
-    "initMailboxDrainRunnerModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "\n\n<interrupted-entry-sep />\n\n",
-        "Execute your mission for this tick.",
-        "regular:human",
-        "regular:system"
-      ],
-      "props": [],
-      "values": [
-        "39fa9ec190eee7b6",
-        "486ce082dab9a443",
-        "4f4748b0df3b0ebc",
-        "87060523a4a5814a",
-        "9670f1167123a0e7",
-        "cb5b1a03fbabfcc1",
-        "d3dcc6942ea98e63",
-        "de1e477c94a35ee2",
-        "ef2d127de37b942b"
-      ]
-    },
     "encodePiWorkerFrame": {
       "kind": "function",
       "params": 1,
       "literals": [],
       "props": [
         "stringify"
-      ]
-    },
-    "resolvePiWorkerCommand": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        ".bin",
-        "node_modules",
-        "pi-worker.js",
-        "worker.ts"
-      ],
-      "props": [
-        "execPath",
-        "url"
-      ]
-    },
-    "initQueueOutboundAttachmentModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        ".avi",
-        ".bmp",
-        ".csv",
-        ".gif",
-        ".jpeg",
-        ".jpg",
-        ".json",
-        ".mov",
-        ".mp3",
-        ".mp4",
-        ".ogg",
-        ".opus",
-        ".pdf",
-        ".png",
-        ".svg",
-        ".tar",
-        ".txt",
-        ".wav",
-        ".webm",
-        ".webp",
-        ".zip",
-        "Absolute or relative path to the file to send. Relative paths are resolved from the current session's working directory (cwd). To find the current cwd, call ViewSessions with your own session_key first. The path must point to an existing regular file — directories are not supported.",
-        "MIME type of the file. If omitted, inferred from the file extension (e.g. '.png' → 'image/png', '.pdf' → 'application/pdf'). Override only when the extension is ambiguous or missing.",
-        "Queue a file to be sent to the user at the end of this turn.\n\nYou MUST call this before ending any turn where the user asked you to send a file, image, or document.\nThe file is delivered automatically when the turn ends — no further action needed after this call succeeds.\nOnly tell the user the file was sent after this tool returns success.\n\nIf the tool fails (unsupported MIME type or file too large), tell the user the channel limitation\nand offer a fallback (e.g. paste content as text, or ask the user to switch to a channel that supports files)."
-      ],
-      "props": [
-        "describe",
-        "optional",
-        "string"
-      ],
-      "values": [
-        "179dcf3679ff9cb0",
-        "24f75b59f767de80",
-        "79c8fdfe52b0851f",
-        "93f96625c0582144",
-        "eaa06eb92887e472"
       ]
     },
     "parsePiToolResultDetails": {
@@ -4249,28 +3608,6 @@
       "props": [
         "details",
         "parse"
-      ]
-    },
-    "handlePiToolEndObservation": {
-      "kind": "async function",
-      "params": 3,
-      "literals": [
-        "Error:",
-        "[pi] QueueOutboundAttachment refused at the daemon observation point",
-        "string"
-      ],
-      "props": [
-        "is_error",
-        "length",
-        "mime",
-        "path",
-        "reason",
-        "result_json",
-        "session_key",
-        "startsWith",
-        "toISOString",
-        "tool_name",
-        "trim"
       ]
     },
     "buildSessionExecutionPayload": {
@@ -4379,40 +3716,6 @@
       "props": [
         "closed",
         "streamingState"
-      ]
-    },
-    "createModelCommandResolvers": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        " It has no model or effort to show or set.",
-        "blocked",
-        "codex",
-        "compatible",
-        "grok",
-        "rebuild",
-        "unknown",
-        "void"
-      ],
-      "props": [
-        "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
-        "catch",
-        "channelConfigDir",
-        "claudeModelAliases",
-        "claudeModelProfileIssues",
-        "claudeModelProfiles",
-        "cwd",
-        "displayName",
-        "env",
-        "kind",
-        "length",
-        "map",
-        "ok",
-        "reason",
-        "runtime",
-        "sourceChannelId",
-        "sourceKind",
-        "value"
       ]
     },
     "initAbortableAsyncQueueModule": {
@@ -4938,98 +4241,6 @@
         "toISOString"
       ]
     },
-    "executeGatewayCommand": {
-      "kind": "async function",
-      "params": 5,
-      "literals": [
-        "\n\nFix the offending claude.model_profiles entry (global = kernel/config/runtime.md, kind = kernel/config/<kind>.md, instance = the channel descriptor), then run /model again.",
-        "\n\nNote: this id is not in the session's known-models list (run /model to see it). If it is invalid, the next turn will say so — `/model reset` recovers.",
-        "\n### Active Running Tasks",
-        "\n### Recent Finished Tasks (Top 10)",
-        "\nTo cancel a task, use `/task kill <number>`.",
-        " (applied to the live session).",
-        " No context profile is known; using the host/Claude CLI default.",
-        " On a model without max support the Claude SDK runs it as high.",
-        " applies from the next message.",
-        " applies from the next turn.",
-        " config default (",
-        " config)",
-        " is retained: if the user recalls something from before the reset, use it to look up that session's history.",
-        " settings",
-        "\" — a model id has no spaces. ",
-        "\". Valid levels: ",
-        "(default work root)",
-        ") | Output (",
-        ", active=",
-        ", applied to the live session.",
-        ", error=",
-        ", from the ",
-        ", idle=",
-        ", time: "
-      ],
-      "props": [
-        "ALADUO_CADENCE_INTERVAL_MS",
-        "ALADUO_PERMISSION_MODE",
-        "ANTHROPIC_DEFAULT_HAIKU_MODEL",
-        "ANTHROPIC_DEFAULT_OPUS_MODEL",
-        "ANTHROPIC_DEFAULT_SONNET_MODEL",
-        "add",
-        "applied",
-        "args",
-        "available",
-        "cadence",
-        "cancelSession",
-        "clearSession",
-        "cleared",
-        "cliDefaultModel",
-        "configEffort",
-        "configModel",
-        "contextProfile",
-        "contextWindow",
-        "cost_usd",
-        "cwd",
-        "detail",
-        "displayName",
-        "drain_duration_ms",
-        "drain_started_at",
-        "effort",
-        "env",
-        "forEach",
-        "gateway",
-        "get",
-        "getSessionEffort",
-        "getSessionModel",
-        "has",
-        "hasLiveQuery",
-        "health",
-        "index",
-        "interrupted",
-        "jobsDir",
-        "join",
-        "lastServedModel",
-        "last_error",
-        "last_event_at",
-        "last_tick",
-        "length",
-        "listActors",
-        "listPersistentSessions",
-        "listed",
-        "localeCompare",
-        "map",
-        "meta_session",
-        "model",
-        "name",
-        "now",
-        "ok",
-        "origin",
-        "pending_gateway_notice",
-        "piProviders",
-        "previousSessionId",
-        "push",
-        "raw",
-        "reason"
-      ]
-    },
     "writeIngressSnapshot": {
       "kind": "async function",
       "params": 3,
@@ -5049,46 +4260,6 @@
         "sourceName",
         "text",
         "varIngressDir"
-      ]
-    },
-    "CHANNEL_CONFIG_KEY_TYPES": {
-      "kind": "value",
-      "params": null,
-      "value": "bb4977eb5be8d2c8",
-      "preview": "{\"new_session_workspace\":\"string\",\"prompt_mode\":\"prompt_mode\",\"time_gap_minut...",
-      "readers": [
-        "lit:, got \"",
-        "lit:: expected ",
-        "lit:: expected \"append\" or \"override\", got \"",
-        "lit:: expected \"true\" or \"false\", got \"",
-        "lit:: expected a model id with no whitespace, got \"",
-        "lit:: expected a non-negative decimal number, got \"",
-        "lit:: expected one of ",
-        "lit:append",
-        "lit:boolean",
-        "lit:effort_level",
-        "lit:false",
-        "lit:model_id",
-        "lit:nonneg_number",
-        "lit:override",
-        "lit:prompt_mode",
-        "lit:runtime",
-        "lit:string",
-        "lit:string_array",
-        "lit:true",
-        "prop:call",
-        "prop:filter",
-        "prop:hasOwnProperty",
-        "prop:isFinite",
-        "prop:join",
-        "prop:keys",
-        "prop:length",
-        "prop:map",
-        "prop:prototype",
-        "prop:split",
-        "prop:stringify",
-        "prop:test",
-        "prop:trim"
       ]
     },
     "createIdleCompactSweeper": {
@@ -5487,37 +4658,6 @@
         "paths",
         "sessionKey",
         "toISOString"
-      ]
-    },
-    "describeChannelInstance": {
-      "kind": "async function",
-      "params": 3,
-      "literals": [
-        "claude",
-        "codex",
-        "grok"
-      ],
-      "props": [
-        "bound_by",
-        "catch",
-        "channelConfigDir",
-        "channel_id",
-        "channel_kind",
-        "cwd",
-        "display_name",
-        "get",
-        "length",
-        "new_session_workspace",
-        "ok",
-        "push",
-        "reason",
-        "require_mention",
-        "resolve",
-        "runtime",
-        "session_key",
-        "then",
-        "trim",
-        "workDir"
       ]
     },
     "resolveIsolatedPlaneKind": {
@@ -5988,28 +5128,6 @@
         "startsWith"
       ]
     },
-    "parseJobRearmTime": {
-      "kind": "function",
-      "params": 2,
-      "literals": [
-        " (now: ",
-        "). A re-arm at or before now would be consumed as already spent at finalize, silently ending the loop. Accepted forms: \"@in <duration>\" (e.g. \"@in 30m\") or a FUTURE ISO 8601 timestamp with an explicit timezone.",
-        ". Expected \"@in <duration>\" (e.g. \"@in 30m\") or an ISO 8601 timestamp with an explicit timezone — \"Z\" or a ±hh:mm offset (e.g. \"2026-06-13T02:00:00Z\", \"2026-06-13T10:00:00+08:00\"). Zone-less datetimes are rejected because scheduling is pinned to UTC.",
-        "@in ",
-        "Invalid reschedule time: ",
-        "Reschedule time is not in the future: "
-      ],
-      "props": [
-        "NaN",
-        "getTime",
-        "isFinite",
-        "startsWith",
-        "substring",
-        "test",
-        "toISOString",
-        "trim"
-      ]
-    },
     "selectInterruptMarkerText": {
       "kind": "function",
       "params": 2,
@@ -6044,14 +5162,6 @@
       ],
       "props": []
     },
-    "isGrokSkipToolCall": {
-      "kind": "function",
-      "params": 1,
-      "literals": [],
-      "props": [
-        "some"
-      ]
-    },
     "runRemindDuoduoTool": {
       "kind": "async function",
       "params": 2,
@@ -6084,16 +5194,6 @@
         "trim",
         "when"
       ]
-    },
-    "renderNotifyToolDescription": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "foreground",
-        "meta",
-        "system"
-      ],
-      "props": []
     },
     "computeBoundedEditDistance": {
       "kind": "function",
@@ -6850,21 +5950,6 @@
       ],
       "props": []
     },
-    "normalizeInputTokenTotals": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "anthropic",
-        "codex",
-        "grok"
-      ],
-      "props": [
-        "cache_creation_input_tokens",
-        "cache_read_input_tokens",
-        "input_tokens",
-        "protocol"
-      ]
-    },
     "decideBoardUpdatedInjection": {
       "kind": "function",
       "params": 1,
@@ -7242,52 +6327,6 @@
         "reason"
       ]
     },
-    "runQueueOutboundAttachmentTool": {
-      "kind": "async function",
-      "params": 2,
-      "literals": [
-        " bytes > ",
-        " bytes。path=",
-        ", accept_mime=",
-        ", channel=",
-        "- accept_mime: ",
-        "- mime: ",
-        "- path: ",
-        "- session_key: ",
-        "- size_bytes: ",
-        "Error: ",
-        "Outbound attachment queued.",
-        "QueueOutboundAttachment",
-        "[QueueOutboundAttachment] Tool execution failed",
-        "number",
-        "path is not a file: ",
-        "path is required",
-        "。channel=",
-        "当前 channel 不支持接收文件/图片（accept_mime 为空）。session=",
-        "当前 channel 不支持此 MIME: ",
-        "文件超出 channel 大小限制: "
-      ],
-      "props": [
-        "channel_capabilities",
-        "filter",
-        "isAbsolute",
-        "isFile",
-        "join",
-        "length",
-        "message",
-        "mime",
-        "path",
-        "paths",
-        "pending_outbound_attachments",
-        "resolve",
-        "sessionKey",
-        "size",
-        "some",
-        "stat",
-        "toISOString",
-        "trim"
-      ]
-    },
     "buildCodexStringInputSchema": {
       "kind": "function",
       "params": 1,
@@ -7521,16 +6560,6 @@
         "readdir",
         "stat"
       ]
-    },
-    "initMetaSessionModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "gradient-distiller",
-        "intuition-weaver"
-      ],
-      "props": [],
-      "values": []
     },
     "fireDueWakeRecords": {
       "kind": "async function",
@@ -8911,12 +7940,6 @@
         "join"
       ]
     },
-    "createEmptyUsageSummary": {
-      "kind": "function",
-      "params": 0,
-      "literals": [],
-      "props": []
-    },
     "buildJobSessionKey": {
       "kind": "function",
       "params": 1,
@@ -9427,15 +8450,6 @@
       "props": [
         "add",
         "has"
-      ]
-    },
-    "renderManageJobToolDescription": {
-      "kind": "function",
-      "params": 0,
-      "literals": [],
-      "props": [
-        "join",
-        "push"
       ]
     },
     "resolveDeliveryCursorPath": {
@@ -10715,24 +9729,6 @@
         "isArray"
       ]
     },
-    "renderJobSessionToolDescription": {
-      "kind": "function",
-      "params": 0,
-      "literals": [],
-      "props": []
-    },
-    "buildManageJobInputSchema": {
-      "kind": "function",
-      "params": 1,
-      "literals": [],
-      "props": []
-    },
-    "buildJobSessionInputSchema": {
-      "kind": "function",
-      "params": 1,
-      "literals": [],
-      "props": []
-    },
     "readDrainLockFile": {
       "kind": "async function",
       "params": 1,
@@ -10772,29 +9768,6 @@
       "props": [
         "cwd",
         "cwdRel",
-        "trim"
-      ]
-    },
-    "prepareJobExecutionWorkspace": {
-      "kind": "async function",
-      "params": 3,
-      "literals": [
-        " has invalid cwd_rel path",
-        "' does not exist. The directory must be created with a CLAUDE.md context file before creating the job.",
-        "' is missing CLAUDE.md. A CLAUDE.md context file is required so the job session has project-level instructions.",
-        ": cwd_rel '",
-        "CLAUDE.md",
-        "system",
-        "workspace"
-      ],
-      "props": [
-        "catch",
-        "cwd",
-        "cwdRel",
-        "isDirectory",
-        "isFile",
-        "join",
-        "stat",
         "trim"
       ]
     },
@@ -10895,98 +9868,6 @@
         "session_key"
       ]
     },
-    "drainSessionMailbox": {
-      "kind": "async function",
-      "params": 3,
-      "literals": [
-        " Request was not executed.",
-        " cancelled=true",
-        " event_id=",
-        " item_file=",
-        " not_after=",
-        " outbox=",
-        " skipped=",
-        "/compact",
-        "[runner] SDK session ID mismatch — context lost",
-        "[runner] Skip called — suppressing outbox",
-        "[runner] compact_boundary — telemetry only, no channel ack",
-        "[runner] dropping stale idle-compact item (no SDK call)",
-        "[runner] eager markDone failed (will retry at drain end)",
-        "[runner] history-control mailbox finalize failed (will be retried at drain end)",
-        "[runner] idle-compact no-op (nothing to compact) — no channel ack",
-        "[runner] in-band /compact turn — suppressing empty outbox",
-        "[runner] mailbox event unresolved: session_key=",
-        "[runner] reactive compact_boundary on coalesced turn — stamped, no channel ack",
-        "agent.error",
-        "auto",
-        "channel",
-        "claude",
-        "codex",
-        "compact_boundary"
-      ],
-      "props": [
-        "abortController",
-        "aborted",
-        "acquired",
-        "actorLastTurnCompletedAt",
-        "actorSpawnedAt",
-        "additionalDirectories",
-        "aliases",
-        "allowedTools",
-        "anchorChannelConfig",
-        "auto_compact_idle_minutes",
-        "batchSize",
-        "blocks",
-        "boardHash",
-        "boardUpdatedInjected",
-        "bus",
-        "cache_create",
-        "cache_creation_input_tokens",
-        "cache_read",
-        "cache_read_input_tokens",
-        "cancelled",
-        "catch",
-        "claude_cost_baseline",
-        "command",
-        "compactNoticeInjected",
-        "compact_stats",
-        "configLayer",
-        "consumed",
-        "context_used_tokens",
-        "costBaseline",
-        "createdAt",
-        "cron",
-        "cwd",
-        "daemonRestartHintInjected",
-        "data",
-        "disallowedTools",
-        "effectiveModel",
-        "effort",
-        "event",
-        "eventId",
-        "eventIds",
-        "events",
-        "excludeEventIds",
-        "exec",
-        "file",
-        "filter",
-        "firstTokenLatencyMs",
-        "forkFrom",
-        "gatewayNoticeInjected",
-        "get",
-        "getStreamGeneration",
-        "hadOutput",
-        "has",
-        "holdInputOpenForBackgroundAgents",
-        "id",
-        "inject",
-        "injectionResult",
-        "input_tokens",
-        "intent",
-        "interruptedContextInjected",
-        "isError"
-      ]
-    },
     "collectInstructionsInputs": {
       "kind": "async function",
       "params": 5,
@@ -11055,46 +9936,6 @@
         "trim"
       ]
     },
-    "initSkipToolModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "- A job completed with results the user is waiting for",
-        "- An error or anomaly requires user attention",
-        "- Duplicate or redundant notifications you've already addressed",
-        "- How much time has elapsed since the skip",
-        "- Intermediate job progress that isn't actionable yet",
-        "- Routine system notifications that need no user attention",
-        "- The reason you provided",
-        "- The timestamp of the skip",
-        "- The user sent a direct message",
-        "After you call Skip, nothing further you produce this turn will be delivered.",
-        "Calling Skip immediately ends this turn.",
-        "Calling Skip immediately ends this turn. Skip is the only way to produce",
-        "End this turn with no output to the user/channel.",
-        "Give a specific reason. On your next turn, a <skip-rewind> block returns:",
-        "In a turn you decide to skip, write no text before Skip — text streamed before Skip",
-        "Respond instead of skipping when:",
-        "Skip",
-        "Use Skip for:",
-        "Why you are skipping this turn. Be specific — this reason will be shown to you on your next turn via <skip-rewind> so you can maintain continuity.",
-        "acknowledgements such as \"received\" or \"no need to reply\".",
-        "belongs elsewhere, then call Skip.",
-        "can still reach the user. Tool calls before Skip are fine: do the work, or send what",
-        "mcp__aladuo__Skip",
-        "silence — any text you emit is user-visible output, including"
-      ],
-      "props": [
-        "describe",
-        "join",
-        "replace",
-        "string"
-      ],
-      "values": [
-        "1c1b779149316909",
-        "9d5e4440db18e477"
-      ]
-    },
     "buildSessionIndexEntry": {
       "kind": "function",
       "params": 3,
@@ -11161,21 +10002,6 @@
         "state",
         "trim",
         "updated_at"
-      ]
-    },
-    "initNotifyToolModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "Notify",
-        "mcp__aladuo__Notify"
-      ],
-      "props": [],
-      "values": [
-        "4e07408562bedb8b",
-        "a9d9045714fea40a",
-        "c50a1f5af4cbbf74",
-        "ef2d127de37b942b"
       ]
     },
     "prepareDrainTurnContext": {
@@ -11305,62 +10131,6 @@
         "round",
         "skipped_at",
         "toISOString"
-      ]
-    },
-    "createAladuoMcpServer": {
-      "kind": "function",
-      "params": 2,
-      "literals": [
-        "1.0.0",
-        "Error:",
-        "aladuo",
-        "anthropic/alwaysLoad",
-        "foreground",
-        "meta",
-        "system",
-        "text"
-      ],
-      "props": [
-        "bus",
-        "callerJobCron",
-        "callerRuntime",
-        "finalSubscriberCount",
-        "freeze",
-        "getSessionStatus",
-        "jobScheduleType",
-        "notifyDepth",
-        "onNotifyCalled",
-        "registerTool",
-        "resolveMain",
-        "sessionContextKind",
-        "sessionKey",
-        "startsWith"
-      ]
-    },
-    "buildCodexDynamicTools": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "Error:",
-        "codex",
-        "foreground",
-        "meta",
-        "system"
-      ],
-      "props": [
-        "bus",
-        "callerJobCron",
-        "finalSubscriberCount",
-        "getSessionStatus",
-        "jobScheduleType",
-        "notifyDepth",
-        "onNotifyCalled",
-        "paths",
-        "push",
-        "resolveMain",
-        "sessionContextKind",
-        "sessionKey",
-        "startsWith"
       ]
     },
     "createJobSessionFinalizer": {
@@ -11597,41 +10367,6 @@
         "message",
         "session_key",
         "trim"
-      ]
-    },
-    "buildNotifyInputSchema": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "Call ViewSessions with no argument to see the sessions you can target (prefer active sessions).",
-        "Call ViewSessions with no argument to see the sessions you can target, by either its session key or its display-name alias (resolved server-side). This tool wakes the target session after delivery, unless that session runs no model.",
-        "If omitted, the target is the job's owner — the session that created it.",
-        "If provided, delivers to this specific session instead.",
-        "Optional unique label (e.g. 'ask-r3-bigshu') when you expect a reply.",
-        "Optional: override this job's default Notify target.",
-        "Set to the correlation_id of the request you are responding to.",
-        "Target to receive this internal notification: either a session key or a session's display-name alias (resolved server-side).",
-        "The id of the mail you are answering, when the message you received gave one.",
-        "The label is rendered into the target's inbox as an XML attribute on",
-        "The original requester sees this label and matches it against their",
-        "This tool wakes the target session after delivery, unless that session runs no model.",
-        "Use this so your future turns can recognize the matched reply by",
-        "`main` is the main session, resolved when the notification is delivered.",
-        "attention-aligning on the same label in conversation history.",
-        "earlier outgoing request. Do not invent a value — only echo a label",
-        "foreground",
-        "that arrived on a request you are answering.",
-        "the <session-notify> element; the responder should echo it via reply_to."
-      ],
-      "props": [
-        "correlation_id",
-        "describe",
-        "in_reply_to",
-        "join",
-        "optional",
-        "reply_to",
-        "string",
-        "target_session_key"
       ]
     },
     "runNotifyTool": {
@@ -12059,51 +10794,6 @@
         "isArray"
       ]
     },
-    "renderMetaNotifyModeGuidance": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        "(e.g., lark:oc_xxx:ou_yyy, stdio:default). Notifying another background session",
-        "- Call ViewSessions with no argument to see the sessions you can target (prefer active foreground sessions).",
-        "- Use this to hand off findings from background/meta work into a foreground interactive session.",
-        "- You MUST provide `target_session_key`; `main` reaches the main session.",
-        "IMPORTANT: To reach the end user, you must target a foreground channel session",
-        "Meta/subconscious session mode:",
-        "will NOT produce user-visible output."
-      ],
-      "props": [
-        "join"
-      ]
-    },
-    "renderChannelNotifyModeGuidance": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        "- Call ViewSessions with no argument to see the sessions you can target.",
-        "- Example: you completed a task in CLI and want to notify the user via a Feishu channel session.",
-        "- Use this to relay information, hand off completed work, or coordinate across sessions.",
-        "- You MUST provide `target_session_key`; `main` reaches the main session.",
-        "Channel (foreground) session mode:"
-      ],
-      "props": [
-        "join"
-      ]
-    },
-    "renderSystemNotifyModeGuidance": {
-      "kind": "function",
-      "params": 0,
-      "literals": [
-        "(e.g., lark:oc_xxx:ou_yyy, stdio:default). Notifying another background session",
-        "- Call ViewSessions with no argument to see the sessions you can target (prefer active foreground sessions).",
-        "- You MUST provide `target_session_key`; `main` reaches the main session.",
-        "IMPORTANT: To reach the end user, you must target a foreground channel session",
-        "System session mode:",
-        "will NOT produce user-visible output."
-      ],
-      "props": [
-        "join"
-      ]
-    },
     "countUnreadableMemoryPaths": {
       "kind": "function",
       "params": 0,
@@ -12344,103 +11034,6 @@
         "82c8f69f6f2d0ed4",
         "8921a68035df61c6",
         "972dcafa6fb4c2c8"
-      ]
-    },
-    "initCodexAppServerModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        " aborted",
-        " signal=",
-        "') not found. Install it from https://github.com/openai/codex and run 'codex login'.",
-        "AbortError",
-        "Approval",
-        "Codex CLI ('",
-        "ENOENT",
-        "Error: ",
-        "SIGTERM",
-        "[codex-stderr]",
-        "[codex-transport] server request:",
-        "[codex-transport] unparseable line:",
-        "abort",
-        "accept",
-        "aladuo",
-        "app-server",
-        "approval",
-        "approve",
-        "codex",
-        "codex app-server exited (code=",
-        "codex app-server is not running",
-        "codex app-server shut down",
-        "codex rpc error: ",
-        "duoduo adapter does not handle "
-      ],
-      "props": [
-        "aborted",
-        "addEventListener",
-        "alive",
-        "arguments",
-        "assign",
-        "binary",
-        "catch",
-        "close",
-        "code",
-        "cwd",
-        "data",
-        "delete",
-        "emit",
-        "end",
-        "env",
-        "error",
-        "exitCode",
-        "get",
-        "handleLine",
-        "handleServerRequest",
-        "id",
-        "includes",
-        "kill",
-        "message",
-        "method",
-        "name",
-        "nextId",
-        "on",
-        "onToolCallObserved",
-        "onToolCallSettled",
-        "once",
-        "params",
-        "parse",
-        "pending",
-        "pid",
-        "proc",
-        "reject",
-        "rejectAllPending",
-        "resolve",
-        "respond",
-        "respondError",
-        "result",
-        "rl",
-        "send",
-        "set",
-        "signalCode",
-        "slice",
-        "stderr",
-        "stdin",
-        "stdout",
-        "stringify",
-        "success",
-        "text",
-        "then",
-        "tool",
-        "toolHandlers",
-        "trim",
-        "writable",
-        "write"
-      ],
-      "values": [
-        "028d8925df79b951",
-        "0f8eb4b72b6e0c9e",
-        "92ddbf284e3d9267",
-        "a4b3daf428a0e4f0"
       ]
     },
     "isJobScheduleDue": {
@@ -12976,6 +11569,17 @@
         "trim"
       ]
     },
+    "isDashboardShareStopParams": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "owner",
+        "public"
+      ],
+      "props": [
+        "kind"
+      ]
+    },
     "setSessionFileChangedListener": {
       "kind": "function",
       "params": 1,
@@ -13089,43 +11693,6 @@
         "stringify"
       ]
     },
-    "initChannelConfigFrontmatterModule": {
-      "kind": "moduleInit",
-      "params": 0,
-      "literals": [
-        "[1m]",
-        "add_dir",
-        "add_dirs",
-        "additionalDirectories",
-        "additional_directories",
-        "allowedTools",
-        "allowed_tools",
-        "anthropic_auth_token",
-        "autoCompactIdleMinutes",
-        "autoCompactMinContextTokens",
-        "auto_compact_idle_minutes",
-        "auto_compact_min_context_tokens",
-        "claude-",
-        "claude_code_oauth_token",
-        "disallowedTools",
-        "disallowed_tools",
-        "fable",
-        "haiku",
-        "opus",
-        "sonnet",
-        "timeGapMinutes",
-        "time_gap_minutes"
-      ],
-      "props": [],
-      "values": [
-        "37b73510175057c6",
-        "575c607f3c8f5172",
-        "b595dd52be0f2a7d",
-        "c0062411b532a4f4",
-        "cc73da6a74ac59ce",
-        "e27da9bd814fd7b9"
-      ]
-    },
     "isPathAccessible": {
       "kind": "async function",
       "params": 1,
@@ -13143,53 +11710,6 @@
       "props": [
         "code",
         "drain_started_at"
-      ]
-    },
-    "addUsageSummaryTotals": {
-      "kind": "function",
-      "params": 2,
-      "literals": [],
-      "props": [
-        "anthropic",
-        "cache",
-        "cache_create_tokens",
-        "cache_eligible_drains",
-        "cache_eligible_input_tokens",
-        "cache_read_tokens",
-        "cached_tokens",
-        "codex",
-        "drains",
-        "fresh_input_tokens",
-        "grok",
-        "input_tokens",
-        "last_drain_at",
-        "perf",
-        "pi",
-        "sdk_ttft_samples",
-        "total_cache_creation_tokens",
-        "total_cache_read_tokens",
-        "total_cost_usd",
-        "total_drain_duration_ms",
-        "total_drains",
-        "total_effective_config_ms",
-        "total_event_read_ms",
-        "total_input_tokens",
-        "total_mailbox_finalize_ms",
-        "total_mailbox_merge_ms",
-        "total_mailbox_parse_ms",
-        "total_mailbox_render_ms",
-        "total_outbox_emit_ms",
-        "total_outbox_lookup_ms",
-        "total_output_chars",
-        "total_output_tokens",
-        "total_sdk_duration_ms",
-        "total_sdk_ttft_ms",
-        "total_session_snapshot_ms",
-        "total_session_state_ms",
-        "total_session_upsert_ms",
-        "total_tool_calls",
-        "total_tool_errors",
-        "unsupported_drains"
       ]
     },
     "accumulateNewLedgerBytes": {
@@ -13574,15 +12094,2042 @@
         "prop:env"
       ]
     },
-    "isDashboardShareStopParams": {
+    "renderRuntimeUnavailableGuidance": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "- Install the agy CLI, sign in once in an interactive `agy` session, then send the message again.",
+        "- Install the codex CLI, run `codex login`, then send the message again.",
+        "- Install the grok CLI, run `grok login`, then send the message again.",
+        "- Model ids are canonical `provider/modelId`, and the providers are whatever your pi agent dir configures — `models.json`, or an extension that registers them.",
+        "- Nothing to install: the pi runtime ships inside duoduo.",
+        "- The Claude Code native binary ships via the SDK's npm optional dependency. A failed/omitted download leaves it missing. Reinstall without --omit=optional (or set NPM_CONFIG_OPTIONAL=true), or install the matching `@anthropic-ai/claude-agent-sdk-<platform>-<arch>` package, then restart the daemon.",
+        "- reason: ",
+        "Agent runtime 'agy' is unavailable. Request was not executed.",
+        "Agent runtime 'claude' is unavailable. Request was not executed.",
+        "Agent runtime 'codex' is unavailable. Request was not executed.",
+        "Agent runtime 'grok' is unavailable. Request was not executed.",
+        "This pi session has no model yet. Request was not executed.",
+        "codex",
+        "grok"
+      ],
+      "props": [
+        "join"
+      ]
+    },
+    "runManageJobTool": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "\nWarning: a stale state sidecar from a previous job with this id was found and quarantined at ",
+        "' created successfully. Scheduled: ",
+        "' is archived — it is no longer scheduled. To run it again, create a new job (same or new id) with the instruction below; it starts with fresh state and a fresh session, and the archived session is not restored.\n",
+        "' not found.",
+        "': active job file exists but is invalid: ",
+        "(no owner)",
+        ", CWD: ",
+        ", Model: ",
+        ", Reports to: ",
+        ", Runtime: ",
+        ", Session: ",
+        ". A model id must not contain whitespace.",
+        ". Accepted values are ",
+        ". ManageJob accepts create, list and read.",
+        ". Nothing was saved. Send the whole create call again with every argument, including the ones you already sent.",
+        ". Pi model ids use the canonical \"provider/modelId\" form. List what this host serves with a pi channel session's `/model`, or `duoduo session model <pi-channel-session>`.",
+        ". The new job starts from fresh state (the old scheduling fields were not carried over).",
+        ".state.json",
+        "Error: ",
+        "Invalid effort: ",
+        "Invalid model id: ",
+        "Invalid pi model id: ",
+        "Job '",
+        "Missing required argument 'id' for 'read' action"
+      ],
+      "props": [
+        "acceptance",
+        "action",
+        "additionalDirectories",
+        "allowedTools",
+        "bus",
+        "callerJobCron",
+        "callerRuntime",
+        "catch",
+        "classifyActiveJob",
+        "context",
+        "createJob",
+        "created_at",
+        "cron",
+        "cwd_rel",
+        "disallowedTools",
+        "effort",
+        "emit",
+        "execution_cwd",
+        "extra_tools",
+        "filter",
+        "frontmatter",
+        "getArchivedJob",
+        "getJob",
+        "getWakeRecord",
+        "id",
+        "init",
+        "instruction",
+        "job",
+        "join",
+        "kind",
+        "last_result",
+        "last_run_at",
+        "last_scheduled_at",
+        "length",
+        "listJobs",
+        "listWakeRecords",
+        "map",
+        "message",
+        "model",
+        "note",
+        "ok",
+        "owner_session",
+        "path",
+        "paths",
+        "prompt_mode",
+        "reason",
+        "replace",
+        "run_at",
+        "runtime",
+        "runtime_workspace_dir",
+        "sessionKey",
+        "session_key",
+        "staleSidecarQuarantined",
+        "startsWith",
+        "state",
+        "stateless",
+        "stringify",
+        "trim"
+      ]
+    },
+    "initChannelProtocolModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "claude",
+        "codex",
+        "grok",
+        "void"
+      ],
+      "props": [],
+      "values": [
+        "4caca850a58f2d17",
+        "4ff06774a4482062",
+        "891937cb335016e9"
+      ]
+    },
+    "accumulateDrainRecordIntoSummary": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "anthropic",
+        "codex",
+        "grok",
+        "number"
+      ],
+      "props": [
+        "agy",
+        "anthropic",
+        "cache",
+        "cache_create_tokens",
+        "cache_creation_input_tokens",
+        "cache_eligible_drains",
+        "cache_eligible_input_tokens",
+        "cache_read_input_tokens",
+        "cache_read_tokens",
+        "cached_tokens",
+        "codex",
+        "drain_duration_ms",
+        "drain_started_at",
+        "drains",
+        "effective_config_ms",
+        "event_read_ms",
+        "fresh_input_tokens",
+        "grok",
+        "input_tokens",
+        "last_drain_at",
+        "mailbox_finalize_ms",
+        "mailbox_merge_ms",
+        "mailbox_parse_ms",
+        "mailbox_render_ms",
+        "outbox_emit_ms",
+        "outbox_lookup_ms",
+        "output_chars",
+        "output_tokens",
+        "perf",
+        "pi",
+        "protocol",
+        "sdk_duration_ms",
+        "sdk_ttft_ms_total",
+        "sdk_ttft_samples",
+        "session_snapshot_ms",
+        "session_state_ms",
+        "session_upsert_ms",
+        "tool_calls",
+        "tool_errors",
+        "total_cache_creation_tokens",
+        "total_cache_read_tokens",
+        "total_cost_usd",
+        "total_drain_duration_ms",
+        "total_drains",
+        "total_effective_config_ms",
+        "total_event_read_ms",
+        "total_input_tokens",
+        "total_mailbox_finalize_ms",
+        "total_mailbox_merge_ms",
+        "total_mailbox_parse_ms",
+        "total_mailbox_render_ms",
+        "total_outbox_emit_ms",
+        "total_outbox_lookup_ms",
+        "total_output_chars",
+        "total_output_tokens",
+        "total_sdk_duration_ms",
+        "total_sdk_ttft_ms",
+        "total_session_snapshot_ms",
+        "total_session_state_ms",
+        "total_session_upsert_ms"
+      ]
+    },
+    "parseScheduleDurationMs": {
       "kind": "function",
       "params": 1,
       "literals": [
-        "owner",
-        "public"
+        ". A duration is one or more <number><unit> segments with units s, m, h, d, w, with no spaces (e.g. \"30m\", \"1d6h\").",
+        "Invalid duration format: "
       ],
       "props": [
-        "kind"
+        "exec",
+        "length"
+      ]
+    },
+    "initJobManagerModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        " (finalize auto-archive, not re-armed)",
+        " (no active .md): ",
+        " Nothing was created. Accepted forms: 'once', 'keepalive', '@in <duration>', '@every <duration>', a standard 5-field cron expression evaluated in UTC (e.g. '0 9 * * 1-5'), or a cron macro such as '@daily'.",
+        " already exists (",
+        " has an unparsable cron schedule \"",
+        " has invalid cron schedule",
+        " is archived — no longer active. It is already off the schedule.",
+        " is archived — no longer active. Reschedule only applies to active jobs.",
+        " is missing ",
+        " is not active (archived or removed) — state writes are active-only",
+        " job file(s) failed to parse and are NOT scheduled: ",
+        " not found",
+        " on immediate retry",
+        " while listing wakes",
+        " — .md archived anyway (degraded cancel), orphan sidecar left at ",
+        " — it cannot be delivered.",
+        " — the other jobs still load",
+        "). Nothing was changed: create never updates a job. To change its mission, edit that file; the change takes effect on the next run. To replace the job, archive it with `duoduo job archive ",
+        ".corrupt-",
+        ".orphan",
+        ".state.json",
+        ": missing type=job",
+        "; sidecar moved to ",
+        "A wake record needs an owner session — the caller is always the target."
+      ],
+      "props": [
+        "NaN",
+        "access",
+        "activeDir",
+        "archiveDir",
+        "archiveJobHoldingLock",
+        "buildJobDefinition",
+        "buildSessionKey",
+        "claudeModelProfiles",
+        "code",
+        "consumeRunAt",
+        "context",
+        "created_at",
+        "cron",
+        "cwd",
+        "cwdRel",
+        "cwd_rel",
+        "dirname",
+        "endsWith",
+        "error",
+        "exists",
+        "expectedClaimCursor",
+        "filter",
+        "getArchiveJobPath",
+        "getArchiveStatePath",
+        "getJob",
+        "getJobPath",
+        "getStatePath",
+        "getTime",
+        "getWakeRecord",
+        "init",
+        "isFinite",
+        "join",
+        "last_result",
+        "last_scheduled_at",
+        "length",
+        "message",
+        "notify",
+        "now",
+        "ownerSession",
+        "owner_session",
+        "parse",
+        "pathExists",
+        "paths",
+        "push",
+        "quarantineOrphanSidecarIfPresent",
+        "readFile",
+        "readJobByPath",
+        "readStateStrict",
+        "readdir",
+        "rename",
+        "renameSidecarOrRollback",
+        "replace",
+        "run_at",
+        "run_count",
+        "runtimeWorkspaceDir",
+        "slice",
+        "state",
+        "success",
+        "toISOString",
+        "toString"
+      ],
+      "values": [
+        "ae0629bebb631637",
+        "f8a2563c3d6855f5"
+      ]
+    },
+    "collectGrokToolCallNames": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string",
+        "x.ai/tool"
+      ],
+      "props": [
+        "_meta",
+        "find",
+        "kind",
+        "length",
+        "name",
+        "title",
+        "toolName"
+      ]
+    },
+    "initGrokAcpRuntimeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        " (RPC succeeded with no confirmation; grok warns-and-ignores unsupported effort)",
+        " (got ",
+        " is not available in duoduo sessions. duoduo owns goals and scheduled work: create a job with the ManageJob tool of the aladuo server instead.",
+        "CreateGoal",
+        "Subagents are not available in subconscious partitions. Do the work in this turn.",
+        "Task",
+        "This session already runs inside duoduo; the tether relay is for assistants outside it. Use the aladuo server's tools and do not record this turn through the relay.",
+        "UpdateGoal",
+        "_x.ai",
+        "compact_conversation",
+        "duoduo-body-relay__",
+        "duoduo-tool-gate",
+        "grok did not apply reasoningEffort=",
+        "hooks/run",
+        "spawn_subagent"
+      ],
+      "props": [
+        "got",
+        "requested"
+      ],
+      "values": [
+        "46ea853551aeea9c",
+        "4b090c0f42f03d47",
+        "53a77df132bda442",
+        "7eda9408516ac31c",
+        "84d178e60fe98706"
+      ]
+    },
+    "listSelectableJobRuntimes": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "claude",
+        "codex",
+        "grok"
+      ],
+      "props": [
+        "length",
+        "push"
+      ]
+    },
+    "initManageJobToolModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "                                              already in progress finishes",
+        "  duoduo job archive <id>                     stop future scheduling; a run",
+        "  duoduo job interrupt <id> -r \"<reason>\"     ask the run in progress to end",
+        "  model.",
+        "  move files) — a cheap/fast model. The value is in your instruction, not in",
+        "  the worker's judgment.",
+        "  writing) — a flagship model.",
+        "\"stateless\" to suppress. Applying it would make every follow-up message start a",
+        "- 'append' (default): keeps the runtime coding preset.\n- 'override': drops it, for a job whose work is not software engineering.",
+        "- 'once': run once on the next scan, then archive\n- '@in <duration>': run once after a delay (e.g. '@in 30m'), then archive\n- 'keepalive': run once, then stay dormant so you can follow up with it\n- '@every <duration>': repeat on a fixed interval (e.g. '@every 1h')\n- standard cron expression: run at fixed calendar times, evaluated in UTC (e.g. '0 9 * * 1-5'). Convert local times to UTC; when that moves a run across midnight, shift the day-of-week field with it (local Tue-Sat 07:30 at UTC+8 is '30 23 * * 1-5').",
+        "- Judgment your instruction cannot encode (open-ended research, design,",
+        "- Multi-file refactor or sustained multi-step debugging — a large-context",
+        "- Steps you already specified (run commands, verify against a checklist,",
+        "- create: register a new job\n- list: show all active jobs with status\n- read: show a job's definition, instruction, and last outcome",
+        "<session-key>` lists what this host can serve.",
+        "A Notify with no target reaches the owner.",
+        "A keepalive job may create jobs, but not another keepalive job.",
+        "Built-in tools to add to the job's standard set. Claude runtime only.",
+        "Claude Code",
+        "Codex, GPT",
+        "Conditions someone can check, not an aspiration: the file that must exist,",
+        "Create and inspect background jobs that run on a schedule.",
+        "Creation stops here rather than falling back to a host default. That pause",
+        "Delivery: a success waits in your inbox for your next turn, and nothing gives you a turn on its own; unless this job's instruction tells it to call Notify, the result reaches you only when someone next messages you. A failed run wakes you; a run cut off by a restart that will run again does not. The job is already dispatched, so do not promise to follow up unprompted."
+      ],
+      "props": [
+        "array",
+        "boolean",
+        "describe",
+        "enum",
+        "join",
+        "optional",
+        "string"
+      ],
+      "values": [
+        "293313ed8f90beaa",
+        "3d2c21ee34dcf02d",
+        "9d522571cf9d155d",
+        "a4e9eaa44c162282",
+        "d01ed979c7f5666e",
+        "d4d90374fb92623d",
+        "dfecc09e2882fd3a"
+      ]
+    },
+    "initViewSessionsToolModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "Call it with no argument to list every active session, your own marked (you): that is how you find a Notify target or your own session key.",
+        "Pass a session key to inspect that one session: its status, cwd and the filesystem paths behind it.",
+        "ViewSessions",
+        "mcp__aladuo__ViewSessions"
+      ],
+      "props": [
+        "describe",
+        "optional",
+        "string"
+      ],
+      "values": [
+        "6aa60ea033ebb711",
+        "6b6ece53aa2112e0",
+        "e0604407d523d582"
+      ]
+    },
+    "initRemindDuoduoToolModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "Give this job one more run at `when` (`@in 30m`, or a future ISO timestamp with an explicit\nzone). Call it before this run ends.",
+        "RemindDuoduo",
+        "Schedule one future turn of this session. Write `context` for a turn that remembers nothing: why you must return, the first action, and where the current evidence lives.",
+        "mcp__aladuo__RemindDuoduo"
+      ],
+      "props": [
+        "string"
+      ],
+      "values": [
+        "08cdcc5575862e94",
+        "2e94aeec36260837",
+        "42a5e2c32909f7e5",
+        "aa764f703779dde3"
+      ]
+    },
+    "initActivationLintModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "Edit",
+        "NotebookEdit",
+        "Write",
+        "apply_patch",
+        "edit",
+        "edit_file",
+        "intuition-weaver",
+        "search_replace",
+        "strreplace",
+        "write",
+        "write_file"
+      ],
+      "props": [],
+      "values": [
+        "04380c26337918f5",
+        "4a44dc15364204a8",
+        "624b60c58c9d8bfb",
+        "ed52f94248fc081c"
+      ]
+    },
+    "renderDrainErrorRuntimeHint": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "If this error is from your model endpoint (HTTP 4xx, validation errors, etc.), the endpoint likely doesn't accept the exact wire format Claude Code uses for this version. For third-party compatible endpoints, the most common cause is the `thinking` feature; setting DISABLE_ADAPTIVE=1 DISABLE_THINKING=1 DISABLE_INTERLEAVED_THINKING=1 MAX_THINKING_TOKENS=0 in ~/.config/duoduo/.env and restarting the daemon is the usual fix. If this error recurs on an official Anthropic endpoint, please file an issue at github.com/openduo/duoduo.",
+        "The error above came from the Antigravity (agy) backend in its own words — it is not a duoduo message. agy runs under the account its cached credentials belong to, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
+        "The error above came from the Codex backend in its own words — it is not a duoduo message. Codex runs under the account you authorized with `codex login`, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
+        "The error above came from the Grok backend in its own words — it is not a duoduo message. Grok runs under the account you authorized with `grok login`, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
+        "The error above came from the model provider in pi's own words — it is not a duoduo message. pi talks to the providers configured in your pi agent dir — `models.json`, `auth.json`, or an extension that registers them — and a model id has to be one those credentials can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo.",
+        "The local Antigravity (agy) runtime process exited abnormally. duoduo shells out to the `agy` CLI it finds on PATH — reinstalling duoduo or Claude will not help. The common causes are a missing/upgraded/broken `agy` install or lapsed cached credentials (sign in once in an interactive `agy` session). Check both, then restart the daemon:\n  agy --version\n  duoduo daemon restart -r \"recovering from an agy runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+        "The local Claude runtime process exited abnormally. The two common causes are a broken/partial install — the Claude Code native binary (shipped via the SDK's npm optional dependency) failed to download or is corrupt — or a flaky model endpoint that reset the connection mid-request. If you have not changed endpoints, a reinstall/upgrade is the usual fix; adjust the command for how you installed duoduo (npm -g shown here; use your manager/prefix if that is how you installed it), then restart the daemon:\n  npm install -g @openduo/duoduo@latest\n  duoduo daemon restart -r \"reinstalled duoduo after a claude runtime crash\"\n\nIf it persists after reinstalling, or recurs on an official Anthropic endpoint, please file an issue at github.com/openduo/duoduo.",
+        "The local Codex runtime process exited abnormally. duoduo shells out to the `codex` CLI it finds on PATH — reinstalling duoduo will not help. The common causes are a missing/upgraded/broken `codex` install or an expired login. Check both, then restart the daemon:\n  codex --version\n  codex login status\n  duoduo daemon restart -r \"recovering from a codex runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+        "The local Grok runtime process exited abnormally. duoduo shells out to the `grok` CLI it finds on PATH — reinstalling duoduo or Claude will not help. The common causes are a missing/upgraded/broken `grok` install or a lapsed login. Check both, then restart the daemon:\n  grok --version\n  grok login\n  duoduo daemon restart -r \"recovering from a grok runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+        "The local pi worker process exited abnormally. The pi runtime is embedded in duoduo — there is no separate CLI to probe — so a broken/partial duoduo install is the usual cause (a provider error would have been reported in the provider's own words instead of a worker exit). Reinstall/upgrade duoduo (npm -g shown here; use your manager/prefix if that is how you installed it), then restart the daemon:\n  npm install -g @openduo/duoduo@latest\n  duoduo daemon restart -r \"reinstalled duoduo after a pi worker crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+        "This session runs under a /model override (`",
+        "`). If that is the id being rejected, `/model reset` puts the session back on the runtime default, starting with your next message.\n\n",
+        "codex",
+        "enoent",
+        "failed to spawn",
+        "grok",
+        "pi worker exited",
+        "process exited with code",
+        "process terminated by signal",
+        "spawn"
+      ],
+      "props": [
+        "includes",
+        "modelOverride",
+        "runtime",
+        "toLowerCase"
+      ]
+    },
+    "initMailboxDrainRunnerModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "\n\n<interrupted-entry-sep />\n\n",
+        "Execute your mission for this tick.",
+        "regular:human",
+        "regular:system"
+      ],
+      "props": [],
+      "values": [
+        "39fa9ec190eee7b6",
+        "486ce082dab9a443",
+        "4f4748b0df3b0ebc",
+        "87060523a4a5814a",
+        "9670f1167123a0e7",
+        "cb5b1a03fbabfcc1",
+        "d3dcc6942ea98e63",
+        "de1e477c94a35ee2",
+        "ef2d127de37b942b"
+      ]
+    },
+    "resolvePiWorkerCommand": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        ".bin",
+        "node_modules",
+        "pi-worker.js",
+        "worker.ts"
+      ],
+      "props": [
+        "url"
+      ]
+    },
+    "initQueueOutboundAttachmentModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        ".avi",
+        ".bmp",
+        ".csv",
+        ".gif",
+        ".jpeg",
+        ".jpg",
+        ".json",
+        ".mov",
+        ".mp3",
+        ".mp4",
+        ".ogg",
+        ".opus",
+        ".pdf",
+        ".png",
+        ".svg",
+        ".tar",
+        ".txt",
+        ".wav",
+        ".webm",
+        ".webp",
+        ".zip",
+        "Queue a file to be sent to the user at the end of this turn. Call it whenever the user asked you to send a file, and tell them it was sent only after it succeeds.",
+        "QueueOutboundAttachment",
+        "application/gzip"
+      ],
+      "props": [
+        "optional",
+        "string"
+      ],
+      "values": [
+        "179dcf3679ff9cb0",
+        "24f75b59f767de80",
+        "537417a61b1c0365",
+        "93f96625c0582144",
+        "eaa06eb92887e472"
+      ]
+    },
+    "handlePiToolEndObservation": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "is_error",
+        "length",
+        "reason",
+        "result_json",
+        "toISOString",
+        "tool_name",
+        "trim"
+      ]
+    },
+    "createModelCommandResolvers": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        " It has no model or effort to show or set.",
+        "blocked",
+        "codex",
+        "compatible",
+        "grok",
+        "rebuild",
+        "unknown",
+        "void"
+      ],
+      "props": [
+        "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
+        "catch",
+        "channelConfigDir",
+        "claudeModelAliases",
+        "claudeModelProfileIssues",
+        "claudeModelProfiles",
+        "cwd",
+        "displayName",
+        "env",
+        "kind",
+        "length",
+        "map",
+        "ok",
+        "reason",
+        "runtime",
+        "sourceChannelId",
+        "sourceKind",
+        "value"
+      ]
+    },
+    "executeGatewayCommand": {
+      "kind": "async function",
+      "params": 5,
+      "literals": [
+        "\n\nFix the offending claude.model_profiles entry (global = kernel/config/runtime.md, kind = kernel/config/<kind>.md, instance = the channel descriptor), then run /model again.",
+        "\n\nNote: this id is not in the session's known-models list (run /model to see it). If it is invalid, the next turn will say so — `/model reset` recovers.",
+        "\n### Active Running Tasks",
+        "\n### Recent Finished Tasks (Top 10)",
+        "\nTo cancel a task, use `/task kill <number>`.",
+        " (applied to the live session).",
+        " No context profile is known; using the host/Claude CLI default.",
+        " On a model without max support the Claude SDK runs it as high.",
+        " applies from the next message.",
+        " applies from the next turn.",
+        " config default (",
+        " config)",
+        " is retained: if the user recalls something from before the reset, use it to look up that session's history.",
+        " session keeps its current effort until the session is recreated (`/clear`).",
+        " session keeps its current model until the session is recreated (`/clear`).",
+        " session — a switch applies to the live session.",
+        " settings",
+        "\" — a model id has no spaces. ",
+        "\". Valid levels: ",
+        "(default work root)",
+        ") | Output (",
+        ", active=",
+        ", applied to the live session.",
+        ", error="
+      ],
+      "props": [
+        "ALADUO_CADENCE_INTERVAL_MS",
+        "ALADUO_PERMISSION_MODE",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+        "ANTHROPIC_DEFAULT_OPUS_MODEL",
+        "ANTHROPIC_DEFAULT_SONNET_MODEL",
+        "add",
+        "applied",
+        "args",
+        "available",
+        "cadence",
+        "cancelSession",
+        "clearSession",
+        "cleared",
+        "cliDefaultModel",
+        "configEffort",
+        "configModel",
+        "contextProfile",
+        "contextWindow",
+        "cost_usd",
+        "cwd",
+        "detail",
+        "displayName",
+        "drain_duration_ms",
+        "drain_started_at",
+        "effort",
+        "env",
+        "forEach",
+        "gateway",
+        "get",
+        "getSessionEffort",
+        "getSessionModel",
+        "has",
+        "hasLiveQuery",
+        "health",
+        "index",
+        "interrupted",
+        "jobsDir",
+        "join",
+        "lastServedModel",
+        "last_error",
+        "last_event_at",
+        "last_tick",
+        "length",
+        "listActors",
+        "listPersistentSessions",
+        "listed",
+        "localeCompare",
+        "map",
+        "meta_session",
+        "model",
+        "name",
+        "now",
+        "ok",
+        "origin",
+        "pending_gateway_notice",
+        "piProviders",
+        "previousSessionId",
+        "push",
+        "raw",
+        "reason"
+      ]
+    },
+    "CHANNEL_CONFIG_KEY_TYPES": {
+      "kind": "value",
+      "params": null,
+      "value": "3595db8ac0dad3a2",
+      "preview": "{\"new_session_workspace\":\"string\",\"prompt_mode\":\"prompt_mode\",\"time_gap_minut...",
+      "readers": [
+        "lit:, got \"",
+        "lit:: expected ",
+        "lit:: expected \"append\" or \"override\", got \"",
+        "lit:: expected \"true\" or \"false\", got \"",
+        "lit:: expected a model id with no whitespace, got \"",
+        "lit:: expected a non-negative decimal number, got \"",
+        "lit:: expected one of ",
+        "lit:append",
+        "lit:boolean",
+        "lit:effort_level",
+        "lit:false",
+        "lit:model_id",
+        "lit:nonneg_number",
+        "lit:override",
+        "lit:prompt_mode",
+        "lit:runtime",
+        "lit:string",
+        "lit:string_array",
+        "lit:true",
+        "prop:call",
+        "prop:filter",
+        "prop:hasOwnProperty",
+        "prop:isFinite",
+        "prop:join",
+        "prop:keys",
+        "prop:length",
+        "prop:map",
+        "prop:prototype",
+        "prop:split",
+        "prop:stringify",
+        "prop:test",
+        "prop:trim"
+      ]
+    },
+    "describeChannelInstance": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        "claude",
+        "codex",
+        "grok"
+      ],
+      "props": [
+        "bound_by",
+        "catch",
+        "channelConfigDir",
+        "channel_id",
+        "channel_kind",
+        "cwd",
+        "display_name",
+        "get",
+        "length",
+        "new_session_workspace",
+        "ok",
+        "push",
+        "reason",
+        "require_mention",
+        "resolve",
+        "runtime",
+        "session_key",
+        "then",
+        "trim",
+        "workDir"
+      ]
+    },
+    "parseJobRearmTime": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        " (now: ",
+        "). A time at or before now is rejected. Nothing was scheduled. Use \"@in <duration>\" (e.g. \"@in 30m\") or a future ISO 8601 timestamp with an explicit timezone.",
+        ". Expected \"@in <duration>\" (e.g. \"@in 30m\") or an ISO 8601 timestamp with an explicit timezone — \"Z\" or a ±hh:mm offset (e.g. \"2026-06-13T02:00:00Z\", \"2026-06-13T10:00:00+08:00\"). Zone-less datetimes are rejected because scheduling is pinned to UTC. Nothing was scheduled.",
+        "@in ",
+        "Invalid time: ",
+        "Time is not in the future: "
+      ],
+      "props": [
+        "NaN",
+        "getTime",
+        "isFinite",
+        "startsWith",
+        "substring",
+        "test",
+        "toISOString",
+        "trim"
+      ]
+    },
+    "renderNotifyToolDescription": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "foreground",
+        "meta",
+        "system"
+      ],
+      "props": []
+    },
+    "normalizeInputTokenTotals": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "anthropic",
+        "codex",
+        "grok"
+      ],
+      "props": [
+        "cache_creation_input_tokens",
+        "cache_read_input_tokens",
+        "input_tokens",
+        "protocol"
+      ]
+    },
+    "runQueueOutboundAttachmentTool": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        " (session ",
+        " bytes (session ",
+        " bytes, over this channel's limit of ",
+        "). Nothing was queued. If the file's extension gave the wrong type, call again with mime set to the real one; otherwise tell the user the channel cannot receive this file type and offer a fallback: paste the content as text, or ask them to switch to a channel that accepts it.",
+        "). Nothing was queued. Tell the user the file is too large for this channel and offer a fallback: a smaller file, the content pasted as text, or a channel that accepts larger files.",
+        ", channel ",
+        ", path ",
+        "- accept_mime: ",
+        "- mime: ",
+        "- path: ",
+        "- session_key: ",
+        "- size_bytes: ",
+        ": accept_mime is empty). Nothing was queued and nothing will be sent. Tell the user this channel cannot receive files, and offer a fallback: paste the content as text, or ask them to switch to a channel that accepts files.",
+        "; accepted: ",
+        "Error: ",
+        "Outbound attachment queued.",
+        "QueueOutboundAttachment",
+        "The file is ",
+        "This channel accepts no files or images (session ",
+        "This channel does not accept ",
+        "[QueueOutboundAttachment] Tool execution failed",
+        "number",
+        "path is not a file: ",
+        "path is required"
+      ],
+      "props": [
+        "channel_capabilities",
+        "filter",
+        "isAbsolute",
+        "isFile",
+        "join",
+        "length",
+        "message",
+        "mime",
+        "path",
+        "paths",
+        "pending_outbound_attachments",
+        "resolve",
+        "sessionKey",
+        "size",
+        "some",
+        "stat",
+        "toISOString",
+        "trim"
+      ]
+    },
+    "initMetaSessionModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "gradient-distiller",
+        "intuition-weaver"
+      ],
+      "props": [],
+      "values": []
+    },
+    "createEmptyUsageSummary": {
+      "kind": "function",
+      "params": 0,
+      "literals": [],
+      "props": []
+    },
+    "renderManageJobToolDescription": {
+      "kind": "function",
+      "params": 0,
+      "literals": [],
+      "props": []
+    },
+    "renderJobSessionToolDescription": {
+      "kind": "function",
+      "params": 0,
+      "literals": [],
+      "props": []
+    },
+    "buildManageJobInputSchema": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": []
+    },
+    "buildJobSessionInputSchema": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": []
+    },
+    "prepareJobExecutionWorkspace": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        " has invalid cwd_rel path '",
+        "' does not exist. cwd_rel is relative to the work directory ",
+        "': cwd_rel must name a directory inside the work directory ",
+        ") exists but is missing CLAUDE.md. A job's cwd_rel must be a project directory: its CLAUDE.md is the project context every run reads. Nothing was created. Add a CLAUDE.md there that describes the project, pass another directory (relative to the work directory ",
+        ") that has one, or omit cwd_rel to run the job in its own private workspace.",
+        ", and this one resolves outside it or to nothing. Nothing was created. Pass it relative to ",
+        ", or omit cwd_rel to run the job in its own private workspace, which persists across runs. If the job needs a new project directory, create it with a CLAUDE.md that describes the project first.",
+        ", or omit it to run the job in its own private workspace.",
+        ", so it resolved to ",
+        "/') repeats it. Nothing was created. Pass the path of an existing project directory relative to ",
+        ": cwd_rel '",
+        "; a path that starts with the work directory's own name ('",
+        "CLAUDE.md",
+        "system",
+        "workspace"
+      ],
+      "props": [
+        "basename",
+        "catch",
+        "cwd",
+        "cwdRel",
+        "isDirectory",
+        "isFile",
+        "join",
+        "stat",
+        "trim",
+        "workDir"
+      ]
+    },
+    "drainSessionMailbox": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        " Request was not executed.",
+        " cancelled=true",
+        " event_id=",
+        " item_file=",
+        " not_after=",
+        " outbox=",
+        " skipped=",
+        "/compact",
+        "[runner] SDK session ID mismatch — context lost",
+        "[runner] Skip called — suppressing outbox",
+        "[runner] compact_boundary — telemetry only, no channel ack",
+        "[runner] dropping stale idle-compact item (no SDK call)",
+        "[runner] eager markDone failed (will retry at drain end)",
+        "[runner] history-control mailbox finalize failed (will be retried at drain end)",
+        "[runner] idle-compact no-op (nothing to compact) — no channel ack",
+        "[runner] in-band /compact turn — suppressing empty outbox",
+        "[runner] mailbox event unresolved: session_key=",
+        "[runner] reactive compact_boundary on coalesced turn — stamped, no channel ack",
+        "agent.error",
+        "auto",
+        "channel",
+        "claude",
+        "codex",
+        "compact_boundary"
+      ],
+      "props": [
+        "abortController",
+        "aborted",
+        "acquired",
+        "actorLastTurnCompletedAt",
+        "actorSpawnedAt",
+        "additionalDirectories",
+        "aliases",
+        "allowedTools",
+        "anchorChannelConfig",
+        "auto_compact_idle_minutes",
+        "batchSize",
+        "blocks",
+        "boardHash",
+        "boardUpdatedInjected",
+        "bus",
+        "cache_create",
+        "cache_creation_input_tokens",
+        "cache_read",
+        "cache_read_input_tokens",
+        "cancelled",
+        "catch",
+        "claude_cost_baseline",
+        "command",
+        "compactNoticeInjected",
+        "compact_stats",
+        "configLayer",
+        "consumed",
+        "context_used_tokens",
+        "costBaseline",
+        "createdAt",
+        "cron",
+        "cwd",
+        "daemonRestartHintInjected",
+        "data",
+        "disallowedTools",
+        "effectiveModel",
+        "effort",
+        "event",
+        "eventId",
+        "eventIds",
+        "events",
+        "excludeEventIds",
+        "exec",
+        "file",
+        "filter",
+        "firstTokenLatencyMs",
+        "forkFrom",
+        "gatewayNoticeInjected",
+        "get",
+        "getStreamGeneration",
+        "hadOutput",
+        "has",
+        "holdInputOpenForBackgroundAgents",
+        "id",
+        "inject",
+        "injectionResult",
+        "input_tokens",
+        "intent",
+        "interruptedContextInjected",
+        "isError"
+      ]
+    },
+    "initSkipToolModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "After you call Skip, nothing further you produce this turn will be delivered.",
+        "Calling Skip immediately ends this turn.",
+        "Calling Skip immediately ends this turn. Skip is the only way to produce silence — any text you emit is user-visible output, including acknowledgements such as \"received\" or \"no need to reply\". In a turn you decide to skip, write no text before Skip — text streamed before Skip can still reach the user.",
+        "End this turn with no output to the user/channel.",
+        "Respond instead of skipping when the user sent a direct message, a job completed with results someone is waiting for, or an error needs the user's attention.",
+        "Skip",
+        "Skip ends the parent session's turn and is not available to subagents. Return your result to the parent instead.",
+        "Why you are skipping; it is shown to you on your next turn.",
+        "mcp__aladuo__Skip"
+      ],
+      "props": [
+        "describe",
+        "join",
+        "replace",
+        "string"
+      ],
+      "values": [
+        "1c1b779149316909",
+        "981225c2dc7911b6",
+        "9d5e4440db18e477"
+      ]
+    },
+    "initNotifyToolModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "A session key or display-name alias; `main` is the main session. ViewSessions with no argument lists them.",
+        "Deliver context to another session's inbox and wake that session. It does not send a message to the user. Use it only for actionable results, never for a 'no signal' or 'no change' outcome.",
+        "Notify",
+        "To reach the user, target a foreground channel session.",
+        "Written for a session that lacks your context: absolute time, scope, finding, evidence, and what you want the target session to do next.",
+        "mcp__aladuo__Notify"
+      ],
+      "props": [],
+      "values": [
+        "4e07408562bedb8b",
+        "5d17296201213af7",
+        "a1c7b77d6f13f64a",
+        "a9d9045714fea40a",
+        "c4c14b1772713299",
+        "c50a1f5af4cbbf74",
+        "ef2d127de37b942b",
+        "f2347967bdf4bc8a"
+      ]
+    },
+    "createAladuoMcpServer": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "1.0.0",
+        "Error:",
+        "aladuo",
+        "anthropic/alwaysLoad",
+        "foreground",
+        "meta",
+        "system",
+        "text"
+      ],
+      "props": [
+        "_meta",
+        "bus",
+        "callerJobCron",
+        "callerRuntime",
+        "finalSubscriberCount",
+        "freeze",
+        "getSessionStatus",
+        "includes",
+        "jobScheduleType",
+        "notifyDepth",
+        "onNotifyCalled",
+        "registerTool",
+        "resolveMain",
+        "sessionContextKind",
+        "sessionKey",
+        "startsWith",
+        "tools"
+      ]
+    },
+    "buildCodexDynamicTools": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "Error:",
+        "codex",
+        "foreground",
+        "meta",
+        "system"
+      ],
+      "props": [
+        "bus",
+        "callerJobCron",
+        "finalSubscriberCount",
+        "getNotifyDepth",
+        "getSessionStatus",
+        "jobScheduleType",
+        "onNotifyCalled",
+        "paths",
+        "push",
+        "resolveMain",
+        "sessionContextKind",
+        "sessionKey",
+        "startsWith"
+      ]
+    },
+    "buildNotifyInputSchema": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "Omit it to reach your owner, the session that created this job. Otherwise a session key or display-name alias; `main` is the main session. ViewSessions with no argument lists them.",
+        "Optional label when you expect a reply; the responder echoes it in reply_to.",
+        "The correlation_id of the request you are answering; never invent one.",
+        "The id of the mail you are answering, when the message you received gave one.",
+        "foreground"
+      ],
+      "props": [
+        "correlation_id",
+        "describe",
+        "in_reply_to",
+        "optional",
+        "reply_to",
+        "string",
+        "target_session_key"
+      ]
+    },
+    "initCodexAppServerModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        " aborted",
+        " signal=",
+        "') not found. Install it from https://github.com/openai/codex and run 'codex login'.",
+        "AbortError",
+        "Approval",
+        "Codex CLI ('",
+        "ENOENT",
+        "Error: ",
+        "SIGTERM",
+        "[codex-stderr]",
+        "[codex-transport] server request:",
+        "[codex-transport] unparseable line:",
+        "abort",
+        "accept",
+        "aladuo",
+        "app-server",
+        "approval",
+        "approve",
+        "codex",
+        "codex app-server exited (code=",
+        "codex app-server is not running",
+        "codex app-server shut down",
+        "codex rpc error: ",
+        "duoduo adapter does not handle "
+      ],
+      "props": [
+        "aborted",
+        "addEventListener",
+        "alive",
+        "arguments",
+        "assign",
+        "binary",
+        "catch",
+        "close",
+        "code",
+        "cwd",
+        "data",
+        "delete",
+        "emit",
+        "end",
+        "env",
+        "error",
+        "exitCode",
+        "get",
+        "handleLine",
+        "handleServerRequest",
+        "id",
+        "includes",
+        "kill",
+        "message",
+        "method",
+        "name",
+        "nextId",
+        "on",
+        "onToolCallObserved",
+        "onToolCallSettled",
+        "once",
+        "params",
+        "parse",
+        "pending",
+        "pid",
+        "proc",
+        "reject",
+        "rejectAllPending",
+        "resolve",
+        "respond",
+        "respondError",
+        "result",
+        "rl",
+        "send",
+        "set",
+        "signalCode",
+        "slice",
+        "stderr",
+        "stdin",
+        "stdout",
+        "stringify",
+        "success",
+        "text",
+        "then",
+        "tool",
+        "toolHandlers",
+        "trim",
+        "writable",
+        "write"
+      ],
+      "values": [
+        "028d8925df79b951",
+        "0f8eb4b72b6e0c9e",
+        "92ddbf284e3d9267",
+        "a4b3daf428a0e4f0"
+      ]
+    },
+    "initChannelConfigFrontmatterModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "The agy runtime cannot replace its system prompt, so prompt_mode: override is refused on agy. Set prompt_mode: \"append\" (or drop it), or choose another runtime (claude, grok or pi honour override).",
+        "[1m]",
+        "add_dir",
+        "add_dirs",
+        "additionalDirectories",
+        "additional_directories",
+        "allowedTools",
+        "allowed_tools",
+        "anthropic_auth_token",
+        "autoCompactIdleMinutes",
+        "autoCompactMinContextTokens",
+        "auto_compact_idle_minutes",
+        "auto_compact_min_context_tokens",
+        "claude-",
+        "claude_code_oauth_token",
+        "disallowedTools",
+        "disallowed_tools",
+        "fable",
+        "haiku",
+        "opus",
+        "sonnet",
+        "timeGapMinutes",
+        "time_gap_minutes"
+      ],
+      "props": [],
+      "values": [
+        "37b73510175057c6",
+        "4bd7d4a30693731c",
+        "575c607f3c8f5172",
+        "b595dd52be0f2a7d",
+        "c0062411b532a4f4",
+        "cc73da6a74ac59ce",
+        "e27da9bd814fd7b9"
+      ]
+    },
+    "addUsageSummaryTotals": {
+      "kind": "function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "agy",
+        "anthropic",
+        "cache",
+        "cache_create_tokens",
+        "cache_eligible_drains",
+        "cache_eligible_input_tokens",
+        "cache_read_tokens",
+        "cached_tokens",
+        "codex",
+        "drains",
+        "fresh_input_tokens",
+        "grok",
+        "input_tokens",
+        "last_drain_at",
+        "perf",
+        "pi",
+        "sdk_ttft_samples",
+        "total_cache_creation_tokens",
+        "total_cache_read_tokens",
+        "total_cost_usd",
+        "total_drain_duration_ms",
+        "total_drains",
+        "total_effective_config_ms",
+        "total_event_read_ms",
+        "total_input_tokens",
+        "total_mailbox_finalize_ms",
+        "total_mailbox_merge_ms",
+        "total_mailbox_parse_ms",
+        "total_mailbox_render_ms",
+        "total_outbox_emit_ms",
+        "total_outbox_lookup_ms",
+        "total_output_chars",
+        "total_output_tokens",
+        "total_sdk_duration_ms",
+        "total_sdk_ttft_ms",
+        "total_session_snapshot_ms",
+        "total_session_state_ms",
+        "total_session_upsert_ms",
+        "total_tool_calls",
+        "total_tool_errors",
+        "unsupported_drains"
+      ]
+    },
+    "readRuntimeWriterLockFile": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "utf8"
+      ],
+      "props": [
+        "parse",
+        "readFile"
+      ]
+    },
+    "createSessionMcpRegistry": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "base64url"
+      ],
+      "props": [
+        "delete",
+        "get",
+        "set",
+        "toString"
+      ]
+    },
+    "registerSessionMcpRoute": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "/mcp",
+        "close"
+      ],
+      "props": [
+        "authorization",
+        "body",
+        "close",
+        "code",
+        "connect",
+        "handleRequest",
+        "headers",
+        "hijack",
+        "on",
+        "post",
+        "raw",
+        "resolve",
+        "send"
+      ]
+    },
+    "getOutboxByEventIndexCache": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "get",
+        "set"
+      ]
+    },
+    "isPathInsideBaseDir": {
+      "kind": "function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "isAbsolute",
+        "relative",
+        "sep",
+        "startsWith"
+      ]
+    },
+    "sessionKeyChannelPrefix": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "unknown"
+      ],
+      "props": [
+        "indexOf",
+        "slice"
+      ]
+    },
+    "appendOutboxPendingQueueRecord": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "appendFile",
+        "dirname",
+        "get",
+        "map",
+        "record_id",
+        "set",
+        "totalAppends"
+      ]
+    },
+    "sanitizeReplayFileSegment": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "replace"
+      ]
+    },
+    "initWorkerToolContextModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "ALADUO_WORKER_RPC_TOKEN",
+        "ALADUO_WORKER_RPC_URL",
+        "ALADUO_WORKER_TOOL_CONTEXT",
+        "attachment.queue",
+        "job.manage",
+        "notify.send",
+        "session.manage",
+        "wake.set"
+      ],
+      "props": [],
+      "values": [
+        "1d8fdbd02eb07bd9",
+        "7b5867fe07ae657d",
+        "8a7af273672d5557"
+      ]
+    },
+    "IDLE_COMPACT_FIRE_CAP_PER_SWEEP": {
+      "kind": "value",
+      "params": null,
+      "value": "2c624232cdd22177",
+      "preview": "8",
+      "readers": [
+        "lit:/compact",
+        "lit:[idle-compact] /compact not enqueued",
+        "lit:[idle-compact] fired",
+        "lit:[idle-compact] fuse: threshold ≤ measured floor, skipping",
+        "lit:[idle-compact] fuse: threshold ≤ measured floor, skipping (repeat)",
+        "lit:[idle-compact] per-session sweep error",
+        "lit:[idle-compact] per-sweep fire cap reached",
+        "lit:[idle-compact] skip: archiving",
+        "lit:[idle-compact] skip: archiving (marker write)",
+        "lit:[idle-compact] started",
+        "lit:[idle-compact] stopped",
+        "lit:[idle-compact] sweep complete",
+        "lit:[idle-compact] sweep error",
+        "lit:[idle-compact] sweep skipped: previous sweep still running",
+        "lit:channel",
+        "lit:codex",
+        "lit:idle-compact",
+        "lit:info",
+        "lit:never",
+        "lit:number",
+        "lit:session.wake",
+        "lit:void",
+        "prop:NaN",
+        "prop:add",
+        "prop:auto_compact_idle_minutes",
+        "prop:auto_compact_min_context_tokens",
+        "prop:catch",
+        "prop:channel_kind",
+        "prop:compact_measured_at",
+        "prop:compact_measured_floor",
+        "prop:context_used_tokens",
+        "prop:delete",
+        "prop:emit",
+        "prop:enqueued",
+        "prop:fireCapPerSweep",
+        "prop:get",
+        "prop:getSweeperActorState",
+        "prop:has",
+        "prop:intervalMs",
+        "prop:isFinite",
+        "prop:isNaN",
+        "prop:keys",
+        "prop:lastActivityAt",
+        "prop:last_compact_at",
+        "prop:last_event_at",
+        "prop:listByKind",
+        "prop:max",
+        "prop:message",
+        "prop:midTurn",
+        "prop:now",
+        "prop:parse",
+        "prop:routing",
+        "prop:runtime",
+        "prop:runtimeRefusal",
+        "prop:session_key",
+        "prop:set",
+        "prop:source_channel_id",
+        "prop:toISOString"
+      ]
+    },
+    "isAgyPromptOverrideRefused": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "override"
+      ],
+      "props": []
+    },
+    "renderViewSessionDetail": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        "(default work root)",
+        "- To inspect scheduled jobs, use ManageJob(list) or ManageJob(read).",
+        "- channels_root: ",
+        "- cwd: ",
+        "- ingress_snapshots: ",
+        "- jobs_active: ",
+        "- jobs_archive: ",
+        "- kind: ",
+        "- sdk_session_id: ",
+        "- session_key: ",
+        "- session_meta: ",
+        "- session_state: ",
+        "- status: ",
+        "- workspace_rel: ",
+        ". If you want to",
+        "Filesystem Pointers",
+        "No state.json, meta.md, or archive tombstone was found for",
+        "Session Overview",
+        "Session not found (archived): ",
+        "Session not found: ",
+        "Suggested Next Steps",
+        "The session has been archived to ",
+        "active",
+        "archive"
+      ],
+      "props": [
+        "access",
+        "channelsDir",
+        "cwd",
+        "jobsDir",
+        "join",
+        "kind",
+        "sdk_session_id",
+        "status",
+        "varIngressDir",
+        "workDir",
+        "workspace_rel"
+      ]
+    },
+    "isAgySubagentToolCall": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "antigravity.google/parent_conversation_id"
+      ],
+      "props": []
+    },
+    "initCodexTelemetryArgsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "analytics.enabled=false",
+        "feedback.enabled=false"
+      ],
+      "props": [
+        "freeze"
+      ],
+      "values": []
+    },
+    "renderJobRuntimeFieldDescription": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        " Switching runtimes is ordinary — pick what fits the work. Available here: ",
+        "Omit it to run on this session's own runtime ('",
+        "Omit it to run on this session's own runtime."
+      ],
+      "props": [
+        "join",
+        "map"
+      ]
+    },
+    "renderJobNotifyGuidance": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "A Notify anywhere in the run replaces that run's automatic success delivery, so if the result still matters after a mid-run signal, send the result too.",
+        "At the end of the run, if your instruction says the result must reach someone as soon as it is ready, call Notify with it; otherwise a failure wakes your owner and a success waits for their next turn."
+      ],
+      "props": [
+        "join"
+      ]
+    },
+    "renderCronUtcScheduleNote": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "\" is a standard cron expression, evaluated in UTC, not in local time. Next run: ",
+        "). If that is not the time you meant, edit the cron line in ",
+        "; the scheduler reads the file on every scan.",
+        "@every ",
+        "@in ",
+        "Schedule \"",
+        "keepalive",
+        "once"
+      ],
+      "props": [
+        "cron",
+        "frontmatter",
+        "path",
+        "startsWith",
+        "state"
+      ]
+    },
+    "initAcpProcessConstantsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [],
+      "props": [],
+      "values": [
+        "0f8eb4b72b6e0c9e",
+        "81a83544cf93c245",
+        "9df3045ffb4e98e9"
+      ]
+    },
+    "initGrokTelemetryEnvModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "false"
+      ],
+      "props": [
+        "freeze"
+      ],
+      "values": []
+    },
+    "decideGrokToolGate": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "Skip",
+        "continue",
+        "deny",
+        "partition",
+        "string"
+      ],
+      "props": [
+        "goal",
+        "includes",
+        "relay",
+        "startsWith",
+        "subagent",
+        "subagentSkip",
+        "subagentType",
+        "toolName"
+      ]
+    },
+    "initNodeExecPathModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [],
+      "props": [
+        "execPath"
+      ],
+      "values": [
+        "52c76106b8fba066"
+      ]
+    },
+    "initPiWorkerAdapterModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "compact_result",
+        "init_error",
+        "ready",
+        "run_ack",
+        "settled",
+        "steer_result"
+      ],
+      "props": [],
+      "values": [
+        "81a83544cf93c245",
+        "d9470c6b3069cf13"
+      ]
+    },
+    "initAladuoMcpServerNameModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "aladuo"
+      ],
+      "props": [],
+      "values": [
+        "a4b3daf428a0e4f0",
+        "e29c9c180c6279b0"
+      ]
+    },
+    "unwrapAgyCallMcpTool": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "Arguments",
+        "ServerName",
+        "ToolName",
+        "includes",
+        "name",
+        "rawInput"
+      ]
+    },
+    "createEffortNoticeDeduper": {
+      "kind": "function",
+      "params": 0,
+      "literals": [],
+      "props": [
+        "model",
+        "requested",
+        "stringify"
+      ]
+    },
+    "buildMcpBridgeServerSpec": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "socketPath",
+        "token"
+      ]
+    },
+    "flattenAcpContentText": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "object",
+        "string"
+      ],
+      "props": [
+        "content",
+        "isArray",
+        "join",
+        "map",
+        "text"
+      ]
+    },
+    "spawnAcpJsonRpcProcess": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        " does not implement ",
+        " process exited",
+        " spawn pid=",
+        " stdin error: ",
+        " stdin is closed",
+        "SIGKILL",
+        "SIGTERM",
+        "abort",
+        "error",
+        "exit",
+        "number",
+        "pipe",
+        "string",
+        "unknown"
+      ],
+      "props": [
+        "aborted",
+        "addEventListener",
+        "args",
+        "clear",
+        "command",
+        "cwd",
+        "delete",
+        "env",
+        "error",
+        "get",
+        "id",
+        "kill",
+        "method",
+        "on",
+        "onExit",
+        "onNotification",
+        "onRequest",
+        "params",
+        "parse",
+        "pid",
+        "reject",
+        "removeEventListener",
+        "resolve",
+        "resume",
+        "set",
+        "stderr",
+        "stdin",
+        "stdout",
+        "stringify",
+        "trim",
+        "values",
+        "writable",
+        "write"
+      ]
+    },
+    "initAgyTelemetryArgsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "--disable-telemetry"
+      ],
+      "props": [
+        "freeze"
+      ],
+      "values": []
+    },
+    "formatAgyAgentName": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "duoduo-"
+      ],
+      "props": []
+    },
+    "resolveAgyRuntimeDir": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "join"
+      ]
+    },
+    "parseAgyConfigOptions": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "model",
+        "string",
+        "thought_level"
+      ],
+      "props": [
+        "configOptions",
+        "currentValue",
+        "filter",
+        "id",
+        "isArray",
+        "map",
+        "model",
+        "offeredLevels",
+        "options",
+        "result",
+        "thoughtLevel",
+        "value"
+      ]
+    },
+    "mapAgyUsageToDrainUsage": {
+      "kind": "function",
+      "params": 3,
+      "literals": [
+        "cachedReadTokens",
+        "cachedWriteTokens",
+        "inputTokens",
+        "outputTokens"
+      ],
+      "props": [
+        "usage"
+      ]
+    },
+    "initMcpBridgeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "DUODUO_MCP_SOCKET",
+        "DUODUO_MCP_TOKEN",
+        "mcp-bridge"
+      ],
+      "props": [],
+      "values": [
+        "25d715311adab004",
+        "4ee0f7e7202c969a",
+        "8d98dee92a99e7ac"
+      ]
+    },
+    "resolveAgyToolInput": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "args",
+        "rawInput"
+      ]
+    },
+    "writeAgyAgentDefinitions": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "General helper subagent for delegated tasks.",
+        "agent.md",
+        "duoduo channel, job and system session agent.",
+        "duoduo subconscious partition agent.",
+        "helper",
+        "partition",
+        "session"
+      ],
+      "props": [
+        "args",
+        "command",
+        "join"
+      ]
+    },
+    "initAgyAcpRuntimeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "ManageJob",
+        "On this runtime `ManageJob` is loaded lazily: it may not be callable in the first turn after each agy process start (a new session or a resume). If it is missing in such a turn, that is not a fault: it is reachable from the next turn through `call_mcp_tool` on the `",
+        "` server. If it is present, use it.",
+        "aladuo-jobs",
+        "ask_question",
+        "call_mcp_tool",
+        "edit_file",
+        "helper.md",
+        "invoke_subagent",
+        "manage_task",
+        "mcp_",
+        "read_file",
+        "run_command",
+        "search_web",
+        "send_message",
+        "write_file"
+      ],
+      "props": [
+        "filter",
+        "includes"
+      ],
+      "values": [
+        "160fa7d3aed7855a",
+        "1d1064b9c26ddab7",
+        "2cd5ddebf2e40d49",
+        "8a03d80199266aae",
+        "d27b0bc407c66994",
+        "f418b9272d4e611a"
+      ]
+    },
+    "checkAgyPromptOverrideLayer": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "prompt_mode",
+        "runtime"
+      ]
+    },
+    "renderEffortNoticeText": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "\" is not available for ",
+        "\" was not confirmed by the runtime for ",
+        "Reasoning effort \"",
+        "model ",
+        "not-offered",
+        "offered levels: ",
+        "the current model",
+        "this turn runs at \""
+      ],
+      "props": [
+        "cause",
+        "inEffect",
+        "join",
+        "length",
+        "model",
+        "offered",
+        "push",
+        "requested"
       ]
     }
   }

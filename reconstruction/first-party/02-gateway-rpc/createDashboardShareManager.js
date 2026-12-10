@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: createDashboardShareManager  (minified: fEe, daemon.pretty.js:91489)
+// symbol: createDashboardShareManager  (minified: aRe, daemon.pretty.js:92150)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.9 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 43 renamed — 5 from the code at the binding (rule), 38 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function createDashboardShareManager(options) {
-    let deps = options.deps ?? syt,
+    let deps = options.deps ?? Zbt,
         slots = {
             owner: createShareSlot("owner"),
             public: createShareSlot("public")
@@ -60,7 +60,7 @@ function createDashboardShareManager(options) {
             if (requestedViewers !== void 0 && (!Number.isSafeInteger(requestedViewers) || requestedViewers <= 0)) throw new DashboardShareError("max_viewers must be a positive integer");
             let maxViewers = requestedViewers ?? DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS[shareKind],
                 ttlMs = ttlMinutes * 6e4;
-            if (ttlMs > lEe) throw new DashboardShareError(`ttl_minutes must be at most ${Math.floor(lEe/6e4)}`);
+            if (ttlMs > iRe) throw new DashboardShareError(`ttl_minutes must be at most ${Math.floor(iRe/6e4)}`);
             let trimmed = (await deps.readTailcatVersion()).trim();
             if (startGeneration !== generation) throw staleStartError();
             if (trimmed !== TAILCAT_PINNED_VERSION) throw new DashboardShareError(`tailcat ${trimmed||"(unknown version)"} does not match the pinned ${TAILCAT_PINNED_VERSION} the remote page is built from; install tailcat ${TAILCAT_PINNED_VERSION}`);
@@ -98,7 +98,7 @@ function createDashboardShareManager(options) {
                     spawned = !0
                 }), tailcatChild.once("error", () => {
                     spawned || clearShare(share)
-                }), address = await ayt(tailcatChild)
+                }), address = await Ybt(tailcatChild)
             } catch (err) {
                 throw endShare(share), err
             }

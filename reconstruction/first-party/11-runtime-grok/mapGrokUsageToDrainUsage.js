@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 11-runtime-grok
-// symbol: mapGrokUsageToDrainUsage  (minified: jft, daemon.pretty.js:64984)
+// symbol: mapGrokUsageToDrainUsage  (minified: yht, daemon.pretty.js:65305)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.1 — first release whose bundle holds this declaration; body changed in v0.8.2 (maps/history_daemon.json)
 // locals: 12 renamed — 0 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,14 +10,14 @@
 function mapGrokUsageToDrainUsage(promptResult) {
     let meta = coerceToPlainObject(promptResult._meta),
         usage = coerceToPlainObject(meta.usage),
-        inputTokens = Qg(usage.inputTokens),
-        outputTokens = Qg(usage.outputTokens),
-        totalTokens = Qg(meta.totalTokens),
+        inputTokens = bu(usage.inputTokens),
+        outputTokens = bu(usage.outputTokens),
+        totalTokens = bu(meta.totalTokens),
         contextUsedTokens = totalTokens !== void 0 && totalTokens > 0 ? totalTokens : void 0,
-        costUsdTicks = Qg(usage.costUsdTicks),
+        costUsdTicks = bu(usage.costUsdTicks),
         totalCostUsd = costUsdTicks !== void 0 && costUsdTicks > 0 ? costUsdTicks / 1e10 : void 0,
-        cachedReadTokens = Qg(usage.cachedReadTokens),
-        cacheCreationTokens = Qg(usage.cacheCreationTokens),
+        cachedReadTokens = bu(usage.cachedReadTokens),
+        cacheCreationTokens = bu(usage.cacheCreationTokens),
         modelId = typeof meta.modelId == "string" ? meta.modelId : void 0;
     if (!(inputTokens === void 0 && outputTokens === void 0 && totalCostUsd === void 0 && cachedReadTokens === void 0 && cacheCreationTokens === void 0)) return {
         protocol: "grok",

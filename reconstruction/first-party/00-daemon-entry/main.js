@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: main  (minified: mEt, daemon.pretty.js:95997)
+// symbol: main  (minified: qIt, daemon.pretty.js:98246)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.7, v0.3.0, v0.3.1, v0.3.3, v0.4.3, v0.5.0, v0.5.3, v0.5.4, v0.5.6, v0.5.10, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.4, v0.8.7, v0.8.10 (maps/history_daemon.json)
-// locals: 52 renamed — 24 from the code at the binding (rule), 28 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.7, v0.3.0, v0.3.1, v0.3.3, v0.4.3, v0.5.0, v0.5.3, v0.5.4, v0.5.6, v0.5.10, v0.6.2, v0.7.0, v0.7.1, v0.8.0, v0.8.4, v0.8.7, v0.8.10, v0.9.0 (maps/history_daemon.json)
+// locals: 58 renamed — 29 from the code at the binding (rule), 29 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.0 (medium): The by-id index is now a bounded recency cache keyed on event date and compacted at boot (`ALADUO_SPINE_INDEX_RETENTION_DAYS`, 7 days by default).
 // changelog v0.8.7 (medium): **Main session.** One channel session holds the alias `main`; Notify takes `main` as an explicit target and resolves it at each delivery.
 // changelog v0.8.10 (medium): **A rotated remote token takes effect at the next restart.**
@@ -12,31 +12,31 @@
 async function main() {
     let {
         resolveRuntimePaths
-    } = await Promise.resolve().then(() => (qu(), tle)), {
+    } = await Promise.resolve().then(() => (nl(), Mce)), {
         initializeRuntime
-    } = await Promise.resolve().then(() => (initRuntimeInitializationModule(), A0e)), {
+    } = await Promise.resolve().then(() => (initRuntimeInitializationModule(), ITe)), {
         createAgentSdkAdapter
-    } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), TC)), {
+    } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), fA)), {
         createSessionManager
-    } = await Promise.resolve().then(() => (FPe(), LPe)), {
+    } = await Promise.resolve().then(() => (uAe(), aAe)), {
         createMetaSession
-    } = await Promise.resolve().then(() => (initMetaSessionModule(), UPe)), {
+    } = await Promise.resolve().then(() => (initMetaSessionModule(), cAe)), {
         runCadenceTick
-    } = await Promise.resolve().then(() => (VK(), JPe)), {
+    } = await Promise.resolve().then(() => (E3(), gAe)), {
         createJobScheduler
-    } = await Promise.resolve().then(() => (initJobSchedulerModule(), GPe)), {
+    } = await Promise.resolve().then(() => (initJobSchedulerModule(), yAe)), {
         createOutboxDeliveryManager
-    } = await Promise.resolve().then(() => (YPe(), ZPe)), {
+    } = await Promise.resolve().then(() => (vAe(), bAe)), {
         clearHostModelEnvVars,
         loadDaemonHostDotEnv
-    } = await Promise.resolve().then(() => (GW(), iEe));
+    } = await Promise.resolve().then(() => (fG(), Q0e));
     process.on("unhandledRejection", reason => {
         logErrorMessage("[pid0] unhandled promise rejection (contained, daemon survives)", reason)
     }), process.on("uncaughtException", err => {
         logErrorMessage("[pid0] uncaught exception (likely corrupted state, exiting for clean restart)", err), process.exit(1)
     });
     let loadedEnvCount = await loadDaemonHostDotEnv();
-    loadedEnvCount > 0 && logInfoMessage(`[pid0] loaded ${loadedEnvCount} env var(s) from ~/.config/duoduo/.env`), readClaudeAuthSourceEnv(process.env) === "claude_code_local" && clearHostModelEnvVars(process.env), delete process.env[ol], resolveDefaultRuntime();
+    loadedEnvCount > 0 && logInfoMessage(`[pid0] loaded ${loadedEnvCount} env var(s) from ~/.config/duoduo/.env`), readClaudeAuthSourceEnv(process.env) === "claude_code_local" && clearHostModelEnvVars(process.env), delete process.env[gu], resolveDefaultRuntime();
     let paths = resolveRuntimePaths(),
         runtimeWriterLock = await acquireRuntimeWriterLock(paths);
     if (!runtimeWriterLock.acquired) throw new Error(`Runtime lock already held by pid=${runtimeWriterLock.lock?.pid??"unknown"} at ${runtimeWriterLock.lockPath}`);
@@ -50,64 +50,73 @@ async function main() {
         throw await releaseRuntimeWriterLock(paths), err
     }
     let sessionIndexFromDisk = await buildSessionIndexFromDisk(paths);
-    logInfoMessage(`[pid0] session index populated: ${sessionIndexFromDisk.size()} entries`), await hSe(WO(paths));
+    logInfoMessage(`[pid0] session index populated: ${sessionIndexFromDisk.size()} entries`), await lxe(UO(paths));
     let restartReason = await claimDaemonRestartReason(paths);
     setPendingRestartReason(restartReason), restartReason && logInfoMessage("[pid0] restart reason claimed", {
         requested_at: restartReason.requested_at,
         requested_by_agent: restartReason.requested_by_agent,
         wake_targets: restartReason.wake_targets
     });
-    let bus = ySe(),
+    let bus = dxe(),
         {
             probeClaudeAvailability
-        } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), TC)),
+        } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), fA)),
         {
             primeCodexAvailability,
             isCodexAvailable
-        } = await Promise.resolve().then(() => (initCodexAppServerModule(), v6)),
+        } = await Promise.resolve().then(() => (initCodexAppServerModule(), xW)),
         {
             primeGrokAvailability,
             isGrokAvailable,
             grokUnavailableReason
-        } = await Promise.resolve().then(() => (initGrokAcpRuntimeModule(), E6)),
-        [claudeAvailability] = await Promise.all([probeClaudeAvailability(), primeCodexAvailability(), primeGrokAvailability()]),
-        codexAvailable = isCodexAvailable(),
-        grokAvailable = isGrokAvailable(),
-        sdk = claudeAvailability.ok ? createAgentSdkAdapter() : void 0;
+        } = await Promise.resolve().then(() => (initGrokAcpRuntimeModule(), MW)),
+        {
+            primeAgyAvailability,
+            isAgyAvailable,
+            agyUnavailableReason,
+            writeAgyAgentFiles
+        } = await Promise.resolve().then(() => (initAgyAcpRuntimeModule(), HW));
+    await writeAgyAgentFiles(paths.runtimeDir);
+    let [claudeAvailability] = await Promise.all([probeClaudeAvailability(), primeCodexAvailability(), primeGrokAvailability(), primeAgyAvailability()]), codexAvailable = isCodexAvailable(), grokAvailable = isGrokAvailable(), agyAvailable = isAgyAvailable(), sdkAdapter = claudeAvailability.ok ? createAgentSdkAdapter() : void 0;
     logInfoMessage("[pid0] available runtimes at boot", {
         claude: claudeAvailability.ok,
         codex: codexAvailable,
         grok: grokAvailable,
+        agy: agyAvailable,
         pi: !0,
         claudeReason: claudeAvailability.ok ? void 0 : claudeAvailability.reason,
-        grokReason: grokAvailable ? void 0 : grokUnavailableReason()
+        grokReason: grokAvailable ? void 0 : grokUnavailableReason(),
+        agyReason: agyAvailable ? void 0 : agyUnavailableReason()
     });
     let sessionSubscriptionRegistry = createSessionSubscriptionRegistry(),
-        finalSubscriberCount = sessionKey => sessionSubscriptionRegistry.finalSubscriberCount(sessionKey),
+        getFinalSubscriberCount = sessionKey => sessionSubscriptionRegistry.finalSubscriberCount(sessionKey),
+        sessionMcpRegistry = createSessionMcpRegistry(),
         sessionManager = createSessionManager({
             paths,
             bus,
-            sdk,
+            sdk: sdkAdapter,
             idleTimeoutMs: Number(process.env.ALADUO_SESSION_IDLE_MS ?? 36e5),
             maxConcurrentChannel: Number(process.env.ALADUO_SESSION_MAX_CONCURRENT_CHANNEL ?? process.env.ALADUO_SESSION_MAX_CONCURRENT ?? 10),
             maxConcurrentJob: Number(process.env.ALADUO_SESSION_MAX_CONCURRENT_JOB ?? 6),
             heartbeatIntervalMs: Number(process.env.ALADUO_SESSION_HEARTBEAT_MS ?? 3e4),
             resolveMain: () => resolveMainSessionFromIndex(sessionIndexFromDisk),
-            finalSubscriberCount
+            finalSubscriberCount: getFinalSubscriberCount,
+            sessionMcp: sessionMcpRegistry
         }),
         daemon = createDaemon({
             paths,
             bus,
-            sdk,
+            sdk: sdkAdapter,
             subscriptions: sessionSubscriptionRegistry,
             sessionManager,
             sessionIndex: sessionIndexFromDisk,
+            sessionMcp: sessionMcpRegistry,
             runtimeLockAlreadyHeld: !0
         }),
         port = Number(process.env.ALADUO_PORT ?? process.env.PORT ?? 20233);
-    await daemon.start(port, "127.0.0.1"), logAlwaysAtLevel("info", `[pid0] aladuo daemon started on :${port}, pid=${process.pid}`), await sessionManager.start(), restartReason?.wake_targets?.length && await deliverDaemonRestartWakes(paths, bus, sessionIndexFromDisk, restartReason, finalSubscriberCount).catch(restartWakeError => {
+    await daemon.start(port, "127.0.0.1"), logAlwaysAtLevel("info", `[pid0] aladuo daemon started on :${port}, pid=${process.pid}`), await sessionManager.start(), restartReason?.wake_targets?.length && await deliverDaemonRestartWakes(paths, bus, sessionIndexFromDisk, restartReason, getFinalSubscriberCount).catch(restartWakeError => {
         logErrorMessage("[pid0] restart wake delivery error", restartWakeError)
-    }), await reconcileMainSession(paths, bus, sessionIndexFromDisk, finalSubscriberCount).catch(reconcileError => {
+    }), await reconcileMainSession(paths, bus, sessionIndexFromDisk, getFinalSubscriberCount).catch(reconcileError => {
         logErrorMessage("[pid0] main session reconciliation error", reconcileError)
     }), sessionSubscriptionRegistry.setAttachmentCallbacks(createVoidAwareAttachmentCallbacks(paths, sessionManager, attachmentError => {
         logErrorMessage("[pid0] channel attachment tracking error", attachmentError)
@@ -159,11 +168,12 @@ async function main() {
     let metaSession = createMetaSession({
         paths,
         bus,
-        sdk,
+        sdk: sdkAdapter,
         sessionManager,
         cadenceIntervalMs: envIntegerOrFallback,
         resolveMain: () => resolveMainSessionFromIndex(sessionIndexFromDisk),
-        finalSubscriberCount
+        finalSubscriberCount: getFinalSubscriberCount,
+        sessionMcp: sessionMcpRegistry
     });
     metaSession.start();
     let shuttingDown = !1,

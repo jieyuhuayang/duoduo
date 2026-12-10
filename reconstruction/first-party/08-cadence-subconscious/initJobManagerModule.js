@@ -1,86 +1,86 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: initJobManagerModule  (minified: cl, daemon.pretty.js:63271)
+// symbol: initJobManagerModule  (minified: xl, daemon.pretty.js:63289)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.4.0, v0.5.6, v0.6.1, v0.6.2, v0.7.0, v0.8.0, v0.8.1, v0.8.2 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.4.0, v0.5.6, v0.6.1, v0.6.2, v0.7.0, v0.8.0, v0.8.1, v0.8.2, v0.9.0 (maps/history_daemon.json)
 // locals: 137 renamed — 32 from the code at the binding (rule), 105 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
+var USe, $mt, eO, mW, hW, Xr, initJobManagerModule = $(() => {
     "use strict";
-    owe = qn(Ts(), 1);
-    gr();
-    Cr();
+    USe = Hn($s(), 1);
+    vr();
+    Fr();
     er();
-    YU();
+    Qq();
     initLogLevelModule();
     initChannelConfigFrontmatterModule();
     initJobScheduleModule();
-    c6();
-    mS();
+    fW();
+    XS();
     initReservedMainAliasModule();
-    lft = ["claude", "claudeTools", "claudeModelProfiles", "claudeModelProfileIssues", "claudeModelAliases", "claudeModelAliasIssues", "prompt_mode", ...listFrontmatterKeyAliases("allowedTools"), ...listFrontmatterKeyAliases("disallowedTools"), ...listFrontmatterKeyAliases("additionalDirectories")];
-    hO = new Map;
-    f6 = "gone", p6 = "stale", Gr = class {
+    $mt = ["claude", "claudeTools", "claudeModelProfiles", "claudeModelProfileIssues", "claudeModelAliases", "claudeModelAliasIssues", "prompt_mode", ...listFrontmatterKeyAliases("allowedTools"), ...listFrontmatterKeyAliases("disallowedTools"), ...listFrontmatterKeyAliases("additionalDirectories")];
+    eO = new Map;
+    mW = "gone", hW = "stale", Xr = class {
         constructor(paths) {
             this.paths = paths
         }
         paths;
         get activeDir() {
-            return op.join(this.paths.varDir, "jobs", "active")
+            return $p.join(this.paths.varDir, "jobs", "active")
         }
         get archiveDir() {
-            return op.join(this.paths.varDir, "jobs", "archive")
+            return $p.join(this.paths.varDir, "jobs", "archive")
         }
         getJobPath(jobId) {
-            return op.join(this.activeDir, `${Kg(jobId)}.md`)
+            return $p.join(this.activeDir, `${vy(jobId)}.md`)
         }
         getStatePath(jobId) {
-            return op.join(this.activeDir, `${Kg(jobId)}.state.json`)
+            return $p.join(this.activeDir, `${vy(jobId)}.state.json`)
         }
         getArchiveJobPath(jobId) {
-            return op.join(this.archiveDir, `${Kg(jobId)}.md`)
+            return $p.join(this.archiveDir, `${vy(jobId)}.md`)
         }
         getArchiveStatePath(jobId) {
-            return op.join(this.archiveDir, `${Kg(jobId)}.state.json`)
+            return $p.join(this.archiveDir, `${vy(jobId)}.state.json`)
         }
         async init() {
             await ensureDirectoryExists(this.activeDir), await ensureDirectoryExists(this.archiveDir)
         }
         async createJob(jobId, frontmatterInput, body) {
-            if (await this.init(), Kg(jobId), !frontmatterInput.cron || !frontmatterInput.cron.trim()) throw new Error(`Job ${jobId} has invalid cron schedule`);
+            if (await this.init(), vy(jobId), !frontmatterInput.cron || !frontmatterInput.cron.trim()) throw new Error(`Job ${jobId} has invalid cron schedule`);
             let trimmed = frontmatterInput.cron.trim();
             try {
                 validateJobScheduleExpression(trimmed)
             } catch (err) {
                 let message = err instanceof Error ? err.message : String(err);
-                throw new Error(`Job ${jobId} has an unparsable cron schedule "${frontmatterInput.cron}": ${message}`)
+                throw new Error(`Job ${jobId} has an unparsable cron schedule "${frontmatterInput.cron}": ${message}${message.endsWith(".")?"":"."} Nothing was created. Accepted forms: 'once', 'keepalive', '@in <duration>', '@every <duration>', a standard 5-field cron expression evaluated in UTC (e.g. '0 9 * * 1-5'), or a cron macro such as '@daily'.`)
             }
             let jobExecutionWorkspace = await prepareJobExecutionWorkspace(this.paths, jobId, frontmatterInput.cwd_rel),
-                frontmatter = {
+                jobFrontmatter = {
                     type: "job",
                     created_at: new Date().toISOString(),
                     ...frontmatterInput,
                     cron: trimmed,
                     cwd_rel: jobExecutionWorkspace.cwdRel ?? void 0
                 },
-                sessionKey = this.buildSessionKey(jobId, frontmatter),
-                jobFileMarkdown = renderJobFileMarkdown(frontmatter, body),
+                sessionKey = this.buildSessionKey(jobId, jobFrontmatter),
+                jobFileMarkdown = renderJobFileMarkdown(jobFrontmatter, body),
                 staleSidecarQuarantined;
-            return await qc(jobId, async () => {
-                if (await this.exists(jobId)) throw new Error(`Job ${jobId} already exists`);
+            return await sd(jobId, async () => {
+                if (await this.exists(jobId)) throw new Error(`Job ${jobId} already exists (${this.getJobPath(jobId)}). Nothing was changed: create never updates a job. To change its mission, edit that file; the change takes effect on the next run. To replace the job, archive it with \`duoduo job archive ${jobId}\` and create it again (same or a new id); the new job starts with fresh scheduling state and a fresh session, and the archived session is not restored. To run a second job beside it, create one with a different id.`);
                 if (await this.pathExists(this.getStatePath(jobId))) {
                     let quarantinedPath = await moveFileIntoDirectory(this.getStatePath(jobId), this.archiveDir, ".orphan");
                     staleSidecarQuarantined = quarantinedPath, logErrorMessage(`[JobManager] stale pre-existing sidecar quarantined at create for job ${jobId}: ${quarantinedPath}`)
                 }
-                await writeFileAtomic(this.getJobPath(jobId), jobFileMarkdown, sfe(frontmatter.claudeModelProfiles) ? {
-                    mode: pc
-                } : {}), await writeJsonFileAtomic(this.getStatePath(jobId), gO())
+                await writeFileAtomic(this.getJobPath(jobId), jobFileMarkdown, zpe(jobFrontmatter.claudeModelProfiles) ? {
+                    mode: Ac
+                } : {}), await writeJsonFileAtomic(this.getStatePath(jobId), tO())
             }), await ensureSessionDescriptorAndStateFiles(this.paths, {
                 session_key: sessionKey,
                 display_name: jobId,
                 kind: "job",
-                owner_session: frontmatter.owner_session
+                owner_session: jobFrontmatter.owner_session
             }), logInfoMessage(`[JobManager] Created job ${jobId}`, {
                 cron: frontmatterInput.cron
             }), {
@@ -89,7 +89,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
         }
         async rescheduleJob(jobId, when, now = new Date) {
             let jobRearmTime = parseJobRearmTime(when, now);
-            return qc(jobId, async () => {
+            return sd(jobId, async () => {
                 if (!await this.exists(jobId)) throw await this.pathExists(this.getArchiveJobPath(jobId)) ? new Error(`Job ${jobId} is archived — no longer active. Reschedule only applies to active jobs.`) : new Error(`Job ${jobId} not found`);
                 let statePath = this.getStatePath(jobId),
                     state = await this.readStateStrict(statePath);
@@ -102,7 +102,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             })
         }
         async archiveJob(jobId) {
-            return qc(jobId, () => this.archiveJobHoldingLock(jobId))
+            return sd(jobId, () => this.archiveJobHoldingLock(jobId))
         }
         async archiveJobHoldingLock(jobId) {
             if (!await this.exists(jobId)) throw await this.pathExists(this.getArchiveJobPath(jobId)) ? new Error(`Job ${jobId} is archived — no longer active. It is already off the schedule.`) : new Error(`Job ${jobId} not found`);
@@ -110,9 +110,9 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
                 statePath = this.getStatePath(jobId),
                 archiveJobPath = this.getArchiveJobPath(jobId),
                 archiveStatePath = this.getArchiveStatePath(jobId);
-            await ns.rename(jobPath, archiveJobPath);
+            await os.rename(jobPath, archiveJobPath);
             try {
-                await ns.rename(statePath, archiveStatePath)
+                await os.rename(statePath, archiveStatePath)
             } catch (err) {
                 if (err.code !== "ENOENT") {
                     try {
@@ -131,11 +131,11 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
         }
         async renameSidecarOrRollback(jobId, fromPath, toPath, rollbackFromPath, rollbackToPath) {
             try {
-                await ns.rename(fromPath, toPath)
+                await os.rename(fromPath, toPath)
             } catch (err) {
                 if (err.code === "ENOENT") return;
                 try {
-                    await ns.rename(rollbackFromPath, rollbackToPath)
+                    await os.rename(rollbackFromPath, rollbackToPath)
                 } catch (err) {
                     logErrorMessage(`[JobManager] sidecar-rename rollback failed for job ${jobId}`, err)
                 }
@@ -143,13 +143,13 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             }
         }
         async archiveJobIfNotRearmed(jobId) {
-            return qc(jobId, async () => {
+            return sd(jobId, async () => {
                 if (!await this.exists(jobId)) throw new Error(`Job ${jobId} not found`);
                 let state = await this.readStateStrict(this.getStatePath(jobId));
                 return typeof state.run_at == "string" && state.run_at.length > 0 ? {
                     archived: !1,
                     runAt: state.run_at
-                } : (await ns.rename(this.getJobPath(jobId), this.getArchiveJobPath(jobId)), await this.renameSidecarOrRollback(jobId, this.getStatePath(jobId), this.getArchiveStatePath(jobId), this.getArchiveJobPath(jobId), this.getJobPath(jobId)), logInfoMessage(`[JobManager] Archived job ${jobId} (finalize auto-archive, not re-armed)`), {
+                } : (await os.rename(this.getJobPath(jobId), this.getArchiveJobPath(jobId)), await this.renameSidecarOrRollback(jobId, this.getStatePath(jobId), this.getArchiveStatePath(jobId), this.getArchiveJobPath(jobId), this.getJobPath(jobId)), logInfoMessage(`[JobManager] Archived job ${jobId} (finalize auto-archive, not re-armed)`), {
                     archived: !0,
                     runAt: null
                 })
@@ -171,8 +171,8 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
 `);
             for (let attempt = 0;; attempt++) {
                 let wakeId = attempt === 0 ? baseId : `${baseId}-${attempt}`;
-                if (Kg(wakeId), await qc(wakeId, async () => await this.exists(wakeId) ? !1 : (await writeFileAtomic(this.getJobPath(wakeId), markdown), await writeJsonFileAtomic(this.getStatePath(wakeId), {
-                        ...gO(),
+                if (vy(wakeId), await sd(wakeId, async () => await this.exists(wakeId) ? !1 : (await writeFileAtomic(this.getJobPath(wakeId), markdown), await writeJsonFileAtomic(this.getStatePath(wakeId), {
+                        ...tO(),
                         run_at: jobRearmTime
                     }), !0))) return logInfoMessage(`[JobManager] Created wake record ${wakeId}`, {
                     owner: trimmed,
@@ -187,7 +187,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             let jobPath = this.getJobPath(wakeId),
                 source;
             try {
-                source = await ns.readFile(jobPath, "utf8")
+                source = await os.readFile(jobPath, "utf8")
             } catch (err) {
                 if (err.code === "ENOENT") return null;
                 throw err
@@ -216,7 +216,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             await this.init();
             let fileNames;
             try {
-                fileNames = (await ns.readdir(this.activeDir)).filter(fileName => fileName.endsWith(".md"))
+                fileNames = (await os.readdir(this.activeDir)).filter(fileName => fileName.endsWith(".md"))
             } catch (err) {
                 return logErrorMessage("[JobManager] Failed to list wake records", err), []
             }
@@ -236,7 +236,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             return records
         }
         async fireWakeRecord(wakeId, now, deliver) {
-            return qc(wakeId, async () => {
+            return sd(wakeId, async () => {
                 let record = await this.getWakeRecord(wakeId);
                 if (!record) return {
                     outcome: "cancelled"
@@ -264,7 +264,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
         async classifyActiveJob(jobId) {
             let source;
             try {
-                source = await ns.readFile(this.getJobPath(jobId), "utf8")
+                source = await os.readFile(this.getJobPath(jobId), "utf8")
             } catch (err) {
                 if (err.code === "ENOENT") return {
                     kind: "missing"
@@ -290,7 +290,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
         }
         async readJobByPath(jobId, jobPath, statePath) {
             try {
-                let content = await ns.readFile(jobPath, "utf8");
+                let content = await os.readFile(jobPath, "utf8");
                 return await this.buildJobDefinition(jobId, jobPath, statePath, content)
             } catch (err) {
                 if (err.code === "ENOENT") return null;
@@ -306,7 +306,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             if (!data.type || data.type !== "job") return logErrorMessage(`[JobManager] Invalid job file ${jobId}: missing type=job`), null;
             let state;
             try {
-                let content = await ns.readFile(statePath, "utf8");
+                let content = await os.readFile(statePath, "utf8");
                 state = JSON.parse(content)
             } catch {
                 state = {
@@ -335,7 +335,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             await this.init();
             let fileNames;
             try {
-                fileNames = (await ns.readdir(this.activeDir)).filter(fileName => fileName.endsWith(".md"))
+                fileNames = (await os.readdir(this.activeDir)).filter(fileName => fileName.endsWith(".md"))
             } catch (err) {
                 return logErrorMessage("[JobManager] Failed to list jobs", err), []
             }
@@ -356,7 +356,7 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             return failedJobIds.length > 0 && logErrorMessage(`[JobManager] ${failedJobIds.length} job file(s) failed to parse and are NOT scheduled: ${failedJobIds.join(", ")}`), jobs
         }
         async updateState(jobId, patch, options) {
-            await qc(jobId, async () => {
+            await sd(jobId, async () => {
                 if (!await this.exists(jobId)) throw await this.quarantineOrphanSidecarIfPresent(jobId), new Error(`Job ${jobId} is not active (archived or removed) — state writes are active-only`);
                 let statePath = this.getStatePath(jobId),
                     state = await this.readStateStrict(statePath);
@@ -372,14 +372,14 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
             })
         }
         async finalizeJobState(jobId, patch, options) {
-            return qc(jobId, async () => {
-                if (!await this.exists(jobId)) return await this.quarantineOrphanSidecarIfPresent(jobId), f6;
+            return sd(jobId, async () => {
+                if (!await this.exists(jobId)) return await this.quarantineOrphanSidecarIfPresent(jobId), mW;
                 let statePath = this.getStatePath(jobId),
                     state = await this.readStateStrict(statePath);
                 if (options && "expectedClaimCursor" in options) {
                     let currentCursor = state.last_scheduled_at ?? null,
                         expectedCursor = options.expectedClaimCursor ?? null;
-                    if (currentCursor !== expectedCursor) return p6
+                    if (currentCursor !== expectedCursor) return hW
                 }
                 let nextState = {
                     ...state,
@@ -407,26 +407,26 @@ var owe, lft, hO, f6, p6, Gr, initJobManagerModule = C(() => {
         async readStateStrict(statePath) {
             let source;
             try {
-                source = await ns.readFile(statePath, "utf8")
+                source = await os.readFile(statePath, "utf8")
             } catch (err) {
-                if (err.code === "ENOENT") return gO();
+                if (err.code === "ENOENT") return tO();
                 throw err
             }
             try {
                 return JSON.parse(source)
             } catch (err) {
                 try {
-                    let quarantinedPath = await moveFileIntoDirectory(statePath, op.dirname(statePath), `.corrupt-${Date.now()}`);
+                    let quarantinedPath = await moveFileIntoDirectory(statePath, $p.dirname(statePath), `.corrupt-${Date.now()}`);
                     logErrorMessage(`[JobManager] corrupt state sidecar quarantined: ${statePath} → ${quarantinedPath}`, err)
                 } catch (err) {
                     logErrorMessage(`[JobManager] failed to quarantine corrupt sidecar: ${statePath}`, err)
                 }
-                return gO()
+                return tO()
             }
         }
         async pathExists(filePath) {
             try {
-                return await ns.access(filePath), !0
+                return await os.access(filePath), !0
             } catch (err) {
                 if (err.code === "ENOENT") return !1;
                 throw err

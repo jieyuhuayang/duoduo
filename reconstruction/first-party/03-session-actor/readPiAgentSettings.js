@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: readPiAgentSettings  (minified: sk, daemon.pretty.js:75017)
+// symbol: readPiAgentSettings  (minified: tx, daemon.pretty.js:76353)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 10 renamed — 3 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -14,13 +14,13 @@ function readPiAgentSettings(agentDir) {
         readFailed = !1,
         rawSettings;
     try {
-        rawSettings = _vt(WRe.join(agentDir, "settings.json"), "utf-8")
+        rawSettings = TEt(FPe.join(agentDir, "settings.json"), "utf-8")
     } catch (err) {
         err?.code !== "ENOENT" && (readFailed = !0)
     }
     if (rawSettings !== void 0) try {
         let parsed = JSON.parse(rawSettings),
-            splitSettings = VRe(parsed);
+            splitSettings = jPe(parsed);
         settingsSeed = splitSettings.seed, unknownKeys = splitSettings.unknown;
         let defaultProjectTrust = parsed.defaultProjectTrust;
         (defaultProjectTrust === "always" || defaultProjectTrust === "never" || defaultProjectTrust === "ask") && (projectTrust = defaultProjectTrust)

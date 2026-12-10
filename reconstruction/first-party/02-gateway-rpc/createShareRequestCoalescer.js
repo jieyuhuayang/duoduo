@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: createShareRequestCoalescer  (minified: IA, daemon.pretty.js:91934)
+// symbol: createShareRequestCoalescer  (minified: kN, daemon.pretty.js:92595)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.10 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 10 renamed — 1 from the code at the binding (rule), 9 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,7 +13,7 @@ function createShareRequestCoalescer() {
         let pending = map.get(requestKey);
         if (pending) return pending.waiters.push(waiter), pending.run;
         let waiters = [waiter],
-            run = queueTail.then(() => new Promise(resolveTick => setImmediate(resolveTick))).then(() => waiters.some(candidate => candidate.live() && candidate.connected()) ? runRequest() : Iyt);
+            run = queueTail.then(() => new Promise(resolveTick => setImmediate(resolveTick))).then(() => waiters.some(candidate => candidate.live() && candidate.connected()) ? runRequest() : yvt);
         return queueTail = run.catch(() => {}), map.set(requestKey, {
             run,
             waiters

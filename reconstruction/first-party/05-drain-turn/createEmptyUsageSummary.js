@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: createEmptyUsageSummary  (minified: Ph, daemon.pretty.js:38443)
+// symbol: createEmptyUsageSummary  (minified: eg, daemon.pretty.js:38444)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
+// since: v0.8.2 — first release whose bundle holds this declaration; body changed in v0.9.0 (maps/history_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -36,6 +36,12 @@ function createEmptyUsageSummary() {
                 drains: 0,
                 input_tokens: 0,
                 cached_tokens: 0,
+                cache_create_tokens: 0
+            },
+            agy: {
+                drains: 0,
+                fresh_input_tokens: 0,
+                cache_read_tokens: 0,
                 cache_create_tokens: 0
             },
             pi: {

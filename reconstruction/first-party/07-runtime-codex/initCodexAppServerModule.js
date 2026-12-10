@@ -1,20 +1,21 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: initCodexAppServerModule  (minified: up, daemon.pretty.js:64643)
+// symbol: initCodexAppServerModule  (minified: Op, daemon.pretty.js:64717)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.4.6, v0.5.1, v0.5.3, v0.5.6, v0.6.0, v0.7.1, v0.8.0, v0.8.2, v0.8.9 (maps/history_daemon.json)
+// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.4.6, v0.5.1, v0.5.3, v0.5.6, v0.6.0, v0.7.1, v0.8.0, v0.8.2, v0.8.9, v0.9.0 (maps/history_daemon.json)
 // locals: 49 renamed — 7 from the code at the binding (rule), 42 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var ALADUO_TOOL_NAMESPACE, yft, y6, _6, wft, Sft, yO, uwe, initCodexAppServerModule = C(() => {
+var ALADUO_TOOL_NAMESPACE, zmt, vW, wW, Vmt, Wmt, rO, VSe, initCodexAppServerModule = $(() => {
     "use strict";
-    lc();
+    ol();
     initLogLevelModule();
     initInterruptMarkerTextModule();
+    initCodexTelemetryArgsModule();
     initSkipToolModule();
-    ALADUO_TOOL_NAMESPACE = "aladuo", yft = "features.code_mode.direct_only_tool_namespaces";
-    wft = 5e3;
-    Sft = {
+    ALADUO_TOOL_NAMESPACE = "aladuo", zmt = "features.code_mode.direct_only_tool_namespaces";
+    Vmt = 5e3;
+    Wmt = {
         codexBinary: "codex",
         env: {},
         sandbox: "read-only",
@@ -23,7 +24,7 @@ var ALADUO_TOOL_NAMESPACE, yft, y6, _6, wft, Sft, yO, uwe, initCodexAppServerMod
         effort: null,
         ephemeral: !0,
         dynamicTools: []
-    }, yO = class extends gft {
+    }, rO = class extends Umt {
         constructor(binary, cwd, env) {
             super();
             this.binary = binary;
@@ -39,7 +40,7 @@ var ALADUO_TOOL_NAMESPACE, yft, y6, _6, wft, Sft, yO, uwe, initCodexAppServerMod
         pending = new Map;
         alive = !1;
         start() {
-            this.alive || (this.proc = pft(this.binary, ["app-server"], {
+            this.alive || (this.proc = jmt(this.binary, ["app-server", ...BSe], {
                 cwd: this.cwd,
                 stdio: ["pipe", "pipe", "pipe"],
                 env: {
@@ -216,5 +217,5 @@ var ALADUO_TOOL_NAMESPACE, yft, y6, _6, wft, Sft, yO, uwe, initCodexAppServerMod
             for (let [id, pendingRequest] of this.pending) pendingRequest.reject(error), this.pending.delete(id)
         }
     };
-    uwe = new Set
+    VSe = new Set
 });

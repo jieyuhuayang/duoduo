@@ -1,31 +1,32 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: runQueueOutboundAttachmentTool  (minified: by, daemon.pretty.js:75142)
+// symbol: runQueueOutboundAttachmentTool  (minified: Ly, daemon.pretty.js:67326)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.3, v0.8.0 (maps/history_daemon.json)
+// since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 15 renamed — 5 from the code at the binding (rule), 10 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// changelog v0.9.0 (high): On the pi runtime, `QueueOutboundAttachment` now queues synchronously so channel refusals reach the model in the same turn.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function runQueueOutboundAttachmentTool(input, ctx) {
     try {
         if (!input.path || input.path.trim().length === 0) throw new Error("path is required");
-        let sessionKey = xvt(input, ctx.sessionKey),
-            baseDir = await Evt(ctx.paths, sessionKey),
-            resolvedPath = _y.isAbsolute(input.path) ? _y.resolve(input.path) : _y.resolve(baseDir, input.path),
-            stats = await vvt.stat(resolvedPath);
+        let sessionKey = bgt(input, ctx.sessionKey),
+            baseDir = await vgt(ctx.paths, sessionKey),
+            resolvedPath = My.isAbsolute(input.path) ? My.resolve(input.path) : My.resolve(baseDir, input.path),
+            stats = await hgt.stat(resolvedPath);
         if (!stats.isFile()) throw new Error(`path is not a file: ${resolvedPath}`);
         let sessionRuntimeState = await readSessionRuntimeState(ctx.paths, sessionKey),
             channelId = extractSessionKeyChannelKind(sessionKey),
             {
                 acceptMime,
                 maxBytes
-            } = Pvt(sessionRuntimeState?.channel_capabilities?.[channelId]),
-            mime = YRe(input.mime ?? Svt(resolvedPath));
-        if (acceptMime.length === 0) throw new Error(`当前 channel 不支持接收文件/图片（accept_mime 为空）。session=${sessionKey}, channel=${channelId}`);
-        if (!acceptMime.some(pattern => Rvt(mime, pattern))) throw new Error(`当前 channel 不支持此 MIME: ${mime}。channel=${channelId}, accept_mime=${acceptMime.join(", ")}`);
-        if (typeof maxBytes == "number" && stats.size > maxBytes) throw new Error(`文件超出 channel 大小限制: ${stats.size} bytes > ${maxBytes} bytes。path=${resolvedPath}`);
-        return await mutateSessionRuntimeState(ctx.paths, sessionKey, state => ({
-            pending_outbound_attachments: [...(state.pending_outbound_attachments ?? []).filter(attachment => _y.resolve(attachment.path) !== resolvedPath || attachment.mime !== mime), {
+            } = xgt(sessionRuntimeState?.channel_capabilities?.[channelId]),
+            mime = Kke(input.mime ?? ygt(resolvedPath));
+        if (acceptMime.length === 0) throw new Error(`This channel accepts no files or images (session ${sessionKey}, channel ${channelId}: accept_mime is empty). Nothing was queued and nothing will be sent. Tell the user this channel cannot receive files, and offer a fallback: paste the content as text, or ask them to switch to a channel that accepts files.`);
+        if (!acceptMime.some(acceptedPattern => wgt(mime, acceptedPattern))) throw new Error(`This channel does not accept ${mime} (session ${sessionKey}, channel ${channelId}; accepted: ${acceptMime.join(", ")}). Nothing was queued. If the file's extension gave the wrong type, call again with mime set to the real one; otherwise tell the user the channel cannot receive this file type and offer a fallback: paste the content as text, or ask them to switch to a channel that accepts it.`);
+        if (typeof maxBytes == "number" && stats.size > maxBytes) throw new Error(`The file is ${stats.size} bytes, over this channel's limit of ${maxBytes} bytes (session ${sessionKey}, channel ${channelId}, path ${resolvedPath}). Nothing was queued. Tell the user the file is too large for this channel and offer a fallback: a smaller file, the content pasted as text, or a channel that accepts larger files.`);
+        return await mutateSessionRuntimeState(ctx.paths, sessionKey, runtimeState => ({
+            pending_outbound_attachments: [...(runtimeState.pending_outbound_attachments ?? []).filter(attachment => My.resolve(attachment.path) !== resolvedPath || attachment.mime !== mime), {
                 path: resolvedPath,
                 mime,
                 queued_at: new Date().toISOString(),

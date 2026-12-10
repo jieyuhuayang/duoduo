@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: runActivationLint  (minified: Rxe, daemon.pretty.js:69839)
+// symbol: runActivationLint  (minified: w0e, daemon.pretty.js:70543)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 42 renamed — 6 from the code at the binding (rule), 36 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,7 +11,7 @@ function runActivationLint(eventsDir, memoryDir, nowMs) {
     let memoryDirs = resolveMemoryDirs(memoryDir),
         scan = scanActivationWindowTouches(eventsDir, memoryDir, nowMs),
         dates = scan.dates,
-        inventory = [...xxe(memoryDir, memoryDirs.entitiesDir, "entities"), ...xxe(memoryDir, memoryDirs.topicsDir, "topics")],
+        inventory = [...b0e(memoryDir, memoryDirs.entitiesDir, "entities"), ...b0e(memoryDir, memoryDirs.topicsDir, "topics")],
         map = new Map(inventory.map(file => [file.rel, file])),
         map2 = new Map;
     for (let [rel, count] of scan.touches) map.has(rel) && map2.set(rel, count);
@@ -26,7 +26,7 @@ function runActivationLint(eventsDir, memoryDir, nowMs) {
         hotOrphans = [];
     if (memoryFile !== null) {
         for (let [rel, touches] of map2) {
-            let slug = mu.basename(rel, ".md");
+            let slug = Ru.basename(rel, ".md");
             reachable.has(slug) || hotOrphans.push({
                 rel,
                 touches
@@ -34,7 +34,7 @@ function runActivationLint(eventsDir, memoryDir, nowMs) {
         }
         hotOrphans.sort((a, b) => a.touches !== b.touches ? b.touches - a.touches : compareStringsAscending(a.rel, b.rel))
     }
-    let topHotOrphans = hotOrphans.slice(0, Exe),
+    let topHotOrphans = hotOrphans.slice(0, v0e),
         memoryMaxLinesLimit = readMemoryMaxLinesLimit(),
         allTemperatureRows = [];
     if (memoryFile !== null) {
@@ -62,7 +62,7 @@ function runActivationLint(eventsDir, memoryDir, nowMs) {
         memoryTouches = 0;
     for (let count of map2.values()) memoryTouches += count;
     let metrics = {
-            windowDays: AW,
+            windowDays: YJ,
             windowStart,
             windowEnd,
             partitionFiles: dates.length,
@@ -74,12 +74,12 @@ function runActivationLint(eventsDir, memoryDir, nowMs) {
             foregroundWrites: scan.foregroundWrites,
             coldCount,
             hotOrphanCount: hotOrphans.length,
-            expansionRate: OW(memoryTouches, scan.foregroundToolEvents),
-            liveRatio: OW(map2.size, inventory.length),
-            wiringIncompleteness: OW(hotOrphans.length, map2.size)
+            expansionRate: ZJ(memoryTouches, scan.foregroundToolEvents),
+            liveRatio: ZJ(map2.size, inventory.length),
+            wiringIncompleteness: ZJ(hotOrphans.length, map2.size)
         },
         touchWindow = {
-            windowDays: AW,
+            windowDays: YJ,
             windowStart,
             windowEnd,
             interactionDays: scan.interactionDays,
@@ -94,8 +94,8 @@ function runActivationLint(eventsDir, memoryDir, nowMs) {
         temperatureTruncated: truncatedCount
     } : {
         selected: [{
-            kind: Zn.ACTIVATION_REPORT,
-            partition: egt,
+            kind: nr.ACTIVATION_REPORT,
+            partition: H_t,
             pendingFilename: "activation-report.md.pending",
             pendingBody: renderActivationReportBody(metrics, temperature, truncatedCount, topHotOrphans)
         }],
