@@ -592,7 +592,18 @@ function main() {
         const sc = similarity(cur, sh);
         if (sc > bestScore) { best = other; bestScore = sc; }
       }
-      if (best && bestScore > own + 0.15 && bestScore >= 0.4) fail.push(`${real}: this body matches the recorded shape of ${best} (${bestScore.toFixed(2)}) better than its own (${own.toFixed(2)}) -- names exchanged, or re-anchored onto the wrong declaration`);
+      // a body with no string literal, member property or assigned constant
+      // (`return jht`, `{ ...a, ...b(e) }`) has only its kind and parameter
+      // count left to compare, and every other such body matches those exactly:
+      // at v0.9.0 renderManageJobToolDescription (`return jht`) "matched"
+      // buildCodexDirectOnlyToolConfig at 1.00 against its own 0.50. Only a
+      // match that shares a literal, property or value refutes; a thin one is
+      // a warning to re-read (the call site decides, as it did there).
+      const informative = (sh) => [...features(sh)].filter((f) => !f.startsWith("kind:") && !f.startsWith("params:"));
+      const sharesInformative = (a, b) => { const fb = new Set(informative(b)); return informative(a).some((f) => fb.has(f)); };
+      if (best && bestScore > own + 0.15 && bestScore >= 0.4 && !sharesInformative(cur, scorable.find(([n]) => n === best)[1]))
+        warn.push(`${real}: thin body: it matches ${best} (${bestScore.toFixed(2)}) better than its own record (${own.toFixed(2)}) only by kind and parameter count (no literal, property or constant in common) -- re-read it and decide by its callers`);
+      else if (best && bestScore > own + 0.15 && bestScore >= 0.4) fail.push(`${real}: this body matches the recorded shape of ${best} (${bestScore.toFixed(2)}) better than its own (${own.toFixed(2)}) -- names exchanged, or re-anchored onto the wrong declaration`);
       else if (own < 0.25) warn.push(`${real}: body resembles its recorded shape only weakly (${own.toFixed(2)}) -- re-read by hand`);
     }
     for (const real of Object.keys(base)) if (!(real in shape) && Object.values(inferred).includes(real) === false) warn.push(`${real}: in shape baseline but no longer in the inferred map (dropped upstream? then re-record)`);
