@@ -381,6 +381,7 @@ for name in daemon cli; do
   [ -f "$OUT/inferred_$name.json" ] || continue
   node --max-old-space-size=8192 "$HERE/confirm_reanchor.mjs" --impact "$OUT/impact.json" --bundle "$name" \
     --proposed "$OUT/inferred_$name.proposed.json" --md "$OUT/reanchor_$name.md" --json "$OUT/reanchor_$name.json" \
+    --rename-old "$MAPS/rename_$name.json" --rename-new "$OUT/rename_$name.new.json" --blocks-new "$OUT/blocks_$name.new.json" --inferred-new "$OUT/inferred_$name.json" --pairing "$OUT/pairing_$name.json" \
     "$OLD/$name.pretty.js" "$NEW/$name.pretty.js" | sed 's/^/  /'
 done
 
@@ -397,7 +398,7 @@ echo "  0. RE-ANCHOR: $OUT/reanchor_<bundle>.md lists each candidate with its wi
 echo "     two bodies printed there for every one that is not 'confirmed', then write the confirmed"
 echo "     ones and those you accepted into the bump's map (a dropped or moved name: leave it out):"
 for name in daemon cli; do
-  [ -f "$OUT/inferred_$name.json" ] && echo "     node $HERE/confirm_reanchor.mjs --impact $OUT/impact.json --bundle $name --proposed $OUT/inferred_$name.proposed.json --write $OUT/inferred_$name.json [--accept <oldShort>[=<newShort>]]... $OLD/$name.pretty.js $NEW/$name.pretty.js"
+  [ -f "$OUT/inferred_$name.json" ] && echo "     node $HERE/confirm_reanchor.mjs --impact $OUT/impact.json --bundle $name --proposed $OUT/inferred_$name.proposed.json --rename-old $MAPS/rename_$name.json --rename-new $OUT/rename_$name.new.json --blocks-new $OUT/blocks_$name.new.json --inferred-new $OUT/inferred_$name.json --pairing $OUT/pairing_$name.json --write $OUT/inferred_$name.json [--accept <oldShort>[=<newShort>]]... $OLD/$name.pretty.js $NEW/$name.pretty.js"
 done
 echo "  0b. where maps/ids_<bundle>.json exists, the ids map is the record and the short-keyed map is"
 echo "     regenerated from it: give the re-anchored names their new ids (assign --rekey reads the"

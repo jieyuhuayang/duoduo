@@ -132,11 +132,12 @@ if [ "$rc" -ne 0 ]; then
   fi
 fi
 
-# the witness-confirmed set per bundle, without --write or --accept
+# the confirmed set per bundle (witnesses, extended literals, call sites), without --write or --accept
 for name in daemon cli; do
   [ -f "$BUMP/inferred_$name.json" ] || continue
   node --max-old-space-size=8192 "$HERE/confirm_reanchor.mjs" --impact "$BUMP/impact.json" --bundle "$name" \
     --proposed "$BUMP/inferred_$name.proposed.json" --json "$BUMP/reanchor_$name.json" \
+    --rename-old "$OLD_MAPS/rename_$name.json" --rename-new "$BUMP/rename_$name.new.json" --blocks-new "$BUMP/blocks_$name.new.json" --inferred-new "$BUMP/inferred_$name.json" --pairing "$BUMP/pairing_$name.json" \
     "$BUMP/pretty_old/$name.pretty.js" "$BUMP/pretty_new/$name.pretty.js" > "$OUTDIR/confirm_$name.log" 2>&1 \
     || echo "  confirm_reanchor $name exit $? (see $OUTDIR/confirm_$name.log)"
 done

@@ -383,6 +383,30 @@ v0.8.8→v0.8.9 上，改动前第 1 档里的 29 处、第 2 档里的 96 处�
 
 测什么。`history.sh --write` 重算后只有这两个符号改变。`isKnownRuntimeValue` 的链在 0.7.1 停住，v0.7.0 里没有转调 `isAgentRuntime` 的包装，v0.7.1 首次出现。升级回放四对的汇总相同，`carried-wrong` 为 0。`pair_releases.mjs` 的配对每对多了 57 或 58 个按被调用方定下的孪生体（daemon；cli 不变）。逐名判定只有一处记录不同：v0.8.3→v0.8.4 的 `isSupportedRuntime`，判定仍是 proposed-correct（打分选 `Eb`）。不同之处在配对建议：原来没有建议，现在建议 `NR`。v0.8.3 的人工推断表把 `Aa` 命名为 `isSupportedRuntime`，升级时人工把这个名字移到了 `Eb`；配对按被调用方判断 `Aa` 延续为 `NR`。所以这条建议与当时的人工命名不同，而与本节的历史判断一致。
 
+### 5.12 RE-ANCHOR 的两种新证据：扩充的字面量与已知调用方的调用位置（`confirm_reanchor.mjs`），以及薄函数体的互换检测（`verify_inferred.mjs`）
+
+结论：证人（只在旧函数体里出现的字符串字面量）定不下的 RE-ANCHOR 名字，`confirm_reanchor.mjs` 现在再按两种证据核实。在 v0.8.6→v0.8.7 与 v0.8.10→v0.9.0 两对回放上，自动核实的名字从 18、25 个增加到 24、41 个，没有一个与人工复核结果不同（`confirmed-wrong` 为 0）；改动前 v0.8.10→v0.9.0 给复核人看的候选有 2 个是错的（`proposed-wrong`），改动后为 0。v0.8.4→v0.8.5、v0.8.5→v0.8.6 的汇总不变。`verify_inferred.mjs` 的互换检测不再因为两个薄函数体只在种类与参数个数上相同就判定互换。
+
+第一种证据是扩充的字面量。旧字面量常量的对象在新版本只多了键（或数组只多了元素），其余逐项相同，并且只有一个新常量这样保留了它，就记为 `confirmed (literal extended)`。v0.9.0 的 `CHANNEL_CONFIG_KEY_TYPES` 多了 `agy.model` 与 `agy.effort` 两个键，原实现把它报为 `contradicted`。`verify_inferred.mjs` 照常报这个常量的字面量变化，因为形态基线只记录字面量的哈希，读过引用之后 `record`。
+
+第二种证据是调用位置。对一个旧名字，取每个引用它的旧声明（调用方），只要调用方在新版本的对应声明已知：两侧真名相同（旧改名表；新侧的改名表、导出块含入口导出、升级时已承接的推断表）、指纹相同或孪生体配对，或者本次已核实、已 `--accept` 的名字。把两侧调用方按源码顺序引用的顶层名字做 LCS 对齐（只用已知对应作相等）。旧名字落在两个对齐点之间，且这段间隔两侧长度相同，就把新侧同一偏移上的名字计为一票。全部票指向同一个种类相同、参数个数相同的声明，并且打分器没有接受别的声明，就记为 `confirmed (call site)`。核实的名字加入已知对应，下一轮据此核实它们的被调用方，直到不再变化。v0.9.0 的四个孪生体（`buildManageJobInputSchema` 与 `buildJobSessionInputSchema` 的函数体都是 `{...a, ...b(e)}`，两个工具描述函数都是 `return X`）当时是人按 `buildCodexDynamicTools` 里的 `n ? xO(r) : kO(r)` → `n ? yO(r) : gO(r)` 分开的，现在由这条规则自动分开；`buildCodexDynamicTools` 自己先由 `createMetaSession` 的调用位置核实，是传播的一例。
+
+两条防线来自回放里的一个错误。第一版没有参数个数与打分器两条限制，v0.8.6→v0.8.7 出现 1 个 `confirmed-wrong`：`setSessionAliasAndReindex`。v0.8.7 在 `createDaemon` 原来调用它（3 个参数）的位置换成了一个新包装（5 个参数），包装再转调原函数，调用位置指向包装，而打分器接受的正是原函数（与 README.md 第 2 步的拆分规则是同一种情况）。加上两条限制后它回到 `read bodies`，打分器的候选仍是对的。代价是同一对里另外 2 个名字（`evaluateNotifyConsumerRefusal`、`listSessionIndexSummaries`）也被拦下：上游给它们加了参数，调用位置指得对，但参数个数不同，它们留给人读函数体，候选仍正确。
+
+新侧真名的来源补过一次。`bump.sh` 在新版本的模块归属检查失败时会删掉 `rename_<bundle>.new.json`，而添加了模块的发行版正是这样（v0.9.0 新增 Agy 适配器）。只读这个文件时，v0.8.10→v0.9.0 回放里调用位置几乎不起作用（核实 26 个）。现在新侧真名也直接取自导出块（含入口导出 `createDaemon`、`main`）与已承接的推断表，核实 41 个。
+
+| 版本对 | bundle | confirmed 对/错（前 → 后） | proposed 对/错（前 → 后） | carried 对/错 | unresolved |
+|---|---|---|---|---|---|
+| v0.8.4→v0.8.5 | daemon | 0 / 0 → 0 / 0 | 0 / 0 → 0 / 0 | 728 / 0 | 0 |
+| v0.8.5→v0.8.6 | daemon | 0 / 0 → 0 / 0 | 0 / 0 → 0 / 0 | 733 / 0 | 0 |
+| v0.8.6→v0.8.7 | daemon | 18 / 0 → 24 / 0 | 13 / 0 → 7 / 0 | 701 / 0 | 0 |
+| v0.8.6→v0.8.7 | cli | 2 / 0 → 2 / 0 | 0 / 0 → 0 / 0 | 12 / 0 | 0 |
+| v0.8.10→v0.9.0 | daemon | 25 / 0 → 41 / 0 | 15 / 2 → 1 / 0 | 761 / 0 | 0 |
+
+v0.8.10→v0.9.0 剩下的 1 个 proposed 是 `initGrokAcpRuntimeModule`（上游重写了整个模块，证人只核实了一部分），另有 7 个名字的代码被上游删除或内联，记为 `gone`，都与人工复核一致。v0.8.3→v0.8.4 这次没有回放：`replay_bump.sh` 在 `origin/main` 上找不到同时记录 v0.8.3 的 `docs/.pretty-anchor-target` 与 `maps/pipeline_report.json` 的提交，以 exit 2 退出，与本次改动无关。
+
+互换检测的改动。`verify_inferred.mjs` 的互换检测原来只看两个形态的 Jaccard 相似度。一个没有字符串字面量、成员属性或常量的函数体只剩种类与参数个数两个特征，与所有同参数的薄函数体都完全吻合：v0.9.0 的 `renderManageJobToolDescription`（`return jht`）对 `buildCodexDirectOnlyToolConfig` 的基线是 1.00，对自己的基线是 0.50，被判为互换（FATAL）。现在只有更吻合的那个基线与当前函数体至少共享一个字面量、属性或常量时才判失败，否则告警，由调用位置判断。用 v0.8.10 的形态基线对 v0.9.0 复核时的推断表重跑，这一条从失败变为告警，另两条失败（`initGrokAcpRuntimeModule`、`CHANNEL_CONFIG_KEY_TYPES`）不变；把 `renderDrainErrorRuntimeHint` 与 `renderRuntimeUnavailableGuidance` 两个有字面量的函数名互换，两条仍各自报为互换失败；当前提交的推断表仍为 `pass`。
+
 ## 6 可读树与 bundle 一致
 
 第 1–3 节只证明还原产物，没有一项看 `first-party/`；而人读的是后者，它出错的每一种方式都是静默的。`verify_first_party.mjs` 做六项相互独立的检查，已提交报告中 `firstPartyTree` 为 `pass`：
