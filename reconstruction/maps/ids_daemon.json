@@ -743,12 +743,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "collectGrokToolCallNames": {
-    "id": "f_f7bbb721f1d025b9",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.9.0"
-  },
   "collectInstructionsInputs": {
     "id": "f_a662d49c933f2a8e",
     "kind": "function",
@@ -4348,6 +4342,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "resolveGrokToolCallName": {
+    "id": "f_f7bbb721f1d025b9",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.0"
   },
   "resolveIngressWorkspace": {
     "id": "f_2c03ea2019a59e7c",

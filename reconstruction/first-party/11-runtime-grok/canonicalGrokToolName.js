@@ -7,7 +7,7 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function canonicalGrokToolName(toolCall) {
-    let rawName = collectGrokToolCallNames(toolCall) ?? "tool",
+    let rawName = resolveGrokToolCallName(toolCall) ?? "tool",
         rawInput = coerceToPlainObject(toolCall.rawInput ?? toolCall.raw_input),
         resolvedName = rawName === "use_tool" && typeof rawInput.tool_name == "string" ? rawInput.tool_name : rawName;
     return resolvedName.startsWith(fke) ? `mcp__${resolvedName}` : resolvedName

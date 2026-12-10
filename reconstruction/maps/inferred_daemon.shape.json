@@ -12403,23 +12403,6 @@
         "f8a2563c3d6855f5"
       ]
     },
-    "collectGrokToolCallNames": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "string",
-        "x.ai/tool"
-      ],
-      "props": [
-        "_meta",
-        "find",
-        "kind",
-        "length",
-        "name",
-        "title",
-        "toolName"
-      ]
-    },
     "initGrokAcpRuntimeModule": {
       "kind": "moduleInit",
       "params": 0,
@@ -14130,6 +14113,23 @@
         "offered",
         "push",
         "requested"
+      ]
+    },
+    "resolveGrokToolCallName": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string",
+        "x.ai/tool"
+      ],
+      "props": [
+        "_meta",
+        "find",
+        "kind",
+        "length",
+        "name",
+        "title",
+        "toolName"
       ]
     }
   }

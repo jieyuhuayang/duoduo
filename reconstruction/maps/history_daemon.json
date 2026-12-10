@@ -1135,16 +1135,6 @@
    "firstSeen": "0.5.5",
    "changedIn": []
   },
-  "collectGrokToolCallNames": {
-   "mangled": "ght",
-   "firstSeen": "0.7.1",
-   "changedIn": [
-    "0.9.0"
-   ],
-   "similarSteps": [
-    "0.9.0:0.826"
-   ]
-  },
   "collectInstructionsInputs": {
    "mangled": "YCe",
    "firstSeen": "0.5.1",
@@ -5720,6 +5710,16 @@
    "mangled": "bbt",
    "firstSeen": "0.5.5",
    "changedIn": []
+  },
+  "resolveGrokToolCallName": {
+   "mangled": "ght",
+   "firstSeen": "0.7.1",
+   "changedIn": [
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.826"
+   ]
   },
   "resolveIngressWorkspace": {
    "mangled": "RAe",

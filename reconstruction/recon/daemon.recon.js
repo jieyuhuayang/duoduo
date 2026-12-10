@@ -65290,13 +65290,13 @@ function grokAcpExtMethod(method) {
     return `${GROK_ACP_EXT_PREFIX}/${bareMethod}`
 }
 
-function collectGrokToolCallNames(toolCall) {
+function resolveGrokToolCallName(toolCall) {
     let meta = coerceToPlainObject(toolCall._meta);
     return [coerceToPlainObject(meta["x.ai/tool"]).name, toolCall.name, toolCall.toolName, toolCall.title, toolCall.kind].find(candidate => typeof candidate == "string" && candidate.length > 0)
 }
 
 function canonicalGrokToolName(toolCall) {
-    let rawName = collectGrokToolCallNames(toolCall) ?? "tool",
+    let rawName = resolveGrokToolCallName(toolCall) ?? "tool",
         rawInput = coerceToPlainObject(toolCall.rawInput ?? toolCall.raw_input),
         resolvedName = rawName === "use_tool" && typeof rawInput.tool_name == "string" ? rawInput.tool_name : rawName;
     return resolvedName.startsWith(fke) ? `mcp__${resolvedName}` : resolvedName

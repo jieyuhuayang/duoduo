@@ -766,7 +766,7 @@
   "K2": "accumulateDrainRecordIntoSummary",
   "ZS": "parseScheduleDurationMs",
   "xl": "initJobManagerModule",
-  "ght": "collectGrokToolCallNames",
+  "ght": "resolveGrokToolCallName",
   "Iy": "initGrokAcpRuntimeModule",
   "Fht": "listSelectableJobRuntimes",
   "sk": "initManageJobToolModule",
