@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: appendBeforeExecuteGateway  (minified: Zme, daemon.pretty.js:89878)
+// symbol: appendBeforeExecuteGateway  (minified: Gpe, daemon.pretty.js:88387)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.6, v0.5.10, v0.8.0, v0.8.4 (maps/history_daemon.json)
-// locals: 23 renamed — 6 from the code at the binding (rule), 17 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.6, v0.5.10, v0.8.0, v0.8.4, v0.9.1 (maps/history_daemon.json)
+// locals: 20 renamed — 6 from the code at the binding (rule), 14 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.0 (medium): Identical text sent twice was silently suppressed as a duplicate. Ingress de-duplication now keys only on an explicit source id, so resending a message always gets an answer.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -32,7 +32,6 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             } : {
                 text: request.text,
                 media: request.attachments,
-                reply_fanout_session_keys: request.replyFanoutSessionKeys,
                 ...request.rawCommand ? {
                     raw_command: request.rawCommand
                 } : {}
@@ -42,8 +41,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             } : void 0,
             routing_hint: request.routingHint ? {
                 target: request.routingHint.target,
-                intent: request.routingHint.intent,
-                tags: request.routingHint.tags
+                intent: request.routingHint.intent
             } : void 0
         }),
         registryDedupStore = await loadRegistryDedupStore(paths),
@@ -60,7 +58,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             });
             if (eventById) {
                 let outboxRecordByEventId = await findOutboxRecordByEventId(paths, eventById.id);
-                return await Ume(paths, request.sourceKind, request.sourceChannelId), {
+                return await Lpe(paths, request.sourceKind, request.sourceChannelId), {
                     event: eventById,
                     routing: {
                         target: readRoutingTarget(eventById),
@@ -79,22 +77,10 @@ async function appendBeforeExecuteGateway(paths, request, options) {
         sourceName: request.sourceName,
         text: request.text,
         attachments: request.attachments,
-        replyFanoutSessionKeys: request.replyFanoutSessionKeys,
         dedupSourceId: request.dedupSourceId,
-        rawPayload: request.rawPayload,
-        routingHint: request.routingHint
+        rawPayload: request.rawPayload
     }, spineEvent);
-    spineEvent.payload && (spineEvent.payload.raw_path = rawPath), await atomicAppendEvent(paths, spineEvent), await advanceConsumerWatermark(paths, "gateway", spineEvent.id, new Date(spineEvent.ts)), await Ume(paths, request.sourceKind, request.sourceChannelId), await updateStatus(paths, status => ({
-        ...status,
-        spine: {
-            ...status.spine,
-            event_log: Xf.join(paths.eventsDir, formatEventPartitionName(new Date(spineEvent.ts)))
-        },
-        health: {
-            ...status.health,
-            gateway: "ok"
-        }
-    }), new Date(spineEvent.ts));
+    spineEvent.payload && (spineEvent.payload.raw_path = rawPath), await atomicAppendEvent(paths, spineEvent), await Lpe(paths, request.sourceKind, request.sourceChannelId);
     let mailboxFile, enqueued = !1,
         gatewayResponse, gatewayOutboxId, routingTarget = readRoutingTarget(spineEvent);
     if (routingTarget === "gateway") {
@@ -106,23 +92,12 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             raw_path: rawPath,
             handled: commandReply.handled
         })
-    } else if (routingTarget === "meta") {
-        let metaSessionKey = "meta:subconscious",
-            mailboxLine = `- [ ] @evt(${spineEvent.id})`;
-        mailboxFile = await enqueueSessionInboxLine(paths, metaSessionKey, mailboxLine), enqueued = !0, logLatencyStageTelemetry("mailbox_enqueued", spineEvent.id, {
-            sessionKey: metaSessionKey
-        }), logDebugMessage("[gateway] meta-targeted event", {
-            id: spineEvent.id,
-            type: spineEvent.type,
-            raw_path: rawPath,
-            mailboxFile
-        })
     } else if (await isVoidRuntimeSession(paths, request.sessionKey, request.sourceChannelId)) {
         let commandText = typeof spineEvent.payload?.raw_command == "string" ? spineEvent.payload.raw_command : typeof spineEvent.payload?.command == "string" ? spineEvent.payload.command : request.text,
             isCommand = parseInjectionPromptCommand(commandText) !== void 0 || parseGatewayCommandText(commandText) !== void 0,
             outboxRecord = await writeVoidSessionOutboxRecord(paths, options?.bus, {
                 sessionKey: request.sessionKey,
-                text: isCommand ? `${pl} ${commandText} was not run.` : request.text,
+                text: isCommand ? `${Ju} ${commandText} was not run.` : request.text,
                 attachments: isCommand ? void 0 : request.attachments,
                 data: {
                     event_id: spineEvent.id,
@@ -137,9 +112,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
         })
     } else {
         let mailboxLine = `- [ ] @evt(${spineEvent.id})`;
-        mailboxFile = await enqueueSessionInboxLine(paths, request.sessionKey, mailboxLine), enqueued = !0, logLatencyStageTelemetry("mailbox_enqueued", spineEvent.id, {
-            sessionKey: request.sessionKey
-        }), logDebugMessage("[gateway] session-targeted event", {
+        mailboxFile = await enqueueSessionInboxLine(paths, request.sessionKey, mailboxLine), enqueued = !0, logDebugMessage("[gateway] session-targeted event", {
             id: spineEvent.id,
             type: spineEvent.type,
             session_key: request.sessionKey,
@@ -147,7 +120,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             mailboxFile
         })
     }
-    return options?.bus && options.bus.emit("spine.event", spineEvent), {
+    return {
         event: spineEvent,
         mailboxFile,
         routing: {

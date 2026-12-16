@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: __setCodexAvailabilityForTests  (minified: Hmt, daemon.pretty.js:63866)
+// symbol: __setCodexAvailabilityForTests  (minified: nmt, daemon.pretty.js:63604)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.5.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,5 +7,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function __setCodexAvailabilityForTests(available) {
-    vW = available, wW = void 0
+    v6 = available, w6 = void 0
 }

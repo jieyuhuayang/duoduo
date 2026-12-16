@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: resolveTurnEffortWithLayer  (minified: tPe, daemon.pretty.js:73412)
+// symbol: resolveTurnEffortWithLayer  (minified: $kt, daemon.pretty.js:72847)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.1 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
+// since: v0.8.1 — first release whose bundle holds this declaration; body changed in v0.9.1 (maps/history_daemon.json)
 // locals: 3 renamed — 1 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.1 (medium): Reasoning effort gets the same global → kind → instance layering as the model, so a session's effort no longer depends on the underlying CLI's own configuration file.
 // NOTE: readable extract from daemon.recon.js; references other top-level
@@ -13,7 +13,7 @@ function resolveTurnEffortWithLayer(params) {
         effort: explicitEffort,
         configLayer: void 0
     };
-    let runtimeEffortSetting = readRuntimeEffortSetting(params.config ?? params.kindlessConfig, params.runtime ?? "claude");
+    let runtimeEffortSetting = readRuntimeEffortSetting(params.config ?? params.kindlessConfig, params.runtime);
     return {
         effort: runtimeEffortSetting?.effort,
         configLayer: runtimeEffortSetting?.source

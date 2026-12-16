@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: copyDirTreeMissingOnly  (minified: RK, daemon.pretty.js:72661)
+// symbol: copyDirTreeMissingOnly  (minified: MG, daemon.pretty.js:72180)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 6 renamed — 1 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,12 +8,12 @@
 
 async function copyDirTreeMissingOnly(srcDir, destDir) {
     await ensureDirectoryExists(destDir);
-    let dirEntries = await gr.readdir(srcDir, {
+    let dirEntries = await Yi.readdir(srcDir, {
         withFileTypes: !0
     });
     for (let entry of dirEntries) {
-        let srcPath = yr.join(srcDir, entry.name),
-            destPath = yr.join(destDir, entry.name);
-        entry.isDirectory() ? await copyDirTreeMissingOnly(srcPath, destPath) : entry.isFile() && (await pathExistsAsync(destPath) || await gr.copyFile(srcPath, destPath))
+        let srcPath = fi.join(srcDir, entry.name),
+            destPath = fi.join(destDir, entry.name);
+        entry.isDirectory() ? await copyDirTreeMissingOnly(srcPath, destPath) : entry.isFile() && (await pathExistsAsync(destPath) || await Yi.copyFile(srcPath, destPath))
     }
 }

@@ -376,11 +376,10 @@
     },
     {
       "marker": [
-        "archiveLegacyRegistrySessionsDir",
         "initializeRuntime"
       ],
-      "names": 2,
-      "note": "runtime initialization"
+      "names": 1,
+      "note": "runtime initialization. v0.9.1 removed archiveLegacyRegistrySessionsDir (pre-0.8.0 boot migration) from the block, leaving initializeRuntime alone; still first-party: no installed package exports it, and it refers to ensureDirectoryExists, copyBootstrapIntoKernel, refreshBootstrapDuoduoMdFiles, ensureKernelGitRepo"
     },
     {
       "marker": [

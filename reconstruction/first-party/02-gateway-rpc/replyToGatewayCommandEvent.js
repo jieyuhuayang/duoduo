@@ -1,13 +1,13 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: replyToGatewayCommandEvent  (minified: Jst, daemon.pretty.js:90044)
+// symbol: replyToGatewayCommandEvent  (minified: Yot, daemon.pretty.js:88526)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.6.0, v0.7.0, v0.7.1 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.6.0, v0.7.0, v0.7.1, v0.9.1 (maps/history_daemon.json)
 // locals: 10 renamed — 2 from the code at the binding (rule), 8 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function replyToGatewayCommandEvent(paths, event, bus, gatewayCommands) {
-    let command = Gst(event);
+    let command = Xot(event);
     if (!command) return {
         handled: !1
     };
@@ -33,7 +33,6 @@ async function replyToGatewayCommandEvent(paths, event, bus, gatewayCommands) {
             payload: {
                 text: commandResult.responseText,
                 data: {
-                    ...commandResult.data ?? {},
                     gateway_command: command.name
                 }
             }
@@ -53,10 +52,10 @@ async function replyToGatewayCommandEvent(paths, event, bus, gatewayCommands) {
             command_name: command.name
         }
     });
-    return await atomicAppendEvent(paths, spineEvent), bus && (bus.emit("session.output", {
+    return await atomicAppendEvent(paths, spineEvent), bus && bus.emit("session.output", {
         sessionKey,
         record: outboxRecord
-    }), bus.emit("spine.event", spineEvent)), {
+    }), {
         handled: !0,
         responseText: commandResult.responseText,
         outboxId: outboxRecord.id

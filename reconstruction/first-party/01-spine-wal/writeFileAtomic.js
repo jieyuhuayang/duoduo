@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: writeFileAtomic  (minified: kt, daemon.pretty.js:33290)
+// symbol: writeFileAtomic  (minified: an, daemon.pretty.js:33503)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 7 renamed — 1 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,17 +7,17 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function writeFileAtomic(filePath, data, options = {}) {
-    let dir = Wq.dirname(filePath);
-    await WI.mkdir(dir, {
+    let dir = oq.dirname(filePath);
+    await ZR.mkdir(dir, {
         recursive: !0
     });
-    let tempName = `.${Wq.basename(filePath)}.${process.pid}.${Date.now()}.${Ztt.randomUUID()}.tmp`,
-        tempPath = Wq.join(dir, tempName);
+    let tempName = `.${oq.basename(filePath)}.${process.pid}.${Date.now()}.${htt.randomUUID()}.tmp`,
+        tempPath = oq.join(dir, tempName);
     try {
-        await WI.writeFile(tempPath, data, options), await WI.rename(tempPath, filePath)
+        await ZR.writeFile(tempPath, data, options), await ZR.rename(tempPath, filePath)
     } catch (err) {
         try {
-            await WI.unlink(tempPath)
+            await ZR.unlink(tempPath)
         } catch {}
         throw err
     }

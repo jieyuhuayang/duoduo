@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: claudeUnavailableReason  (minified: jS, daemon.pretty.js:56852)
+// symbol: claudeUnavailableReason  (minified: cS, daemon.pretty.js:56492)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.5.3 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // changelog v0.5.3 (medium): Hosts can expose whichever runtimes are actually installed and authenticated.
@@ -7,5 +7,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function claudeUnavailableReason() {
-    return Yc?.ok === !1 ? Yc.reason : void 0
+    return Mc?.ok === !1 ? Mc.reason : void 0
 }

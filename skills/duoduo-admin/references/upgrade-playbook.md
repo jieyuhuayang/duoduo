@@ -18,6 +18,7 @@ Contents:
 - [Changes landing in v0.8.5](#changes-landing-in-v085)
 - [Changes landing in v0.8.9](#changes-landing-in-v089)
 - [Changes landing in v0.8.10](#changes-landing-in-v0810)
+- [Changes landing in v0.9.1](#changes-landing-in-v091)
 - [Stdio output behavior in v0.5.3](#stdio-output-behavior-in-v053)
 - [Subconscious prompts are NOT auto-upgraded](#subconscious-prompts-are-not-auto-upgraded)
 - [Step 2.5 — Refresh these skills (they do NOT come with the upgrade)](#step-25--refresh-these-skills-they-do-not-come-with-the-upgrade)
@@ -753,6 +754,69 @@ Four changes need no action, only knowing:
   accepted; the dashboard shows it as `SENT`, and a skipped turn as `SKIP`.
 - **`duoduo spine cat --json` takes `--tool-input` and `--tool-gist`**, which
   add each tool call's input summary or printed argument to its row.
+
+## Changes landing in v0.9.1
+
+**Upgrade floor: 0.8.0.** v0.9.1 no longer carries the one-shot boot
+migrations for installs older than 0.8.0 (job session-key rename,
+legacy-partition retirement, single-file `mailbox.md`, onboard auth
+storage, per-session registry archive). An install older than 0.8.0 must
+first upgrade to v0.9.0 and boot it once (`duoduo daemon restart` after the
+install, then `duoduo daemon status` shows it healthy), and only then move
+to v0.9.1 or later. Check with `duoduo --version` before the upgrade.
+
+**A partition without `cooldown_ticks` is no longer scheduled.** Before,
+a partition `CLAUDE.md` whose `schedule:` omitted `cooldown_ticks` ran on
+every tick. Now there is no default: such a partition does not run. Before
+the upgrade, list the partitions that lack the key and give each one you
+want running an explicit `cooldown_ticks`:
+
+```bash
+grep -L '^ *cooldown_ticks:' <kernel>/subconscious/*/CLAUDE.md
+```
+
+After the upgrade, the daemon log names every partition it skips:
+`[playlist] Partition "<name>" has no schedule.cooldown_ticks, so it is not scheduled`.
+
+**Removed settings — a leftover value is ignored, nothing fails:**
+
+- `additionalDirectories` in job frontmatter, channel kind/instance
+  config and `duoduo session config`. With permissions bypassed it granted
+  no file access. A value already in a file parses and has no effect; a
+  `ManageJob` call that still passes it is refused with a message naming
+  the argument.
+- The descriptor `stream` key.
+- `FEISHU_GROUP_CONTEXT_REMINDER` (the group-context store it tuned is
+  gone, see below) and the Feishu control-plane (`FEISHU_CS_*`) mode.
+- `ALADUO_LOG_LATENCY_STAGES`; per-drain timings stay in `usage.get`.
+- `ALADUO_SESSION_HEARTBEAT_MS` (and `heartbeat_ms` in `duoduo daemon
+  config`), the `ALADUO_AUTH_SOURCE` alias, and the CLI user config file
+  `~/.config/aladuo/config.json`.
+
+**Removed commands — no longer accepted:** `duoduo daemon logs --all`
+exits with an error (use `--lines N`); the slash commands `/task`, `/stats`
+and `/config` are gone. Update any script that calls them.
+
+**Feishu groups with their own session read history from the imlog.**
+Every group message is appended to the group's imlog file; a mention wake
+carries the waking message plus the imlog path and the unread range,
+instead of pasting the unread messages inline. Details:
+`duoduo-channel-admin` → `references/feishu-forward.md` ("The imlog").
+
+**Feishu env names that the launcher dropped now take effect.**
+`FEISHU_GROUP_CMD_USERS`, `FEISHU_LOCALE`, `FEISHU_STREAMING_CARD` and
+`FEISHU_REACTION_NOTIFICATIONS` were not passed to the Feishu plugin when
+duoduo started it. After the upgrade and a channel restart, a value set in
+`.env`, or in a named instance's env file, applies; review those lines
+before restarting. `ALADUO_RUNTIME_DIR` and `ALADUO_HOME` are now passed
+too: with a non-default runtime directory the Feishu channel keeps its
+per-chat state under that directory, not `~/.aladuo`.
+
+**Memory forget no longer commits.** The memory lint's forget path
+(`ALADUO_EXP_MEMORY_FORGET`, `duoduo memory reclaim`) removes only stale
+node files git already tracks and leaves the commit to the
+`memory-committer` partition. Recovery: `duoduo-runtime-admin` →
+`references/memory-cli.md`.
 
 ## Stdio output behavior in v0.5.3
 

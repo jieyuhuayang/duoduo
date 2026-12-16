@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: renderNotifyToolDescription  (minified: jO, daemon.pretty.js:67595)
+// symbol: renderNotifyToolDescription  (minified: Cke, daemon.pretty.js:67296)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.9.0 (maps/history_daemon.json)
 // locals: 4 renamed — 2 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -12,5 +12,5 @@ function renderNotifyToolDescription(ctx) {
         sessionKey,
         sessionContextKind
     } = ctx, contextKind = sessionContextKind ?? (isJobSessionKeyKind(sessionKey) ? "job" : "foreground");
-    return contextKind === "job" ? renderJobNotifyGuidance() : contextKind === "meta" || contextKind === "system" ? `${iJ} ${ixe}` : iJ
+    return contextKind === "job" ? renderJobNotifyGuidance() : contextKind === "meta" || contextKind === "system" ? `${dW} ${Pke}` : dW
 }

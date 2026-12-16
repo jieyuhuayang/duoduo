@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: writeHostModelEnvConfig  (minified: K0e, daemon.pretty.js:71369)
+// symbol: writeHostModelEnvConfig  (minified: F0e, daemon.pretty.js:71274)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.4.3 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 6 renamed — 0 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,11 +11,11 @@ async function writeHostModelEnvConfig(config, env = process.env) {
     let envPath = hostDotEnvPath(env),
         existingContent = "";
     try {
-        existingContent = await Bs.readFile(envPath, "utf8")
+        existingContent = await xs.readFile(envPath, "utf8")
     } catch {
         existingContent = ""
     }
     let keptLines = removeHostModelEnvLines(existingContent),
-        newLines = Cbt(config);
+        newLines = Q_t(config);
     keptLines.length > 0 && newLines.length > 0 && keptLines[keptLines.length - 1] !== "" && keptLines.push(""), await writeHostDotEnvLines([...keptLines, ...newLines], env)
 }

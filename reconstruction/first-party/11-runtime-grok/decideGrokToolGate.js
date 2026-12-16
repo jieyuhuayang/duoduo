@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 11-runtime-grok
-// symbol: decideGrokToolGate  (minified: mht, daemon.pretty.js:65268)
+// symbol: decideGrokToolGate  (minified: Smt, daemon.pretty.js:64829)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 4 renamed — 0 from the code at the binding (rule), 4 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,18 +10,18 @@
 function decideGrokToolGate(sessionKind, gateParams) {
     let params = coerceToPlainObject(gateParams),
         toolName = typeof params.toolName == "string" ? params.toolName : "";
-    return cht.includes(toolName) ? {
+    return _mt.includes(toolName) ? {
         decision: "deny",
-        reason: lO.goal(toolName)
-    } : toolName.startsWith(fht) ? {
+        reason: rO.goal(toolName)
+    } : toolName.startsWith(vmt) ? {
         decision: "deny",
-        reason: lO.relay
-    } : sessionKind === "partition" && toolName === dht ? {
+        reason: rO.relay
+    } : sessionKind === "partition" && toolName === bmt ? {
         decision: "deny",
-        reason: lO.subagent
-    } : toolName === `${fke}Skip` && typeof params.subagentType == "string" ? {
+        reason: rO.subagent
+    } : toolName === `${D6}Skip` && typeof params.subagentType == "string" ? {
         decision: "deny",
-        reason: lO.subagentSkip
+        reason: rO.subagentSkip
     } : {
         decision: "continue"
     }

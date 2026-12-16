@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: openPublicShareListener  (minified: ERe, daemon.pretty.js:92750)
+// symbol: openPublicShareListener  (minified: gRe, daemon.pretty.js:91137)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.10 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 12 renamed — 1 from the code at the binding (rule), 11 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,8 +8,8 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function openPublicShareListener(options) {
-    let familyRedactor = hRe(options.knownFamily),
-        townSeed = vvt(),
+    let familyRedactor = sRe(options.knownFamily),
+        townSeed = qbt(),
         shareRequestCoalescer = createShareRequestCoalescer();
     async function dispatchPublic(method, params) {
         let response;
@@ -17,17 +17,17 @@ async function openPublicShareListener(options) {
             response = await options.dispatch(method, params)
         } catch {
             return {
-                error: bG(-32603)
+                error: AJ(-32603)
             }
         }
         return response.error ? {
-            error: bG(response.error.code)
+            error: AJ(response.error.code)
         } : {
-            result: method === "system.runtime.info" ? yRe(response.result, {
+            result: method === "system.runtime.info" ? uRe(response.result, {
                 expiresAt: options.expiresAt(),
                 townSeed,
                 founded: options.founded
-            }) : method === "system.status" ? _Re(response.result, familyRedactor) : method === "job.list" ? bRe(response.result, familyRedactor) : method === "spine.tail" ? vRe(response.result, familyRedactor) : wRe(response.result, familyRedactor)
+            }) : method === "system.status" ? lRe(response.result, familyRedactor) : method === "job.list" ? cRe(response.result, familyRedactor) : method === "spine.tail" ? dRe(response.result, familyRedactor) : fRe(response.result, familyRedactor)
         }
     }
     return openDashboardShareListener({
@@ -38,10 +38,10 @@ async function openPublicShareListener(options) {
         onLockout: options.onLockout,
         maxViewers: options.maxViewers,
         answer: async (requestMethod, requestParams, requestCtx) => {
-            if (!pRe.has(requestMethod)) return requestCtx.refused(), options.onProbe(), {
-                error: bG(-32601)
+            if (!iRe.has(requestMethod)) return requestCtx.refused(), options.onProbe(), {
+                error: AJ(-32601)
             };
-            let publicParams = wvt(requestMethod, requestParams);
+            let publicParams = Bbt(requestMethod, requestParams);
             return shareRequestCoalescer(JSON.stringify([requestMethod, publicParams ?? null]), requestCtx, () => dispatchPublic(requestMethod, publicParams))
         }
     })

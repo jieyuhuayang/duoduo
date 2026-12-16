@@ -1,4 +1,16 @@
 {
+  "appendDrainRecord": {
+    "exportedFirst": "v0.2.0",
+    "exportedLast": "v0.9.0",
+    "lastShort": "Yf",
+    "block": [
+      "appendDrainRecord",
+      "drainRecordPath",
+      "readAllSessionSummaries"
+    ],
+    "blockClass": "first-party",
+    "changedSince": []
+  },
   "buildInitialStatus": {
     "exportedFirst": "v0.2.0",
     "exportedLast": "v0.3.7",
@@ -9,6 +21,78 @@
       "getSessionsByStatus"
     ],
     "blockClass": "unclassified",
+    "changedSince": []
+  },
+  "createUsageSummaryCache": {
+    "exportedFirst": "v0.8.10",
+    "exportedLast": "v0.9.0",
+    "lastShort": "X2",
+    "block": [
+      "IN_PROCESS_BREAK_HIT_RATIO_FLOOR",
+      "appendDrainRecord",
+      "createUsageSummaryCache"
+    ],
+    "blockClass": "first-party",
+    "changedSince": []
+  },
+  "detectInProcessBreak": {
+    "exportedFirst": "v0.5.10",
+    "exportedLast": "v0.9.0",
+    "lastShort": "G2",
+    "block": [
+      "IN_PROCESS_BREAK_HIT_RATIO_FLOOR",
+      "appendDrainRecord",
+      "detectInProcessBreak"
+    ],
+    "blockClass": "first-party",
+    "changedSince": []
+  },
+  "drainRecordPath": {
+    "exportedFirst": "v0.2.0",
+    "exportedLast": "v0.9.0",
+    "lastShort": "lu",
+    "block": [
+      "appendDrainRecord",
+      "drainRecordPath",
+      "readAllSessionSummaries"
+    ],
+    "blockClass": "first-party",
+    "changedSince": []
+  },
+  "readAllSessionSummaries": {
+    "exportedFirst": "v0.2.0",
+    "exportedLast": "v0.9.0",
+    "lastShort": "Z2",
+    "block": [
+      "appendDrainRecord",
+      "drainRecordPath",
+      "readAllSessionSummaries"
+    ],
+    "blockClass": "first-party",
+    "changedSince": []
+  },
+  "readDrainRecords": {
+    "exportedFirst": "v0.2.0",
+    "exportedLast": "v0.9.0",
+    "lastShort": "ng",
+    "block": [
+      "appendDrainRecord",
+      "drainRecordPath",
+      "readAllSessionSummaries"
+    ],
+    "blockClass": "first-party",
+    "changedSince": []
+  },
+  "readGlobalUsageTotals": {
+    "exportedFirst": "v0.4.4",
+    "exportedLast": "v0.9.0",
+    "lastShort": "Y2",
+    "block": [
+      "appendDrainRecord",
+      "drainRecordPath",
+      "readAllSessionSummaries"
+    ],
+    "blockClass": "first-party",
     "changedSince": []
   },
   "readStatus": {
@@ -35,6 +119,18 @@
       "getSessionsByStatus"
     ],
     "blockClass": "unclassified",
+    "changedSince": []
+  },
+  "summarizeDrainRecords": {
+    "exportedFirst": "v0.2.0",
+    "exportedLast": "v0.9.0",
+    "lastShort": "tg",
+    "block": [
+      "appendDrainRecord",
+      "drainRecordPath",
+      "readAllSessionSummaries"
+    ],
+    "blockClass": "first-party",
     "changedSince": []
   },
   "updateStatus": {

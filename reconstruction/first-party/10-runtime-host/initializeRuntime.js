@@ -1,18 +1,13 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: initializeRuntime  (minified: axt, daemon.pretty.js:72725)
+// symbol: initializeRuntime  (minified: pkt, daemon.pretty.js:72244)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.5, v0.3.0, v0.3.1, v0.4.3, v0.5.0, v0.5.1, v0.5.3, v0.6.0, v0.7.0, v0.8.0 (maps/history_daemon.json)
-// locals: 5 renamed — 0 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.5, v0.3.0, v0.3.1, v0.4.3, v0.5.0, v0.5.1, v0.5.3, v0.6.0, v0.7.0, v0.8.0, v0.9.1 (maps/history_daemon.json)
+// locals: 4 renamed — 0 from the code at the binding (rule), 4 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function initializeRuntime(paths, env = process.env) {
-    await archiveLegacyRegistrySessionsDir(paths);
-    let requiredDirs = [paths.runtimeDir, paths.varDir, paths.runDir, paths.eventsDir, paths.eventsIndexDir, paths.registryDir, paths.outboxDir, paths.sessionsDir, paths.jobsDir, paths.varIngressDir, paths.telemetryDir, paths.usageDir, paths.cadenceDir, paths.runLocksDir, paths.runQueueOffsetsDir, paths.kernelDir, paths.workDir];
+    let requiredDirs = [paths.runtimeDir, paths.varDir, paths.runDir, paths.eventsDir, paths.eventsIndexDir, paths.registryDir, paths.outboxDir, paths.sessionsDir, paths.jobsDir, paths.varIngressDir, paths.telemetryDir, paths.usageDir, paths.runLocksDir, paths.kernelDir, paths.workDir];
     for (let dir of requiredDirs) await ensureDirectoryExists(dir);
-    await gr.chmod(paths.runDir, 448), await migrateLegacyJobSessionKeys(paths), await copyBootstrapIntoKernel(paths, env), await refreshBootstrapDuoduoMdFiles(paths), await ensureDirectoryExists(paths.memoryDir), await ensureDirectoryExists(paths.memoryEntitiesDir), await ensureDirectoryExists(paths.memoryTopicsDir), await ensureDirectoryExists(paths.memoryFragmentsDir), await ensureDirectoryExists(paths.memoryStateDir), await ensureDirectoryExists(paths.subconsciousDir), await ensureDirectoryExists(paths.subconsciousVarDir), await ensureDirectoryExists(paths.partitionStateDir), await ensureDirectoryExists(yr.join(paths.kernelDir, ".claude")), await Gq(paths.subconsciousPlaylistPath, txt), await Gq(paths.memoryBroadcastPath, nxt), await retireListedPartitions(paths), await ensureKernelGitRepo(paths.kernelDir), await generateAllPartitionCodexAgents(paths);
-    let statusFilePath = statusPath(paths);
-    return await pathExistsAsync(statusFilePath) || await writeStatus(paths, buildInitialStatus(paths)), {
-        statusPath: statusFilePath
-    }
+    await Yi.chmod(paths.runDir, 448), await copyBootstrapIntoKernel(paths, env), await refreshBootstrapDuoduoMdFiles(paths), await ensureDirectoryExists(paths.memoryDir), await ensureDirectoryExists(paths.memoryEntitiesDir), await ensureDirectoryExists(paths.memoryTopicsDir), await ensureDirectoryExists(paths.memoryFragmentsDir), await ensureDirectoryExists(paths.memoryStateDir), await ensureDirectoryExists(paths.subconsciousDir), await ensureDirectoryExists(paths.subconsciousVarDir), await ensureDirectoryExists(paths.partitionStateDir), await ensureDirectoryExists(fi.join(paths.kernelDir, ".claude")), await aq(paths.subconsciousPlaylistPath, akt), await aq(paths.memoryBroadcastPath, ukt), await ensureKernelGitRepo(paths.kernelDir), await generateAllPartitionCodexAgents(paths)
 }

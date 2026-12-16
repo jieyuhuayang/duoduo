@@ -1,9 +1,9 @@
 {
   "CHANNEL_CONFIG_KEY_TYPES": {
-    "id": "v_f7a5d2a9fdca5ad5",
+    "id": "v_0a8df390e0d70078",
     "kind": "value",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "DASHBOARD_SHARE_DEFAULT_MAX_VIEWERS": {
     "id": "v_5fbbfea1d4788f32",
@@ -78,10 +78,10 @@
     "since": "v0.8.10"
   },
   "accumulateDrainRecordIntoSummary": {
-    "id": "f_b43ef69986f1e464",
+    "id": "f_174a52dbf21d0b1a",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "accumulateNewLedgerBytes": {
     "id": "f_45c596dba1a4ac76",
@@ -95,12 +95,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "acquireSessionDrainLock": {
-    "id": "f_49267f81ab60fb3b",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "addToNumericField": {
     "id": "f_2fb3ad7e0fc5f2ea",
     "kind": "function",
@@ -108,16 +102,10 @@
     "since": "v0.8.7"
   },
   "addUsageSummaryTotals": {
-    "id": "f_fff4c278c8dc2cbe",
+    "id": "f_5e4d5dfcc28c231b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
-  },
-  "advanceConsumerWatermark": {
-    "id": "f_433b95da1cae2f2c",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "advanceOptimisticDeliveryCursor": {
     "id": "f_606af2b14d404025",
@@ -138,16 +126,22 @@
     "since": "v0.8.7"
   },
   "appendBeforeExecuteGateway": {
-    "id": "f_88978c8965317292",
+    "id": "f_3a9613f374c0d608",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "appendConfigChangedEvent": {
     "id": "f_57dd586d2bb5d564",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "appendDrainRecord": {
+    "id": "f_fcaf013c83b4708e",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "appendEventIdIndexEntry": {
     "id": "f_6d05f0a75bd826f6",
@@ -174,13 +168,10 @@
     "since": "v0.8.7"
   },
   "appendOutboxPendingQueueRecord": {
-    "id": "f_3715724da24368fd+c:eb3352452817+p:2/2",
+    "id": "f_9cc78598fc17885c",
     "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:eb3352452817+p:2/2"
-    },
-    "since": "v0.9.0"
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "appendPartitionToolEvent": {
     "id": "f_8597ac14d0d700b7",
@@ -194,12 +185,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "appendSessionMailboxNote": {
-    "id": "f_6e723f2569b5568e",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "appendTelemetryRecord": {
     "id": "f_1114a8250fa9c6eb",
     "kind": "function",
@@ -207,10 +192,10 @@
     "since": "v0.8.7"
   },
   "applyJobSdkConfigOverride": {
-    "id": "f_674f4758628308e5",
+    "id": "f_be1c519264c47697",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "applySessionConfigVerb": {
     "id": "f_46cc342992126e0d",
@@ -285,10 +270,10 @@
     "since": "v0.8.7"
   },
   "batchDrainItems": {
-    "id": "f_89315a60bb7a9616",
+    "id": "f_3bdc34512b11fe97",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "bindSessionSourceChannel": {
     "id": "f_952ba5d02045c9ce",
@@ -321,16 +306,10 @@
     "since": "v0.8.7"
   },
   "buildCodexDynamicTools": {
-    "id": "f_ccd5608c93df2189",
+    "id": "f_c0bf2e1eee254661",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
-  },
-  "buildCodexStringInputSchema": {
-    "id": "f_9d36a34b4ae75644",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "buildCompactStatsRecord": {
     "id": "f_11957fb19c58cb87",
@@ -351,10 +330,10 @@
     "since": "v0.8.10"
   },
   "buildEffectiveChannelConfig": {
-    "id": "f_7546c4e99466e4ab",
+    "id": "f_8ebea730baf612f6",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "buildEffectiveRuntimeFields": {
     "id": "f_da1736b38b162f27",
@@ -364,12 +343,6 @@
   },
   "buildGapReadFaultResult": {
     "id": "f_017ad704b68807ab",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "buildInitialStatus": {
-    "id": "f_016d71cd940ab0b2",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -489,10 +462,10 @@
     "since": "v0.8.7"
   },
   "buildSessionIndexEntry": {
-    "id": "f_52fb1600f6594013",
+    "id": "f_feb14705d6182a96",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "buildSessionIndexFromDisk": {
     "id": "f_2fed394b905292ea",
@@ -501,22 +474,28 @@
     "since": "v0.8.7"
   },
   "buildSessionInfoFromState": {
-    "id": "f_3bf56c3fb3352103",
+    "id": "f_7f5ee6bf33a2d9d2",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "buildSystemConfigReport": {
-    "id": "f_0273be4be02d6ef0",
+    "id": "f_3be59fe092be0463",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "buildTailcatServeArgs": {
     "id": "f_d8832fa4f0d85105",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.10"
+  },
+  "buildToolInputJsonSchema": {
+    "id": "f_1b3c77109980ee7c",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "buildTransientUserBlocks": {
     "id": "f_61e294a4943a8157",
@@ -525,10 +504,16 @@
     "since": "v0.8.7"
   },
   "buildTurnSdkRunConfig": {
-    "id": "f_c50f48e53f072849",
+    "id": "f_495468dc5ef2620d",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
+  },
+  "buildWorkerToolSpecs": {
+    "id": "f_bc233ce1b565a609",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "bytesToKibCeil": {
     "id": "f_ddea129442463e71",
@@ -537,10 +522,10 @@
     "since": "v0.8.7"
   },
   "canonicalizeGatewayCommand": {
-    "id": "f_2e055507e99828c9",
+    "id": "f_c1a1807ff3e1e69c",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "canonicalizeJsonValue": {
     "id": "f_9a2cc864a6bfa904",
@@ -600,16 +585,16 @@
     "since": "v0.8.7"
   },
   "classifyDrainBatchClass": {
-    "id": "f_1459fee92919b6ac",
+    "id": "f_93f52de23e8f42af",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "classifyGatewayCommandIntent": {
-    "id": "f_91323c57853845e6",
+    "id": "f_37199b77c99c1405",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "classifyJobScheduleType": {
     "id": "f_32b1177275658d4e",
@@ -684,10 +669,10 @@
     "since": "v0.8.7"
   },
   "clearModelOverrideOnRuntimeFlip": {
-    "id": "f_27dd21a280b8bfb7",
+    "id": "f_09cac47734b1e383",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "clearPendingGatewayNotice": {
     "id": "f_6f687797485eec97",
@@ -798,10 +783,10 @@
     "since": "v0.8.7"
   },
   "computeDrainCoalesceKey": {
-    "id": "f_70028536038a8195",
+    "id": "f_5fabc5344a5c9a19",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "computeEarliestCreatedMonth": {
     "id": "f_4320143c99795878",
@@ -826,12 +811,6 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.9"
-  },
-  "computeLegacyJobSessionKey": {
-    "id": "f_29c771e747f751b3",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
   },
   "computeMemoryLinkIndegree": {
     "id": "f_aa9bbb27ae30a5e7",
@@ -938,17 +917,23 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "createAladuoMcpServer": {
-    "id": "f_fb0b22536e7d63c1",
+  "createAcpTurnTracker": {
+    "id": "f_6a04340512147802",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
+  },
+  "createAladuoMcpServer": {
+    "id": "f_df65ff8b58759081",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "createClaudeStreamingSessionFactory": {
-    "id": "f_64382df04df5b3be",
+    "id": "f_2dcaebbe600d1096",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "createDashboardShareManager": {
     "id": "f_88c76616b44633ef",
@@ -975,10 +960,10 @@
     "since": "v0.8.7"
   },
   "createEmptyUsageSummary": {
-    "id": "f_ece56f030643474d",
+    "id": "f_1223544ab145f746",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "createIdleCompactSweeper": {
     "id": "f_aa7bc3e83c88fa0f",
@@ -987,10 +972,10 @@
     "since": "v0.8.7"
   },
   "createJobSessionFinalizer": {
-    "id": "f_fadf2537306b9586",
+    "id": "f_27f3e1155cde3d6f",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "createMapBackedSessionIndex": {
     "id": "f_093922e4df57dd61",
@@ -1005,10 +990,10 @@
     "since": "v0.8.7"
   },
   "createModelCommandResolvers": {
-    "id": "f_d37e6fcdde09d9e7",
+    "id": "f_141af998c5206d3d",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "createOutboxRecord": {
     "id": "f_8da412796a54b068",
@@ -1017,10 +1002,10 @@
     "since": "v0.8.7"
   },
   "createPiWorkerAdapter": {
-    "id": "f_c0222916fe38deb6",
+    "id": "f_e67a440c69561bfd",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "createSessionMcpRegistry": {
     "id": "f_b796cde40b27ce54",
@@ -1029,10 +1014,10 @@
     "since": "v0.9.0"
   },
   "createSessionSubscriptionRegistry": {
-    "id": "f_985b1d20f0a04097",
+    "id": "f_0a9f62a41cf54a7d",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "createShareRequestCoalescer": {
     "id": "f_b0a48b3c2c867f88",
@@ -1045,6 +1030,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "createUsageSummaryCache": {
+    "id": "f_2e1a5e9a2560aaa6",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "createVoidAwareAttachmentCallbacks": {
     "id": "f_9fa428c22f72c5e9",
@@ -1095,10 +1086,10 @@
     "since": "v0.8.7"
   },
   "deliverRouteEventToSession": {
-    "id": "f_908a77d0ff3dcaf1",
+    "id": "f_38f70f3c7903982a",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "deliverScanGapSignal": {
     "id": "f_d5b93d5c05734fd1",
@@ -1166,6 +1157,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "detectInProcessBreak": {
+    "id": "f_40e3ed726c391296",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "detectOrphanMemory": {
     "id": "f_e5fc23584b989412",
     "kind": "function",
@@ -1178,17 +1175,23 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "drainSessionMailbox": {
-    "id": "f_18e899c72063b5b9",
+  "drainRecordPath": {
+    "id": "f_3ef853db1c00dd1b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
+  },
+  "drainSessionMailbox": {
+    "id": "f_337a15bdbd42d32f",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "emitDrainOutputRecords": {
-    "id": "f_fa6f8511048f1f4d",
+    "id": "f_797d03db400db870",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "encodePiWorkerFrame": {
     "id": "f_5e6b38eaab5b8ed1",
@@ -1251,10 +1254,10 @@
     "since": "v0.8.7"
   },
   "ensureSessionMailboxPendingDir": {
-    "id": "f_74b46c4f3bc6906a",
+    "id": "f_c9b6316855d9ee90",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "escapeRegExpSource": {
     "id": "f_06c76e16ab590444+c:4f53cda18c2b+p:2/2",
@@ -1284,10 +1287,10 @@
     "since": "v0.8.7"
   },
   "executeGatewayCommand": {
-    "id": "f_98ddf8db2b3a9c6c",
+    "id": "f_a678455036524b30",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "expandInjectionPromptCommand": {
     "id": "f_9060acde704ebb7d",
@@ -1314,10 +1317,10 @@
     "since": "v0.8.7"
   },
   "extractJobSdkConfig": {
-    "id": "f_a2ff79d9ca2e07b3",
+    "id": "f_954a090d262faf6a",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "extractPayloadMediaRefs": {
     "id": "f_4871a0afbd2b35c1",
@@ -1437,10 +1440,10 @@
     "since": "v0.8.7"
   },
   "forgetMemoryEntry": {
-    "id": "f_8223e19ddeb63efd",
+    "id": "f_e2c1fe470a2ff64c",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "formatAgyAgentName": {
     "id": "f_2742bfbe39c9e5b5",
@@ -1456,12 +1459,6 @@
   },
   "formatEventPartitionName": {
     "id": "f_6fe426fe44346f17",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "formatForgetCommitMessage": {
-    "id": "f_6bf8b2bf1cebb252",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -1515,10 +1512,10 @@
     "since": "v0.8.7"
   },
   "generateAllPartitionCodexAgents": {
-    "id": "f_712c8bbffcb767c9",
+    "id": "f_dd8cf184eae9484a",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "generateOutboxRecordId": {
     "id": "f_9ef79d92e94ac3a7",
@@ -1580,6 +1577,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "handleAgentSdkStreamMessage": {
+    "id": "f_e94210522798b300",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "handleDrainError": {
     "id": "f_bc71b8869865f114",
     "kind": "function",
@@ -1587,10 +1590,10 @@
     "since": "v0.8.7"
   },
   "handlePiToolEndObservation": {
-    "id": "f_aad497a233b67cd5",
+    "id": "f_4abc0daebafcd916",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "hasAnyMemorySignalConsumer": {
     "id": "f_5a598077c5fceae5",
@@ -1610,20 +1613,8 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "hasSkipRewindRecordSince": {
-    "id": "f_77ace8441ae85148",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "hasUniformDrainCoalesceKey": {
     "id": "f_906858672109eda0",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "hasUnqueuedPendingOutboxRecords": {
-    "id": "f_885d1cb01a57bf61",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -1665,16 +1656,16 @@
     "since": "v0.8.7"
   },
   "ingestChannelCommand": {
-    "id": "f_6dffa6dc56107363",
+    "id": "f_049d7a79e7969f43",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "ingestChannelMessage": {
-    "id": "f_73bb59e859a9f07f",
+    "id": "f_ce68dea74f7e637f",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "initAbortableAsyncQueueModule": {
     "id": "m_996bdc0dd12e3f1c",
@@ -1683,10 +1674,10 @@
     "since": "v0.8.7"
   },
   "initAcpProcessConstantsModule": {
-    "id": "m_baf2a6737233ebb9",
+    "id": "m_c4afd3cc9629ee19",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initActivationLintModule": {
     "id": "m_2a78b52b158df548",
@@ -1695,16 +1686,16 @@
     "since": "v0.9.0"
   },
   "initAgentSdkAdapterModule": {
-    "id": "m_1d770568eaae1c53",
+    "id": "m_ab3918794502976a",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.9.1"
   },
   "initAgyAcpRuntimeModule": {
-    "id": "m_9fe5665dec932a76",
+    "id": "m_2ab198f4231feb6c",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initAgyTelemetryArgsModule": {
     "id": "m_112b56170597854c",
@@ -1755,10 +1746,10 @@
     "since": "v0.8.7"
   },
   "initChannelConfigFrontmatterModule": {
-    "id": "m_8acfbe2fe37d9c28",
+    "id": "m_4e5259efba66cf5e",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initChannelConfigLoaderModule": {
     "id": "m_6f211b8656826c7c",
@@ -1767,16 +1758,22 @@
     "since": "v0.8.7"
   },
   "initChannelProtocolModule": {
-    "id": "m_f2c8a3f4ad666093",
+    "id": "m_0f99d201571c7ecc",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
+  },
+  "initCliVersionProbeModule": {
+    "id": "m_9def2c9ecbb0d7e4",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "initCodexAppServerModule": {
-    "id": "m_c3a848cfc8cc89fe",
+    "id": "m_215374e577f84f25",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initCodexTelemetryArgsModule": {
     "id": "m_36ec559e7411cd82",
@@ -1815,10 +1812,10 @@
     "since": "v0.8.7"
   },
   "initGrokAcpRuntimeModule": {
-    "id": "m_7b9b7f106988c30f",
+    "id": "m_b4d27b06fd25ac99",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initGrokTelemetryEnvModule": {
     "id": "m_a31a281136222027",
@@ -1833,16 +1830,16 @@
     "since": "v0.8.7"
   },
   "initInterruptMarkerTextModule": {
-    "id": "m_4f26c92fa30c184f",
+    "id": "m_390ac25d2f5e3e16",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "initJobManagerModule": {
-    "id": "m_1974dbc86c194a81",
+    "id": "m_b579f14c3f518d6a",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initJobScheduleModule": {
     "id": "m_424b7895c94fd168",
@@ -1855,6 +1852,12 @@
     "kind": "moduleInit",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "initJobWorkspacePathModule": {
+    "id": "m_fe3c325c7a99553e",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "initKernelGitModule": {
     "id": "m_73124d9bf26bf4c7",
@@ -1869,10 +1872,16 @@
     "since": "v0.8.7"
   },
   "initMailboxDrainRunnerModule": {
-    "id": "m_d36a571ad68104e5",
+    "id": "m_f9be42240a9a742b",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
+  },
+  "initMailboxMergeModule": {
+    "id": "m_590bae2a50b850c1",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "initMainSessionAliasModule": {
     "id": "m_1887d963fe10a846",
@@ -1881,10 +1890,10 @@
     "since": "v0.8.7"
   },
   "initManageJobToolModule": {
-    "id": "m_ccdfd7f640470220",
+    "id": "m_058f0bbc563f2416",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initMaterializedClaudeSettingsModule": {
     "id": "m_d162b02d85943d1f",
@@ -1905,10 +1914,10 @@
     "since": "v0.8.7"
   },
   "initMemorySignalDeliveryModule": {
-    "id": "m_26c1d07c377c5e93",
+    "id": "m_095f2795a4cebd4e",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "initMemorySignalKindsModule": {
     "id": "m_268ab96f71bfa485",
@@ -1917,10 +1926,10 @@
     "since": "v0.8.7"
   },
   "initMetaSessionModule": {
-    "id": "m_f2f64e8a6c1c6452",
+    "id": "m_69d8073239bdd282",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initNodeExecPathModule": {
     "id": "m_45cebedc246eba77",
@@ -1947,22 +1956,10 @@
     "since": "v0.9.0"
   },
   "initOrphanMemoryModule": {
-    "id": "m_ed094ac530e7104f",
+    "id": "m_60e469c9ca91cfbe",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
-  },
-  "initOutboxStoreModule": {
-    "id": "m_ac092ec5be9c9e64",
-    "kind": "moduleInit",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "initPartitionRetirementModule": {
-    "id": "m_90ca219564d9ecb8",
-    "kind": "moduleInit",
-    "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "initPartitionRunStateModule": {
     "id": "m_3b1ee5ef2b211202",
@@ -1971,10 +1968,10 @@
     "since": "v0.8.7"
   },
   "initPiWorkerAdapterModule": {
-    "id": "m_7b0d89846d289e9f",
+    "id": "m_17f43c3d5e812cfb",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "initProtocolEffortModule": {
     "id": "m_f5c9aaa836d7c52d",
@@ -2013,10 +2010,10 @@
     "since": "v0.8.7"
   },
   "initRuntimeInitializationModule": {
-    "id": "m_c04b21437a8e3a5f",
+    "id": "m_421ae7b5230f0020",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "initRuntimeValidationModule": {
     "id": "m_4400665777d64320",
@@ -2030,11 +2027,17 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "initSkipToolModule": {
-    "id": "m_95d4e980ca960858",
+  "initSharedToolSpecListModule": {
+    "id": "m_cbe5e8da29bd09b8",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
+  },
+  "initSkipToolModule": {
+    "id": "m_d0df454c3346bf2d",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "initSpineEventLogModule": {
     "id": "m_53325612f9a28723",
@@ -2043,10 +2046,10 @@
     "since": "v0.8.7"
   },
   "initSubconsciousPlaylistModule": {
-    "id": "m_ff5d00833142d0bb",
+    "id": "m_834c9b5501fa63bf",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "initViewSessionsToolModule": {
     "id": "m_3124ab4a23cfed93",
@@ -2061,16 +2064,16 @@
     "since": "v0.8.7"
   },
   "initWorkerToolContextModule": {
-    "id": "m_73d86bd97b672a56",
+    "id": "m_fc3b87143b54ba9d",
     "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
-  "interruptActorQuery": {
-    "id": "f_ba1fe733726a54b1",
-    "kind": "function",
+  "initWorkerToolSpecsModule": {
+    "id": "m_ba9c0ae81dd184aa",
+    "kind": "moduleInit",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "isAgentRuntime": {
     "id": "f_0e30a78e45fe23d5+c:4f53cda18c2b+p:1/2",
@@ -2202,10 +2205,10 @@
     "since": "v0.8.7"
   },
   "isClaudeRuntimeOrDefault": {
-    "id": "f_d20f84a3be6ea7e6",
+    "id": "f_70d55164b01d690b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "isCodexPlainObject": {
     "id": "f_d0462577ca221117+c:4f53cda18c2b+p:2/4",
@@ -2391,10 +2394,10 @@
     "since": "v0.8.7"
   },
   "isMergeableDrainBatch": {
-    "id": "f_71fdce71974805a9",
+    "id": "f_059a5953058c8e74",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "isMimePattern": {
     "id": "f_09ee9366a39e41d3",
@@ -2453,15 +2456,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "isPathAccessible": {
-    "id": "f_b83f44ab9833e509+c:4f53cda18c2b+p:2/2",
-    "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:2/2"
-    },
-    "since": "v0.8.10"
-  },
   "isPathInsideBaseDir": {
     "id": "f_9d7732a6e910d341+c:4f53cda18c2b+p:2/2",
     "kind": "function",
@@ -2499,13 +2493,10 @@
     "since": "v0.8.7"
   },
   "isProcessAliveByPid": {
-    "id": "f_f58ac12a047db8f1+c:4f53cda18c2b+p:2/2",
+    "id": "f_f58ac12a047db8f1",
     "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:2/2"
-    },
-    "since": "v0.8.7"
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "isProviderQualifiedModelId": {
     "id": "f_f8aa9ac0b8c98325",
@@ -2639,6 +2630,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "isSuccessfulSkipToolCall": {
+    "id": "f_6b292c68c3c9a7fd",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "isSupportedRuntime": {
     "id": "f_df2a27fab0bcc81f+c:79010c662e75",
     "kind": "function",
@@ -2658,10 +2655,10 @@
     "since": "v0.8.7"
   },
   "isSystemRuntimeInfo": {
-    "id": "f_4a9f513d3941bc7e",
+    "id": "f_6c5b9880ea5b8d6c",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "isSystemStatusParams": {
     "id": "f_c5b98e65ec953a13+c:959b34ce51b4+p:1/2",
@@ -2677,6 +2674,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "isToolErrorResultText": {
+    "id": "f_aa80ccfc9cc4fa03",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "isTruthyEnvFlag": {
     "id": "f_1a1f85914dee6e9f",
@@ -2708,17 +2711,11 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "isWorkerTaskNotifyDelivery": {
-    "id": "f_b47dc9ec172b7a5d",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "issueWorkerToolContextToken": {
-    "id": "f_17f8e9f4a2d5ccc9",
+    "id": "f_ea83f578d51a645b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "iterateDrainRecords": {
     "id": "f_689b391780fb0621",
@@ -2768,6 +2765,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "listKernelGitTrackedPaths": {
+    "id": "f_f59a54dd112e3310",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "listMailboxPendingItems": {
     "id": "f_9e708c97bc01df9e",
     "kind": "function",
@@ -2798,6 +2801,18 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "listOfferedToolSpecs": {
+    "id": "f_eab397bac3de12fb",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
+  "listPartitionContractStatuses": {
+    "id": "f_0a5ca07f5b2d1348",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "listPendingInboxFiles": {
     "id": "f_c021e79b36f36344",
     "kind": "function",
@@ -2805,10 +2820,10 @@
     "since": "v0.8.7"
   },
   "listRetryableOutboxRecords": {
-    "id": "f_ad3c71387af842b2",
+    "id": "f_cd166a380ea14aca",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "listSelectableJobRuntimes": {
     "id": "f_ca88324d1b894222",
@@ -2882,6 +2897,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "loadOutboxPendingIndex": {
+    "id": "f_34fce824edf5865c",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "loadRegistryDedupStore": {
     "id": "f_fe7c213061a57446",
     "kind": "function",
@@ -2889,10 +2910,10 @@
     "since": "v0.8.7"
   },
   "loadSubconsciousPartitions": {
-    "id": "f_3419a30778cdc14d",
+    "id": "f_afab79d8da05ba8b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "logAlwaysAtLevel": {
     "id": "f_2ecaf2bda915e901",
@@ -2914,12 +2935,6 @@
   },
   "logInfoMessage": {
     "id": "f_98f1c01089fe0c1c",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "logLatencyStageTelemetry": {
-    "id": "f_c145ad6cf50f79d9",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -2984,12 +2999,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "markTurnSkippedFromSkipRecord": {
-    "id": "f_b28ea3c5f671a6fc",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "matchNearMissSessionKey": {
     "id": "f_7a9bce85c3b4c56d",
     "kind": "function",
@@ -3039,10 +3048,10 @@
     "since": "v0.8.7"
   },
   "mergeInboxIntoMailbox": {
-    "id": "f_cd511ea8fdcde2c5",
+    "id": "f_4268d034271991e1",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "mergeInterruptedContextTexts": {
     "id": "f_dc919e44ad128a4b",
@@ -3073,12 +3082,6 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
-  },
-  "migrateLegacyJobSessionKeys": {
-    "id": "f_d5d8a9ebe1785988",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.10"
   },
   "moveFileIntoDirectory": {
     "id": "f_5396e62791a41b75",
@@ -3119,23 +3122,11 @@
     },
     "since": "v0.8.7"
   },
-  "normalizeDirPathForCompare": {
-    "id": "f_e041b40effc79656+c:4f53cda18c2b+p:1/2",
-    "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:1/2"
-    },
-    "since": "v0.8.7"
-  },
   "normalizeIncludePathKey": {
-    "id": "f_e041b40effc79656+c:4f53cda18c2b+p:2/2",
+    "id": "f_e041b40effc79656",
     "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:2/2"
-    },
-    "since": "v0.8.7"
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "normalizeInputTokenTotals": {
     "id": "f_a64d43714354aa05",
@@ -3189,10 +3180,10 @@
     "since": "v0.8.7"
   },
   "normalizeTurnAbortReason": {
-    "id": "f_9a217d266ddf888f",
+    "id": "f_1f54c979d1c9a253",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "notifySessionFileChanged": {
     "id": "f_2ae6007c7f3ad353",
@@ -3231,10 +3222,10 @@
     "since": "v0.8.7"
   },
   "parseChannelConfigFields": {
-    "id": "f_1920f8bf78821ec1",
+    "id": "f_0b667f3690eedb05",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "parseChannelRuntimeField": {
     "id": "f_3a3e180ff19bbf9c",
@@ -3247,6 +3238,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "parseClaudeModelProfiles": {
+    "id": "f_23dd705d3b6bc201",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "parseEffectivenessCounts": {
     "id": "f_a538f425e6731f93",
@@ -3314,6 +3311,24 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "parseManageJobBooleanArg": {
+    "id": "f_ebb3163dfced2a00",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
+  "parseManageJobPromptMode": {
+    "id": "f_261dfa06c73f94fc",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
+  "parseManageJobStringListArg": {
+    "id": "f_4b39d873ec5aa7fc",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "parseOriginHostname": {
     "id": "f_e8843d8ea976f994",
     "kind": "function",
@@ -3321,10 +3336,10 @@
     "since": "v0.8.7"
   },
   "parsePartitionDefinition": {
-    "id": "f_4958db73e9d865ca",
+    "id": "f_1bd70619ef1cde3d",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "parsePiToolResultDetails": {
     "id": "f_74c1ce7852ba2787",
@@ -3345,10 +3360,10 @@
     "since": "v0.9.0"
   },
   "parseSdkConfigFrontmatter": {
-    "id": "f_99f6549000f17c14",
+    "id": "f_8b8950538ba06d12",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "parseToolUseBlockStart": {
     "id": "f_7975143932401809",
@@ -3369,13 +3384,10 @@
     "since": "v0.8.7"
   },
   "pathExistsAsync": {
-    "id": "f_b83f44ab9833e509+c:4f53cda18c2b+p:1/2",
+    "id": "f_b83f44ab9833e509",
     "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:1/2"
-    },
-    "since": "v0.8.7"
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "persistOutboxRecord": {
     "id": "f_4fde39900cddf057",
@@ -3395,17 +3407,11 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "prepareDrainTurnContext": {
-    "id": "f_e24ff7cedae6ad6a",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "prepareJobExecutionWorkspace": {
-    "id": "f_8d51d6b75775d270",
+    "id": "f_4f4ecb58ef919136",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "prependPendingInterruptMarker": {
     "id": "f_90c1758296aee3ca",
@@ -3418,6 +3424,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "probeRuntimeCliVersion": {
+    "id": "f_dd2cf295436efe7f",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "probeSessionPendingWork": {
     "id": "f_d9bba0a533dbc13b",
@@ -3449,6 +3461,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readAllSessionSummaries": {
+    "id": "f_1af803bd6969c2dc",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "readChannelDescriptor": {
     "id": "f_067512bfdd35b36d",
     "kind": "function",
@@ -3456,25 +3474,22 @@
     "since": "v0.8.7"
   },
   "readClaudeAuthSourceEnv": {
-    "id": "f_d0f07a2bc040f520",
+    "id": "f_2bfe4e1c54bbb297",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "readDeliveryCursorFile": {
-    "id": "f_b05165f2a6361f44",
+    "id": "f_abc0a3b7b16b0d2b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
-  "readDrainLockFile": {
-    "id": "f_7d504001d7ebbbf6+c:4f53cda18c2b+p:1/2",
+  "readDrainRecords": {
+    "id": "f_594857deff6102ad",
     "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:1/2"
-    },
-    "since": "v0.8.7"
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "readEnvIntegerOrFallback": {
     "id": "f_f9974d9d31bd9c89",
@@ -3494,17 +3509,35 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readEventSourceChannelDescriptor": {
+    "id": "f_934628860b76a966",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "readFileAsBase64": {
     "id": "f_e83e6c48f5d95d6c",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readFrontmatterStringList": {
+    "id": "f_5b672ea86f1e60c8",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "readGapLintDayEvents": {
     "id": "f_6e8c12d30c8683b2",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "readGlobalUsageTotals": {
+    "id": "f_49feec816bece8d5",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "readIntuitionWeaverLastFinishedMs": {
     "id": "f_254e471209ce7f55",
@@ -3632,6 +3665,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readPiSkipToolReason": {
+    "id": "f_489f6bde7cae0900",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "readPlaylistRound": {
     "id": "f_4662860c51a2ff99",
     "kind": "function",
@@ -3639,10 +3678,10 @@
     "since": "v0.8.7"
   },
   "readRoutingTarget": {
-    "id": "f_f4a92ac7ed12a9cd",
+    "id": "f_eb884a71e270de05",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "readRuntimeEffortSetting": {
     "id": "f_ee09842bc1d54848",
@@ -3657,13 +3696,10 @@
     "since": "v0.8.7"
   },
   "readRuntimeWriterLockFile": {
-    "id": "f_7d504001d7ebbbf6+c:4f53cda18c2b+p:2/2",
+    "id": "f_7d504001d7ebbbf6",
     "kind": "function",
-    "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:2/2"
-    },
-    "since": "v0.9.0"
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "readSessionMetaFile": {
     "id": "f_fffc985d42f5436d",
@@ -3697,12 +3733,6 @@
   },
   "readStateSourceChannelId": {
     "id": "f_08e62a09d2da7c32",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "readStatus": {
-    "id": "f_9bbb22c4c73a2104",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -3756,19 +3786,13 @@
     "since": "v0.8.7"
   },
   "recordOutboxDeliveryAttempt": {
-    "id": "f_cd64160821d1214a",
+    "id": "f_e2d6a2848dec198a",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "recordOutboxSentId": {
     "id": "f_1c42c102e3dd9cb0",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "recordPendingInterruptMarker": {
-    "id": "f_0eb0ccd8f12ce4e8",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -3815,12 +3839,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "refreshSessionDrainLockHeartbeat": {
-    "id": "f_e27acab59aa4b354",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "refreshSessionIndexEntry": {
     "id": "f_2fb2170e12f2d387",
     "kind": "function",
@@ -3834,19 +3852,19 @@
     "since": "v0.9.0"
   },
   "rehydrateSessionState": {
-    "id": "f_9bd5e9bfafa2129a",
+    "id": "f_4eae830e61a25e33",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
+  },
+  "rejectAdditionalDirectoriesArg": {
+    "id": "f_6066fc6d689d67a2",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "releaseRuntimeWriterLock": {
     "id": "f_029123cf20dfbcec",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "releaseSessionDrainLock": {
-    "id": "f_9e8af1756378eaa1",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -3868,6 +3886,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "removeOutboxPendingQueueRecord": {
+    "id": "f_68199938cabfb7c9",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "renderActivationReportBody": {
     "id": "f_ebbe1ea81f778e1a",
@@ -3996,10 +4020,10 @@
     "since": "v0.8.7"
   },
   "renderJobFileMarkdown": {
-    "id": "f_a54081262881701b",
+    "id": "f_24e694f5c75d5225",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "renderJobNotifyGuidance": {
     "id": "f_eb1145e37dac6176",
@@ -4029,10 +4053,10 @@
     "since": "v0.8.7"
   },
   "renderMailboxEventPrompt": {
-    "id": "f_8bada787568e5b92",
+    "id": "f_78e63c99e8daf234",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "renderManageJobToolDescription": {
     "id": "f_8ca000545cca4712+c:4f53cda18c2b+p:5/8",
@@ -4133,11 +4157,11 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "renderSessionMailboxFile": {
-    "id": "f_1538d9e25a1161a7",
+  "renderSessionNotifyBlock": {
+    "id": "f_0e737cdc2bf3e956",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "renderSkipRewindBlock": {
     "id": "f_711b426014d21fcb",
@@ -4194,22 +4218,16 @@
     "since": "v0.8.7"
   },
   "replayOutboxBacklogToSubscriber": {
-    "id": "f_135d384f5fe85662",
+    "id": "f_183ee7be08962ece",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "replyToGatewayCommandEvent": {
-    "id": "f_12baeff03b422425",
+    "id": "f_6fe5fe43bf7a94dd",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
-  },
-  "requestBoundaryAwarePreempt": {
-    "id": "f_39be3bcedefd3662",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "requestPiWorkerCatalog": {
     "id": "f_82186cc6c35c86e6",
@@ -4218,10 +4236,10 @@
     "since": "v0.8.7"
   },
   "resolveAdditionalDirClaudeMdAutoload": {
-    "id": "f_d9f446956c00418c",
+    "id": "f_7acf5d2af061bf56",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveAgyRuntimeDir": {
     "id": "f_e00fa276e68422d2",
@@ -4277,12 +4295,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "resolveConsumerOffsetPath": {
-    "id": "f_23cbd648d2c88351",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "resolveContextCapToken": {
     "id": "f_6b35751ca5ff2149",
     "kind": "function",
@@ -4332,10 +4344,10 @@
     "since": "v0.8.7"
   },
   "resolveEventSourceChannelId": {
-    "id": "f_bf4640c296516f34",
+    "id": "f_86431beda2f27e25",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveExistingDirRealpath": {
     "id": "f_ca506e739ca19d48",
@@ -4343,17 +4355,11 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "resolveGitToplevelSync": {
-    "id": "f_84bf97fd709a820a",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "resolveIngressWorkspace": {
-    "id": "f_2c03ea2019a59e7c",
+    "id": "f_bc9376cb6a7f04a4",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveIsolatedPlaneKind": {
     "id": "f_d0d58f284abc7f8d",
@@ -4445,12 +4451,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "resolveOutboxPendingQueuePath": {
-    "id": "f_65c6885aea939ad1",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "resolveOutboxRecordPath": {
     "id": "f_d724ea1facf84ba2",
     "kind": "function",
@@ -4506,22 +4506,22 @@
     "since": "v0.9.0"
   },
   "resolvePreemptFromCommandText": {
-    "id": "f_44701a5533d1486e",
+    "id": "f_f627be6ebf629ad0",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveReplyTargetSessionKeys": {
-    "id": "f_35da6031488d5acc",
+    "id": "f_eac8905809ff5d52",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveRoutingTarget": {
-    "id": "f_44aac5e43e6a626f",
+    "id": "f_68c7a72dff66047f",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveRuntimeWriterLockPath": {
     "id": "f_ab2bc011284e9629",
@@ -4553,32 +4553,8 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "resolveSessionDrainLockPath": {
-    "id": "f_4df64e990d837ff6",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "resolveSessionInboxDir": {
     "id": "f_1bf574ee24ba019d",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "resolveSessionMailboxDir": {
-    "id": "f_79a713f4446264b6",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "resolveSessionMailboxMarkdownPath": {
-    "id": "f_b0bc6efe78e4adfe",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "resolveSessionMailboxNotesPath": {
-    "id": "f_6585b475e55cd4a4",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -4614,34 +4590,16 @@
     "since": "v0.8.7"
   },
   "resolveTurnEffortWithLayer": {
-    "id": "f_4f14b4123e6cbde5",
+    "id": "f_fa59ebb996015406",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "resolveTurnModelWithLayer": {
-    "id": "f_9e5429a7b7f8a23b",
+    "id": "f_97d07619ebb082ce",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
-  },
-  "retireListedPartitions": {
-    "id": "f_8e9db24fb271f005",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "retirePartitionOnce": {
-    "id": "f_13c20c0337a91e48",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "rewriteSessionKeyInStateAndMeta": {
-    "id": "f_87b9f7c5548542b7",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.10"
+    "since": "v0.9.1"
   },
   "routeContractDecision": {
     "id": "f_1724ff7b27485186",
@@ -4686,10 +4644,10 @@
     "since": "v0.8.7"
   },
   "runDrainTurnWithResumeFallback": {
-    "id": "f_ba186fb8389b4b80",
+    "id": "f_5cf5531e02ee31da",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "runEntityLint": {
     "id": "f_d3f0196620c9f62e",
@@ -4710,10 +4668,10 @@
     "since": "v0.8.7"
   },
   "runHistoryControlCommand": {
-    "id": "f_67170ff25779f0d0",
+    "id": "f_b285bad3ed4a2aef",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "runKernelGitCommand": {
     "id": "f_2ea21567394e6b52",
@@ -4722,10 +4680,10 @@
     "since": "v0.8.7"
   },
   "runManageJobTool": {
-    "id": "f_1cfdcb972270d3c3",
+    "id": "f_c6a85c5982784a6d",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "runMemoryCheckSubStep": {
     "id": "f_182755803edc3ff8",
@@ -4770,10 +4728,10 @@
     "since": "v0.8.7"
   },
   "runSkipTool": {
-    "id": "f_625d55c3ab0dc038",
+    "id": "f_f709f325668fb380",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "runSpineCatCommand": {
     "id": "f_3c34cf9efabb25e7",
@@ -4874,12 +4832,6 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "selectInterruptMarkerText": {
-    "id": "f_a3d23c5bbcae936e",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "selectProfileIssuesForModel": {
     "id": "f_49cc00c08f6f5048",
     "kind": "function",
@@ -4900,6 +4852,12 @@
       "value": "c:4f53cda18c2b+p:4/4"
     },
     "since": "v0.9.0"
+  },
+  "setClaudeModelAliasEntry": {
+    "id": "f_2f5c6b223ac9bdac",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "setPendingInterruptedContext": {
     "id": "f_287ec4023ff3416a",
@@ -4962,10 +4920,10 @@
     "since": "v0.8.7"
   },
   "spawnAcpJsonRpcProcess": {
-    "id": "f_b1cdb4df19b125d2",
+    "id": "f_6ea9147fce41c4d4",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.0"
+    "since": "v0.9.1"
   },
   "spineEventDedupStore": {
     "id": "f_f81c22f8dfce5d44",
@@ -4975,12 +4933,6 @@
   },
   "splitLinesDropTrailingEmpty": {
     "id": "f_f28de07cd2095c50",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
-  "statusPath": {
-    "id": "f_cd017cb84dc6963e",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -5039,11 +4991,17 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "teardownStreamingSession": {
-    "id": "f_69643234d5f1f774",
+  "summarizeDrainRecords": {
+    "id": "f_c7cae81cbd68a0f8",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
+  },
+  "teardownStreamingSession": {
+    "id": "f_0ce89bbb82b1b986",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "textKeysProblem": {
     "id": "f_48777a62b6a84c57",
@@ -5051,14 +5009,14 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "transcludeBroadcastBoard": {
-    "id": "f_f61efdfe8ff5e836",
+  "toAcpJsonRpcError": {
+    "id": "f_9e91cc2f15d5f210",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
-  "triggerDeferredPreempt": {
-    "id": "f_22ca0357c04df81a",
+  "transcludeBroadcastBoard": {
+    "id": "f_f61efdfe8ff5e836",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -5087,14 +5045,14 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "updateSessionDisplayName": {
-    "id": "f_37d532875d36a946",
+  "updateInstanceClaudeBlockCas": {
+    "id": "f_289327933753c041",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
-  "updateStatus": {
-    "id": "f_4252f632b83e9f5c",
+  "updateSessionDisplayName": {
+    "id": "f_37d532875d36a946",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
@@ -5153,12 +5111,6 @@
     "disamb": null,
     "since": "v0.9.0"
   },
-  "writeConsumerOffsetFile": {
-    "id": "f_691d8c7164a6e257",
-    "kind": "function",
-    "disamb": null,
-    "since": "v0.8.7"
-  },
   "writeFileAtomic": {
     "id": "f_d9b3ace2d3ff96b9",
     "kind": "function",
@@ -5178,13 +5130,13 @@
     "since": "v0.8.7"
   },
   "writeInstanceModelAlias": {
-    "id": "f_96e4702eac3d7ef0+c:4f53cda18c2b+p:2/2",
+    "id": "f_71aacb9e76e1ac89+c:d37e3d9a6c86",
     "kind": "function",
     "disamb": {
-      "by": "p",
-      "value": "c:4f53cda18c2b+p:2/2"
+      "by": "c",
+      "value": "c:d37e3d9a6c86"
     },
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "writeJsonFileAtomic": {
     "id": "f_b59060acc78eda0d",
@@ -5198,14 +5150,14 @@
     "disamb": null,
     "since": "v0.8.7"
   },
-  "writePartitionRunState": {
-    "id": "f_16f066588f53be55",
+  "writeOutboxRecordFile": {
+    "id": "f_73b0eafe8a33f69d",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
-  "writeStatus": {
-    "id": "f_452476ce3d9a0239",
+  "writePartitionRunState": {
+    "id": "f_16f066588f53be55",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"

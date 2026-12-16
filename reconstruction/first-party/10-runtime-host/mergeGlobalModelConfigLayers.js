@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: mergeGlobalModelConfigLayers  (minified: vu, daemon.pretty.js:68140)
+// symbol: mergeGlobalModelConfigLayers  (minified: iu, daemon.pretty.js:67974)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.0 — first release whose bundle holds this declaration; body changed in v0.8.1 (maps/history_daemon.json)
 // locals: 7 renamed — 0 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,19 +8,19 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function mergeGlobalModelConfigLayers(globalConfig, instanceConfig) {
-    let globalProfiles = hxe([{
+    let globalProfiles = exe([{
             source: "global",
             profiles: globalConfig?.claudeModelProfiles
         }]),
-        globalProfileIssues = qO([{
+        globalProfileIssues = RO([{
             source: "global",
             issues: globalConfig?.claudeModelProfileIssues
         }]),
-        globalAliases = gxe([{
+        globalAliases = txe([{
             source: "global",
             aliases: globalConfig?.claudeModelAliases
         }]),
-        globalAliasIssues = qO([{
+        globalAliasIssues = RO([{
             source: "global",
             issues: globalConfig?.claudeModelAliasIssues
         }]);
@@ -29,9 +29,9 @@ function mergeGlobalModelConfigLayers(globalConfig, instanceConfig) {
             ...profile,
             source: "instance"
         })),
-        claudeModelProfileIssues: BO(globalProfileIssues, instanceConfig?.claudeModelProfileIssues),
-        claudeModelAliases: bxe(globalAliases, instanceConfig?.claudeModelAliases),
-        claudeModelAliasIssues: BO(globalAliasIssues, instanceConfig?.claudeModelAliasIssues),
+        claudeModelProfileIssues: IO(globalProfileIssues, instanceConfig?.claudeModelProfileIssues),
+        claudeModelAliases: ixe(globalAliases, instanceConfig?.claudeModelAliases),
+        claudeModelAliasIssues: IO(globalAliasIssues, instanceConfig?.claudeModelAliasIssues),
         runtimeModels: mergeRuntimeModelLayers([{
             source: "global",
             models: globalConfig?.runtimeModels

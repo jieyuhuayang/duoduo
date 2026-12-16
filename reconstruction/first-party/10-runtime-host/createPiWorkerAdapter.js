@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: createPiWorkerAdapter  (minified: bD, daemon.pretty.js:75970)
+// symbol: createPiWorkerAdapter  (minified: tN, daemon.pretty.js:75034)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.8.2 (maps/history_daemon.json)
-// locals: 101 renamed — 9 from the code at the binding (rule), 92 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.8.2, v0.9.1 (maps/history_daemon.json)
+// locals: 104 renamed — 9 from the code at the binding (rule), 95 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.0 (high): pi joins Claude, Codex and Grok as a fourth agent runtime.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -70,7 +70,7 @@ function createPiWorkerAdapter(options) {
                 toolUseId: event.tool_call_id,
                 toolName: event.tool_name,
                 partialJson: event.delta
-            } : (event.tool_name === "Skip" && (turn.skipObserved = !0), options.onToolEnd && turn.pendingToolEndEffects.push(Promise.resolve(options.onToolEnd({
+            } : (readPiSkipToolReason(event) !== void 0 && (turn.skipObserved = !0), options.onToolEnd && turn.pendingToolEndEffects.push(Promise.resolve(options.onToolEnd({
                 tool_name: event.tool_name,
                 result_json: event.result_json,
                 is_error: event.is_error
@@ -109,7 +109,7 @@ function createPiWorkerAdapter(options) {
                     logDebug(`pi adapter: orphan_run ${frame.phase}`);
                     return;
                 default: {
-                    if (!xEt.has(frame.type)) {
+                    if (!zxt.has(frame.type)) {
                         logDebug(`pi adapter: unknown frame type ignored: ${String(frame.type)}`);
                         return
                     }
@@ -125,7 +125,7 @@ function createPiWorkerAdapter(options) {
         connectWorker = async isCurrent => {
             let pendingShutdown = shutdownPromise;
             if (pendingShutdown && (await pendingShutdown, !isCurrent())) throw new Error("pi adapter: connect cancelled by shutdown");
-            let child = DPe(options.workerCommand.command, options.workerCommand.args, {
+            let child = qTe(options.workerCommand.command, options.workerCommand.args, {
                 cwd: options.cwd,
                 env: {
                     ...process.env,
@@ -139,7 +139,7 @@ function createPiWorkerAdapter(options) {
                 worker === child && handleWorkerGone(new Error(`pi worker exited (code ${String(exitCode)})`))
             }), attachStreamLineReader(child.stdout, line => {
                 if (worker !== child) return;
-                let parsedFrame = KK(line);
+                let parsedFrame = iK(line);
                 if (!parsedFrame) {
                     line.trim() && logDebug("pi adapter: non-frame stdout line skipped");
                     return
@@ -181,42 +181,42 @@ function createPiWorkerAdapter(options) {
             }
         }, connect = () => {
             if (!connectPromise) {
-                let attempt = connectWorker(() => connectPromise === attempt).catch(err => {
-                    throw connectPromise === attempt && (connectPromise = null), err
+                let attempt = connectWorker(() => connectPromise === attempt).catch(connectError => {
+                    throw connectPromise === attempt && (connectPromise = null), connectError
                 });
                 connectPromise = attempt
             }
             return connectPromise
-        }, run = async input => {
-            if (typeof input.prompt != "string") throw new Error("pi adapter: prompt must be a string (streaming generators are claude-only)");
+        }, run = async runInput => {
             if (activeTurn) throw new Error("pi adapter: a run is already in flight (single-inflight violation)");
-            if (input.abortController?.signal.aborted) throw new AgentSdkPromptNotAcceptedAbortError;
-            input.tools && logWarn("pi adapter: RunInput.tools carries the claude builtin surface — ignored on pi (§3 no-op table)");
+            let abortedError = notAcceptedIfAborted(runInput.abortController?.signal);
+            if (abortedError) throw abortedError;
+            runInput.tools && logWarn("pi adapter: RunInput.tools carries the claude builtin surface — ignored on pi (§3 no-op table)");
             let turnId = `pi-turn-${++turnCounter}-${Date.now()}`;
             activeTurn = {
                 turnId,
                 acceptedAt: void 0,
                 skipObserved: !1,
                 pendingToolEndEffects: [],
-                onStream: input.onStream,
-                onExecutionEvent: input.onExecutionEvent
+                onStream: runInput.onStream,
+                onExecutionEvent: runInput.onExecutionEvent
             };
             let turn = activeTurn,
                 sendAbort = () => sendFrame({
                     type: "abort",
                     turn_id: turnId,
-                    reason: normalizeTurnAbortReason(input.abortController?.signal.reason)
+                    reason: normalizeTurnAbortReason(runInput.abortController?.signal.reason)
                 });
-            input.abortController?.signal.addEventListener("abort", sendAbort, {
+            runInput.abortController?.signal.addEventListener("abort", sendAbort, {
                 once: !0
             });
             try {
-                let excludedTools = SEt(input.disallowedTools);
-                !worker && !connectPromise ? (excludeTools = excludedTools, systemPromptSpec = buildPiSystemPromptSpec(input.systemPrompt)) : kEt(appliedExcludeTools ?? excludeTools, excludedTools) || logDebug("pi adapter: disallowedTools changed after worker init — exclusions apply after the worker recycles");
-                let abortSignal = input.abortController?.signal;
+                let excludedTools = Lxt(runInput.disallowedTools);
+                !worker && !connectPromise ? (excludeTools = excludedTools, systemPromptSpec = buildPiSystemPromptSpec(runInput.systemPrompt)) : Fxt(appliedExcludeTools ?? excludeTools, excludedTools) || logDebug("pi adapter: disallowedTools changed after worker init — exclusions apply after the worker recycles");
+                let abortSignal = runInput.abortController?.signal;
                 if (abortSignal) {
                     let detachAbortListener, promise = new Promise((resolve, reject) => {
-                        let onAbort = () => reject(new AgentSdkPromptNotAcceptedAbortError);
+                        let onAbort = () => reject(notAcceptedIfAborted(abortSignal));
                         abortSignal.addEventListener("abort", onAbort, {
                             once: !0
                         }), detachAbortListener = () => abortSignal.removeEventListener("abort", onAbort)
@@ -230,26 +230,28 @@ function createPiWorkerAdapter(options) {
                         detachAbortListener?.()
                     }
                 } else await connect();
-                if (input.abortController?.signal.aborted) throw new AgentSdkPromptNotAcceptedAbortError;
-                let images = NPe(input.attachments),
+                let promptText = await Hc(runInput.prompt),
+                    abortedAfterPrompt = notAcceptedIfAborted(runInput.abortController?.signal);
+                if (abortedAfterPrompt) throw abortedAfterPrompt;
+                let images = UTe(runInput.attachments),
                     ackWaiter = waitForFrame(frame => frame.type === "run_ack" && frame.turn_id === turnId),
                     settledWaiter = waitForFrame(frame => frame.type === "settled" && frame.turn_id === turnId);
                 settledWaiter.promise.catch(() => {}), sendFrame({
                     type: "run",
                     turn_id: turnId,
-                    prompt: input.prompt,
+                    prompt: promptText,
                     images: images.length > 0 ? images : void 0
                 });
                 let promise = await ackWaiter.promise;
-                if (!promise.accepted) throw settledWaiter.cancel(), input.onTurnRejected?.(), new Error(`pi worker rejected run: ${promise.reason??"unknown"}`);
-                input.onTurnAcknowledged?.();
+                if (!promise.accepted) throw settledWaiter.cancel(), runInput.onTurnRejected?.(), new Error(`pi worker rejected run: ${promise.reason??"unknown"}`);
+                runInput.onTurnAcknowledged?.();
                 let promise2 = await settledWaiter.promise;
                 if (promise2.aborted) {
                     if (turn.skipObserved) return {
                         sessionId,
                         text: promise2.text,
                         structured: void 0,
-                        usage: OPe(promise2.usage, options.model),
+                        usage: zTe(promise2.usage, options.model),
                         firstTokenLatencyMs: promise2.first_token_latency_ms,
                         skipped: !0
                     };
@@ -260,16 +262,16 @@ function createPiWorkerAdapter(options) {
                     sessionId,
                     text: promise2.text,
                     structured: void 0,
-                    usage: OPe(promise2.usage, options.model),
+                    usage: zTe(promise2.usage, options.model),
                     firstTokenLatencyMs: promise2.first_token_latency_ms,
                     skipped: turn.skipObserved
                 }
             } finally {
-                input.abortController?.signal.removeEventListener("abort", sendAbort), turn.pendingToolEndEffects.length > 0 && await Promise.all(turn.pendingToolEndEffects), activeTurn === turn && clearActiveTurn()
+                runInput.abortController?.signal.removeEventListener("abort", sendAbort), turn.pendingToolEndEffects.length > 0 && await Promise.all(turn.pendingToolEndEffects), activeTurn === turn && clearActiveTurn()
             }
         }, steerActiveTurn = async (text, turnId, attachments) => {
             if (!worker || !activeTurn?.acceptedAt || activeTurn.turnId !== turnId) return !1;
-            let images = NPe(attachments),
+            let images = UTe(attachments),
                 steerWaiter = waitForFrame(frame => frame.type === "steer_result" && frame.turn_id === turnId);
             return sendFrame({
                 type: "steer",
@@ -295,25 +297,25 @@ function createPiWorkerAdapter(options) {
                 let outcome = (await compactWaiter.promise).outcome;
                 return outcome.kind === "succeeded" ? {
                     kind: "succeeded",
-                    runtime: _D,
+                    runtime: eN,
                     pre_input_tokens: outcome.pre_input_tokens,
                     summary_excerpt: outcome.summary_excerpt,
                     triggered_at: triggeredAt
                 } : outcome.kind === "noop" ? {
                     kind: "noop",
-                    runtime: _D,
+                    runtime: eN,
                     reason: outcome.reason,
                     triggered_at: triggeredAt
                 } : {
                     kind: "failed",
-                    runtime: _D,
+                    runtime: eN,
                     error: outcome.error,
                     triggered_at: triggeredAt
                 }
             } catch (err) {
                 return {
                     kind: "failed",
-                    runtime: _D,
+                    runtime: eN,
                     error: String(err.message ?? err),
                     triggered_at: triggeredAt
                 }
@@ -331,7 +333,7 @@ function createPiWorkerAdapter(options) {
                         clearTimeout(timer), resolveWait(!0)
                     })
                 });
-            child.stdin.end(), !await waitForExit(APe) && (child.kill("SIGTERM"), !await waitForExit(APe) && (child.kill("SIGKILL"), await promise))
+            child.stdin.end(), !await waitForExit(FTe) && (child.kill("SIGTERM"), !await waitForExit(FTe) && (child.kill("SIGKILL"), await promise))
         }, shutdown = () => {
             if (connectPromise = null, shutdownPromise) return shutdownPromise;
             let child = worker;
@@ -346,7 +348,6 @@ function createPiWorkerAdapter(options) {
         compact,
         steerActiveTurn,
         activeTurnId: () => activeTurn?.acceptedAt !== void 0 ? activeTurn.turnId : void 0,
-        activeTurnStartedAt: () => activeTurn?.acceptedAt,
         activeTurnSkipObserved: () => activeTurn?.skipObserved === !0,
         shutdown,
         connect

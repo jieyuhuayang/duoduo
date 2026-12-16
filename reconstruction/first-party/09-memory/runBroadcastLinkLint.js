@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: runBroadcastLinkLint  (minified: T0e, daemon.pretty.js:70757)
+// symbol: runBroadcastLinkLint  (minified: p0e, daemon.pretty.js:70588)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 5 renamed — 2 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,17 +13,17 @@ function runBroadcastLinkLint(memoryDir) {
         selected: [],
         brokenLinks: []
     };
-    let brokenLinks = extractBoardSlugLinks(memoryFile).filter(link => !abt(memoryDirs, link.slug));
+    let brokenLinks = extractBoardSlugLinks(memoryFile).filter(link => !k_t(memoryDirs, link.slug));
     return brokenLinks.length === 0 ? {
         selected: [],
         brokenLinks
     } : {
         brokenLinks,
         selected: [{
-            kind: nr.CLAUDE_LINT,
-            partition: rbt,
+            kind: Vn.CLAUDE_LINT,
+            partition: b_t,
             pendingFilename: "claude-lint.md.pending",
-            pendingBody: cbt(memoryDirs.boardPath, brokenLinks)
+            pendingBody: R_t(memoryDirs.boardPath, brokenLinks)
         }]
     }
 }

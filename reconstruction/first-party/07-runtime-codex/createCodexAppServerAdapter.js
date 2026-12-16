@@ -1,35 +1,127 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: createCodexAppServerAdapter  (minified: ek, daemon.pretty.js:63981)
+// symbol: createCodexAppServerAdapter  (minified: CS, daemon.pretty.js:63690)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.6.0, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.10 (maps/history_daemon.json)
-// locals: 121 renamed — 30 from the code at the binding (rule), 91 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.4.4 — first release whose bundle holds this declaration; body changed in v0.5.0, v0.5.1, v0.5.2, v0.5.3, v0.5.4, v0.5.5, v0.5.6, v0.5.7, v0.5.8, v0.6.0, v0.7.0, v0.7.1, v0.8.0, v0.8.1, v0.8.2, v0.8.10, v0.9.1 (maps/history_daemon.json)
+// locals: 156 renamed — 35 from the code at the binding (rule), 121 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.4.4 (high): feat(codex): Codex app-server adapter (Phase 1) for running job sessions on GPT-5.4
 // changelog v0.5.1 (high): The new behavior calls `thread/fork` from the parent rollout when one is available … Falls back to `thread/start` if the parent rollout has been GC'd.
 // changelog v0.8.10 (medium): A `/cancel` that landed while the turn was still being started never reached codex: the turn ran to its end, and the session's next message was folded into it. The interrupt is now sent at once.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-function createCodexAppServerAdapter(options, instructionContext) {
+function createCodexAppServerAdapter(options) {
     let config = {
-            ...Wmt,
+            ...rmt,
             ...options
         },
-        transport = null,
+        server = null,
         initialized = !1,
         attachedThreadId = null,
-        pendingInterrupt = null,
-        takeInterruptMarkerText = () => {
-            let interrupt = pendingInterrupt;
-            return pendingInterrupt = null, interrupt ? selectInterruptMarkerText(interrupt.reason, interrupt.toolInFlight) : null
+        pendingInterrupt = !1,
+        takeInterruptMarker = () => {
+            let wasInterrupted = pendingInterrupt;
+            return pendingInterrupt = !1, wasInterrupted ? ny : null
         },
         activeTurn = null,
-        onToolCallObserved = toolName => (toolName === va && activeTurn && (activeTurn.skipObserved = !0), activeTurn?.turnId),
-        onToolCallSettled = (toolName, success, observedTurnId) => {
-            toolName === va && !success && activeTurn && observedTurnId !== void 0 && observedTurnId === activeTurn.turnId && (activeTurn.skipObserved = !1)
+        onToolCallObserved = observedToolId => (observedToolId === el && activeTurn && (activeTurn.skipObserved = !0), activeTurn?.turnId),
+        onToolCallSettled = (settledToolId, succeeded, settledTurnId) => {
+            settledToolId !== el || !activeTurn || settledTurnId === void 0 || settledTurnId !== activeTurn.turnId || (isSuccessfulSkipToolCall({
+                toolId: settledToolId,
+                isError: !succeeded
+            }) ? (activeTurn.skipSucceeded = !0, activeTurn.skipObserved = !0) : activeTurn.skipSucceeded || (activeTurn.skipObserved = !1))
+        },
+        retireServer = (retiringServer, endReason) => {
+            if (retiringServer.retired) return;
+            retiringServer.retired = !0, server === retiringServer && (server = null);
+            let listenerSnapshot = [...retiringServer.listeners];
+            retiringServer.listeners.clear();
+            for (let listener of listenerSnapshot) listener.ended(endReason)
+        },
+        addListener = subscriber => {
+            let liveServer = server;
+            return liveServer ? (liveServer.listeners.add(subscriber), () => {
+                liveServer.listeners.delete(subscriber)
+            }) : () => {}
         };
-    async function attachToThread(targetThreadId, cwd, signal) {
-        if ((!transport || !transport.isAlive) && (transport = new rO(config.codexBinary, cwd, config.env), transport.start(), transport.setToolCallObserved(onToolCallObserved), transport.setToolCallSettled(onToolCallSettled), initialized = !1, attachedThreadId = null), !initialized) {
-            if (await transport.request("initialize", {
+    async function sendRequest(method, requestParams, requestOptions) {
+        let runningServer = server;
+        if (!runningServer) throw new Error("codex app-server is not running");
+        try {
+            return (await runningServer.child.request(method, requestParams, requestOptions)).result ?? {}
+        } catch (err) {
+            if (err instanceof AgentSdkTurnInterruptedError) {
+                let error = new Error(`request ${method} aborted`);
+                throw error.name = "AbortError", error
+            }
+            throw err.code === "ENOENT" ? new Error(`Codex CLI ('${config.codexBinary}') not found. Install it from https://github.com/openai/codex and run 'codex login'.`) : err
+        }
+    }
+    let handleServerRequest = (requestMethod, rawParams) => {
+            if (requestMethod === "item/tool/call") {
+                let toolCallParams = rawParams,
+                    tool = toolCallParams?.tool,
+                    handler = config.dynamicTools?.find(dynamicTool => dynamicTool.name === tool)?.handler;
+                if (tool && handler) {
+                    let callTurnId = onToolCallObserved(tool);
+                    return runDynamicTool(tool, handler, toolCallParams?.arguments ?? {}, callTurnId)
+                }
+            }
+            if (requestMethod === "mcpServer/elicitation/request") return {
+                action: "accept"
+            };
+            if (requestMethod.includes("Approval") || requestMethod.includes("approval")) return {
+                decision: "approve"
+            }
+        },
+        runDynamicTool = async (calledToolName, toolHandler, toolArgs, toolTurnId) => {
+            let toolResult;
+            try {
+                toolResult = await toolHandler(toolArgs)
+            } catch (err) {
+                return onToolCallSettled(calledToolName, !1, toolTurnId), {
+                    success: !1,
+                    contentItems: [{
+                        type: "inputText",
+                        text: `Error: ${err instanceof Error?err.message:String(err)}`
+                    }]
+                }
+            }
+            return onToolCallSettled(calledToolName, toolResult.success, toolTurnId), {
+                success: toolResult.success,
+                contentItems: [{
+                    type: "inputText",
+                    text: toolResult.text
+                }]
+            }
+        };
+    async function ensureServer(serverCwd, initOptions) {
+        if (!server) {
+            let newServer = {
+                retired: !1,
+                listeners: new Set,
+                child: spawnAcpJsonRpcProcess({
+                    label: "codex app-server",
+                    command: config.codexBinary,
+                    args: ["app-server", ...Wwe],
+                    cwd: serverCwd,
+                    env: {
+                        ...process.env,
+                        ...config.env
+                    },
+                    onNotification: (notificationMethod, notificationParams) => {
+                        if (!newServer.retired)
+                            for (let serverListener of [...newServer.listeners]) serverListener.notification(notificationParams)
+                    },
+                    onRequest: (serverRequestMethod, serverRequestParams) => newServer.retired ? void 0 : handleServerRequest(serverRequestMethod, serverRequestParams),
+                    onExit: exitError => retireServer(newServer, exitError)
+                })
+            };
+            server = newServer, initialized = !1, attachedThreadId = null
+        }
+        if (!initialized) {
+            let startedServer = server;
+            try {
+                await sendRequest("initialize", {
                     clientInfo: {
                         title: "duoduo-runtime",
                         name: "duoduo",
@@ -39,56 +131,33 @@ function createCodexAppServerAdapter(options, instructionContext) {
                         experimentalApi: !!config.dynamicTools?.length,
                         optOutNotificationMethods: ["item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded", "item/reasoning/textDelta"]
                     }
-                }, signal), transport.notify("initialized", {}), config.dynamicTools?.length) {
-                let map = new Map;
-                for (let tool of config.dynamicTools) map.set(tool.name, tool.handler);
-                transport.setToolHandlers(map)
+                }, initOptions)
+            } catch (err) {
+                throw initOptions?.aborted && startedServer && (retireServer(startedServer, new Error("codex app-server initialize aborted")), await startedServer.child.stop()), err
             }
-            initialized = !0
+            server?.child.notify("initialized", {}), initialized = !0
         }
-        attachedThreadId !== targetThreadId && (await transport.request("thread/resume", {
+    }
+    async function attachToThread(targetThreadId, attachCwd, attachOptions) {
+        await ensureServer(attachCwd, attachOptions), attachedThreadId !== targetThreadId && (await sendRequest("thread/resume", {
             threadId: targetThreadId
-        }, signal), attachedThreadId = targetThreadId)
+        }, attachOptions), attachedThreadId = targetThreadId)
     }
     return {
         async run(runOptions) {
-            let promptText;
-            if (typeof runOptions.prompt == "string") promptText = runOptions.prompt;
-            else {
-                let textParts = [];
-                for await (let message of runOptions.prompt) if (typeof message.message.content == "string") textParts.push(message.message.content);
-                else if (Array.isArray(message.message.content))
-                    for (let block of message.message.content) block.type === "text" && textParts.push(block.text);
-                promptText = textParts.join(`
-
-`)
-            }
+            let promptText = await Hc(runOptions.prompt);
             if (!promptText.trim()) return {
                 text: "",
                 usage: void 0
             };
-            let cwd = runOptions.cwd || process.cwd();
-            if ((!transport || !transport.isAlive) && (transport = new rO(config.codexBinary, cwd, config.env), transport.start(), transport.setToolCallObserved(onToolCallObserved), transport.setToolCallSettled(onToolCallSettled), initialized = !1), !initialized) {
-                if (await transport.request("initialize", {
-                        clientInfo: {
-                            title: "duoduo-runtime",
-                            name: "duoduo",
-                            version: "0.1.0"
-                        },
-                        capabilities: {
-                            experimentalApi: !!config.dynamicTools?.length,
-                            optOutNotificationMethods: ["item/reasoning/summaryTextDelta", "item/reasoning/summaryPartAdded", "item/reasoning/textDelta"]
-                        }
-                    }, runOptions.abortController?.signal), transport.notify("initialized", {}), config.dynamicTools?.length) {
-                    let map = new Map;
-                    for (let tool of config.dynamicTools) map.set(tool.name, tool.handler);
-                    transport.setToolHandlers(map)
-                }
-                initialized = !0
-            }
+            let cwd = runOptions.cwd || process.cwd(),
+                guardAbort = pendingRequest => pendingRequest.catch(requestError => {
+                    throw notAcceptedIfAborted(runOptions.abortController?.signal) ?? requestError
+                });
+            await guardAbort(ensureServer(cwd, runOptions.abortController?.signal));
             let systemPromptAppend = extractSystemPromptAppend(runOptions.systemPrompt),
-                baseInstructions = buildBaseInstructions(instructionContext ?? {}, systemPromptAppend),
-                developerInstructions = buildDeveloperInstructions(instructionContext ?? {}, config.dynamicTools?.map(tool => tool.name)),
+                baseInstructions = buildBaseInstructions(systemPromptAppend),
+                developerInstructions = buildDeveloperInstructions(config.dynamicTools?.map(offeredTool => offeredTool.name)),
                 codexSandboxForPermissionMode = resolveCodexSandboxForPermissionMode(runOptions.permissionMode, config.sandbox);
             runOptions.disallowedTools?.length && logDebugMessage("[codex-adapter] disallowedTools ignored — Codex built-in tools cannot be disabled", {
                 disallowedTools: runOptions.disallowedTools
@@ -102,7 +171,7 @@ function createCodexAppServerAdapter(options, instructionContext) {
                         model: requestedModel,
                         approvalPolicy: "never",
                         sandbox: codexSandboxForPermissionMode,
-                        serviceName: config.serviceName,
+                        serviceName: "duoduo_runtime",
                         ephemeral,
                         experimentalRawEvents: !1,
                         persistExtendedHistory: !1
@@ -141,20 +210,20 @@ function createCodexAppServerAdapter(options, instructionContext) {
                     return baseInstructions && (forkParams.baseInstructions = baseInstructions), developerInstructions && (forkParams.developerInstructions = developerInstructions), config.dynamicTools?.length && (forkParams.config = buildCodexDirectOnlyToolConfig()), forkParams
                 },
                 threadMethod, threadParams;
-            runOptions.forkFrom ? (threadMethod = "thread/fork", threadParams = buildThreadForkParams(runOptions.forkFrom)) : runOptions.sessionId ? (threadMethod = "thread/resume", threadParams = buildThreadResumeParams(runOptions.sessionId)) : (threadMethod = "thread/start", threadParams = buildThreadStartParams(), pendingInterrupt = null);
-            let requestThread = async () => {
+            runOptions.forkFrom ? (threadMethod = "thread/fork", threadParams = buildThreadForkParams(runOptions.forkFrom)) : runOptions.sessionId ? (threadMethod = "thread/resume", threadParams = buildThreadResumeParams(runOptions.sessionId)) : (threadMethod = "thread/start", threadParams = buildThreadStartParams(), pendingInterrupt = !1);
+            let sendThreadRequest = async () => {
                 try {
-                    return await transport.request(threadMethod, threadParams, runOptions.abortController?.signal)
+                    return await sendRequest(threadMethod, threadParams, runOptions.abortController?.signal)
                 } catch (err) {
-                    let aborted = err instanceof Error && err.name === "AbortError" || runOptions.abortController?.signal.aborted === !0;
-                    if (threadMethod === "thread/fork" && !aborted) return logInfoMessage("[codex-adapter] thread/fork failed, falling back to thread/start", {
+                    let isAbort = err instanceof Error && err.name === "AbortError" || runOptions.abortController?.signal.aborted === !0;
+                    if (threadMethod === "thread/fork" && !isAbort) return logInfoMessage("[codex-adapter] thread/fork failed, falling back to thread/start", {
                         cwd,
                         forkFrom: threadParams.threadId,
                         error: err instanceof Error ? err.message : String(err)
-                    }), threadMethod = "thread/start", threadParams = buildThreadStartParams(), await transport.request(threadMethod, threadParams, runOptions.abortController?.signal);
+                    }), threadMethod = "thread/start", threadParams = buildThreadStartParams(), await sendRequest(threadMethod, threadParams, runOptions.abortController?.signal);
                     throw err
                 }
-            }, threadResponse = await requestThread();
+            }, threadResponse = await guardAbort(sendThreadRequest());
             if (threadMethod === "thread/resume" && requestedModel !== void 0 && requestedModel !== null) {
                 let model = threadResponse.model,
                     threadId = threadResponse.thread.id;
@@ -163,24 +232,22 @@ function createCodexAppServerAdapter(options, instructionContext) {
                     resumedThreadId: threadId,
                     resumedModel: model,
                     wantedModel: requestedModel
-                }), threadMethod = "thread/fork", threadParams = buildThreadForkParams(threadId), threadResponse = await requestThread())
+                }), threadMethod = "thread/fork", threadParams = buildThreadForkParams(threadId), threadResponse = await guardAbort(sendThreadRequest()))
             }
             let model = threadResponse.model,
                 threadId = threadResponse.thread.id;
             attachedThreadId = threadId;
             let textChunks = [],
-                commentaryItemIds = new Set,
                 map = new Map,
-                inFlightToolUseIds = new Set,
                 usageState = {},
-                firstTokenLatencyMs, now = Date.now(),
+                firstTokenMs, now = Date.now(),
                 firstTokenSeen = !1,
                 currentTurnId, imageWarningLogged = !1,
-                collectGeneratedImage = payload => {
+                collectGeneratedImage = eventPayload => {
                     if (!currentTurnId) return;
-                    let codexGeneratedImageAttachment = extractCodexGeneratedImageAttachment(payload);
+                    let codexGeneratedImageAttachment = extractCodexGeneratedImageAttachment(eventPayload);
                     if (!codexGeneratedImageAttachment) {
-                        !imageWarningLogged && hasImageGenerationRecord(payload) && (imageWarningLogged = !0, logWarnMessage("[codex] image-generation record present but no attachment extracted", {
+                        !imageWarningLogged && hasImageGenerationRecord(eventPayload) && (imageWarningLogged = !0, logWarnMessage("[codex] image-generation record present but no attachment extracted", {
                             threadId,
                             turnId: currentTurnId,
                             hint: "codex image-event schema may have changed (saved_path/result/type/wrapper-key)"
@@ -191,94 +258,88 @@ function createCodexAppServerAdapter(options, instructionContext) {
                     map.set(attachmentKey, codexGeneratedImageAttachment)
                 },
                 settled = !1,
-                promise = new Promise((resolve, reject) => {
-                    let settleOnce = settle => {
-                            settled || (settled = !0, detachListener(), settle())
+                promise = new Promise((resolveTurn, rejectTurn) => {
+                    let settleOnce = settleAction => {
+                            settled || (settled = !0, detachListener(), settleAction())
                         },
-                        onNotification = notification => {
-                            if (settled) return;
-                            let notificationParams = notification.params ?? {},
-                                threadId2 = notificationParams.threadId,
-                                turnId = notificationParams.turnId;
-                            if (codexNotificationFilterDecision({
-                                    method: notification.method,
-                                    msgThreadId: threadId2,
-                                    msgTurnId: turnId,
-                                    ownThreadId: threadId,
-                                    ownTurnId: currentTurnId
-                                }) !== "process") return;
-                            let item = notificationParams.item;
-                            switch (collectGeneratedImage(notificationParams), notification.method) {
-                                case "item/agentMessage/delta": {
-                                    let {
-                                        delta = "",
-                                        itemId
-                                    } = notificationParams;
-                                    delta && (firstTokenSeen || (firstTokenLatencyMs = Date.now() - now, firstTokenSeen = !0), (!itemId || !commentaryItemIds.has(itemId)) && textChunks.push(delta), runOptions.onStream?.(delta));
-                                    break
-                                }
-                                case "item/started": {
-                                    if (!item) break;
-                                    item.type === "agentMessage" && typeof item.id == "string" && item.phase === "commentary" && commentaryItemIds.add(item.id);
-                                    let startedEvent = mapItemStartedToExecEvent(item);
-                                    startedEvent?.type === "tool_use" && inFlightToolUseIds.add(startedEvent.toolUseId), startedEvent && runOptions.onExecutionEvent?.(startedEvent);
-                                    break
-                                }
-                                case "item/completed": {
-                                    if (!item) break;
-                                    collectGeneratedImage(item);
-                                    let completedEvent = mapItemCompletedToExecEvent(item);
-                                    completedEvent?.type === "tool_result" && inFlightToolUseIds.delete(completedEvent.toolUseId), completedEvent && runOptions.onExecutionEvent?.(completedEvent);
-                                    break
-                                }
-                                case "item/reasoning/summaryTextDelta":
-                                case "item/reasoning/textDelta": {
-                                    let reasoningDelta = notificationParams.delta ?? "";
-                                    reasoningDelta && runOptions.onExecutionEvent?.({
-                                        type: "thought_chunk",
-                                        text: reasoningDelta
-                                    });
-                                    break
-                                }
-                                case "thread/tokenUsage/updated": {
-                                    let tokenUsage = notificationParams.tokenUsage;
-                                    usageState = computeCodexTurnUsage(usageState, tokenUsage?.total, tokenUsage?.last);
-                                    break
-                                }
-                                case "turn/completed": {
-                                    threadId2 === threadId && settleOnce(() => resolve());
-                                    break
-                                }
-                                case "error": {
-                                    let errorMessage = notificationParams.error?.message ?? "";
-                                    if (/^(Reconnecting|Connecting)\b/.test(errorMessage)) {
-                                        logInfoMessage("[codex-transport] transient reconnect notice", {
-                                            message: errorMessage,
-                                            threadId,
-                                            turnId: currentTurnId
+                        detachListener = addListener({
+                            notification: notification => {
+                                if (settled) return;
+                                let params = notification.params ?? {},
+                                    threadId2 = params.threadId,
+                                    turnId = params.turnId;
+                                if (codexNotificationFilterDecision({
+                                        method: notification.method,
+                                        msgThreadId: threadId2,
+                                        msgTurnId: turnId,
+                                        ownThreadId: threadId,
+                                        ownTurnId: currentTurnId
+                                    }) !== "process") return;
+                                let item = params.item;
+                                switch (collectGeneratedImage(params), notification.method) {
+                                    case "item/agentMessage/delta": {
+                                        let {
+                                            delta = ""
+                                        } = params;
+                                        delta && (firstTokenSeen || (firstTokenMs = Date.now() - now, firstTokenSeen = !0), runOptions.onStream?.(delta));
+                                        break
+                                    }
+                                    case "item/started": {
+                                        if (!item) break;
+                                        let startedEvent = mapItemStartedToExecEvent(item);
+                                        startedEvent && runOptions.onExecutionEvent?.(startedEvent);
+                                        break
+                                    }
+                                    case "item/completed": {
+                                        if (!item) break;
+                                        item.type === "agentMessage" && item.phase !== "commentary" && typeof item.text == "string" && textChunks.push(item.text), collectGeneratedImage(item);
+                                        let completedEvent = mapItemCompletedToExecEvent(item);
+                                        completedEvent && runOptions.onExecutionEvent?.(completedEvent);
+                                        break
+                                    }
+                                    case "item/reasoning/summaryTextDelta":
+                                    case "item/reasoning/textDelta": {
+                                        let reasoningDelta = params.delta ?? "";
+                                        reasoningDelta && runOptions.onExecutionEvent?.({
+                                            type: "thought_chunk",
+                                            text: reasoningDelta
                                         });
                                         break
                                     }
-                                    settleOnce(() => reject(new Error(errorMessage || "codex app-server error notification")));
-                                    break
+                                    case "thread/tokenUsage/updated": {
+                                        let tokenUsage = params.tokenUsage;
+                                        usageState = computeCodexTurnUsage(usageState, tokenUsage?.total, tokenUsage?.last);
+                                        break
+                                    }
+                                    case "turn/completed": {
+                                        threadId2 === threadId && settleOnce(() => resolveTurn());
+                                        break
+                                    }
+                                    case "error": {
+                                        let errorMessage = params.error?.message ?? "";
+                                        if (/^(Reconnecting|Connecting)\b/.test(errorMessage)) {
+                                            logInfoMessage("[codex] transient reconnect notice", {
+                                                message: errorMessage,
+                                                threadId,
+                                                turnId: currentTurnId
+                                            });
+                                            break
+                                        }
+                                        settleOnce(() => rejectTurn(new Error(errorMessage || "codex app-server error notification")));
+                                        break
+                                    }
                                 }
-                            }
-                        },
-                        detachListener = () => {
-                            transport?.removeListener("notification", onNotification)
-                        };
-                    if (transport.on("notification", onNotification), runOptions.abortController) {
+                            },
+                            ended: endError => settleOnce(() => rejectTurn(endError))
+                        });
+                    if (runOptions.abortController) {
                         let onAbort = () => {
-                            let turnAbortReason = normalizeTurnAbortReason(runOptions.abortController?.signal.reason);
-                            turnAbortReason && (pendingInterrupt = {
-                                reason: turnAbortReason,
-                                toolInFlight: inFlightToolUseIds.size > 0
-                            }), transport?.request("turn/interrupt", {
+                            normalizeTurnAbortReason(runOptions.abortController?.signal.reason) && (pendingInterrupt = !0), sendRequest("turn/interrupt", {
                                 threadId,
                                 turnId: currentTurnId ?? ""
                             }).catch(() => {});
                             let error = new Error("turn aborted");
-                            error.name = "AbortError", settleOnce(() => reject(error))
+                            error.name = "AbortError", settleOnce(() => rejectTurn(error))
                         };
                         runOptions.abortController.signal.addEventListener("abort", onAbort, {
                             once: !0
@@ -290,7 +351,7 @@ function createCodexAppServerAdapter(options, instructionContext) {
                 runOptions.onTurnAcknowledged?.()
             } catch {}
             let codexTurnInput = buildCodexTurnInput(promptText, runOptions.attachments),
-                interruptMarkerText = takeInterruptMarkerText();
+                interruptMarkerText = takeInterruptMarker();
             interruptMarkerText && codexTurnInput.unshift({
                 type: "text",
                 text: interruptMarkerText,
@@ -298,15 +359,15 @@ function createCodexAppServerAdapter(options, instructionContext) {
             });
             let turnStartResponse;
             try {
-                turnStartResponse = await transport.request("turn/start", {
+                turnStartResponse = await sendRequest("turn/start", {
                     threadId,
                     input: codexTurnInput,
                     model: requestedModel,
                     effort,
-                    outputSchema: runOptions.outputFormat ?? null
+                    outputSchema: null
                 }, runOptions.abortController?.signal)
             } catch (err) {
-                if (typeof err.code == "number" && err.name !== "AbortError") try {
+                if (typeof err.code == "number") try {
                     runOptions.onTurnRejected?.()
                 } catch {}
                 throw err
@@ -314,16 +375,16 @@ function createCodexAppServerAdapter(options, instructionContext) {
             currentTurnId = turnStartResponse.turn?.id, currentTurnId && (activeTurn = {
                 threadId,
                 turnId: currentTurnId,
-                abortSignal: runOptions.abortController?.signal,
-                startedAt: now
+                abortSignal: runOptions.abortController?.signal
             });
+            let skipObserved = !1;
             try {
                 await promise
             } finally {
-                activeTurn && activeTurn.turnId === currentTurnId && (activeTurn = null)
+                activeTurn && activeTurn.turnId === currentTurnId && (skipObserved = activeTurn.skipObserved === !0, activeTurn = null)
             }
             let outputText = textChunks.join(""),
-                usage = usageState.usage ? {
+                turnUsage = usageState.usage ? {
                     ...usageState.usage,
                     model
                 } : void 0;
@@ -331,8 +392,9 @@ function createCodexAppServerAdapter(options, instructionContext) {
                 sessionId: threadId,
                 text: outputText || void 0,
                 attachments: map.size > 0 ? Array.from(map.values()) : void 0,
-                usage,
-                firstTokenLatencyMs
+                usage: turnUsage,
+                firstTokenLatencyMs: firstTokenMs,
+                skipped: skipObserved
             }
         },
         async compact(compactOptions) {
@@ -358,55 +420,62 @@ function createCodexAppServerAdapter(options, instructionContext) {
                     triggered_at: triggeredAt
                 }
             }
-            let compactResult, setResultOnce = result => {
-                    compactResult || (compactResult = result)
+            let compactResult, setResultOnce = candidateResult => {
+                    compactResult || (compactResult = candidateResult)
                 },
-                promise = new Promise(resolve => {
-                    let onNotification = notification => {
-                            let notificationParams = notification.params ?? {};
-                            if (notification.method === "thread/compacted") {
+                promise = new Promise(resolveCompact => {
+                    let detachCompactListener = addListener({
+                        notification: compactNotification => {
+                            let params = compactNotification.params ?? {};
+                            if (compactNotification.method === "thread/compacted") {
                                 setResultOnce({
                                     kind: "succeeded",
                                     runtime: "codex",
                                     triggered_at: triggeredAt
-                                }), detachListener(), resolve();
+                                }), detachCompactListener(), resolveCompact();
                                 return
                             }
-                            if (notification.method === "item/completed" && notificationParams.item?.type === "contextCompaction") {
+                            if (compactNotification.method === "item/completed" && params.item?.type === "contextCompaction") {
                                 setResultOnce({
                                     kind: "succeeded",
                                     runtime: "codex",
                                     triggered_at: triggeredAt
-                                }), detachListener(), resolve();
+                                }), detachCompactListener(), resolveCompact();
                                 return
                             }
-                            if (notification.method === "error") {
-                                let errorMessage = (notificationParams.error?.message ?? "") || "unknown error";
+                            if (compactNotification.method === "error") {
+                                let errorMessage = (params.error?.message ?? "") || "unknown error";
                                 if (/^(Reconnecting|Connecting)\b/.test(errorMessage)) return;
                                 setResultOnce({
                                     kind: "failed",
                                     runtime: "codex",
                                     error: errorMessage,
                                     triggered_at: triggeredAt
-                                }), detachListener(), resolve()
+                                }), detachCompactListener(), resolveCompact()
                             }
                         },
-                        detachListener = () => {
-                            transport?.removeListener("notification", onNotification)
-                        };
-                    transport.on("notification", onNotification), abortController.signal.addEventListener("abort", () => {
-                        detachListener(), compactResult || setResultOnce({
+                        ended: endedError => {
+                            setResultOnce({
+                                kind: "failed",
+                                runtime: "codex",
+                                error: endedError.message,
+                                triggered_at: triggeredAt
+                            }), detachCompactListener(), resolveCompact()
+                        }
+                    });
+                    abortController.signal.addEventListener("abort", () => {
+                        detachCompactListener(), compactResult || setResultOnce({
                             kind: "failed",
                             runtime: "codex",
                             error: "aborted",
                             triggered_at: triggeredAt
-                        }), resolve()
+                        }), resolveCompact()
                     }, {
                         once: !0
                     })
                 });
             try {
-                await transport.request("thread/compact/start", {
+                await sendRequest("thread/compact/start", {
                     threadId: compactOptions.sessionId
                 }, abortController.signal)
             } catch (err) {
@@ -433,20 +502,17 @@ function createCodexAppServerAdapter(options, instructionContext) {
         activeTurnId() {
             return activeTurn?.turnId
         },
-        activeTurnStartedAt() {
-            return activeTurn?.startedAt
-        },
         activeTurnSkipObserved() {
             return activeTurn?.skipObserved === !0
         },
-        async steerActiveTurn(text, expectedTurnId, attachments) {
+        async steerActiveTurn(steerText, expectedTurnId, steerAttachments) {
             let turn = activeTurn;
-            if (!transport || !transport.isAlive || !turn || turn.turnId !== expectedTurnId) return !1;
+            if (!server || !turn || turn.turnId !== expectedTurnId) return !1;
             try {
-                return await transport.request("turn/steer", {
+                return await sendRequest("turn/steer", {
                     threadId: turn.threadId,
                     expectedTurnId,
-                    input: buildCodexTurnInput(text, attachments)
+                    input: buildCodexTurnInput(steerText, steerAttachments)
                 }, turn.abortSignal), !0
             } catch (err) {
                 return logInfoMessage("[codex] turn/steer failed — falling back to new turn", {
@@ -457,7 +523,8 @@ function createCodexAppServerAdapter(options, instructionContext) {
             }
         },
         async shutdown() {
-            await transport?.shutdown(), transport = null, initialized = !1
+            let stoppingServer = server;
+            stoppingServer && (retireServer(stoppingServer, new Error("codex app-server shut down")), await stoppingServer.child.stop())
         }
     }
 }

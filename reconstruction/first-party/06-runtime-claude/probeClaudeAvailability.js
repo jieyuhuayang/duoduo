@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: probeClaudeAvailability  (minified: Cve, daemon.pretty.js:56818)
+// symbol: probeClaudeAvailability  (minified: Obe, daemon.pretty.js:56458)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.5.3 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 8 renamed — 3 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,12 +8,12 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function probeClaudeAvailability() {
-    if (Yc) return Yc;
-    if (vp) return vp;
-    vp = (async () => {
+    if (Mc) return Mc;
+    if (Qf) return Qf;
+    Qf = (async () => {
         let promise = new Promise(resolve => {
                 try {
-                    s6(), resolve({
+                    uH(), resolve({
                         ok: !0
                     })
                 } catch (err) {
@@ -27,12 +27,12 @@ async function probeClaudeAvailability() {
             promise2 = new Promise(resolve => {
                 setTimeout(() => resolve({
                     ok: !1,
-                    reason: `[agent-sdk] claude availability probe timed out after ${Ive}ms`
-                }), Ive)
+                    reason: `[agent-sdk] claude availability probe timed out after ${Tbe}ms`
+                }), Tbe)
             }),
             probeResult = await Promise.race([promise, promise2]);
-        return Yc = probeResult, probeResult
+        return Mc = probeResult, probeResult
     })();
-    let result = await vp;
-    return vp = void 0, result
+    let result = await Qf;
+    return Qf = void 0, result
 }

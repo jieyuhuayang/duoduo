@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: archiveSessionAndArtifacts  (minified: hEe, daemon.pretty.js:68500)
+// symbol: archiveSessionAndArtifacts  (minified: Qxe, daemon.pretty.js:68331)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.0 — first release whose bundle holds this declaration; body changed in v0.6.0 (maps/history_daemon.json)
 // locals: 15 renamed — 0 from the code at the binding (rule), 15 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -12,8 +12,8 @@ async function archiveSessionAndArtifacts(paths, sessionKey) {
     let archivedPaths = [],
         sessionHash = hashSessionKey(sessionKey),
         timestamp = () => new Date().toISOString().replace(/[:.]/g, "-"),
-        channelId = await byt(paths, sessionKey, sessionHash),
-        archivedSessionPath = gyt(paths.sessionsDir, "sessions", sessionHash),
+        channelId = await Dgt(paths, sessionKey, sessionHash),
+        archivedSessionPath = Ogt(paths.sessionsDir, "sessions", sessionHash),
         probe = {
             state: "clear"
         },
@@ -24,15 +24,15 @@ async function archiveSessionAndArtifacts(paths, sessionKey) {
         archivedPaths: []
     };
     moveResult && archivedPaths.push(archivedSessionPath);
-    let ingressArchivePath = await cEe(dr.join(paths.varIngressDir, sessionHash), dr.join(paths.varDir, "ingress-archive"), sessionHash, timestamp);
+    let ingressArchivePath = await Kxe(Zn.join(paths.varIngressDir, sessionHash), Zn.join(paths.varDir, "ingress-archive"), sessionHash, timestamp);
     ingressArchivePath && archivedPaths.push(ingressArchivePath);
-    let replayPath = dr.join(paths.outboxDir, "replay", `${sessionKey}.jsonl`),
-        replayArchiveDir = dr.join(paths.varDir, "outbox-archive", "replay"),
-        replayArchivePath = await yyt(replayPath, replayArchiveDir, `${sessionKey}.jsonl`, timestamp);
+    let replayPath = Zn.join(paths.outboxDir, "replay", `${sessionKey}.jsonl`),
+        replayArchiveDir = Zn.join(paths.varDir, "outbox-archive", "replay"),
+        replayArchivePath = await Agt(replayPath, replayArchiveDir, `${sessionKey}.jsonl`, timestamp);
     replayArchivePath && archivedPaths.push(replayArchivePath);
-    let extraArchivedPaths = await _yt(paths, sessionKey);
+    let extraArchivedPaths = await Ngt(paths, sessionKey);
     if (archivedPaths.push(...extraArchivedPaths), channelId) {
-        let channelArchivePath = await cEe(dr.join(paths.channelsDir, channelId), dr.join(paths.varDir, "channels-archive"), channelId, timestamp);
+        let channelArchivePath = await Kxe(Zn.join(paths.channelsDir, channelId), Zn.join(paths.varDir, "channels-archive"), channelId, timestamp);
         channelArchivePath && archivedPaths.push(channelArchivePath)
     }
     return archivedPaths.length === 0 ? {

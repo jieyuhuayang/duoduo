@@ -1,84 +1,85 @@
 {
   "generatedBy": "reconstruction/tools/rebuild.sh",
-  "package": "v0.9.0",
+  "package": "v0.9.1",
   "note": "Generated. Do not hand-edit, and do not restate these numbers in prose — cite this file.",
   "bundles": {
     "daemon": {
-      "prettyLines": 98432,
-      "exportBlocks": 26,
-      "firstPartyBlocks": 16,
+      "prettyLines": 96765,
+      "exportBlocks": 25,
+      "firstPartyBlocks": 15,
       "vendorBlocks": 10,
-      "namesInBlocks": 1117,
-      "distinctNamesInBlocks": 819,
-      "firstPartyNamesFromBlocks": 121,
+      "namesInBlocks": 1106,
+      "distinctNamesInBlocks": 808,
+      "firstPartyNamesFromBlocks": 110,
       "namesFromEntryExports": 8,
-      "inferredNames": 842,
-      "renameEntries": 971,
-      "renamesApplied": 971,
-      "referencesRewritten": 4427,
+      "inferredNames": 838,
+      "renameEntries": 956,
+      "renamesApplied": 956,
+      "referencesRewritten": 4156,
       "renamesSkippedMissing": 0,
       "renamesSkippedCollision": 0,
-      "indexedSymbols": 971,
-      "localBindings": 6938,
-      "localNamesApplied": 6938,
+      "indexedSymbols": 956,
+      "localBindings": 6671,
+      "localNamesApplied": 6671,
       "localNamesBySource": {
-        "llm": 5563,
-        "rule:callee": 555,
-        "rule:member": 283,
-        "rule:catch": 165,
-        "rule:destructure": 290,
-        "rule:new": 73,
-        "rule:counter": 2,
+        "llm": 5327,
+        "rule:member": 307,
+        "rule:callee": 510,
+        "rule:catch": 162,
+        "rule:destructure": 279,
+        "rule:new": 65,
+        "rule:entries": 4,
         "rule:member-chain": 3,
-        "rule:method": 2,
-        "rule:entries": 2
+        "rule:method": 9,
+        "rule:counter": 4,
+        "rule:rest": 1
       }
     },
     "cli": {
-      "prettyLines": 80145,
+      "prettyLines": 79832,
       "exportBlocks": 8,
       "firstPartyBlocks": 8,
       "vendorBlocks": 0,
       "namesInBlocks": 51,
       "distinctNamesInBlocks": 51,
       "firstPartyNamesFromBlocks": 51,
-      "namesFromEntryExports": 19,
+      "namesFromEntryExports": 20,
       "inferredNames": 18,
-      "renameEntries": 88,
-      "renamesApplied": 88,
-      "referencesRewritten": 298,
+      "renameEntries": 89,
+      "renamesApplied": 89,
+      "referencesRewritten": 301,
       "renamesSkippedMissing": 0,
       "renamesSkippedCollision": 0,
-      "indexedSymbols": 88
+      "indexedSymbols": 89
     }
   },
   "sha256": {
     "daemon": {
-      "shipped": "687eb5790d42d18cced88d96fc61fc4f6901ed509fa487db57d3fdae3a73087a",
-      "pretty": "75c93c71235610ff5ce7b0f6890cc5e6445f1a1a17a122ebadd4bb69ddf3c982"
+      "shipped": "c360e6afe35ad3c5d2d8bc9786a4555288db85e21f8583fbfb2dd7997971d921",
+      "pretty": "adcf26389aa3a5adc13e21eec469f1a53fd122c6f9e5ff879d1312bea1df2003"
     },
     "cli": {
-      "shipped": "06393c06ad6804a742596ab952f28f89426ca9d79fb70bdc2265eb4a4056f3b4",
-      "pretty": "4c2d763178769e01281e7a653fe59230d143e1e6a370fae2144eafaff5392a9c"
+      "shipped": "15c8596127be7a47f5262eb7b83c36efc6ff74ec5846400ae24de86c3cf355dc",
+      "pretty": "968589f45c8203448d65615b1d9c7ded367b6ed68edc084c4d432e463c71cd8e"
     }
   },
   "firstPartyTree": {
-    "files": 971,
+    "files": 956,
     "subsystems": 13,
     "bySubsystem": {
-      "00-daemon-entry": 35,
-      "01-spine-wal": 42,
+      "00-daemon-entry": 30,
+      "01-spine-wal": 39,
       "02-gateway-rpc": 181,
-      "03-session-actor": 136,
-      "04-cognition-prompt": 43,
-      "05-drain-turn": 84,
-      "06-runtime-claude": 57,
-      "07-runtime-codex": 31,
-      "08-cadence-subconscious": 99,
+      "03-session-actor": 122,
+      "04-cognition-prompt": 44,
+      "05-drain-turn": 77,
+      "06-runtime-claude": 58,
+      "07-runtime-codex": 35,
+      "08-cadence-subconscious": 98,
       "09-memory": 116,
-      "10-runtime-host": 100,
+      "10-runtime-host": 105,
       "11-runtime-grok": 21,
-      "12-runtime-agy": 26
+      "12-runtime-agy": 30
     }
   },
   "verdicts": {
@@ -111,6 +112,6 @@
   },
   "totals": {
     "coveredBundles": 2,
-    "firstPartySymbols": 1059
+    "firstPartySymbols": 1045
   }
 }

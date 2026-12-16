@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 12-runtime-agy
-// symbol: writeAgyAgentFiles  (minified: Tht, daemon.pretty.js:65888)
+// symbol: writeAgyAgentFiles  (minified: Nmt, daemon.pretty.js:65385)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 1 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,10 +8,10 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function writeAgyAgentFiles(runtimeDir) {
-    let agentsDir = Ty.join(resolveAgyRuntimeDir(runtimeDir), ".agents", "agents");
+    let agentsDir = uy.join(resolveAgyRuntimeDir(runtimeDir), ".agents", "agents");
     try {
-        await writeAgyAgentDefinitions(agentsDir), fO = void 0
+        await writeAgyAgentDefinitions(agentsDir), sO = void 0
     } catch (err) {
-        fO = `agy is unavailable: duoduo could not write its agy agent files under ${agentsDir} (${err instanceof Error?err.message:String(err)}). Without them agy would run with every built-in tool. Fix the directory, then restart the daemon.`
+        sO = `agy is unavailable: duoduo could not write its agy agent files under ${agentsDir} (${err instanceof Error?err.message:String(err)}). Without them agy would run with every built-in tool. Fix the directory, then restart the daemon.`
     }
 }

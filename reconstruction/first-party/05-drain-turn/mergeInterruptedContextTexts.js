@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: mergeInterruptedContextTexts  (minified: Mxt, daemon.pretty.js:74967)
+// symbol: mergeInterruptedContextTexts  (minified: Kkt, daemon.pretty.js:74069)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 5 renamed — 2 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 function mergeInterruptedContextTexts(text, existing) {
     let map = new Map;
-    for (let part of _Pe(existing)) map.set(oPe(part), part);
+    for (let part of $Te(existing)) map.set(STe(part), part);
     let trimmed = text.trim();
-    return trimmed && map.set(oPe(trimmed), trimmed), Array.from(map.values()).join(LK)
+    return trimmed && map.set(STe(trimmed), trimmed), Array.from(map.values()).join(WG)
 }

@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: describeChannelInstance  (minified: gIt, daemon.pretty.js:95765)
+// symbol: describeChannelInstance  (minified: PRt, daemon.pretty.js:94135)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.0 — first release whose bundle holds this declaration; body changed in v0.5.3, v0.5.4, v0.7.1, v0.8.0, v0.8.4, v0.9.0 (maps/history_daemon.json)
 // locals: 21 renamed — 11 from the code at the binding (rule), 10 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -15,16 +15,16 @@ async function describeChannelInstance(paths, actors, params) {
         sessionKey = params.session_key?.trim(),
         {
             isClaudeAvailable
-        } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), fA)),
+        } = await Promise.resolve().then(() => (initAgentSdkAdapterModule(), uC)),
         {
             isCodexAvailable
-        } = await Promise.resolve().then(() => (initCodexAppServerModule(), xW)),
+        } = await Promise.resolve().then(() => (initCodexAppServerModule(), x6)),
         {
             isGrokAvailable
-        } = await Promise.resolve().then(() => (initGrokAcpRuntimeModule(), MW)),
+        } = await Promise.resolve().then(() => (initGrokAcpRuntimeModule(), M6)),
         {
             isAgyAvailable
-        } = await Promise.resolve().then(() => (initAgyAcpRuntimeModule(), HW)),
+        } = await Promise.resolve().then(() => (initAgyAcpRuntimeModule(), V6)),
         availableRuntimes = [];
     isClaudeAvailable() && availableRuntimes.push("claude"), isCodexAvailable() && availableRuntimes.push("codex"), isGrokAvailable() && availableRuntimes.push("grok"), isAgyAvailable() && availableRuntimes.push("agy"), availableRuntimes.push("pi");
     let runtimeOptions = availableRuntimes,
@@ -62,11 +62,11 @@ async function describeChannelInstance(paths, actors, params) {
     if (!layeredChannelRuntime2.ok) throw new JsonRpcInvalidParamsError(layeredChannelRuntime2.reason);
     let workspace = channelDescriptor.new_session_workspace ?? channelKindConfig?.new_session_workspace,
         cwd;
-    return workspace && (cwd = await resolveExistingDirRealpath(workspace).catch(() => null) ?? Wi.resolve(workspace)), {
+    return workspace && (cwd = await resolveExistingDirRealpath(workspace).catch(() => null) ?? Oi.resolve(workspace)), {
         configured: !0,
         session_exists: sessionExists,
         descriptor: {
-            cwd: cwd ?? Wi.resolve(paths.workDir),
+            cwd: cwd ?? Oi.resolve(paths.workDir),
             runtime: layeredChannelRuntime2.runtime ?? resolveDefaultRuntime(),
             display_name: channelDescriptor.display_name,
             bound_by: channelDescriptor.bound_by,

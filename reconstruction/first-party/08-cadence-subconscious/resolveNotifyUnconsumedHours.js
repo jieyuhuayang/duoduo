@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: resolveNotifyUnconsumedHours  (minified: ZW, daemon.pretty.js:66976)
+// symbol: resolveNotifyUnconsumedHours  (minified: tW, daemon.pretty.js:66724)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,8 +8,8 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function resolveNotifyUnconsumedHours(env = process.env) {
-    let rawValue = env[KW];
-    if (rawValue === void 0 || rawValue === "") return wO;
+    let rawValue = env[eW];
+    if (rawValue === void 0 || rawValue === "") return pO;
     let hours = Number(rawValue);
-    return Number.isFinite(hours) ? hours : wO
+    return Number.isFinite(hours) ? hours : pO
 }

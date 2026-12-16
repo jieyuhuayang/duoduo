@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: buildEffectiveChannelConfig  (minified: wxe, daemon.pretty.js:68224)
+// symbol: buildEffectiveChannelConfig  (minified: sxe, daemon.pretty.js:68057)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.4.5, v0.5.0, v0.5.10, v0.7.0, v0.8.0, v0.8.1, v0.8.4 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.4.5, v0.5.0, v0.5.10, v0.7.0, v0.8.0, v0.8.1, v0.8.4, v0.9.1 (maps/history_daemon.json)
 // locals: 8 renamed — 5 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -29,10 +29,8 @@ function buildEffectiveChannelConfig(params) {
         piExtensions: instanceDescriptor?.piExtensions ?? kindDescriptor?.piExtensions,
         piSkills: instanceDescriptor?.piSkills ?? kindDescriptor?.piSkills,
         piConfigIssues: appendPiConfigIssues(kindDescriptor?.piConfigIssues, instanceDescriptor?.piConfigIssues),
-        additionalDirectories: instanceDescriptor?.additionalDirectories ?? kindDescriptor?.additionalDirectories,
-        stream: instanceDescriptor?.stream ?? kindDescriptor?.stream,
         ...buildEffectiveRuntimeFields(instanceDescriptor, kindDescriptor),
-        claudeModelProfiles: hxe([{
+        claudeModelProfiles: exe([{
             source: "global",
             profiles: globalConfig?.claudeModelProfiles
         }, {
@@ -42,7 +40,7 @@ function buildEffectiveChannelConfig(params) {
             source: "instance",
             profiles: instanceDescriptor?.claudeModelProfiles
         }]),
-        claudeModelProfileIssues: qO([{
+        claudeModelProfileIssues: RO([{
             source: "global",
             issues: globalConfig?.claudeModelProfileIssues
         }, {
@@ -52,7 +50,7 @@ function buildEffectiveChannelConfig(params) {
             source: "instance",
             issues: instanceDescriptor?.claudeModelProfileIssues
         }]),
-        claudeModelAliases: gxe([{
+        claudeModelAliases: txe([{
             source: "global",
             aliases: globalConfig?.claudeModelAliases
         }, {
@@ -62,7 +60,7 @@ function buildEffectiveChannelConfig(params) {
             source: "instance",
             aliases: instanceDescriptor?.claudeModelAliases
         }]),
-        claudeModelAliasIssues: qO([{
+        claudeModelAliasIssues: RO([{
             source: "global",
             issues: globalConfig?.claudeModelAliasIssues
         }, {
@@ -94,7 +92,7 @@ function buildEffectiveChannelConfig(params) {
         }]),
         kind_prompt: kindPrompt,
         instance_prompt: instancePrompt,
-        merged_prompt: Xgt([kindPrompt, instancePrompt]),
+        merged_prompt: mgt([kindPrompt, instancePrompt]),
         kind_config: kindDescriptor?.kind_config === void 0 && instanceDescriptor?.kind_config === void 0 ? void 0 : {
             ...kindDescriptor?.kind_config,
             ...instanceDescriptor?.kind_config
