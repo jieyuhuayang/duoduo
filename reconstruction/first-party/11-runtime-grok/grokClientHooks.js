@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 11-runtime-grok
-// symbol: grokClientHooks  (minified: lke, daemon.pretty.js:65259)
+// symbol: grokClientHooks  (minified: pSe, daemon.pretty.js:64820)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
 // since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // changelog v0.9.0 (medium): Tool policy is enforced via ACP PreToolUse hooks (blocking goals, account-synced tether relays, subagent `Skip`, and subagents in partitions)
@@ -10,7 +10,7 @@ function grokClientHooks() {
     return {
         PreToolUse: [{
             matcher: "*",
-            hookCallbackIds: [pht]
+            hookCallbackIds: [wmt]
         }]
     }
 }

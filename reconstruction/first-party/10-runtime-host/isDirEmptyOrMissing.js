@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: isDirEmptyOrMissing  (minified: rxt, daemon.pretty.js:72642)
+// symbol: isDirEmptyOrMissing  (minified: lkt, daemon.pretty.js:72161)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 2 renamed — 1 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 async function isDirEmptyOrMissing(dirPath) {
     try {
-        return (await gr.readdir(dirPath)).length === 0
+        return (await Yi.readdir(dirPath)).length === 0
     } catch (err) {
         if (err.code === "ENOENT") return !0;
         throw err

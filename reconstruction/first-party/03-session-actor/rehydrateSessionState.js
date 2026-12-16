@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: rehydrateSessionState  (minified: ode, daemon.pretty.js:33777)
+// symbol: rehydrateSessionState  (minified: fce, daemon.pretty.js:33978)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.4.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
-// locals: 12 renamed — 4 from the code at the binding (rule), 8 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.4.0 — first release whose bundle holds this declaration; body changed in v0.9.1 (maps/history_daemon.json)
+// locals: 7 renamed — 2 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.4.0 (high): feat(session): reader fallback chain and session_key backfill (3fd1b1e)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -11,39 +11,17 @@ async function rehydrateSessionState(paths) {
     let sessionKeys = [],
         entries;
     try {
-        entries = await Bo.readdir(paths.sessionsDir)
+        entries = await ja.readdir(paths.sessionsDir)
     } catch {
         return sessionKeys
     }
     for (let sessionHash of entries) {
-        let sessionDir = ri.join(paths.sessionsDir, sessionHash);
-        if (!(!(await Bo.stat(sessionDir).catch(() => null))?.isDirectory() || !await _nt(sessionDir))) {
-            try {
-                let content = await Bo.readFile(ri.join(sessionDir, "state.json"), "utf8"),
-                    parsed = JSON.parse(content);
-                if (parsed.session_key) {
-                    sessionKeys.push(parsed.session_key);
-                    continue
-                }
-            } catch {}
-            try {
-                let dirEntries = await Bo.readdir(paths.registrySessionsDir);
-                for (let registryFile of dirEntries)
-                    if (!(!registryFile.endsWith(".json") || registryFile.startsWith(".") || registryFile === "sessions.snapshot.json")) try {
-                        let sessionKey = decodeURIComponent(registryFile.slice(0, -5));
-                        if (hashSessionKey(sessionKey) === sessionHash) {
-                            sessionKeys.push(sessionKey);
-                            let statePath = ri.join(sessionDir, "state.json");
-                            try {
-                                let parsed = JSON.parse(await Bo.readFile(statePath, "utf8"));
-                                parsed.session_key = sessionKey, await Bo.writeFile(statePath, JSON.stringify(parsed, null, 2) + `
-`)
-                            } catch {}
-                            break
-                        }
-                    } catch {}
-            } catch {}
-        }
+        let sessionDir = fo.join(paths.sessionsDir, sessionHash);
+        if (!(!(await ja.stat(sessionDir).catch(() => null))?.isDirectory() || !await jtt(sessionDir))) try {
+            let content = await ja.readFile(fo.join(sessionDir, "state.json"), "utf8"),
+                parsed = JSON.parse(content);
+            parsed.session_key && sessionKeys.push(parsed.session_key)
+        } catch {}
     }
     return sessionKeys
 }

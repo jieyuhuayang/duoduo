@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: resolveIngressWorkspace  (minified: RAe, daemon.pretty.js:95697)
+// symbol: resolveIngressWorkspace  (minified: PCe, daemon.pretty.js:94074)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.4.0, v0.4.2, v0.5.0, v0.5.10, v0.6.0, v0.8.0 (maps/history_daemon.json)
-// locals: 18 renamed — 7 from the code at the binding (rule), 11 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.4.0, v0.4.2, v0.5.0, v0.5.10, v0.6.0, v0.8.0, v0.9.1 (maps/history_daemon.json)
+// locals: 17 renamed — 8 from the code at the binding (rule), 9 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -13,31 +13,24 @@ async function resolveIngressWorkspace(options) {
         cwdAbs,
         channelKind,
         channelId
-    } = options, sessionRuntimeState = await readSessionRuntimeState(paths, sessionKey), plane = sessionRuntimeState?.plane ?? classifySessionPlaneByKey(sessionKey), permissionProfile = sessionRuntimeState?.permission_profile ?? hIt(plane), effectiveConfig = channelKind ? await resolveEffectiveChannelConfig(paths, {
+    } = options, sessionRuntimeState = await readSessionRuntimeState(paths, sessionKey), plane = sessionRuntimeState?.plane ?? classifySessionPlaneByKey(sessionKey), effectiveConfig = channelKind ? await resolveEffectiveChannelConfig(paths, {
         channel_kind: channelKind,
         channel_id: channelId
-    }) : null, bindCwd = async cwd => {
+    }) : null, bindCwd = async dirPath => {
         await patchSessionRuntimeState(paths, sessionKey, {
             session_key: sessionKey,
-            cwd,
+            cwd: dirPath,
             plane,
-            permission_profile: permissionProfile,
             created_at: sessionRuntimeState?.created_at ?? new Date().toISOString()
         }, {
             create: !0
         })
     };
     if (cwdAbs !== void 0) {
-        logWarnMessage("[daemon] channel.ingress/channel.command cwd_abs is deprecated; prefer descriptor-driven new_session_workspace (channel.spawn)", {
-            sessionKey,
-            cwd_abs: cwdAbs,
-            channelKind,
-            channelId
-        });
-        let cwd = await resolveExistingDirRealpath(cwdAbs).catch(() => null);
-        return cwd ? (await bindCwd(cwd), {
+        let realCwd = await resolveExistingDirRealpath(cwdAbs).catch(() => null);
+        return realCwd ? (await bindCwd(realCwd), {
             ok: !0,
-            cwd,
+            cwd: realCwd,
             effectiveConfig
         }) : {
             ok: !1,
@@ -66,7 +59,7 @@ async function resolveIngressWorkspace(options) {
             guidance: `Workspace unavailable: '${boundCwd}' (bound session path does not exist).`
         }
     }
-    let workDir = await resolveExistingDirRealpath(paths.workDir).catch(() => null) ?? Wi.resolve(paths.workDir);
+    let workDir = await resolveExistingDirRealpath(paths.workDir).catch(() => null) ?? Oi.resolve(paths.workDir);
     return await bindCwd(workDir), {
         ok: !0,
         cwd: workDir,

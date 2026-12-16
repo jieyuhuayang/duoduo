@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 01-spine-wal
-// symbol: loadRegistryDedupStore  (minified: gw, daemon.pretty.js:89733)
+// symbol: loadRegistryDedupStore  (minified: qv, daemon.pretty.js:88253)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.8.2 (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,7 +7,7 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function loadRegistryDedupStore(paths) {
-    let filePath = Xf.join(paths.registryDir, "dedup.jsonl"),
-        store = zme.get(filePath);
-    return store || (store = new spineEventDedupStore(filePath), zme.set(filePath, store)), await store.ensureLoaded(), store
+    let filePath = Ah.join(paths.registryDir, "dedup.jsonl"),
+        store = Fpe.get(filePath);
+    return store || (store = new spineEventDedupStore(filePath), Fpe.set(filePath, store)), await store.ensureLoaded(), store
 }

@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 12-runtime-agy
-// symbol: createAgyAcpAdapter  (minified: ok, daemon.pretty.js:65977)
+// symbol: createAgyAcpAdapter  (minified: MS, daemon.pretty.js:65474)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
-// locals: 121 renamed — 22 from the code at the binding (rule), 99 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.9.0 — first release whose bundle holds this declaration; body changed in v0.9.1 (maps/history_daemon.json)
+// locals: 113 renamed — 23 from the code at the binding (rule), 90 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.9.0 (high): **Agy runtime (`runtime: agy`).** Google Antigravity CLI (`agy acp`) is auto-detected when `agy` is on the daemon's PATH and can be selected for channels, jobs, subconscious partitions, or `ALADUO_DEFAULT_RUNTIME=agy`.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -15,11 +15,11 @@ function createAgyAcpAdapter(options) {
         sessionKind = options.sessionKind ?? "partition",
         sessionMcp = options.sessionMcp,
         isSession = sessionKind === "session",
-        mcpToken = sessionMcp ? sessionMcp.registry.mint(sessionMcp.factory, isSession ? kke : void 0) : void 0,
-        jobsToken = sessionMcp && isSession ? sessionMcp.registry.mint(sessionMcp.factory, BW) : void 0,
+        mcpToken = sessionMcp ? sessionMcp.registry.mint(sessionMcp.factory, isSession ? RSe : void 0) : void 0,
+        jobsToken = sessionMcp && isSession ? sessionMcp.registry.mint(sessionMcp.factory, B6) : void 0,
         bridgeEnv = sessionMcp && jobsToken ? {
-            [RW]: sessionMcp.socketPath,
-            [IW]: jobsToken
+            [R6]: sessionMcp.socketPath,
+            [I6]: jobsToken
         } : {},
         buildMcpServers = () => sessionMcp && mcpToken ? [buildMcpBridgeServerSpec({
             socketPath: sessionMcp.socketPath,
@@ -30,65 +30,29 @@ function createAgyAcpAdapter(options) {
         connectPromise = null,
         runInFlight = !1,
         systemPromptAppend, configState = {},
-        activeTurn = null,
-        pendingInterrupt = null,
-        effortNoticeDeduper = createEffortNoticeDeduper(),
-        turnCounter = 0,
-        takeInterruptMarker = () => {
-            let interrupt = pendingInterrupt;
-            return pendingInterrupt = null, interrupt ? selectInterruptMarkerText(interrupt.reason, interrupt.toolInFlight) : null
-        },
+        acpTurnTracker = createAcpTurnTracker({
+            idPrefix: "agy-turn",
+            toolCall: toolUpdate => ({
+                toolName: canonicalAgyToolName(toolUpdate),
+                input: resolveAgyToolInput(toolUpdate)
+            }),
+            toolResultName: resultUpdate => canonicalAgyToolName(resultUpdate),
+            sessionId: () => activeSessionId,
+            cancel: cancelSessionId => child?.notify("session/cancel", {
+                sessionId: cancelSessionId
+            })
+        }),
         request = (method, params, abortSignal) => child ? child.request(method, params, abortSignal) : Promise.reject(new Error("agy ACP process is not running")),
         handleSessionUpdate = updateParams => {
-            let turn = activeTurn;
-            if (!turn) return;
-            let update = coerceToPlainObject(updateParams.update),
-                updateKind = String(update.sessionUpdate ?? "");
-            if (updateKind === "agent_message_chunk") {
-                let messageText = flattenAcpContentText(update.content);
-                if (!messageText) return;
-                turn.markFirstToken(), turn.textParts.push(messageText), turn.onStream?.(messageText);
+            let liveTurn = acpTurnTracker.live();
+            if (!liveTurn) return;
+            let update = coerceToPlainObject(updateParams.update);
+            if (String(update.sessionUpdate ?? "") === "usage_update") {
+                let usedTokens = ru(update.used);
+                usedTokens !== void 0 && usedTokens > 0 && (liveTurn.contextUsed = usedTokens);
                 return
             }
-            if (updateKind === "agent_thought_chunk") {
-                let thoughtText = flattenAcpContentText(update.content);
-                thoughtText && turn.onExecutionEvent?.({
-                    type: "thought_chunk",
-                    text: thoughtText
-                });
-                return
-            }
-            if (updateKind === "usage_update") {
-                let usedTokens = bu(update.used);
-                usedTokens !== void 0 && usedTokens > 0 && (turn.contextUsed = usedTokens);
-                return
-            }
-            if (updateKind === "tool_call") {
-                let toolCallId = String(update.toolCallId ?? "");
-                if (!toolCallId) return;
-                let toolName = canonicalAgyToolName(update);
-                toolName === Ms && (turn.skipObserved = !0), turn.toolsInFlight.add(toolCallId), turn.onExecutionEvent?.({
-                    type: "tool_use",
-                    toolUseId: toolCallId,
-                    toolName,
-                    input: resolveAgyToolInput(update)
-                });
-                return
-            }
-            if (updateKind === "tool_call_update") {
-                let status = String(update.status ?? "");
-                if (status !== "completed" && status !== "failed") return;
-                let finishedToolId = String(update.toolCallId ?? "");
-                if (!finishedToolId) return;
-                turn.toolsInFlight.delete(finishedToolId), turn.onExecutionEvent?.({
-                    type: "tool_result",
-                    toolUseId: finishedToolId,
-                    isError: status === "failed",
-                    summary: flattenAcpContentText(update.content) || status
-                }), status === "completed" && canonicalAgyToolName(update) === Ms && !turn.selfCancelled && (turn.selfCancelled = !0, activeSessionId && child?.notify("session/cancel", {
-                    sessionId: activeSessionId
-                }))
-            }
+            acpTurnTracker.handleUpdate(update)
         },
         handleNotification = (sourceChild, notifyMethod, notification) => {
             notifyMethod === "session/update" && sourceChild === child && handleSessionUpdate(coerceToPlainObject(notification.params))
@@ -98,7 +62,7 @@ function createAgyAcpAdapter(options) {
             let spawned = spawnAcpJsonRpcProcess({
                 label: "agy ACP",
                 command: agyBinary,
-                args: ["acp", ...mke, "--dangerously-skip-permissions", "--process-per-session", "--agent", formatAgyAgentName(sessionKind)],
+                args: ["acp", ...ySe, "--dangerously-skip-permissions", "--process-per-session", "--agent", formatAgyAgentName(sessionKind)],
                 cwd: resolveAgyRuntimeDir(options.runtimeDir),
                 env: {
                     ...process.env,
@@ -163,7 +127,7 @@ function createAgyAcpAdapter(options) {
                 throw connectPromise = null, await stopChild(), err
             }
         }, stopChild = async () => {
-            connectPromise = null, activeSessionId = null, activeTurn = null;
+            connectPromise = null, activeSessionId = null, acpTurnTracker.clear();
             let oldChild = child;
             child = null, oldChild && await oldChild.stop()
         }, shutdown = async () => {
@@ -191,7 +155,7 @@ function createAgyAcpAdapter(options) {
             if (turnInput.model && await applyModel(turnSessionId, turnInput.model, signal), !turnInput.effort || turnInput.effort === configState.thoughtLevel) return;
             let offeredLevels = configState.offeredLevels ?? [];
             try {
-                await applyEffort(turnSessionId, turnInput.effort, signal), effortNoticeDeduper.clear();
+                await applyEffort(turnSessionId, turnInput.effort, signal), acpTurnTracker.effortNotice.clear();
                 return
             } catch (err) {
                 if (signal?.aborted) throw err;
@@ -199,7 +163,7 @@ function createAgyAcpAdapter(options) {
                     model: configState.model,
                     effort: turnInput.effort,
                     error: err instanceof Error ? err.message : String(err)
-                }), effortNoticeDeduper.take({
+                }), acpTurnTracker.effortNotice.take({
                     requested: turnInput.effort,
                     model: configState.model,
                     cause: offeredLevels.includes(turnInput.effort) ? "not-confirmed" : "not-offered",
@@ -255,32 +219,33 @@ function createAgyAcpAdapter(options) {
                 }
             }
         },
-        activeTurnId: () => activeTurn?.id,
-        activeTurnStartedAt: () => activeTurn?.startedAt,
-        activeTurnSkipObserved: () => activeTurn?.skipObserved ?? !1,
+        activeTurnId: () => acpTurnTracker.live()?.id,
+        activeTurnSkipObserved: () => acpTurnTracker.live()?.skipObserved ?? !1,
         steerActiveTurn: async (steerText, turnId, attachments) => {
-            if (!activeSessionId || activeTurn?.id !== turnId) return !1;
-            let skipObserved = activeTurn.skipObserved,
-                attachmentBlocks = await Ey(attachments),
-                currentTurn = activeTurn;
-            if (!activeSessionId || currentTurn?.id !== turnId || !currentTurn.accepting || currentTurn.skipObserved && !skipObserved) return !1;
+            let steer = await acpTurnTracker.prepareSteer(turnId, attachments);
+            if (!steer || !steer.turn.accepting) return !1;
+            let {
+                turn,
+                sessionId,
+                images
+            } = steer;
             try {
                 let promptRequest = request("session/prompt", {
-                    sessionId: activeSessionId,
+                    sessionId,
                     prompt: [{
                         type: "text",
                         text: steerText
-                    }, ...attachmentBlocks]
-                }, currentTurn.signal);
-                return promptRequest.catch(() => {}), currentTurn.prompts.push(promptRequest), !0
+                    }, ...images]
+                }, turn.signal);
+                return promptRequest.catch(() => {}), turn.prompts.push(promptRequest), !0
             } catch {
                 return !1
             }
         },
         run: async input => {
-            if (typeof input.systemPrompt == "string") throw new Error(tu);
-            let promptText = await aO(input.prompt),
-                attachmentBlocks = await Ey(input.attachments),
+            if (typeof input.systemPrompt == "string") throw new Error(Ua);
+            let promptText = await Hc(input.prompt),
+                attachmentBlocks = await sy(input.attachments),
                 promptBlocks = [...promptText.trim() ? [{
                     type: "text",
                     text: promptText
@@ -296,49 +261,23 @@ function createAgyAcpAdapter(options) {
                 systemPromptAppend = jobsToken ? [append, AGY_LAZY_JOBS_NOTE].filter(Boolean).join(`
 
 `) : append;
-                let runSessionId = await connect(input.abortController?.signal);
-                if (input.abortController?.signal.aborted) throw new AgentSdkTurnInterruptedError;
-                let effortNotice = await applyTurnConfig(runSessionId, input),
-                    now = Date.now(),
-                    firstTokenMs, signal = input.abortController?.signal,
-                    turnState = {
-                        id: `agy-turn-${++turnCounter}`,
-                        startedAt: now,
+                let guardAbort = pendingCall => pendingCall.catch(failure => {
+                        throw notAcceptedIfAborted(input.abortController?.signal) ?? failure
+                    }),
+                    runSessionId = await guardAbort(connect(input.abortController?.signal)),
+                    effortNotice = await guardAbort(applyTurnConfig(runSessionId, input)),
+                    abortedError = notAcceptedIfAborted(input.abortController?.signal);
+                if (abortedError) throw abortedError;
+                let signal = input.abortController?.signal,
+                    turnState = acpTurnTracker.begin(input, {
                         signal,
                         prompts: [],
-                        accepting: !0,
-                        textParts: [],
-                        onStream: input.onStream,
-                        onExecutionEvent: input.onExecutionEvent,
-                        markFirstToken: () => {
-                            firstTokenMs === void 0 && (firstTokenMs = Date.now() - now)
-                        },
-                        skipObserved: !1,
-                        selfCancelled: !1,
-                        toolsInFlight: new Set
-                    },
-                    onAbort = () => {
-                        let turnAbortReason = normalizeTurnAbortReason(signal?.reason);
-                        turnAbortReason && (pendingInterrupt = {
-                            reason: turnAbortReason,
-                            toolInFlight: turnState.toolsInFlight.size > 0
-                        }), activeTurn === turnState && (activeTurn = null), child?.notify("session/cancel", {
-                            sessionId: runSessionId
-                        })
-                    };
-                signal?.addEventListener("abort", onAbort, {
-                    once: !0
-                }), effortNotice && promptBlocks.unshift({
-                    type: "text",
-                    text: effortNotice
-                });
-                let interruptMarker = takeInterruptMarker();
-                interruptMarker && promptBlocks.unshift({
-                    type: "text",
-                    text: interruptMarker
-                });
+                        accepting: !0
+                    }),
+                    disarmAbort = acpTurnTracker.armAbort(turnState, runSessionId, signal);
+                acpTurnTracker.prefixPrompt(promptBlocks, effortNotice);
                 try {
-                    input.onTurnAcknowledged?.(), activeTurn = turnState, turnState.prompts.push(request("session/prompt", {
+                    input.onTurnAcknowledged?.(), turnState.prompts.push(request("session/prompt", {
                         sessionId: runSessionId,
                         prompt: promptBlocks
                     }, signal));
@@ -348,14 +287,15 @@ function createAgyAcpAdapter(options) {
                         sessionId: runSessionId,
                         text: turnState.textParts.join(""),
                         usage: mapAgyUsageToDrainUsage(responseResults, turnState.contextUsed, configState.model),
-                        firstTokenLatencyMs: firstTokenMs
+                        firstTokenLatencyMs: turnState.firstTokenLatencyMs,
+                        skipped: turnState.selfCancelled
                     }
                 } catch (err) {
                     throw signal?.aborted ? new AgentSdkTurnInterruptedError : (child?.notify("session/cancel", {
                         sessionId: runSessionId
                     }), err)
                 } finally {
-                    signal?.removeEventListener("abort", onAbort), activeTurn === turnState && (activeTurn = null)
+                    disarmAbort(), acpTurnTracker.clear()
                 }
             } finally {
                 runInFlight = !1

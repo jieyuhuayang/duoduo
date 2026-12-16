@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: resolvePiWorkerCommand  (minified: Qk, daemon.pretty.js:75933)
+// symbol: resolvePiWorkerCommand  (minified: Tk, daemon.pretty.js:74997)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.9.0 (maps/history_daemon.json)
 // locals: 2 renamed — 0 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,13 +8,13 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function resolvePiWorkerCommand() {
-    let moduleDir = bEt(vEt(import.meta.url)),
-        workerPath = YK(moduleDir, "pi-worker.js");
-    return yEt(workerPath) ? {
-        command: xy,
+    let moduleDir = Dxt(Mxt(import.meta.url)),
+        workerPath = sK(moduleDir, "pi-worker.js");
+    return Axt(workerPath) ? {
+        command: oy,
         args: [workerPath]
     } : {
-        command: YK(moduleDir, "..", "..", "node_modules", ".bin", "tsx"),
-        args: [YK(moduleDir, "pi", "worker.ts")]
+        command: sK(moduleDir, "..", "..", "node_modules", ".bin", "tsx"),
+        args: [sK(moduleDir, "pi", "worker.ts")]
     }
 }

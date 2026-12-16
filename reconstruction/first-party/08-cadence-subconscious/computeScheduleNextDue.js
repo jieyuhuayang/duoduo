@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: computeScheduleNextDue  (minified: Smt, daemon.pretty.js:62969)
+// symbol: computeScheduleNextDue  (minified: Opt, daemon.pretty.js:62552)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.9 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 14 renamed — 4 from the code at the binding (rule), 10 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,18 +13,18 @@ function computeScheduleNextDue(cron, anchor, now, createdAt) {
         createdDue = hasCreatedAt ? {
             kind: "at",
             ms: createdAtMs
-        } : YA;
-    if (cron === "once" || cron === "keepalive") return anchor !== null ? Tp : createdDue;
+        } : VC;
+    if (cron === "once" || cron === "keepalive") return anchor !== null ? sp : createdDue;
     if (cron.startsWith("@in ")) {
         let trimmed = cron.substring(4).trim();
         try {
             let scheduleDurationMs = parseScheduleDurationMs(trimmed);
-            return anchor !== null ? Tp : hasCreatedAt ? {
+            return anchor !== null ? sp : hasCreatedAt ? {
                 kind: "at",
                 ms: createdAtMs + scheduleDurationMs
-            } : YA
+            } : VC
         } catch {
-            return Tp
+            return sp
         }
     }
     if (cron.startsWith("@every ")) {
@@ -33,35 +33,35 @@ function computeScheduleNextDue(cron, anchor, now, createdAt) {
             let scheduleDurationMs = parseScheduleDurationMs(trimmed);
             if (!anchor) return createdDue;
             let lastRunMs = new Date(anchor).getTime();
-            return Number.isNaN(lastRunMs) ? Tp : {
+            return Number.isNaN(lastRunMs) ? sp : {
                 kind: "at",
                 ms: lastRunMs + scheduleDurationMs
             }
         } catch {
-            return Tp
+            return sp
         }
     }
     try {
         if (!anchor) return hasCreatedAt ? {
             kind: "at",
-            ms: KS.CronExpressionParser.parse(cron, {
+            ms: xS.CronExpressionParser.parse(cron, {
                 currentDate: new Date(createdAtMs),
                 tz: "UTC"
             }).next().toDate().getTime()
-        } : (KS.CronExpressionParser.parse(cron, {
+        } : (xS.CronExpressionParser.parse(cron, {
             currentDate: now,
             tz: "UTC"
-        }), YA);
-        let nextDate = KS.CronExpressionParser.parse(cron, {
+        }), VC);
+        let nextDate = xS.CronExpressionParser.parse(cron, {
                 currentDate: new Date(anchor),
                 tz: "UTC"
             }).next().toDate(),
             anchorMs = new Date(anchor).getTime();
-        return Number.isNaN(anchorMs) ? YA : {
+        return Number.isNaN(anchorMs) ? VC : {
             kind: "at",
             ms: nextDate.getTime()
         }
     } catch {
-        return Tp
+        return sp
     }
 }

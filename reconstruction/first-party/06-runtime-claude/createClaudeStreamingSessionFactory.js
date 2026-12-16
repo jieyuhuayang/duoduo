@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: createClaudeStreamingSessionFactory  (minified: oAe, daemon.pretty.js:85444)
+// symbol: createClaudeStreamingSessionFactory  (minified: lCe, daemon.pretty.js:84261)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.8.2, v0.8.3, v0.8.4 (maps/history_daemon.json)
-// locals: 161 renamed — 50 from the code at the binding (rule), 111 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.9.1 (maps/history_daemon.json)
+// locals: 148 renamed — 45 from the code at the binding (rule), 103 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -93,7 +93,7 @@ function createClaudeStreamingSessionFactory(deps) {
                     generation: actor.streamingGeneration,
                     sdk_session_id: actor.sdkSessionId ?? null,
                     diff: signatureDiff
-                }), signatureDiff.some(entry => entry.startsWith(`${XD}:`)) && (teardownReason = "model-context-profile-change")
+                }), signatureDiff.some(entry => entry.startsWith(`${MN}:`)) && (teardownReason = "model-context-profile-change")
             } else streamingState.needsRecreation ? logDebugMessage("[kv-cache] respawn: recreation-requested (already audited at source)", {
                 sessionKey: actor.sessionKey,
                 generation: actor.streamingGeneration,
@@ -116,7 +116,7 @@ function createClaudeStreamingSessionFactory(deps) {
                 aliases: config.claudeModelAliases
             }),
             configSignature = spawnDeliveryToken === contextProfileSignature ? streamingConfigSignature : computeStreamingConfigSignature(config, spawnDeliveryToken),
-            turnQueue = new iM,
+            turnQueue = new qN,
             abortController = new AbortController,
             mcpServers = config.mcpServersFactory ? config.mcpServersFactory() : config.mcpServers,
             claudeCostBaseline = resolveClaudeCostBaseline(sessionId, config.costBaseline),
@@ -198,7 +198,7 @@ function createClaudeStreamingSessionFactory(deps) {
                             }).catch(() => {})), {}
                         }]
                     }, {
-                        matcher: Ms,
+                        matcher: eu,
                         hooks: [async hookInput => {
                             let isSubagent = hookInput?.agent_id !== void 0,
                                 turn = isSubagent ? null : newState.currentTurn;
@@ -341,59 +341,47 @@ function createClaudeStreamingSessionFactory(deps) {
             },
             settlePendingSteer = async () => {
                 let pendingSteer = actor.pendingSteer;
-                if (pendingSteer && (actor.pendingSteer = null, !pendingSteer.settled)) {
-                    if (newState.closed) {
-                        pendingSteer.settled = !0;
-                        let requeuedEventIds = [];
-                        for (let i = 0; i < pendingSteer.requeueLines.length; i += 1) {
-                            let line = pendingSteer.requeueLines[i],
-                                eventId = pendingSteer.requeueEventIds[i];
-                            try {
-                                await enqueueSessionInboxLine(paths, actor.sessionKey, line), requeuedEventIds.push(eventId)
-                            } catch (err) {
-                                logWarnMessage("[session-manager] steer fallback closed-stream requeue failed", {
-                                    sessionKey: actor.sessionKey,
-                                    eventId,
-                                    error: err instanceof Error ? err.message : String(err)
-                                })
-                            }
-                        }
-                        let doneEventIds = [...requeuedEventIds, ...pendingSteer.processedEventIds];
-                        if (doneEventIds.length > 0) try {
-                            await deleteMailboxPendingItemsByEventIds(paths, actor.sessionKey, doneEventIds)
-                        } catch (err) {
-                            logInfoMessage("[session-manager] steer fallback closed markDone error", {
-                                sessionKey: actor.sessionKey,
-                                error: String(err)
-                            })
-                        }
-                        for (let eventId of pendingSteer.claimedEventIds) actor.inflightEventIds.delete(eventId);
-                        actor.pendingWake = !0, logInfoMessage("[session-manager] steer fallback requeued to inbox (stream closed)", {
-                            sessionKey: actor.sessionKey,
-                            eventIds: pendingSteer.eventIds,
-                            requeued: requeuedEventIds.length,
-                            requeueFailed: pendingSteer.requeueLines.length - requeuedEventIds.length
-                        });
-                        return
-                    }
-                    pendingSteer.settled = !0;
+                if (!pendingSteer || (actor.pendingSteer = null, pendingSteer.settled)) return;
+                pendingSteer.settled = !0;
+                let requeuedEventIds = [];
+                for (let i = 0; i < pendingSteer.requeueLines.length; i += 1) {
+                    let line = pendingSteer.requeueLines[i],
+                        eventId = pendingSteer.requeueEventIds[i];
                     try {
-                        await pendingSteer.enqueueAsNewTurn()
+                        await enqueueSessionInboxLine(paths, actor.sessionKey, line), requeuedEventIds.push(eventId)
                     } catch (err) {
-                        logInfoMessage("[session-manager] steer fallback enqueue error", {
+                        logWarnMessage("[session-manager] steer fallback requeue failed", {
                             sessionKey: actor.sessionKey,
-                            error: String(err)
+                            eventId,
+                            error: err instanceof Error ? err.message : String(err)
                         })
                     }
                 }
-            }, buildCostBaseline = sdkSessionId => buildClaudeCostBaseline(sdkSessionId, newState.lastTotalCostUsd, newState.lastModelUsage), isTaskNotificationResult = result => result.origin?.kind === "task-notification", appendCliTurnRecord = async (resultMessage, usage, outputChars, settledAt) => {
+                let doneEventIds = [...requeuedEventIds, ...pendingSteer.processedEventIds];
+                if (doneEventIds.length > 0) try {
+                    await deleteMailboxPendingItemsByEventIds(paths, actor.sessionKey, doneEventIds)
+                } catch (err) {
+                    logInfoMessage("[session-manager] steer fallback markDone error", {
+                        sessionKey: actor.sessionKey,
+                        error: String(err)
+                    })
+                }
+                for (let eventId of pendingSteer.claimedEventIds) actor.inflightEventIds.delete(eventId);
+                actor.pendingWake = !0, logInfoMessage("[session-manager] steer fallback requeued to inbox", {
+                    sessionKey: actor.sessionKey,
+                    eventIds: pendingSteer.eventIds,
+                    requeued: requeuedEventIds.length,
+                    requeueFailed: pendingSteer.requeueLines.length - requeuedEventIds.length,
+                    streamClosed: newState.closed
+                })
+            }, buildCostBaseline = sdkSessionId => buildClaudeCostBaseline(sdkSessionId, newState.lastTotalCostUsd, newState.lastModelUsage), isTaskNotificationResult = resultMessage => resultMessage.origin?.kind === "task-notification", appendCliTurnRecord = async (resultMessage, usage, outputChars, settledAt) => {
                 let result = resultMessage,
                     durationMs = typeof result.duration_ms == "number" && Number.isFinite(result.duration_ms) && result.duration_ms >= 0 ? result.duration_ms : 0,
                     sdkDurationMs = typeof result.duration_api_ms == "number" && Number.isFinite(result.duration_api_ms) && result.duration_api_ms >= 0 ? result.duration_api_ms : 0;
                 try {
                     await appendDrainRecord(paths, {
                         origin: "cli-turn",
-                        id: RRt(),
+                        id: z0t(),
                         session_key: actor.sessionKey,
                         sdk_session_id: actor.sdkSessionId,
                         drain_started_at: new Date(settledAt - durationMs).toISOString(),
@@ -549,7 +537,7 @@ function createClaudeStreamingSessionFactory(deps) {
                             }), msg.session_id && actor.jobStateless !== !0 && await patchSessionRuntimeState(paths, actor.sessionKey, {
                                 sdk_session_id: msg.session_id,
                                 sdk_session_runtime: "claude"
-                            }), actor.pendingPreempt && actor.pendingPreemptBoundary === "accept" && (actor.pendingPreempt = !1, actor.pendingPreemptBoundary = null, actor.pendingPreemptReason = null, interruptActorQuery(actor))
+                            })
                         }
                         let eventData;
                         msg.subtype === "init" ? eventData = {
@@ -565,75 +553,15 @@ function createClaudeStreamingSessionFactory(deps) {
                         });
                         continue
                     }
-                    if (msg.type === "stream_event") {
-                        let isSidechain = hasParentToolUseId(msg);
-                        for (let chunk of extractStreamTextDeltas(msg.event)) emitStream(currentTurn, chunk.text, chunk.isDelta, isSidechain);
-                        for (let thought of extractStreamThinkingText(msg.event)) currentTurn.input.onExecutionEvent?.({
-                            type: "thought_chunk",
-                            text: thought
-                        });
-                        let toolUseBlockStart = parseToolUseBlockStart(msg.event);
-                        toolUseBlockStart && (currentTurn.toolBlockIndexMap.set(toolUseBlockStart.index, {
-                            toolUseId: toolUseBlockStart.toolUseId,
-                            toolName: toolUseBlockStart.toolName
-                        }), currentTurn.toolUseMap.set(toolUseBlockStart.toolUseId, toolUseBlockStart.toolName), currentTurn.input.onExecutionEvent?.({
-                            type: "tool_use",
-                            toolUseId: toolUseBlockStart.toolUseId,
-                            toolName: toolUseBlockStart.toolName,
-                            input: void 0,
-                            ephemeral: !0,
-                            isSidechain
-                        }));
-                        let inputJsonDelta = parseInputJsonDelta(msg.event);
-                        if (inputJsonDelta) {
-                            let toolBlock = currentTurn.toolBlockIndexMap.get(inputJsonDelta.index);
-                            toolBlock && currentTurn.input.onExecutionEvent?.({
-                                type: "tool_input_delta",
-                                toolUseId: toolBlock.toolUseId,
-                                toolName: toolBlock.toolName,
-                                partialJson: inputJsonDelta.partialJson
-                            })
-                        }
-                        continue
-                    }
-                    if (typeof msg.type == "string" && msg.type.includes("assistant")) {
-                        let isSidechain = hasParentToolUseId(msg);
-                        for (let chunk of extractSdkMessageTextChunks(msg)) emitStream(currentTurn, chunk.text, chunk.isDelta, isSidechain);
-                        let messageContent = msg.message?.content;
-                        if (Array.isArray(messageContent))
-                            for (let block of messageContent) {
-                                if (!block || typeof block != "object" || block.type !== "tool_use") continue;
-                                let id = block.id,
-                                    name = block.name;
-                                !id || !name || (currentTurn.toolUseMap.set(id, name), currentTurn.input.onExecutionEvent?.({
-                                    type: "tool_use",
-                                    toolUseId: id,
-                                    toolName: name,
-                                    input: block.input,
-                                    isSidechain
-                                }))
+                    if (!handleAgentSdkStreamMessage(msg, {
+                            toolUseMap: currentTurn.toolUseMap,
+                            toolBlockIndexMap: currentTurn.toolBlockIndexMap,
+                            emitStreamChunk: (text, isDelta, isSidechain) => emitStream(currentTurn, text, isDelta, isSidechain),
+                            emitExecutionEvent: event => currentTurn.input.onExecutionEvent?.(event),
+                            onToolResult: () => {
+                                currentTurn.turnStreamedText = ""
                             }
-                        continue
-                    }
-                    if (msg.type === "user") {
-                        let isSidechain = hasParentToolUseId(msg),
-                            messageContent = msg.message?.content;
-                        if (Array.isArray(messageContent))
-                            for (let block of messageContent) {
-                                if (!block || typeof block != "object" || block.type !== "tool_result") continue;
-                                let toolUseId = block.tool_use_id;
-                                toolUseId && (currentTurn.input.onExecutionEvent?.({
-                                    type: "tool_result",
-                                    toolUseId,
-                                    toolName: currentTurn.toolUseMap.get(toolUseId),
-                                    isError: block.is_error ?? !1,
-                                    summary: stringifyToolResultContent(block.content),
-                                    isSidechain
-                                }), currentTurn.turnStreamedText = "")
-                            }
-                        continue
-                    }
-                    if (msg.type === "result") {
+                        }) && msg.type === "result") {
                         if (msg.subtype === "success") {
                             if (typeof msg.result == "string" && (currentTurn.text = msg.result), msg.structured_output !== void 0 && (currentTurn.structured = msg.structured_output), currentTurn.usage = mapClaudeResultToDrainUsage(msg, {
                                     prevModelUsage,
@@ -684,7 +612,7 @@ function createClaudeStreamingSessionFactory(deps) {
                 }
             } catch (err) {
                 let currentTurn = newState.currentTurn;
-                newState.currentTurn = null, currentTurn && (abortController.signal.aborted && !currentTurn.accepted ? (newState.needsRecreation = !0, actor.pendingClear ? currentTurn.reject(new AgentSdkTurnInterruptedError("SDK turn cancelled before prompt acceptance")) : currentTurn.reject(new AgentSdkPromptNotAcceptedAbortError)) : abortController.signal.aborted ? currentTurn.reject(createAbortErrorWithCause("Streaming SDK run aborted", err)) : (currentTurn.accepted || (newState.needsRecreation = !0), currentTurn.reject(err))), rejectQueuedTurns(() => new AgentSdkPromptNotAcceptedAbortError)
+                newState.currentTurn = null, currentTurn && (abortController.signal.aborted && !currentTurn.accepted ? (newState.needsRecreation = !0, actor.pendingClear ? currentTurn.reject(new AgentSdkTurnInterruptedError("SDK turn cancelled before prompt acceptance")) : currentTurn.reject(new AgentSdkPromptNotAcceptedAbortError(void 0, abortController.signal.reason))) : abortController.signal.aborted ? currentTurn.reject(createAbortErrorWithCause("Streaming SDK run aborted", err)) : (currentTurn.accepted || (newState.needsRecreation = !0), currentTurn.reject(err))), rejectQueuedTurns(() => new AgentSdkPromptNotAcceptedAbortError(void 0, abortController.signal.reason))
             } finally {
                 newState.closed = !0, newState.needsRecreation = !0, abortController.signal.aborted || logAlwaysAtLevel("warn", "[kv-cache] streaming loop exited unexpectedly (closed)", {
                     sessionKey: actor.sessionKey,
@@ -692,7 +620,7 @@ function createClaudeStreamingSessionFactory(deps) {
                     sdk_session_id: actor.sdkSessionId ?? null
                 });
                 let currentTurn = newState.currentTurn;
-                newState.currentTurn = null, currentTurn && (abortController.signal.aborted && !currentTurn.accepted ? actor.pendingClear ? currentTurn.reject(new AgentSdkTurnInterruptedError("SDK turn cancelled before prompt acceptance")) : currentTurn.reject(new AgentSdkPromptNotAcceptedAbortError) : abortController.signal.aborted ? currentTurn.reject(createAbortErrorWithCause("Streaming SDK run aborted")) : currentTurn.accepted ? currentTurn.reject(new AgentSdkTurnInterruptedError("Streaming SDK query ended during execution")) : currentTurn.reject(new AgentSdkPromptNotAcceptedAbortError("Streaming SDK query ended before the prompt was accepted"))), rejectQueuedTurns(() => new AgentSdkPromptNotAcceptedAbortError("Streaming SDK query ended before the prompt was accepted")), unspokenCompletion && (actor.lastCliTurnSettledAt === void 0 || unspokenCompletion.observedAt > actor.lastCliTurnSettledAt) && logAlwaysAtLevel("warn", "[completion-owner] unspoken-completion", {
+                newState.currentTurn = null, currentTurn && (abortController.signal.aborted && !currentTurn.accepted ? actor.pendingClear ? currentTurn.reject(new AgentSdkTurnInterruptedError("SDK turn cancelled before prompt acceptance")) : currentTurn.reject(new AgentSdkPromptNotAcceptedAbortError(void 0, abortController.signal.reason)) : abortController.signal.aborted ? currentTurn.reject(createAbortErrorWithCause("Streaming SDK run aborted")) : currentTurn.accepted ? currentTurn.reject(new AgentSdkTurnInterruptedError("Streaming SDK query ended during execution")) : currentTurn.reject(new AgentSdkPromptNotAcceptedAbortError("Streaming SDK query ended before the prompt was accepted"))), rejectQueuedTurns(() => new AgentSdkPromptNotAcceptedAbortError("Streaming SDK query ended before the prompt was accepted", abortController.signal.reason)), unspokenCompletion && (actor.lastCliTurnSettledAt === void 0 || unspokenCompletion.observedAt > actor.lastCliTurnSettledAt) && logAlwaysAtLevel("warn", "[completion-owner] unspoken-completion", {
                     sessionKey: actor.sessionKey,
                     taskId: unspokenCompletion.taskId,
                     status: unspokenCompletion.status,

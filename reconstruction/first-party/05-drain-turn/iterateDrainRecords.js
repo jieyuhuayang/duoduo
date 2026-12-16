@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: iterateDrainRecords  (minified: jme, daemon.pretty.js:38426)
+// symbol: iterateDrainRecords  (minified: CSe, daemon.pretty.js:65832)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.2 — first release whose bundle holds this declaration; body changed in v0.8.10 (maps/history_daemon.json)
 // locals: 8 renamed — 1 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,9 +9,9 @@
 async function* iterateDrainRecords(paths, sessionKey, since) {
     let recordPath = drainRecordPath(paths, sessionKey);
     try {
-        let readStream = Fst(recordPath);
+        let readStream = zmt(recordPath);
         for await (let line of iterateStreamLines(readStream)) {
-            let record = Mme(line);
+            let record = PSe(line);
             record && (!since || new Date(record.drain_started_at) >= since) && (yield record)
         }
     } catch (err) {

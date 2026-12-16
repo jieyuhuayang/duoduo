@@ -1,22 +1,21 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: initSubconsciousPlaylistModule  (minified: QO, daemon.pretty.js:68907)
+// symbol: initSubconsciousPlaylistModule  (minified: FW, daemon.pretty.js:68740)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.5.3, v0.5.10, v0.7.1, v0.8.0, v0.8.1 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.5.3, v0.5.10, v0.7.1, v0.8.0, v0.8.1, v0.9.1 (maps/history_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var IEe, IJ, TJ, initSubconsciousPlaylistModule = $(() => {
+var fEe, dEe, initSubconsciousPlaylistModule = N(() => {
     "use strict";
-    IEe = Hn($s(), 1);
-    nl();
-    er();
+    fEe = Hn(za(), 1);
+    Da();
+    $r();
     initChannelConfigFrontmatterModule();
     initRuntimeValidationModule();
-    H2();
+    Qq();
     initLogLevelModule();
-    IJ = {
+    dEe = {
         enabled: !0,
-        cooldown_ticks: 1,
         max_duration_ms: 6e4
-    }, TJ = new Set(["inbox"])
+    }
 });

@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: moveSessionDirToArchive  (minified: Jv, daemon.pretty.js:33817)
+// symbol: moveSessionDirToArchive  (minified: hq, daemon.pretty.js:33996)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.4.5 — first release whose bundle holds this declaration; body changed in v0.5.0 (maps/history_daemon.json)
 // locals: 7 renamed — 2 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,15 +11,15 @@ async function moveSessionDirToArchive(paths, sessionKey) {
     let sessionDir = resolveSessionDir(paths, sessionKey),
         archivedSessionDir = resolveArchivedSessionDir(paths, sessionKey);
     try {
-        if (!(await Bo.stat(sessionDir)).isDirectory()) return !1
+        if (!(await ja.stat(sessionDir)).isDirectory()) return !1
     } catch {
         return !1
     }
-    await ensureDirectoryExists(ri.dirname(archivedSessionDir));
+    await ensureDirectoryExists(fo.dirname(archivedSessionDir));
     let destination = archivedSessionDir,
         archiveExists = !1;
     try {
-        await Bo.access(archivedSessionDir), archiveExists = !0
+        await ja.access(archivedSessionDir), archiveExists = !0
     } catch {
         archiveExists = !1
     }
@@ -27,8 +27,8 @@ async function moveSessionDirToArchive(paths, sessionKey) {
         let timestamp = new Date().toISOString().replace(/[:.]/g, "-");
         destination = `${archivedSessionDir}.${timestamp}`
     }
-    if (await Bo.rename(sessionDir, destination), e2) try {
-        e2(sessionKey)
+    if (await ja.rename(sessionDir, destination), mq) try {
+        mq(sessionKey)
     } catch {}
     return !0
 }

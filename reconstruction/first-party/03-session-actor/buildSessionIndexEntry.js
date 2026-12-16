@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: buildSessionIndexEntry  (minified: $me, daemon.pretty.js:38220)
+// symbol: buildSessionIndexEntry  (minified: Npe, daemon.pretty.js:38075)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.5.0 — first release whose bundle holds this declaration; body changed in v0.5.2, v0.5.10, v0.8.1, v0.8.7 (maps/history_daemon.json)
+// since: v0.5.0 — first release whose bundle holds this declaration; body changed in v0.5.2, v0.5.10, v0.8.1, v0.8.7, v0.9.1 (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.5.0 (medium): `SessionIndex` is now the in-memory derived view of `var/sessions/<hash>/state.json`
 // changelog v0.8.7 (high): `duoduo session list` marks it, and `--json` rows carry `main` and `main_since`
@@ -13,7 +13,6 @@ function buildSessionIndexEntry(sessionKey, state, meta) {
         session_key: sessionKey,
         cwd: state.cwd,
         plane: state.plane,
-        permission_profile: state.permission_profile,
         created_at: state.created_at,
         last_event_id: state.last_event_id,
         last_event_at: state.last_event_at,

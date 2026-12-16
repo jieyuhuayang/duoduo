@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 05-drain-turn
-// symbol: runHistoryControlCommand  (minified: rEt, daemon.pretty.js:75319)
+// symbol: runHistoryControlCommand  (minified: _xt, daemon.pretty.js:74391)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.5.2 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
+// since: v0.5.2 — first release whose bundle holds this declaration; body changed in v0.8.0, v0.9.1 (maps/history_daemon.json)
 // locals: 7 renamed — 4 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.5.2 (high): `/compact` and `/undo` work everywhere. … Both runtimes shrink the conversation in place or roll back the last `N` exchanges, with a text reply when the command finishes.
 // NOTE: readable extract from daemon.recon.js; references other top-level
@@ -15,7 +15,6 @@ async function runHistoryControlCommand(params) {
     } = params, sessionId = sessionInfo.sessionId;
     if (cmdToken === "/compact") {
         if (!sessionId) return "ℹ️ Nothing to compact — no active session.";
-        if (!sdk.compact) return "✗ Compact failed: adapter does not implement compact().";
         let result = await sdk.compact({
             sessionId,
             cwd: sessionInfo.cwd

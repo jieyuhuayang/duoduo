@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: recordChannelCapabilityDeclaration  (minified: fIt, daemon.pretty.js:95645)
+// symbol: recordChannelCapabilityDeclaration  (minified: IRt, daemon.pretty.js:94026)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.3 (maps/history_daemon.json)
 // locals: 7 renamed — 2 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,7 +9,7 @@
 
 async function recordChannelCapabilityDeclaration(options) {
     let consumerKey = sessionKeyChannelPrefix(options.sessionKey),
-        capabilities = cIt(options.capabilities),
+        capabilities = ERt(options.capabilities),
         declaredBy = options.declaredBy;
     await mutateSessionRuntimeState(options.paths, options.sessionKey, state => {
         let channelCapabilities = state.channel_capabilities ?? {},

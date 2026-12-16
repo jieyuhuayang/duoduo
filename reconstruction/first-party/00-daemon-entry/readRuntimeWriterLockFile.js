@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: readRuntimeWriterLockFile  (minified: kJ, daemon.pretty.js:91735)
+// symbol: readRuntimeWriterLockFile  (minified: DW, daemon.pretty.js:90122)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 2 renamed — 1 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 async function readRuntimeWriterLockFile(lockPath) {
     try {
-        let content = await xk.readFile(lockPath, "utf8");
+        let content = await XS.readFile(lockPath, "utf8");
         return JSON.parse(content)
     } catch {
         return null
