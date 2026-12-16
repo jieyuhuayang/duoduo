@@ -2,12 +2,12 @@
  "generatedBy": "tools/changelog_merge.mjs",
  "source": "CHANGELOG.md of openduo/duoduo, read per release against maps/history_daemon.json",
  "counts": {
-  "born": 416,
-  "changed": 167,
-  "high": 218,
-  "medium": 361,
+  "born": 400,
+  "changed": 172,
+  "high": 223,
+  "medium": 345,
   "low": 4,
-  "unknownSymbol": 4
+  "unknownSymbol": 22
  },
  "symbols": {
   "CHANNEL_CONFIG_KEY_TYPES": [
@@ -67,15 +67,6 @@
     "confidence": "medium",
     "changelog": "A repeated call now reads only what was appended since the last one.",
     "why": "Reads a usage ledger from the cached byte offset to its current size and folds only the new complete lines into the cached summary."
-   }
-  ],
-  "acquireSessionDrainLock": [
-   {
-    "version": "0.3.5",
-    "kind": "changed",
-    "confidence": "medium",
-    "changelog": "**runner**: Keep session lock heartbeat and release ownership inside the active drain so actors that never acquired the lock cannot renew or delete it.",
-    "why": "Acquire path of the session drain lock changed in this release and reads the lock file through readDrainLockFile."
    }
   ],
   "advanceOptimisticDeliveryCursor": [
@@ -150,15 +141,6 @@
     "why": "Appends a handed span to the gap-handed-days record in memory/."
    }
   ],
-  "appendSessionMailboxNote": [
-   {
-    "version": "0.3.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "Cross-cutting runtime I/O optimizations — caching, append-only mailbox, sharded registry, and lazy reads across hot paths.",
-    "why": "Appends a note to mailbox/notes.jsonl instead of rewriting the mailbox file (append-only mailbox)."
-   }
-  ],
   "applyHostModelEnvVars": [
    {
     "version": "0.4.3",
@@ -184,15 +166,6 @@
     "confidence": "high",
     "changelog": "enable and tune per conversation with `duoduo session config <session> set auto_compact_idle_minutes=50 auto_compact_min_context_tokens=100000`.",
     "why": "Implements the get/set/unset verbs of session config against a session resolved by key or alias."
-   }
-  ],
-  "archiveLegacyRegistrySessionsDir": [
-   {
-    "version": "0.5.0",
-    "kind": "born",
-    "confidence": "high",
-    "changelog": "`var/registry/sessions/` is no longer read on the hot path and is archived to `var/registry.legacy.<ts>/` on first post-upgrade start",
-    "why": "Body logs the literal \"Phase 3 of session-state-refactor: session metadata now lives in var/sessions/\" under [init] and counts backfilled/skipped rows, the one-shot legacy registry sweep (entry v0.5.0-rc.2; rc deltas land in 0.5.0)"
    }
   ],
   "archiveSessionAndArtifacts": [
@@ -336,15 +309,6 @@
     "confidence": "medium",
     "changelog": "**Codex `Notify` loop guard reads live depth.** ... tool calls now read the current turn's depth each time.",
     "why": "Codex tool builder where Notify depth is read per call."
-   }
-  ],
-  "buildCodexStringInputSchema": [
-   {
-    "version": "0.4.4",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "Dynamic tools bridge: aladuo MCP tools available to Codex sessions",
-    "why": "Builds the JSON input schema for the bridged tools; only buildCodexDynamicTools uses it."
    }
   ],
   "buildCodexTurnInput": [
@@ -608,6 +572,13 @@
     "confidence": "high",
     "changelog": "Type `/model` to list available models ... Kick off a self-pacing loop with `/loop <task>`.",
     "why": "Gains the \"/model\" case in 0.5.6; the literal does not exist in 0.5.5."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "Slash commands `/task`, `/stats` and `/config`.",
+    "why": "The diff removes the /task, /stats and /config canonicalisation entries."
    }
   ],
   "checkAgyAvailability": [
@@ -651,6 +622,13 @@
     "confidence": "high",
     "changelog": "A codex that is installed counts as available; one that is not signed in reports its own authentication error on the first turn.",
     "why": "v0.8.8 ran `codex login status` (args [\"login\",\"status\"]); v0.8.9 runs only `codex --version`, the binary-only detection the bullet describes."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "A codex probe that timed out was reported as \"not installed\".",
+    "why": "The inline execFile probe with its catch-all 'not installed' reason was replaced by a shared probe helper."
    }
   ],
   "checkGrokAvailability": [
@@ -940,15 +918,6 @@
     "why": "Computes the ISO next_run_at that createDaemon adds to each job in its job listing."
    }
   ],
-  "computeMissionFingerprint": [
-   {
-    "version": "0.5.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "the legacy `mission_fingerprint` field is cleared, and the new `instructions_fingerprint` is stamped.",
-    "why": "Legacy mission-only fingerprint re-expressed as computeInstructionsFingerprint({mission})"
-   }
-  ],
   "computeOrphanTopicNodes": [
    {
     "version": "0.5.5",
@@ -1141,6 +1110,13 @@
     "confidence": "high",
     "changelog": "A job outcome whose owner cannot take it goes to main, marked as a stand-in delivery.",
     "why": "deliverJobOutcomeToOwner falls back to resolveMain() and adds `stand_in_for_owner`."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "A repeated trigger after a successful job run could rewrite the job's last result as failed.",
+    "why": "The ZERO_FED case now skips finalizing a claim that already ran instead of writing last_result failure."
    }
   ],
   "createMapBackedSessionIndex": [
@@ -1598,6 +1574,13 @@
     "confidence": "high",
     "changelog": "`ALADUO_EXP_MEMORY_FORGET=1` additionally lets it remove long-stale, board-unreachable orphan nodes (git-recoverable).",
     "why": "Removes STALE orphan nodes via git rm (--cached/--ignore-unmatch) and commits \"forget: ... stale orphan memory nodes\", i.e. git-recoverable removal."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "medium",
+    "changelog": "**Memory forget no longer commits.** ... removes only stale node files git already tracks and leaves the commit to the `memory-committer` partition.",
+    "why": "The git rm/commit/reset sequence was replaced by a plain rmSync of STALE entries that git tracks."
    }
   ],
   "formatElapsedDuration": [
@@ -1607,15 +1590,6 @@
     "confidence": "medium",
     "changelog": "**runner**: Add configurable time-gap session context and upgrade runtime prompt assembly to structured content blocks.",
     "why": "Formats the elapsed time (\" day\", \" hours\", \" minute\") that renderTimeGapContextBlock puts into the time-gap block; its only role is that block."
-   }
-  ],
-  "formatForgetCommitMessage": [
-   {
-    "version": "0.5.5",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "`ALADUO_EXP_MEMORY_FORGET=1` additionally lets it remove long-stale, board-unreachable orphan nodes (git-recoverable).",
-    "why": "Builds the \"forget: N stale orphan memory nodes\" commit message for the git-recoverable removal."
    }
   ],
   "formatLayerModelAliases": [
@@ -1751,15 +1725,6 @@
     "confidence": "medium",
     "changelog": "Internal subagent streaming output is now marked as a side channel and dropped by channels rather than rendered into the main reply.",
     "why": "Tests parent_tool_use_id, the field that marks a message as subagent output; the literal first appears in 0.5.7 and the callers are the Claude adapters."
-   }
-  ],
-  "hasSkipRewindRecordSince": [
-   {
-    "version": "0.5.6",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "The skip-rewind injection only fires on genuine human turns, not on periodic cadence pings.",
-    "why": "Reads pending_skip_rewind.skipped_at from session runtime state to decide whether a skip-rewind record applies."
    }
   ],
   "hasUniformDrainCoalesceKey": [
@@ -2015,15 +1980,6 @@
     "confidence": "medium",
     "changelog": "**63% smaller duoduo tool definitions.** The six duoduo tool definitions are trimmed to cut per-turn context overhead across all runtimes, moving recovery guidance into error and receipt messages.",
     "why": "Trimmed Notify tool description."
-   }
-  ],
-  "initPartitionRetirementModule": [
-   {
-    "version": "0.8.0",
-    "kind": "born",
-    "confidence": "high",
-    "changelog": "The `memory-weaver` subconscious partition is **replaced** by two partitions. Existing partition prompts are never overwritten by an upgrade, so nothing changes until you refresh them",
-    "why": "Declares \"memory-weaver\" (and \"cadence-executor\") as retired partitions with a \".retired\" marker."
    }
   ],
   "initPartitionRunStateModule": [
@@ -2609,15 +2565,6 @@
     "why": "Returns true when a session's resolved channel runtime is \"void\"; used to skip attaching and to list void sessions."
    }
   ],
-  "isWorkerTaskNotifyDelivery": [
-   {
-    "version": "0.5.5",
-    "kind": "born",
-    "confidence": "high",
-    "changelog": "Parallel worker-completion notifications are coalesced into one turn.",
-    "why": "Recognises a route.deliver event whose source_event_type is \"notify\" and whose payload has a task_id, i.e. a worker-completion notification; absent from 0.5.4."
-   }
-  ],
   "iteratePartitionLinesBackward": [
    {
     "version": "0.8.2",
@@ -2964,15 +2911,6 @@
     "why": "Folds per-runtime model maps over the ordered layers (foldConfigLayersByKey), later layers overwriting earlier ones."
    }
   ],
-  "migrateLegacyJobSessionKeys": [
-   {
-    "version": "0.8.10",
-    "kind": "changed",
-    "confidence": "medium",
-    "changelog": "**Front matter never runs code.**",
-    "why": "Now parses job front matter with the options object that disables the js/javascript engines."
-   }
-  ],
   "moveSessionDirToArchive": [
    {
     "version": "0.4.5",
@@ -3192,6 +3130,13 @@
     "confidence": "high",
     "changelog": "In job frontmatter the job fails, and in partition frontmatter the partition is skipped.",
     "why": "Now validates the partition frontmatter runtime with validateRunnableRuntimeValue, so a bad value skips the partition."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "A subconscious partition without `cooldown_ticks` is no longer scheduled. ... `[playlist] Partition \"<name>\" has no schedule.cooldown_ticks, so it is not scheduled`",
+    "why": "The code now logs that exact [playlist] message and sets enabled false when cooldown_ticks is undefined."
    }
   ],
   "parsePiToolResultDetails": [
@@ -3255,22 +3200,6 @@
     "confidence": "high",
     "changelog": "A model served through a gateway can now declare its real context window, its own endpoint and credential, and tier aliases, so a session on that model is no longer capped by whatever window the runtime assumed.",
     "why": "Resolves the model profile and sets CLAUDE_CODE_MAX_CONTEXT_TOKENS through a materialized settings file for \"profiled-external\" models, logging under [claude-context-profile]."
-   }
-  ],
-  "prepareDrainTurnContext": [
-   {
-    "version": "0.3.7",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "**session-manager**: Streaming turn admission control — new ingress enters a live CLI session without interrupting the active drain. When the CLI's result is delayed (e.g. background tasks polling), later messages are admitted into the same streaming session via a drain-scoped callback",
-    "why": "Turn preparation (effective config, system prompt, transient blocks, coalesced prompt) factored out of the drain and called from both drainSessionMailbox and createSessionManager, so an admitted message can be prepared outside the original drain call."
-   },
-   {
-    "version": "0.8.7",
-    "kind": "changed",
-    "confidence": "medium",
-    "changelog": "**Every channel session gets a role.** The session aliased `main` reads a short main-role text, every other channel session a member-role text.",
-    "why": "Passes `options.rolePrompt` to buildSystemPromptForChannelConfig."
    }
   ],
   "prependPendingInterruptMarker": [
@@ -3361,15 +3290,13 @@
     "confidence": "medium",
     "changelog": "refactor: simplify host onboarding auth flow",
     "why": "Reads the auth source from the environment, validated by isClaudeAuthSource."
-   }
-  ],
-  "readDrainLockFile": [
+   },
    {
-    "version": "0.3.5",
+    "version": "0.9.1",
     "kind": "changed",
-    "confidence": "medium",
-    "changelog": "**runner**: Keep session lock heartbeat and release ownership inside the active drain so actors that never acquired the lock cannot renew or delete it.",
-    "why": "Reads the drain lock file so acquireSessionDrainLock and refreshSessionDrainLockHeartbeat can check who owns the lock before renewing it."
+    "confidence": "high",
+    "changelog": "the `ALADUO_AUTH_SOURCE` alias",
+    "why": "The fallback to e.ALADUO_AUTH_SOURCE was removed."
    }
   ],
   "readEventAtIndexedOffset": [
@@ -3624,15 +3551,6 @@
     "why": "Implements spine.record: validates params, checks a reserved source, dedups by computeDedupKey/registry and appends with createSpineEvent/atomicAppendEvent."
    }
   ],
-  "recordPendingInterruptMarker": [
-   {
-    "version": "0.8.2",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "The model is told when a human ended its turn",
-    "why": "Stores the selected marker on the session as pendingInterruptMarker after an abort."
-   }
-  ],
   "recordTelemetryMetric": [
    {
     "version": "0.4.5",
@@ -3685,15 +3603,6 @@
     "confidence": "high",
     "changelog": "feat(session): reader fallback chain and session_key backfill (3fd1b1e)",
     "why": "Takes session_key from state.json, otherwise falls back to the registry files and writes the found session_key back into state.json."
-   }
-  ],
-  "releaseSessionDrainLock": [
-   {
-    "version": "0.3.5",
-    "kind": "changed",
-    "confidence": "medium",
-    "changelog": "**runner**: Keep session lock heartbeat and release ownership inside the active drain so actors that never acquired the lock cannot renew or delete it.",
-    "why": "Release path of the session drain lock changed in this release, matching the ownership fix."
    }
   ],
   "removeDotEnvKeyLines": [
@@ -3879,6 +3788,13 @@
     "confidence": "high",
     "changelog": "A periodic job that does not depend on prior-run state can set `stateless: true`",
     "why": "Job file frontmatter now writes stateless"
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "`additionalDirectories` (job frontmatter, channel kind and instance config, `duoduo session config`).",
+    "why": "The job-file renderer no longer emits the additionalDirectories frontmatter key."
    }
   ],
   "renderJobMissionBlock": [
@@ -4038,15 +3954,6 @@
     "confidence": "medium",
     "changelog": "one distils raw experience into fragments",
     "why": "Signal body: \"dream over this bounded interval — judge each external event\", i.e. distil raw events of var/events/<date>.jsonl."
-   }
-  ],
-  "renderSessionMailboxFile": [
-   {
-    "version": "0.3.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "Cross-cutting runtime I/O optimizations — caching, append-only mailbox, sharded registry, and lazy reads across hot paths.",
-    "why": "Renders \"# Session Mailbox\" with \"## Inbox\" and \"## Notes\" from the append-only parts, so the markdown is derived instead of edited in place."
    }
   ],
   "renderSkipRewindBlock": [
@@ -4277,6 +4184,15 @@
     "why": "Reads exactly the two env flags ALADUO_EXP_MEMORY_CHECK and ALADUO_EXP_MEMORY_FORGET the entry names."
    }
   ],
+  "resolveMetaPromptText": [
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "Sessions on hosts that do not set `ALADUO_BOOTSTRAP_DIR` ran without the identity layer.",
+    "why": "It now reads resolveRuntimePaths().bootstrapDir instead of the raw ALADUO_BOOTSTRAP_DIR env, so the default dir supplies meta-prompt.md."
+   }
+  ],
   "resolveNotifyTargetSessionKey": [
    {
     "version": "0.6.2",
@@ -4390,6 +4306,13 @@
     "confidence": "high",
     "changelog": "**Every channel session gets a role.** The session aliased `main` reads a short main-role text, every other channel session a member-role text.",
     "why": "Reads `roles/${role}.md` under ALADUO_BOOTSTRAP_DIR or beside ALADUO_META_PROMPT_PATH."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "Sessions on hosts that do not set `ALADUO_BOOTSTRAP_DIR` ran without the identity layer.",
+    "why": "It now resolves roles/<role>.md under resolveRuntimePaths().bootstrapDir instead of the raw ALADUO_BOOTSTRAP_DIR env."
    }
   ],
   "resolveRuntimePaths": [
@@ -4399,6 +4322,13 @@
     "confidence": "medium",
     "changelog": "feat(daemon): launchd-based process management for macOS",
     "why": "Shared path resolver that now includes daemon.stdout.log/daemon.stderr.log (the log files a launchd job writes) and kernelDir (the kernel_dir the entry adds to system.runtime.info)."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "Sessions on hosts that do not set `ALADUO_BOOTSTRAP_DIR` ran without the identity layer.",
+    "why": "bootstrapDir now treats a blank ALADUO_BOOTSTRAP_DIR as unset and falls back to the package bootstrap directory."
    }
   ],
   "resolveSessionByKeyOrAlias": [
@@ -4424,24 +4354,6 @@
     "confidence": "medium",
     "changelog": "A new runtime value, `void`, for channel plugins whose sessions never run a model. A message to a void session is written to the spine and the outbox and wakes nothing.",
     "why": "Reads a session's source channel descriptor and kind config to resolve its layered runtime, which isVoidRuntimeSession compares with \"void\"."
-   }
-  ],
-  "resolveSessionMailboxDir": [
-   {
-    "version": "0.3.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "Cross-cutting runtime I/O optimizations — caching, append-only mailbox, sharded registry, and lazy reads across hot paths.",
-    "why": "Path helper for the new session mailbox/ directory."
-   }
-  ],
-  "resolveSessionMailboxNotesPath": [
-   {
-    "version": "0.3.1",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "Cross-cutting runtime I/O optimizations — caching, append-only mailbox, sharded registry, and lazy reads across hot paths.",
-    "why": "Path helper for mailbox/notes.jsonl, the append-only notes log."
    }
   ],
   "resolveSessionMailboxPendingDir": [
@@ -4487,33 +4399,6 @@
     "confidence": "medium",
     "changelog": "Set a default model for Claude, Codex, pi or Grok, globally or per channel kind or per channel instance, with the most specific layer winning.",
     "why": "Resolves a turn's model from the per-runtime setting (readRuntimeModelSetting) and returns which layer supplied it."
-   }
-  ],
-  "retireListedPartitions": [
-   {
-    "version": "0.8.0",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "The `memory-weaver` subconscious partition is **replaced** by two partitions. Existing partition prompts are never overwritten by an upgrade, so nothing changes until you refresh them",
-    "why": "Runs retirePartitionOnce over the retired list at init and logs failures."
-   }
-  ],
-  "retirePartitionOnce": [
-   {
-    "version": "0.8.0",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "The `memory-weaver` subconscious partition is **replaced** by two partitions. Existing partition prompts are never overwritten by an upgrade, so nothing changes until you refresh them",
-    "why": "Flips schedule.enabled to false once for a partition \"bootstrap no longer ships\", leaving re-enabled or unreadable charters alone."
-   }
-  ],
-  "rewriteSessionKeyInStateAndMeta": [
-   {
-    "version": "0.8.10",
-    "kind": "changed",
-    "confidence": "medium",
-    "changelog": "**Front matter never runs code.**",
-    "why": "Now parses session meta front matter with the options object that disables the js/javascript engines."
    }
   ],
   "routeContractDecision": [
@@ -4641,6 +4526,13 @@
     "confidence": "high",
     "changelog": "**`ManageJob` requires `action`.** A call without it used to be answered with the job list and no error",
     "why": "The literal \"action is required\" appears in the bundle first in v0.8.3, inside runManageJobTool."
+   },
+   {
+    "version": "0.9.1",
+    "kind": "changed",
+    "confidence": "high",
+    "changelog": "A `ManageJob` call that still passes it is refused with a message naming the argument.",
+    "why": "The code now throws \"additionalDirectories is no longer a ManageJob argument...\"."
    }
   ],
   "runMemoryCheckTick": [
@@ -4774,15 +4666,6 @@
     "confidence": "medium",
     "changelog": "The footer also shows which model was actually billed (served model may differ from the requested model). The footer reflects per-turn deltas, not process-global accumulators.",
     "why": "Selects the model with the most input tokens in modelUsage, i.e. the model actually billed for the turn."
-   }
-  ],
-  "selectInterruptMarkerText": [
-   {
-    "version": "0.8.2",
-    "kind": "born",
-    "confidence": "medium",
-    "changelog": "The model is told when a human ended its turn",
-    "why": "Chooses the marker text for an abort reason (\"user-cancel\")."
    }
   ],
   "selectProfileIssuesForModel": [
@@ -5097,18 +4980,13 @@
    "getCachedHostBootId",
    "initAbortableAsyncQueueModule",
    "isRuntimeWriterLockStale",
-   "readStatus",
    "recordTelemetryMetric",
    "renderNotifyToolDescription",
    "runTimedDrainPhase",
-   "stringifyToolResultContent",
-   "writeStatus"
+   "stringifyToolResultContent"
   ],
   "0.3.1": [
-   "hasUnqueuedPendingOutboxRecords",
-   "initOutboxStoreModule",
-   "listRetryableOutboxRecords",
-   "resolveOutboxPendingQueuePath"
+   "listRetryableOutboxRecords"
   ],
   "0.4.0": [
    "inferActorOriginFromSessionKey"
@@ -5173,7 +5051,6 @@
    "parseEffectivenessTrajectory",
    "parseUpdaterGuidanceVerdict",
    "rankEffectivenessTrajectory",
-   "resolveGitToplevelSync",
    "resolveMemoryDirs",
    "resolveMemoryLinkTargets",
    "scanWikiLinkOccurrences",
@@ -5234,26 +5111,21 @@
   "0.8.0": [
    "appendPiConfigIssues",
    "buildGapReadFaultResult",
-   "computeLegacyJobSessionKey",
    "computeStreamingConfigSignature",
    "extractJobCompletePayload",
    "extractJobCompletionJobId",
    "flagStreamRecreationOnModelReject",
-   "interruptActorQuery",
    "isClaudeRuntimeOrDefault",
    "isIndexLoadStillCurrent",
    "isLiveStreamRebuildRequired",
    "issueWorkerToolContextToken",
-   "markTurnSkippedFromSkipRecord",
    "memoizeIndexLoad",
-   "migrateLegacyJobSessionKeys",
    "narrowToModelSettableAdapter",
    "normalizeOptionalEnvString",
    "projectJobPromptContext",
    "readLiveStreamContextToken",
    "readMemoryMaxLinesLimit",
    "recordUnreadableUnlessMissing",
-   "rewriteSessionKeyInStateAndMeta",
    "shutdownActorRuntimeAdapter",
    "snapshotInflightEventIds",
    "teardownStreamingSession",
@@ -5348,6 +5220,110 @@
    "runManageJobTool",
    "spawnAcpJsonRpcProcess",
    "unwrapAgyCallMcpTool"
+  ],
+  "0.9.1": [
+   "CHANNEL_CONFIG_KEY_TYPES",
+   "accumulateDrainRecordIntoSummary",
+   "addUsageSummaryTotals",
+   "appendBeforeExecuteGateway",
+   "appendOutboxPendingQueueRecord",
+   "applyJobSdkConfigOverride",
+   "batchDrainItems",
+   "buildBaseInstructions",
+   "buildCodexDynamicTools",
+   "buildDeveloperInstructions",
+   "buildEffectiveChannelConfig",
+   "buildSessionIndexEntry",
+   "buildSessionInfoFromState",
+   "buildSystemConfigReport",
+   "buildTurnSdkRunConfig",
+   "checkAgyAvailability",
+   "checkGrokAvailability",
+   "classifyDrainBatchClass",
+   "classifyGatewayCommandIntent",
+   "clearModelOverrideOnRuntimeFlip",
+   "computeDrainCoalesceKey",
+   "createAgentSdkAdapter",
+   "createAgyAcpAdapter",
+   "createAladuoMcpServer",
+   "createClaudeStreamingSessionFactory",
+   "createCodexAppServerAdapter",
+   "createDaemon",
+   "createEmptyUsageSummary",
+   "createGrokAcpAdapter",
+   "createMetaSession",
+   "createModelCommandResolvers",
+   "createOutboxDeliveryManager",
+   "createPiWorkerAdapter",
+   "createSessionManager",
+   "createSessionSubscriptionRegistry",
+   "deliverRouteEventToSession",
+   "drainSessionMailbox",
+   "emitDrainOutputRecords",
+   "ensureSessionMailboxPendingDir",
+   "executeGatewayCommand",
+   "extractJobSdkConfig",
+   "generateAllPartitionCodexAgents",
+   "handlePiToolEndObservation",
+   "ingestChannelCommand",
+   "ingestChannelMessage",
+   "initAcpProcessConstantsModule",
+   "initAgentSdkAdapterModule",
+   "initAgyAcpRuntimeModule",
+   "initChannelConfigFrontmatterModule",
+   "initChannelProtocolModule",
+   "initCodexAppServerModule",
+   "initGrokAcpRuntimeModule",
+   "initInterruptMarkerTextModule",
+   "initJobManagerModule",
+   "initMailboxDrainRunnerModule",
+   "initManageJobToolModule",
+   "initMemorySignalDeliveryModule",
+   "initMetaSessionModule",
+   "initOrphanMemoryModule",
+   "initPiWorkerAdapterModule",
+   "initRuntimeInitializationModule",
+   "initSkipToolModule",
+   "initSubconsciousPlaylistModule",
+   "initWorkerToolContextModule",
+   "initializeRuntime",
+   "isClaudeRuntimeOrDefault",
+   "isMergeableDrainBatch",
+   "isSystemRuntimeInfo",
+   "issueWorkerToolContextToken",
+   "listRetryableOutboxRecords",
+   "loadSubconsciousPartitions",
+   "main",
+   "mergeInboxIntoMailbox",
+   "normalizeTurnAbortReason",
+   "notAcceptedIfAborted",
+   "parseChannelConfigFields",
+   "parseSdkConfigFrontmatter",
+   "prepareJobExecutionWorkspace",
+   "readDeliveryCursorFile",
+   "readRoutingTarget",
+   "recordOutboxDeliveryAttempt",
+   "rehydrateSessionState",
+   "renderMailboxEventPrompt",
+   "replayOutboxBacklogToSubscriber",
+   "replyToGatewayCommandEvent",
+   "resolveAdditionalDirClaudeMdAutoload",
+   "resolveEventSourceChannelId",
+   "resolveIngressWorkspace",
+   "resolvePreemptFromCommandText",
+   "resolveReplyTargetSessionKeys",
+   "resolveRoutingTarget",
+   "resolveTurnEffortWithLayer",
+   "resolveTurnModelWithLayer",
+   "runCadenceTick",
+   "runDrainTurnWithResumeFallback",
+   "runHistoryControlCommand",
+   "runInstructionsFingerprintGuard",
+   "runSkipTool",
+   "shutdownDaemon",
+   "spawnAcpJsonRpcProcess",
+   "teardownStreamingSession",
+   "writeInstanceModelAlias"
   ]
  }
 }
