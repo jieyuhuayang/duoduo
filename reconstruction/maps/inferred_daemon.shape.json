@@ -13361,6 +13361,481 @@
       "params": 1,
       "literals": [],
       "props": []
+    },
+    "loadOutboxPendingIndex": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "failed",
+        "pending"
+      ],
+      "props": [
+        "attempts",
+        "channel_kind",
+        "clear",
+        "created_at",
+        "filter",
+        "id",
+        "map",
+        "session_key",
+        "set",
+        "sort",
+        "status"
+      ]
+    },
+    "writeOutboxRecordFile": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "pending"
+      ],
+      "props": [
+        "access",
+        "attempts",
+        "channel_kind",
+        "created_at",
+        "dirname",
+        "id",
+        "session_key",
+        "status"
+      ]
+    },
+    "removeOutboxPendingQueueRecord": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "delete",
+        "get",
+        "map",
+        "outboxDir"
+      ]
+    },
+    "renderSessionNotifyBlock": {
+      "kind": "function",
+      "params": 7,
+      "literals": [
+        "\n</notify-content>",
+        "\n<notify-content>\n",
+        "  call Skip to suppress output.",
+        "  etc.): perform that work; do not just forward the text.",
+        "  from your own conclusions; do not merely paraphrase.",
+        "  recommendations (as opposed to looked-up facts it was sent to retrieve), distinguish those",
+        "  this channel: respond here. If the content carries the other session's judgments or",
+        " schedule=\"one-shot\">",
+        " schedule=\"periodic\">",
+        "\"). Align your handling with that outstanding request before deciding whether to respond, route, or Skip.",
+        "- If it is not relevant right now: call Skip to suppress output.",
+        "- If no user action is needed: call Skip to suppress output.",
+        "- If the insight is actionable or interesting: present it naturally to the user.",
+        "- If the signal warrants user attention: summarize and present the finding.",
+        "- If the user explicitly requested this task: summarize and present the findings.",
+        "- If this was genuinely a silent/passive operation (e.g. auto-ingestion) and the user needs no update: call Skip to suppress output.",
+        "- It is a duplicate, a passive heads-up, already delivered elsewhere, or not relevant here:",
+        "- It is a handoff that needs follow-up work (further analysis, another Notify, a file send,",
+        "- The user in this channel is waiting for this, or it carries actionable information for",
+        "</session-notify>",
+        "<session-notify event=\"notify\" ",
+        "A background monitoring job has detected a signal requiring attention.",
+        "A background process has surfaced an insight for the user.",
+        "A background task you dispatched has completed and returned its result."
+      ],
+      "props": [
+        "deliveredAt",
+        "filter",
+        "join",
+        "sentAt"
+      ]
+    },
+    "handleAgentSdkStreamMessage": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "assistant",
+        "object",
+        "stream_event",
+        "string",
+        "thought_chunk",
+        "tool_input_delta",
+        "tool_result",
+        "tool_use",
+        "user"
+      ],
+      "props": [
+        "content",
+        "emitExecutionEvent",
+        "emitStreamChunk",
+        "event",
+        "get",
+        "id",
+        "includes",
+        "index",
+        "input",
+        "isArray",
+        "isDelta",
+        "is_error",
+        "message",
+        "name",
+        "onToolResult",
+        "partialJson",
+        "set",
+        "text",
+        "toolBlockIndexMap",
+        "toolName",
+        "toolUseId",
+        "toolUseMap",
+        "tool_use_id",
+        "type"
+      ]
+    },
+    "buildToolInputJsonSchema": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "input"
+      ],
+      "props": [
+        "$schema",
+        "object",
+        "toJSONSchema"
+      ]
+    },
+    "isToolErrorResultText": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "Error:"
+      ],
+      "props": [
+        "startsWith"
+      ]
+    },
+    "listOfferedToolSpecs": {
+      "kind": "function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "call",
+        "description",
+        "filter",
+        "includes",
+        "map",
+        "name",
+        "offered",
+        "shape"
+      ]
+    },
+    "isSuccessfulSkipToolCall": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "isError",
+        "toolId"
+      ]
+    },
+    "initJobWorkspacePathModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "workspaces/by-id"
+      ],
+      "props": [],
+      "values": [
+        "de7f43c2088d5b92"
+      ]
+    },
+    "initWorkerToolSpecsModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "Error: the aladuo daemon backchannel is not configured for this worker (missing "
+      ],
+      "props": [],
+      "values": []
+    },
+    "rejectAdditionalDirectoriesArg": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "additionalDirectories is no longer a ManageJob argument. No job was created. Name any directory the job needs by its path in the instruction text, and send the whole create call again without additionalDirectories."
+      ],
+      "props": [
+        "isArray",
+        "length"
+      ]
+    },
+    "parseManageJobBooleanArg": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "Send the boolean true or false.",
+        "boolean",
+        "false",
+        "string",
+        "true"
+      ],
+      "props": [
+        "toLowerCase",
+        "trim"
+      ]
+    },
+    "parseManageJobStringListArg": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "Send a JSON array of strings, such as [\"Read\", \"Bash(git diff:*)\"].",
+        "string"
+      ],
+      "props": [
+        "every",
+        "isArray",
+        "parse",
+        "startsWith",
+        "trim"
+      ]
+    },
+    "parseManageJobPromptMode": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "Send \"append\" or \"override\", or leave it out.",
+        "append",
+        "override",
+        "prompt_mode"
+      ],
+      "props": []
+    },
+    "listPartitionContractStatuses": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "partition-absent",
+        "valid"
+      ],
+      "props": [
+        "consumes",
+        "enabled",
+        "isDirectory",
+        "name",
+        "push",
+        "readdirSync",
+        "sort",
+        "state"
+      ]
+    },
+    "listKernelGitTrackedPaths": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "--literal-pathspecs",
+        "ls-files",
+        "utf8"
+      ],
+      "props": [
+        "error",
+        "filter",
+        "length",
+        "split",
+        "status",
+        "stdout"
+      ]
+    },
+    "initMailboxMergeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "MailboxMergeReadError",
+        "mailbox merge top-level inbox read failed: "
+      ],
+      "props": [
+        "cause",
+        "message",
+        "name"
+      ],
+      "values": [
+        "5feceb66ffc86f38",
+        "b17ef6d19c7a5b1e"
+      ]
+    },
+    "buildWorkerToolSpecs": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "description",
+        "map",
+        "name",
+        "shape"
+      ]
+    },
+    "parseClaudeModelProfiles": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "not-a-map",
+        "object"
+      ],
+      "props": [
+        "entries",
+        "isArray",
+        "ok",
+        "profile",
+        "push",
+        "reason"
+      ]
+    },
+    "readFrontmatterStringList": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "filter",
+        "isArray",
+        "length",
+        "map",
+        "trim"
+      ]
+    },
+    "readEventSourceChannelDescriptor": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "channel_id",
+        "kind"
+      ]
+    },
+    "setClaudeModelAliasEntry": {
+      "kind": "function",
+      "params": 3,
+      "literals": [
+        "model_aliases"
+      ],
+      "props": []
+    },
+    "updateInstanceClaudeBlockCas": {
+      "kind": "async function",
+      "params": 4,
+      "literals": [
+        "CAS retries exhausted for channel \"",
+        "claude",
+        "daemon",
+        "no instance descriptor for channel \"",
+        "unparseable"
+      ],
+      "props": [
+        "claude",
+        "data",
+        "error",
+        "fm",
+        "hasOwn",
+        "ok",
+        "reason",
+        "revision"
+      ]
+    },
+    "readPiSkipToolReason": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "is_error",
+        "reason",
+        "result_json",
+        "tool_name",
+        "trim"
+      ]
+    },
+    "probeRuntimeCliVersion": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        " --version' returns; the next turn probes again.",
+        " is unavailable. Check that '",
+        " s, so ",
+        "') did not answer '--version' within ",
+        "') is not installed or not in PATH. ",
+        "--version"
+      ],
+      "props": [
+        "killed"
+      ]
+    },
+    "initCliVersionProbeModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [],
+      "props": [],
+      "values": [
+        "0f8eb4b72b6e0c9e"
+      ]
+    },
+    "toAcpJsonRpcError": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "object",
+        "string"
+      ],
+      "props": [
+        "assign",
+        "code",
+        "data",
+        "message",
+        "stringify"
+      ]
+    },
+    "createAcpTurnTracker": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "abort",
+        "agent_message_chunk",
+        "agent_thought_chunk",
+        "completed",
+        "failed",
+        "text",
+        "thought_chunk",
+        "tool_call",
+        "tool_call_update",
+        "tool_result",
+        "tool_use"
+      ],
+      "props": [
+        "addEventListener",
+        "cancel",
+        "clear",
+        "content",
+        "firstTokenLatencyMs",
+        "get",
+        "id",
+        "idPrefix",
+        "now",
+        "onExecutionEvent",
+        "onStream",
+        "push",
+        "reason",
+        "removeEventListener",
+        "selfCancelled",
+        "sessionId",
+        "sessionUpdate",
+        "set",
+        "skipObserved",
+        "startedAt",
+        "status",
+        "textParts",
+        "toolCall",
+        "toolCallId",
+        "toolNames",
+        "toolResultName",
+        "tool_call_id",
+        "unshift"
+      ]
     }
   }
 }
