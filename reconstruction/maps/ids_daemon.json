@@ -137,6 +137,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "appendDrainRecord": {
+    "id": "f_fcaf013c83b4708e",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "appendEventIdIndexEntry": {
     "id": "f_6d05f0a75bd826f6",
     "kind": "function",
@@ -1007,6 +1013,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "createUsageSummaryCache": {
+    "id": "f_2e1a5e9a2560aaa6",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "createVoidAwareAttachmentCallbacks": {
     "id": "f_9fa428c22f72c5e9",
     "kind": "function",
@@ -1127,6 +1139,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "detectInProcessBreak": {
+    "id": "f_40e3ed726c391296",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "detectOrphanMemory": {
     "id": "f_e5fc23584b989412",
     "kind": "function",
@@ -1138,6 +1156,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "drainRecordPath": {
+    "id": "f_3ef853db1c00dd1b",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "drainSessionMailbox": {
     "id": "f_337a15bdbd42d32f",
@@ -3317,6 +3341,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readAllSessionSummaries": {
+    "id": "f_1af803bd6969c2dc",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "readChannelDescriptor": {
     "id": "f_067512bfdd35b36d",
     "kind": "function",
@@ -3331,6 +3361,12 @@
   },
   "readDeliveryCursorFile": {
     "id": "f_abc0a3b7b16b0d2b",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
+  "readDrainRecords": {
+    "id": "f_594857deff6102ad",
     "kind": "function",
     "disamb": null,
     "since": "v0.9.1"
@@ -3364,6 +3400,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "readGlobalUsageTotals": {
+    "id": "f_49feec816bece8d5",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "readIntuitionWeaverLastFinishedMs": {
     "id": "f_254e471209ce7f55",
@@ -4786,6 +4828,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "summarizeDrainRecords": {
+    "id": "f_c7cae81cbd68a0f8",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "teardownStreamingSession": {
     "id": "f_0ce89bbb82b1b986",

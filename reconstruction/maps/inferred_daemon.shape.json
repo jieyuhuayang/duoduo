@@ -13261,6 +13261,106 @@
         "d27b0bc407c66994",
         "f418b9272d4e611a"
       ]
+    },
+    "appendDrainRecord": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "utf8"
+      ],
+      "props": [
+        "appendFile",
+        "session_key",
+        "usageDir"
+      ]
+    },
+    "createUsageSummaryCache": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "all",
+        "catch",
+        "endsWith",
+        "filter",
+        "get",
+        "join",
+        "length",
+        "map",
+        "offset",
+        "push",
+        "readdir",
+        "set",
+        "size",
+        "slice",
+        "stat",
+        "summary",
+        "total_drains",
+        "usageDir"
+      ]
+    },
+    "detectInProcessBreak": {
+      "kind": "function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "cache_creation_input_tokens",
+        "cache_read_input_tokens"
+      ]
+    },
+    "drainRecordPath": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        ".jsonl"
+      ],
+      "props": [
+        "join",
+        "usageDir"
+      ]
+    },
+    "readAllSessionSummaries": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        ".jsonl"
+      ],
+      "props": [
+        "catch",
+        "endsWith",
+        "readdir",
+        "slice",
+        "total_drains",
+        "usageDir"
+      ]
+    },
+    "readDrainRecords": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [],
+      "props": [
+        "push"
+      ]
+    },
+    "readGlobalUsageTotals": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        ".jsonl"
+      ],
+      "props": [
+        "catch",
+        "endsWith",
+        "readdir",
+        "slice",
+        "usageDir"
+      ]
+    },
+    "summarizeDrainRecords": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": []
     }
   }
 }

@@ -798,5 +798,13 @@
   "ZC": "initAcpProcessConstantsModule",
   "aK": "initPiWorkerAdapterModule",
   "ty": "spawnAcpJsonRpcProcess",
-  "ly": "initAgyAcpRuntimeModule"
+  "ly": "initAgyAcpRuntimeModule",
+  "py": "appendDrainRecord",
+  "MSe": "createUsageSummaryCache",
+  "$Se": "detectInProcessBreak",
+  "fy": "drainRecordPath",
+  "ASe": "readAllSessionSummaries",
+  "uO": "readDrainRecords",
+  "DSe": "readGlobalUsageTotals",
+  "jS": "summarizeDrainRecords"
 }
