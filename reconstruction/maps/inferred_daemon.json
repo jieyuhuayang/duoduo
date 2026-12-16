@@ -835,5 +835,6 @@
   "iy": "probeRuntimeCliVersion",
   "YC": "initCliVersionProbeModule",
   "Jpt": "toAcpJsonRpcError",
-  "nO": "createAcpTurnTracker"
+  "nO": "createAcpTurnTracker",
+  "VS": "initSharedToolSpecListModule"
 }

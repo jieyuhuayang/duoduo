@@ -13836,6 +13836,30 @@
         "tool_call_id",
         "unshift"
       ]
+    },
+    "initSharedToolSpecListModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "codex",
+        "foreground",
+        "meta",
+        "system"
+      ],
+      "props": [
+        "bus",
+        "callerJobCron",
+        "callerRuntime",
+        "finalSubscriberCount",
+        "getNotifyDepth",
+        "jobScheduleType",
+        "onNotifyCalled",
+        "paths",
+        "resolveMain",
+        "sessionContextKind",
+        "sessionKey"
+      ],
+      "values": []
     }
   }
 }

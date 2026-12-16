@@ -2027,6 +2027,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "initSharedToolSpecListModule": {
+    "id": "m_cbe5e8da29bd09b8",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "initSkipToolModule": {
     "id": "m_d0df454c3346bf2d",
     "kind": "moduleInit",

@@ -394,6 +394,7 @@
   "initRuntimeInitializationModule": "10-runtime-host",
   "initRuntimeValidationModule": "10-runtime-host",
   "initSessionLockAndArchivingModule": "03-session-actor",
+  "initSharedToolSpecListModule": "07-runtime-codex",
   "initSkipToolModule": "05-drain-turn",
   "initSpineEventLogModule": "01-spine-wal",
   "initSubconsciousPlaylistModule": "08-cadence-subconscious",
