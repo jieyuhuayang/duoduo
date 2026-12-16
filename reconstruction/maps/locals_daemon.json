@@ -51,7 +51,7 @@
       "src": "llm"
     },
     {
-      "ctx": "380af1a5729b45ca",
+      "ctx": "d9b6a443f6a45399",
       "occ": 0,
       "name": "hasCacheCreation",
       "src": "llm"
@@ -175,50 +175,6 @@
       "src": "llm"
     }
   ],
-  "acquireSessionDrainLock": [
-    {
-      "ctx": "db6289bf450a68ff",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "d4a74eb0f8d2c0c4",
-      "occ": 0,
-      "name": "sessionRef",
-      "src": "llm"
-    },
-    {
-      "ctx": "1a2b4a8cd96e1e9e",
-      "occ": 0,
-      "name": "options",
-      "src": "llm"
-    },
-    {
-      "ctx": "6f12123f716acf4d",
-      "occ": 0,
-      "name": "now",
-      "src": "llm"
-    },
-    {
-      "ctx": "11da11ae7c83184c",
-      "occ": 0,
-      "name": "ttlMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "2cd61404167c8044",
-      "occ": 0,
-      "name": "pid",
-      "src": "llm"
-    },
-    {
-      "ctx": "7cc1c3bebb7d8589",
-      "occ": 0,
-      "name": "lock",
-      "src": "llm"
-    }
-  ],
   "addToNumericField": [
     {
       "ctx": "3302b1a9d23a96d8",
@@ -256,32 +212,6 @@
       "ctx": "5722a803e633af3e",
       "occ": 0,
       "name": "summary",
-      "src": "llm"
-    }
-  ],
-  "advanceConsumerWatermark": [
-    {
-      "ctx": "7d5e9ec890817b35",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "b9e6a08cba6980bf",
-      "occ": 0,
-      "name": "consumerId",
-      "src": "llm"
-    },
-    {
-      "ctx": "135c03e76d860414",
-      "occ": 0,
-      "name": "eventId",
-      "src": "llm"
-    },
-    {
-      "ctx": "5da0ad72c090f812",
-      "occ": 0,
-      "name": "now",
       "src": "llm"
     }
   ],
@@ -401,7 +331,7 @@
       "src": "llm"
     },
     {
-      "ctx": "03d55c8d89d640a5",
+      "ctx": "f604d26a67bec792",
       "occ": 0,
       "name": "dedupResult",
       "src": "llm"
@@ -413,55 +343,37 @@
       "src": "llm"
     },
     {
-      "ctx": "71431c800220b563",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "b0003805fb11e258",
+      "ctx": "708098823d2d12c5",
       "occ": 0,
       "name": "mailboxFile",
       "src": "llm"
     },
     {
-      "ctx": "365fa11b10531426",
+      "ctx": "62e974ef516407f8",
       "occ": 0,
       "name": "enqueued",
       "src": "llm"
     },
     {
-      "ctx": "9e126e6492f71182",
+      "ctx": "705588a58516f747",
       "occ": 0,
       "name": "gatewayResponse",
       "src": "llm"
     },
     {
-      "ctx": "12f1f2ba388ccf5f",
+      "ctx": "e957479dcc83f254",
       "occ": 0,
       "name": "gatewayOutboxId",
       "src": "llm"
     },
     {
-      "ctx": "5e15aedf27c665bd",
+      "ctx": "7568c2bf8cd9019a",
       "occ": 0,
       "name": "commandReply",
       "src": "llm"
     },
     {
-      "ctx": "374ce0254f718b49",
-      "occ": 0,
-      "name": "metaSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "3f2b2cd565dd083c",
-      "occ": 0,
-      "name": "mailboxLine",
-      "src": "llm"
-    },
-    {
-      "ctx": "b1609a6ebfdeb59a",
+      "ctx": "b9442b620586263a",
       "occ": 0,
       "name": "commandText",
       "src": "llm"
@@ -479,7 +391,7 @@
       "src": "llm"
     },
     {
-      "ctx": "506b14402fce8a05",
+      "ctx": "ab40bd7e2ff0d6d5",
       "occ": 0,
       "name": "mailboxLine",
       "src": "llm"
@@ -631,19 +543,19 @@
   ],
   "appendOutboxPendingQueueRecord": [
     {
-      "ctx": "f78bb19a9ac2f523",
+      "ctx": "c16115c50be2f8c9",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "7c92eba54852c55b",
+      "ctx": "c22d782320e52f27",
       "occ": 0,
-      "name": "record",
+      "name": "queueRecord",
       "src": "llm"
     },
     {
-      "ctx": "951e735d3754ab33",
+      "ctx": "b4a62e25ad56c855",
       "occ": 0,
       "name": "queueIndex",
       "src": "llm"
@@ -686,38 +598,6 @@
       "ctx": "517734e919d27473",
       "occ": 0,
       "name": "additional",
-      "src": "llm"
-    }
-  ],
-  "appendSessionMailboxNote": [
-    {
-      "ctx": "1cbf24889afc2a85",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "bf6e98f84b180314",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "97e83f3c5b707706",
-      "occ": 0,
-      "name": "note",
-      "src": "llm"
-    },
-    {
-      "ctx": "d219c769cd32ac0c",
-      "occ": 0,
-      "name": "now",
-      "src": "llm"
-    },
-    {
-      "ctx": "600eb5d803e3b6a2",
-      "occ": 0,
-      "name": "record",
       "src": "llm"
     }
   ],
@@ -936,152 +816,6 @@
       "ctx": "b81a079122427742",
       "occ": 0,
       "name": "eventId",
-      "src": "llm"
-    }
-  ],
-  "archiveLegacyRegistrySessionsDir": [
-    {
-      "ctx": "ce9b2d1bfe79f92d",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "d49ca48ba04da585",
-      "occ": 0,
-      "name": "entries",
-      "src": "llm"
-    },
-    {
-      "ctx": "02c3856f0b3a8875",
-      "occ": 0,
-      "name": "backfilled",
-      "src": "llm"
-    },
-    {
-      "ctx": "6f4b17d90f77f67e",
-      "occ": 0,
-      "name": "skipped",
-      "src": "llm"
-    },
-    {
-      "ctx": "c9e605073b0d6c13",
-      "occ": 0,
-      "name": "fileName",
-      "src": "llm"
-    },
-    {
-      "ctx": "1e6882f7c7a3f310",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "d6f613c41e0fbc15",
-      "occ": 0,
-      "name": "filePath",
-      "src": "llm"
-    },
-    {
-      "ctx": "ca7fb9452eede641",
-      "occ": 0,
-      "name": "raw",
-      "src": "llm"
-    },
-    {
-      "ctx": "397c5b14d7e09917",
-      "occ": 0,
-      "name": "legacyRecord",
-      "src": "llm"
-    },
-    {
-      "ctx": "7b113502162ffa24",
-      "occ": 0,
-      "name": "seed",
-      "src": "llm"
-    },
-    {
-      "ctx": "42039bdfeb918082",
-      "occ": 0,
-      "name": "field",
-      "src": "llm"
-    },
-    {
-      "ctx": "73727e0800d73ac0",
-      "occ": 0,
-      "name": "value",
-      "src": "llm"
-    },
-    {
-      "ctx": "2e624f18a2b564b4",
-      "occ": 0,
-      "name": "sessionHash",
-      "src": "llm"
-    },
-    {
-      "ctx": "6a8752c2db3817e0",
-      "occ": 0,
-      "name": "sessionDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "440574e80de6fb3b",
-      "occ": 0,
-      "name": "statePath",
-      "src": "llm"
-    },
-    {
-      "ctx": "9f89867ace4b626c",
-      "occ": 0,
-      "name": "archiveRoot",
-      "src": "llm"
-    },
-    {
-      "ctx": "86f6d45f7a1b4a5a",
-      "occ": 0,
-      "name": "alreadyArchived",
-      "src": "llm"
-    },
-    {
-      "ctx": "fa302c3ddbf16458",
-      "occ": 0,
-      "name": "archivedName",
-      "src": "llm"
-    },
-    {
-      "ctx": "280543a39921c002",
-      "occ": 0,
-      "name": "existingState",
-      "src": "llm"
-    },
-    {
-      "ctx": "1d359eeaa1a1aa22",
-      "occ": 0,
-      "name": "merged",
-      "src": "llm"
-    },
-    {
-      "ctx": "2fb78e4b40d8fbcd",
-      "occ": 0,
-      "name": "timestamp",
-      "src": "llm"
-    },
-    {
-      "ctx": "e6eb0b27af962574",
-      "occ": 0,
-      "name": "legacyRoot",
-      "src": "llm"
-    },
-    {
-      "ctx": "3b0b841b3a3abd90",
-      "occ": 0,
-      "name": "legacySessionsDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "ee179e810cfa69cc",
-      "occ": 0,
-      "name": "destination",
       "src": "llm"
     }
   ],
@@ -1469,37 +1203,31 @@
       "src": "llm"
     },
     {
-      "ctx": "8c54b1708ce0396b",
+      "ctx": "928c4d138e613538",
       "occ": 0,
       "name": "batch",
       "src": "llm"
     },
     {
-      "ctx": "356ddad64d086197",
+      "ctx": "153792ec937b2634",
       "occ": 0,
       "name": "lastTs",
       "src": "llm"
     },
     {
-      "ctx": "ed4986789bee8283",
+      "ctx": "ea84c8aa94ae919e",
       "occ": 0,
       "name": "timestampsKnown",
       "src": "llm"
     },
     {
-      "ctx": "f4ea557ea5c76b8b",
+      "ctx": "d3899ac9512c3267",
       "occ": 0,
       "name": "batchClass",
       "src": "llm"
     },
     {
-      "ctx": "bebdeffa0b2d29fb",
-      "occ": 0,
-      "name": "maxBatchSize",
-      "src": "llm"
-    },
-    {
-      "ctx": "4c9b28b4a7689ee4",
+      "ctx": "a2563ea71fbcb715",
       "occ": 0,
       "name": "item",
       "src": "llm"
@@ -1533,27 +1261,15 @@
   ],
   "buildBaseInstructions": [
     {
-      "ctx": "758be6fb3e857dff",
-      "occ": 0,
-      "name": "context",
-      "src": "llm"
-    },
-    {
-      "ctx": "92eb32d9ccb26b40",
+      "ctx": "787d9741633e77aa",
       "occ": 0,
       "name": "runnerSystemPrompt",
       "src": "llm"
     },
     {
-      "ctx": "96d6be854e3e03d1",
+      "ctx": "7bb57faf4ca9ca1d",
       "occ": 0,
       "name": "sections",
-      "src": "llm"
-    },
-    {
-      "ctx": "588ae5570d572f93",
-      "occ": 0,
-      "name": "channelPrompts",
       "src": "llm"
     }
   ],
@@ -1679,155 +1395,27 @@
   ],
   "buildCodexDynamicTools": [
     {
-      "ctx": "b2e2a64b219a2cc3",
+      "ctx": "8fb785a5dd1f56f4",
       "occ": 0,
-      "name": "ctx",
+      "name": "context",
       "src": "llm"
     },
     {
-      "ctx": "66c18530adad8675",
+      "ctx": "bf5747136e4ee1bf",
       "occ": 0,
-      "name": "tools",
+      "name": "spec",
       "src": "llm"
     },
     {
-      "ctx": "7e476fc6df853f5d",
+      "ctx": "e1d8c27fb3144c3e",
       "occ": 0,
-      "name": "isJob",
+      "name": "toolInput",
       "src": "llm"
     },
     {
-      "ctx": "ca4f9fddb7b67cf5",
+      "ctx": "35931b494a1a1bf4",
       "occ": 0,
-      "name": "runtime",
-      "src": "llm"
-    },
-    {
-      "ctx": "b3d2ad6211c8481b",
-      "occ": 0,
-      "name": "isMetaOrSystem",
-      "src": "llm"
-    },
-    {
-      "ctx": "09dfc4e9a30be54f",
-      "occ": 0,
-      "name": "jobInputSchema",
-      "src": "llm"
-    },
-    {
-      "ctx": "a9ed751075a5f4b2",
-      "occ": 0,
-      "name": "input",
-      "src": "llm"
-    },
-    {
-      "ctx": "fc8830a7d355b85a",
-      "occ": 0,
-      "name": "output",
-      "src": "llm"
-    },
-    {
-      "ctx": "c77f54c67fb4b64b",
-      "occ": 0,
-      "name": "input",
-      "src": "llm"
-    },
-    {
-      "ctx": "5d5a709bba912007",
-      "occ": 0,
-      "name": "output",
-      "src": "llm"
-    },
-    {
-      "ctx": "5c6aa91129219009",
-      "occ": 0,
-      "name": "input",
-      "src": "llm"
-    },
-    {
-      "ctx": "8b3fde7821739f23",
-      "occ": 0,
-      "name": "output",
-      "src": "llm"
-    },
-    {
-      "ctx": "f3d2171475a1fd03",
-      "occ": 0,
-      "name": "input",
-      "src": "llm"
-    },
-    {
-      "ctx": "c1496174acb90c5f",
-      "occ": 0,
-      "name": "output",
-      "src": "llm"
-    },
-    {
-      "ctx": "ce78ffc334cd3129",
-      "occ": 0,
-      "name": "input",
-      "src": "llm"
-    },
-    {
-      "ctx": "66d238a8a43fb4b7",
-      "occ": 0,
-      "name": "output",
-      "src": "llm"
-    },
-    {
-      "ctx": "2733525dac1d5bb1",
-      "occ": 0,
-      "name": "input",
-      "src": "llm"
-    },
-    {
-      "ctx": "5f1cfdbcfbcb14b6",
-      "occ": 0,
-      "name": "output",
-      "src": "llm"
-    }
-  ],
-  "buildCodexStringInputSchema": [
-    {
-      "ctx": "bb5ff2d530047cba",
-      "occ": 0,
-      "name": "shape",
-      "src": "llm"
-    },
-    {
-      "ctx": "636d436afa861fd9",
-      "occ": 0,
-      "name": "properties",
-      "src": "llm"
-    },
-    {
-      "ctx": "8ae6ce40fb978c12",
-      "occ": 0,
-      "name": "required",
-      "src": "llm"
-    },
-    {
-      "ctx": "f80888044d25bc14",
-      "occ": 0,
-      "name": "key",
-      "src": "llm"
-    },
-    {
-      "ctx": "6907da71e0a8baa4",
-      "occ": 0,
-      "name": "value",
-      "src": "llm"
-    },
-    {
-      "ctx": "f0df317288fc3366",
-      "occ": 0,
-      "name": "schema",
-      "src": "llm"
-    },
-    {
-      "ctx": "92a1775c74a16a45",
-      "occ": 0,
-      "name": "description",
+      "name": "callResult",
       "src": "llm"
     }
   ],
@@ -1913,27 +1501,15 @@
   ],
   "buildDeveloperInstructions": [
     {
-      "ctx": "8c319d46551a0130",
-      "occ": 0,
-      "name": "context",
-      "src": "llm"
-    },
-    {
-      "ctx": "7146bba2249232a9",
+      "ctx": "416719993e4b0e3f",
       "occ": 0,
       "name": "toolNames",
       "src": "llm"
     },
     {
-      "ctx": "04d744f6aa0d8694",
+      "ctx": "2f61043edb6e815a",
       "occ": 0,
       "name": "sections",
-      "src": "llm"
-    },
-    {
-      "ctx": "cda44aff28bcb83c",
-      "occ": 0,
-      "name": "contextLines",
       "src": "llm"
     }
   ],
@@ -1976,26 +1552,6 @@
       "ctx": "d6d3d864736d07af",
       "occ": 0,
       "name": "span",
-      "src": "llm"
-    }
-  ],
-  "buildInitialStatus": [
-    {
-      "ctx": "15ac4fa4bdfade9b",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "cdc163beadae7c10",
-      "occ": 0,
-      "name": "now",
-      "src": "llm"
-    },
-    {
-      "ctx": "0e845fee86810ab0",
-      "occ": 0,
-      "name": "options",
       "src": "llm"
     }
   ],
@@ -2295,19 +1851,19 @@
   ],
   "buildSessionIndexEntry": [
     {
-      "ctx": "5405aae2a1d4d536",
+      "ctx": "9d1152c8252989ca",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "448b3e8b6b0c1b65",
+      "ctx": "081872f3b3e745a9",
       "occ": 0,
       "name": "state",
       "src": "llm"
     },
     {
-      "ctx": "ad38d13613975bf3",
+      "ctx": "f9af40cfd7471900",
       "occ": 0,
       "name": "meta",
       "src": "llm"
@@ -2359,21 +1915,9 @@
       "src": "llm"
     },
     {
-      "ctx": "0ea23506ad921efa",
+      "ctx": "44ccc395e9683e2c",
       "occ": 0,
       "name": "defaultCwd",
-      "src": "llm"
-    },
-    {
-      "ctx": "679e7e4202c1b3c6",
-      "occ": 0,
-      "name": "cwd",
-      "src": "llm"
-    },
-    {
-      "ctx": "a5842aefbca6a286",
-      "occ": 0,
-      "name": "defaultPermissionProfile",
       "src": "llm"
     }
   ],
@@ -2446,6 +1990,14 @@
       "ctx": "8aac0a692345713f",
       "occ": 0,
       "name": "socketPath",
+      "src": "llm"
+    }
+  ],
+  "buildToolInputJsonSchema": [
+    {
+      "ctx": "b8cdc9805a0f5584",
+      "occ": 0,
+      "name": "shape",
       "src": "llm"
     }
   ],
@@ -2603,27 +2155,35 @@
       "src": "llm"
     },
     {
-      "ctx": "2817558f3676310f",
+      "ctx": "543fe77edc8917d5",
       "occ": 0,
       "name": "filteredDisallowed",
       "src": "llm"
     },
     {
-      "ctx": "6d5daa5567384361",
+      "ctx": "7f3146049bddf566",
       "occ": 0,
       "name": "tool",
       "src": "llm"
     },
     {
-      "ctx": "1c9bfe90367ab51e",
+      "ctx": "f5efcff430121b70",
       "occ": 0,
       "name": "tools",
       "src": "llm"
+    }
+  ],
+  "buildWorkerToolSpecs": [
+    {
+      "ctx": "fdaee19217fd2b57",
+      "occ": 0,
+      "name": "toolContext",
+      "src": "llm"
     },
     {
-      "ctx": "29f08b42a2030922",
+      "ctx": "de1ecef5678274f0",
       "occ": 0,
-      "name": "additionalDirectories",
+      "name": "toolSpec",
       "src": "llm"
     }
   ],
@@ -2683,7 +2243,7 @@
   ],
   "canonicalizeGatewayCommand": [
     {
-      "ctx": "c28a600efd828a4d",
+      "ctx": "7979f78a9800af75",
       "occ": 0,
       "name": "commandName",
       "src": "llm"
@@ -2733,9 +2293,9 @@
   ],
   "checkAgyAvailability": [
     {
-      "ctx": "4921e52c4f5c0a33",
+      "ctx": "774bf603341fbdbe",
       "occ": 0,
-      "name": "agyBinary",
+      "name": "binary",
       "src": "llm"
     }
   ],
@@ -2793,29 +2353,17 @@
   ],
   "checkCodexAvailability": [
     {
-      "ctx": "8955c1437f88e189",
+      "ctx": "0ec923503e1479d2",
       "occ": 0,
       "name": "codexBinary",
-      "src": "llm"
-    },
-    {
-      "ctx": "438a40414afa036e",
-      "occ": 0,
-      "name": "execFileAsync",
       "src": "llm"
     }
   ],
   "checkGrokAvailability": [
     {
-      "ctx": "96736a2ad753cdb2",
+      "ctx": "e6ee58ea37229201",
       "occ": 0,
-      "name": "grokBinary",
-      "src": "llm"
-    },
-    {
-      "ctx": "d15b83b9ab837ec0",
-      "occ": 0,
-      "name": "execFileAsync",
+      "name": "binary",
       "src": "llm"
     }
   ],
@@ -2943,7 +2491,7 @@
   ],
   "classifyDrainBatchClass": [
     {
-      "ctx": "e147e2e624974be4",
+      "ctx": "beffe1cb09dcf8c9",
       "occ": 0,
       "name": "event",
       "src": "llm"
@@ -2951,7 +2499,7 @@
   ],
   "classifyGatewayCommandIntent": [
     {
-      "ctx": "9a44cf6341fae39c",
+      "ctx": "3188f744ad45ac0e",
       "occ": 0,
       "name": "command",
       "src": "llm"
@@ -3133,7 +2681,7 @@
       "src": "llm"
     },
     {
-      "ctx": "6dfe2f108f0881f4",
+      "ctx": "9c4e19e317ff49ee",
       "occ": 0,
       "name": "state",
       "src": "llm"
@@ -3777,19 +3325,19 @@
   ],
   "computeDrainCoalesceKey": [
     {
-      "ctx": "39e814b98f0e1fe4",
+      "ctx": "4186f892bcdfc661",
       "occ": 0,
       "name": "item",
       "src": "llm"
     },
     {
-      "ctx": "9888fff3b3f93285",
+      "ctx": "19318f585dc2fc2b",
       "occ": 0,
       "name": "event",
       "src": "llm"
     },
     {
-      "ctx": "5a2179d5b70f8961",
+      "ctx": "9ab58b2464dd2fca",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
@@ -3913,14 +3461,6 @@
       "src": "llm"
     }
   ],
-  "computeLegacyJobSessionKey": [
-    {
-      "ctx": "16066eaea94cc604",
-      "occ": 0,
-      "name": "params",
-      "src": "llm"
-    }
-  ],
   "computeMemoryLinkIndegree": [
     {
       "ctx": "69549206adb6389e",
@@ -3944,14 +3484,6 @@
       "ctx": "1353ce8be7bfab85",
       "occ": 0,
       "name": "occurrence",
-      "src": "llm"
-    }
-  ],
-  "computeMissionFingerprint": [
-    {
-      "ctx": "69d27c79e8f030e3",
-      "occ": 0,
-      "name": "mission",
       "src": "llm"
     }
   ],
@@ -4485,6 +4017,182 @@
       "src": "llm"
     }
   ],
+  "createAcpTurnTracker": [
+    {
+      "ctx": "8b1f467c0d6c42d5",
+      "occ": 0,
+      "name": "config",
+      "src": "llm"
+    },
+    {
+      "ctx": "5b1b488d7ffe8f80",
+      "occ": 0,
+      "name": "liveTurn",
+      "src": "llm"
+    },
+    {
+      "ctx": "5ff6c41e0c7d1348",
+      "occ": 0,
+      "name": "turnCounter",
+      "src": "llm"
+    },
+    {
+      "ctx": "9f60c2d307b00310",
+      "occ": 0,
+      "name": "interruptPending",
+      "src": "llm"
+    },
+    {
+      "ctx": "1768a8670138ad7a",
+      "occ": 0,
+      "name": "turnInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "bc3c4c8fe4e24939",
+      "occ": 0,
+      "name": "turnExtras",
+      "src": "llm"
+    },
+    {
+      "ctx": "79696f43ad0c95cb",
+      "occ": 0,
+      "name": "newTurn",
+      "src": "llm"
+    },
+    {
+      "ctx": "f55025b1fa819824",
+      "occ": 0,
+      "name": "update",
+      "src": "llm"
+    },
+    {
+      "ctx": "69a44f910e74100d",
+      "occ": 0,
+      "name": "targetTurn",
+      "src": "llm"
+    },
+    {
+      "ctx": "f8c3ce177572d246",
+      "occ": 0,
+      "name": "updateKind",
+      "src": "llm"
+    },
+    {
+      "ctx": "2f8c4118da06eab7",
+      "occ": 0,
+      "name": "messageText",
+      "src": "llm"
+    },
+    {
+      "ctx": "80e2e5d9fd01ff13",
+      "occ": 0,
+      "name": "thoughtText",
+      "src": "llm"
+    },
+    {
+      "ctx": "57bd35bd1784ad96",
+      "occ": 0,
+      "name": "toolCallId",
+      "src": "llm"
+    },
+    {
+      "ctx": "278227cbb517c4a9",
+      "occ": 0,
+      "name": "status",
+      "src": "llm"
+    },
+    {
+      "ctx": "6d1b4d298a4e32cb",
+      "occ": 0,
+      "name": "finishedToolId",
+      "src": "llm"
+    },
+    {
+      "ctx": "7f4f64707adc48a1",
+      "occ": 0,
+      "name": "resultToolName",
+      "src": "llm"
+    },
+    {
+      "ctx": "09413b728a47223c",
+      "occ": 0,
+      "name": "cancelSessionId",
+      "src": "llm"
+    },
+    {
+      "ctx": "4fb82e64dcc84170",
+      "occ": 0,
+      "name": "expectedTurnId",
+      "src": "llm"
+    },
+    {
+      "ctx": "4d0fdbf00f9904aa",
+      "occ": 0,
+      "name": "attachments",
+      "src": "llm"
+    },
+    {
+      "ctx": "d0523f74258b4303",
+      "occ": 0,
+      "name": "currentTurn",
+      "src": "llm"
+    },
+    {
+      "ctx": "f5ab9f3de0c8d5ae",
+      "occ": 0,
+      "name": "imageBlocks",
+      "src": "llm"
+    },
+    {
+      "ctx": "1ff591f3ae7cb15e",
+      "occ": 0,
+      "name": "turnAfter",
+      "src": "llm"
+    },
+    {
+      "ctx": "48cbb6c900c5c95f",
+      "occ": 0,
+      "name": "sessionIdAfter",
+      "src": "llm"
+    },
+    {
+      "ctx": "df2c054141a435ca",
+      "occ": 0,
+      "name": "turnState",
+      "src": "llm"
+    },
+    {
+      "ctx": "0261793027eb116d",
+      "occ": 0,
+      "name": "sessionId",
+      "src": "llm"
+    },
+    {
+      "ctx": "89bcefa007b4cce7",
+      "occ": 0,
+      "name": "abortSignal",
+      "src": "llm"
+    },
+    {
+      "ctx": "f3b3769224245fa2",
+      "occ": 0,
+      "name": "onAbort",
+      "src": "llm"
+    },
+    {
+      "ctx": "ee491b360143f444",
+      "occ": 0,
+      "name": "promptBlocks",
+      "src": "llm"
+    },
+    {
+      "ctx": "9b32f92619a7e88b",
+      "occ": 0,
+      "name": "effortNotice",
+      "src": "llm"
+    }
+  ],
   "createAgentSdkAdapter": [
     {
       "ctx": "b86c59d22bab07f3",
@@ -4553,85 +4261,121 @@
       "src": "llm"
     },
     {
-      "ctx": "07ec1436e752f606",
+      "ctx": "96eef44795dee5d4",
       "occ": 0,
       "name": "runInput",
       "src": "llm"
     },
     {
-      "ctx": "2504eac846ecd727",
+      "ctx": "f03345a1baccb570",
       "occ": 0,
       "name": "resultText",
       "src": "llm"
     },
     {
-      "ctx": "cc07086d71ae0493",
+      "ctx": "5a76173fd692b225",
       "occ": 0,
       "name": "structured",
       "src": "llm"
     },
     {
-      "ctx": "99768767fe512a03",
+      "ctx": "0b5dba4277374748",
       "occ": 0,
       "name": "streamedText",
       "src": "llm"
     },
     {
-      "ctx": "8d97143119895955",
+      "ctx": "d98ad6ec15ecd3c5",
       "occ": 0,
       "name": "turnStreamedText",
       "src": "llm"
     },
     {
-      "ctx": "ee23b3835f589d5f",
+      "ctx": "f62c0caa37239499",
       "occ": 0,
-      "name": "firstTokenSeen",
+      "name": "firstTokenMs",
       "src": "llm"
     },
     {
-      "ctx": "6786e1611a01322f",
-      "occ": 0,
-      "name": "firstTokenLatencyMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "76f9c40be1709912",
+      "ctx": "3010cdf7760a2538",
       "occ": 0,
       "name": "usage",
       "src": "llm"
     },
     {
-      "ctx": "626920cc7367ac8f",
+      "ctx": "5fc796a03a8315ac",
+      "occ": 0,
+      "name": "accumulateUsage",
+      "src": "llm"
+    },
+    {
+      "ctx": "b7a7964f46451f32",
+      "occ": 0,
+      "name": "resultMessage",
+      "src": "llm"
+    },
+    {
+      "ctx": "b83410a649bfe85e",
+      "occ": 0,
+      "name": "turnUsage",
+      "src": "llm"
+    },
+    {
+      "ctx": "e87c1e6a0ca8c8b8",
+      "occ": 0,
+      "name": "prevUsage",
+      "src": "llm"
+    },
+    {
+      "ctx": "ddf7f07c96acd0cc",
+      "occ": 0,
+      "name": "sumOptional",
+      "src": "llm"
+    },
+    {
+      "ctx": "47e59d2e9a9956ff",
+      "occ": 0,
+      "name": "prevValue",
+      "src": "llm"
+    },
+    {
+      "ctx": "243ef9497e6fb5db",
+      "occ": 0,
+      "name": "nextValue",
+      "src": "llm"
+    },
+    {
+      "ctx": "48d80222f71883a5",
       "occ": 0,
       "name": "lastResult",
       "src": "llm"
     },
     {
-      "ctx": "42fcd296a1e9fa91",
+      "ctx": "37d42d73ac1625f1",
       "occ": 0,
       "name": "skipActive",
       "src": "llm"
     },
     {
-      "ctx": "95a1120840a8712d",
+      "ctx": "3f30ff0e06162e26",
       "occ": 0,
       "name": "skipCalled",
       "src": "llm"
     },
     {
-      "ctx": "5dbca945074ede53",
+      "ctx": "5f3cf2b597ce69bf",
       "occ": 0,
       "name": "hasResultOutput",
       "src": "llm"
     },
     {
-      "ctx": "474a48f0f8089628",
+      "ctx": "c242ea51247e096e",
       "occ": 0,
       "name": "sdkDebug",
       "src": "llm"
     },
     {
-      "ctx": "9f03a3bc7cb810a5",
+      "ctx": "cbf4362093c4242c",
       "occ": 0,
       "name": "queryOptions",
       "src": "llm"
@@ -4655,25 +4399,25 @@
       "src": "llm"
     },
     {
-      "ctx": "982db95a08f39060",
+      "ctx": "21cd0b73ccbe5bc2",
       "occ": 0,
       "name": "emitStream",
       "src": "llm"
     },
     {
-      "ctx": "ff1a1494829204de",
+      "ctx": "8e61a3199c8e183f",
       "occ": 0,
       "name": "text",
       "src": "llm"
     },
     {
-      "ctx": "870ea6a2fc543ebc",
+      "ctx": "d27285b944d33fc6",
       "occ": 0,
       "name": "isDelta",
       "src": "llm"
     },
     {
-      "ctx": "d038875f1e8d96ff",
+      "ctx": "65cbf9a541caf3ab",
       "occ": 0,
       "name": "isSidechain",
       "src": "llm"
@@ -4703,31 +4447,7 @@
       "src": "llm"
     },
     {
-      "ctx": "624401b15e399a69",
-      "occ": 0,
-      "name": "emitAssistantToolUses",
-      "src": "llm"
-    },
-    {
-      "ctx": "4cac19393c765ff4",
-      "occ": 0,
-      "name": "message",
-      "src": "llm"
-    },
-    {
-      "ctx": "1f04d78f7454f787",
-      "occ": 0,
-      "name": "messageContent",
-      "src": "llm"
-    },
-    {
-      "ctx": "d46daa1062f047c6",
-      "occ": 0,
-      "name": "block",
-      "src": "llm"
-    },
-    {
-      "ctx": "aaf5e93d061c27a3",
+      "ctx": "d2f7ff01363139e5",
       "occ": 0,
       "name": "abortCloseTimer",
       "src": "llm"
@@ -4751,49 +4471,55 @@
       "src": "llm"
     },
     {
-      "ctx": "4f45b4d52c49f583",
+      "ctx": "d83cffb1e09ffb18",
       "occ": 0,
       "name": "inputReleased",
       "src": "llm"
     },
     {
-      "ctx": "2ed9e99b67b0b835",
+      "ctx": "e6acb6f241908b8e",
       "occ": 0,
       "name": "releaseInputResolve",
       "src": "llm"
     },
     {
-      "ctx": "8038b4e1e7bd54b4",
+      "ctx": "4a5df28cb8789999",
       "occ": 0,
       "name": "inputHoldPromise",
       "src": "llm"
     },
     {
-      "ctx": "ee00e6c146ed0f01",
+      "ctx": "e9d0d15a0934fad8",
       "occ": 0,
       "name": "resolveHold",
       "src": "llm"
     },
     {
-      "ctx": "b122f43bace28412",
+      "ctx": "906e28b49367eed7",
+      "occ": 0,
+      "name": "idleTimeoutMs",
+      "src": "llm"
+    },
+    {
+      "ctx": "f19137a828052d2d",
       "occ": 0,
       "name": "idleTimer",
       "src": "llm"
     },
     {
-      "ctx": "ada1cbf835de8ad0",
+      "ctx": "78be66088ce1f5a5",
       "occ": 0,
       "name": "clearIdleTimer",
       "src": "llm"
     },
     {
-      "ctx": "63d385c038a50542",
+      "ctx": "8d5e082f03ba08d3",
       "occ": 0,
       "name": "hasLocalBashTask",
       "src": "llm"
     },
     {
-      "ctx": "50ec34e76ef0b4dc",
+      "ctx": "006270edc5152baf",
       "occ": 0,
       "name": "taskKind",
       "src": "llm"
@@ -4901,61 +4627,7 @@
       "src": "llm"
     },
     {
-      "ctx": "37d2ec1f600be168",
-      "occ": 0,
-      "name": "isSidechain",
-      "src": "llm"
-    },
-    {
-      "ctx": "fa08c0d59f8eb6b1",
-      "occ": 0,
-      "name": "chunk",
-      "src": "llm"
-    },
-    {
-      "ctx": "f9094463109cdf9a",
-      "occ": 0,
-      "name": "thought",
-      "src": "llm"
-    },
-    {
-      "ctx": "417682e4676d2655",
-      "occ": 0,
-      "name": "toolBlock",
-      "src": "llm"
-    },
-    {
-      "ctx": "f780f07b662a52c4",
-      "occ": 0,
-      "name": "isSidechain",
-      "src": "llm"
-    },
-    {
-      "ctx": "12d540777751fe7b",
-      "occ": 0,
-      "name": "chunk",
-      "src": "llm"
-    },
-    {
-      "ctx": "1a6e19469cd6e1db",
-      "occ": 0,
-      "name": "messageContent",
-      "src": "llm"
-    },
-    {
-      "ctx": "51d592107a1c2bf3",
-      "occ": 0,
-      "name": "block",
-      "src": "llm"
-    },
-    {
-      "ctx": "5bdd2b9a05ad1596",
-      "occ": 0,
-      "name": "isError",
-      "src": "llm"
-    },
-    {
-      "ctx": "ce961bd1d0283bda",
+      "ctx": "77c26808602280b3",
       "occ": 0,
       "name": "resultString",
       "src": "llm"
@@ -5011,193 +4683,139 @@
       "src": "llm"
     },
     {
-      "ctx": "8f793ef4e2447b6e",
+      "ctx": "1a829ad073d44834",
       "occ": 0,
       "name": "child",
       "src": "llm"
     },
     {
-      "ctx": "b23c188b5af36035",
+      "ctx": "0c98407e240200f0",
       "occ": 0,
       "name": "activeSessionId",
       "src": "llm"
     },
     {
-      "ctx": "4d19174278df8e06",
+      "ctx": "e0ab928364876730",
       "occ": 0,
       "name": "connectPromise",
       "src": "llm"
     },
     {
-      "ctx": "61ea78014b484206",
+      "ctx": "10364faa4cf168b5",
       "occ": 0,
       "name": "runInFlight",
       "src": "llm"
     },
     {
-      "ctx": "645fc5229fa37f67",
+      "ctx": "4c85e83b58a5d166",
       "occ": 0,
       "name": "systemPromptAppend",
       "src": "llm"
     },
     {
-      "ctx": "60bb4de020ec84ed",
+      "ctx": "03c2b86522cf5744",
       "occ": 0,
       "name": "configState",
       "src": "llm"
     },
     {
-      "ctx": "bc9ab12d304139b8",
+      "ctx": "ab8c4dabe7701d27",
       "occ": 0,
-      "name": "activeTurn",
+      "name": "toolUpdate",
       "src": "llm"
     },
     {
-      "ctx": "8488967dae66621f",
+      "ctx": "b57224cf4886fae8",
       "occ": 0,
-      "name": "pendingInterrupt",
+      "name": "resultUpdate",
       "src": "llm"
     },
     {
-      "ctx": "65e071c3db3802e5",
+      "ctx": "35a2783767cf8ef8",
       "occ": 0,
-      "name": "turnCounter",
+      "name": "cancelSessionId",
       "src": "llm"
     },
     {
-      "ctx": "bad87fe6ba11a806",
-      "occ": 0,
-      "name": "takeInterruptMarker",
-      "src": "llm"
-    },
-    {
-      "ctx": "4e73ff8716b39562",
-      "occ": 0,
-      "name": "interrupt",
-      "src": "llm"
-    },
-    {
-      "ctx": "8165289a3ccd0115",
+      "ctx": "44ac839dca9cd80f",
       "occ": 0,
       "name": "request",
       "src": "llm"
     },
     {
-      "ctx": "2f98f7d96a0b615c",
+      "ctx": "7016c864c4552197",
       "occ": 0,
       "name": "method",
       "src": "llm"
     },
     {
-      "ctx": "35d1141be630d70f",
+      "ctx": "62b6c3a1abad55b4",
       "occ": 0,
       "name": "params",
       "src": "llm"
     },
     {
-      "ctx": "6dab62b825b90757",
+      "ctx": "bfb4c854a1da30ba",
       "occ": 0,
       "name": "abortSignal",
       "src": "llm"
     },
     {
-      "ctx": "4e1d550eb51c5707",
+      "ctx": "54f44232f174001d",
       "occ": 0,
       "name": "handleSessionUpdate",
       "src": "llm"
     },
     {
-      "ctx": "efac282edb373996",
+      "ctx": "2e4ea5d1127b1dc2",
       "occ": 0,
       "name": "updateParams",
       "src": "llm"
     },
     {
-      "ctx": "e84ea6540649c3d7",
+      "ctx": "1b1bd185622b245c",
       "occ": 0,
-      "name": "turn",
+      "name": "liveTurn",
       "src": "llm"
     },
     {
-      "ctx": "e74feb36464364a7",
+      "ctx": "bab5f600cf8bc850",
       "occ": 0,
       "name": "update",
       "src": "llm"
     },
     {
-      "ctx": "4147f9a3fc76f2f3",
-      "occ": 0,
-      "name": "updateKind",
-      "src": "llm"
-    },
-    {
-      "ctx": "536badb7e19da709",
-      "occ": 0,
-      "name": "messageText",
-      "src": "llm"
-    },
-    {
-      "ctx": "80e2e5d9fd01ff13",
-      "occ": 0,
-      "name": "thoughtText",
-      "src": "llm"
-    },
-    {
-      "ctx": "4c89a23311ec4909",
+      "ctx": "e889bb691f71f5e6",
       "occ": 0,
       "name": "usedTokens",
       "src": "llm"
     },
     {
-      "ctx": "582a09535e2663e3",
-      "occ": 0,
-      "name": "toolCallId",
-      "src": "llm"
-    },
-    {
-      "ctx": "a1789cb5ddf19545",
-      "occ": 0,
-      "name": "toolName",
-      "src": "llm"
-    },
-    {
-      "ctx": "806b67a6aeaba88d",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "d5948ed25008ed55",
-      "occ": 0,
-      "name": "finishedToolId",
-      "src": "llm"
-    },
-    {
-      "ctx": "f58cd7a9f6c38b41",
+      "ctx": "721fa264b4a368f5",
       "occ": 0,
       "name": "handleNotification",
       "src": "llm"
     },
     {
-      "ctx": "e5957dfe4c558c8f",
+      "ctx": "1cf61daf3d29acfd",
       "occ": 0,
       "name": "sourceChild",
       "src": "llm"
     },
     {
-      "ctx": "bcbf9991751d3ee8",
+      "ctx": "92a4671439d08778",
       "occ": 0,
       "name": "notifyMethod",
       "src": "llm"
     },
     {
-      "ctx": "0297cd010a7f4272",
+      "ctx": "55724b6ac30a457d",
       "occ": 0,
       "name": "notification",
       "src": "llm"
     },
     {
-      "ctx": "36869857a3ac2d03",
+      "ctx": "4daeb0c24974acb9",
       "occ": 0,
       "name": "ensureChild",
       "src": "llm"
@@ -5287,19 +4905,19 @@
       "src": "llm"
     },
     {
-      "ctx": "f58d8745467d5154",
+      "ctx": "a8ccd76f0280ddc8",
       "occ": 0,
       "name": "stopChild",
       "src": "llm"
     },
     {
-      "ctx": "db4e450ee1856658",
+      "ctx": "94b9bffa453abb39",
       "occ": 0,
       "name": "oldChild",
       "src": "llm"
     },
     {
-      "ctx": "1c4ba40fba0ab126",
+      "ctx": "3eed2481efb3d174",
       "occ": 0,
       "name": "shutdown",
       "src": "llm"
@@ -5467,37 +5085,25 @@
       "src": "llm"
     },
     {
-      "ctx": "17cb0072418712bf",
+      "ctx": "aad0a3708bede15f",
       "occ": 0,
       "name": "steerText",
       "src": "llm"
     },
     {
-      "ctx": "fc43d0720207b445",
+      "ctx": "41f69cf48fec09f1",
       "occ": 0,
       "name": "turnId",
       "src": "llm"
     },
     {
-      "ctx": "ed22c551b9fda6f2",
+      "ctx": "0a36f1d2e188401e",
       "occ": 0,
       "name": "attachments",
       "src": "llm"
     },
     {
-      "ctx": "d61f02f56d5fe546",
-      "occ": 0,
-      "name": "attachmentBlocks",
-      "src": "llm"
-    },
-    {
-      "ctx": "d0d3e9a3b0edd96e",
-      "occ": 0,
-      "name": "currentTurn",
-      "src": "llm"
-    },
-    {
-      "ctx": "e368ff743c26c080",
+      "ctx": "85931a9dc781f272",
       "occ": 0,
       "name": "promptRequest",
       "src": "llm"
@@ -5527,39 +5133,51 @@
       "src": "llm"
     },
     {
-      "ctx": "377f7d6dec970646",
+      "ctx": "2209f60b8f336be9",
+      "occ": 0,
+      "name": "guardAbort",
+      "src": "llm"
+    },
+    {
+      "ctx": "7c3e8c5d05c719a4",
+      "occ": 0,
+      "name": "pendingCall",
+      "src": "llm"
+    },
+    {
+      "ctx": "eef4772aaadbe643",
+      "occ": 0,
+      "name": "failure",
+      "src": "llm"
+    },
+    {
+      "ctx": "8e09e85dfb09dfec",
       "occ": 0,
       "name": "runSessionId",
       "src": "llm"
     },
     {
-      "ctx": "a696e5f9a66e1ad7",
+      "ctx": "58bc259fc7b43035",
       "occ": 0,
       "name": "effortNotice",
       "src": "llm"
     },
     {
-      "ctx": "aa224ebaaac143b4",
+      "ctx": "d275b60add34216a",
       "occ": 0,
-      "name": "firstTokenMs",
+      "name": "abortedError",
       "src": "llm"
     },
     {
-      "ctx": "6e2d5d9c34efee78",
+      "ctx": "8cce99116992ed66",
       "occ": 0,
       "name": "turnState",
       "src": "llm"
     },
     {
-      "ctx": "16f6de3b14414fb3",
+      "ctx": "2bcc43e0e82296ac",
       "occ": 0,
-      "name": "onAbort",
-      "src": "llm"
-    },
-    {
-      "ctx": "2239f674874ee8d9",
-      "occ": 0,
-      "name": "interruptMarker",
+      "name": "disarmAbort",
       "src": "llm"
     },
     {
@@ -5571,99 +5189,45 @@
   ],
   "createAladuoMcpServer": [
     {
-      "ctx": "5eac214b107572d4",
+      "ctx": "43714e5c79f499b1",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "5177b0c55064f6ea",
+      "ctx": "ed7e9fee52630c27",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "f803164a2b353352",
-      "occ": 0,
-      "name": "isToolEnabled",
-      "src": "llm"
-    },
-    {
-      "ctx": "fca326d9f599ca87",
-      "occ": 0,
-      "name": "toolName",
-      "src": "llm"
-    },
-    {
-      "ctx": "5df7d4f9f0107dc9",
+      "ctx": "04efe43631323aaf",
       "occ": 0,
       "name": "server",
       "src": "llm"
     },
     {
-      "ctx": "e9b406f0bba6568e",
+      "ctx": "92d8ea0b3e37a465",
       "occ": 0,
       "name": "toolMeta",
       "src": "llm"
     },
     {
-      "ctx": "2820ed0818f4105c",
+      "ctx": "d1c3e76afc0f90b4",
       "occ": 0,
-      "name": "isJobSession",
+      "name": "toolSpec",
       "src": "llm"
     },
     {
-      "ctx": "e23c616938ab1cea",
+      "ctx": "bb4245dc9797988d",
       "occ": 0,
-      "name": "isSystemSession",
+      "name": "toolArgs",
       "src": "llm"
     },
     {
-      "ctx": "437b27d1c46f8372",
-      "occ": 0,
-      "name": "args",
-      "src": "llm"
-    },
-    {
-      "ctx": "709a5a2fb75d6122",
-      "occ": 0,
-      "name": "args",
-      "src": "llm"
-    },
-    {
-      "ctx": "29cc288ab691b110",
-      "occ": 0,
-      "name": "args",
-      "src": "llm"
-    },
-    {
-      "ctx": "29cc288ab691b110",
-      "occ": 1,
-      "name": "args",
-      "src": "llm"
-    },
-    {
-      "ctx": "395bc5a99006d330",
-      "occ": 0,
-      "name": "args",
-      "src": "llm"
-    },
-    {
-      "ctx": "bf250658e035464b",
+      "ctx": "6c16619568dcfae4",
       "occ": 0,
       "name": "extra",
-      "src": "llm"
-    },
-    {
-      "ctx": "c98b9d83bd49f998",
-      "occ": 0,
-      "name": "args",
-      "src": "llm"
-    },
-    {
-      "ctx": "3000e3605e992bca",
-      "occ": 0,
-      "name": "resultText",
       "src": "llm"
     }
   ],
@@ -6011,21 +5575,15 @@
       "src": "llm"
     },
     {
-      "ctx": "596adca908705137",
+      "ctx": "c432513cb0ecac07",
       "occ": 0,
       "name": "settlePendingSteer",
       "src": "llm"
     },
     {
-      "ctx": "3e5aa5b02182a020",
+      "ctx": "e3127275a5e0c782",
       "occ": 0,
       "name": "requeuedEventIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "9b1b91470c6e5cc7",
-      "occ": 0,
-      "name": "i",
       "src": "llm"
     },
     {
@@ -6053,27 +5611,27 @@
       "src": "llm"
     },
     {
-      "ctx": "64fcd89604188781",
+      "ctx": "5a6ce349da82efd4",
       "occ": 0,
       "name": "buildCostBaseline",
       "src": "llm"
     },
     {
-      "ctx": "c436eb493fa20cef",
+      "ctx": "5e2f208851b44738",
       "occ": 0,
       "name": "sdkSessionId",
       "src": "llm"
     },
     {
-      "ctx": "9a3fa190e2cc98db",
+      "ctx": "b48cb8c32df67693",
       "occ": 0,
       "name": "isTaskNotificationResult",
       "src": "llm"
     },
     {
-      "ctx": "36206902e9e5919b",
+      "ctx": "0f71e85faba4a337",
       "occ": 0,
-      "name": "result",
+      "name": "resultMessage",
       "src": "llm"
     },
     {
@@ -6251,75 +5809,33 @@
       "src": "llm"
     },
     {
-      "ctx": "147145b02168a4ce",
+      "ctx": "34cf3b64b899a2d7",
       "occ": 0,
       "name": "eventData",
       "src": "llm"
     },
     {
-      "ctx": "b254f3c3a4034261",
+      "ctx": "57e39b65a4b38ac1",
+      "occ": 0,
+      "name": "text",
+      "src": "llm"
+    },
+    {
+      "ctx": "7f02c67484f664cd",
+      "occ": 0,
+      "name": "isDelta",
+      "src": "llm"
+    },
+    {
+      "ctx": "df0700d07d2b8372",
       "occ": 0,
       "name": "isSidechain",
       "src": "llm"
     },
     {
-      "ctx": "801e7a42699ce5ef",
+      "ctx": "c977a24429929228",
       "occ": 0,
-      "name": "chunk",
-      "src": "llm"
-    },
-    {
-      "ctx": "7d79299ace21109d",
-      "occ": 0,
-      "name": "thought",
-      "src": "llm"
-    },
-    {
-      "ctx": "8939cb34fbb02292",
-      "occ": 0,
-      "name": "toolBlock",
-      "src": "llm"
-    },
-    {
-      "ctx": "bd449d743a9f1eef",
-      "occ": 0,
-      "name": "isSidechain",
-      "src": "llm"
-    },
-    {
-      "ctx": "74030bdaf15b34c9",
-      "occ": 0,
-      "name": "chunk",
-      "src": "llm"
-    },
-    {
-      "ctx": "d8e6d264f0ef0a28",
-      "occ": 0,
-      "name": "messageContent",
-      "src": "llm"
-    },
-    {
-      "ctx": "ec4651ff2784f3cc",
-      "occ": 0,
-      "name": "block",
-      "src": "llm"
-    },
-    {
-      "ctx": "7b661eea7327494d",
-      "occ": 0,
-      "name": "isSidechain",
-      "src": "llm"
-    },
-    {
-      "ctx": "6d3d889326129477",
-      "occ": 0,
-      "name": "messageContent",
-      "src": "llm"
-    },
-    {
-      "ctx": "e37fba39b7d1ee2f",
-      "occ": 0,
-      "name": "block",
+      "name": "event",
       "src": "llm"
     },
     {
@@ -6337,177 +5853,369 @@
   ],
   "createCodexAppServerAdapter": [
     {
-      "ctx": "dfa6c83a9376f0ff",
+      "ctx": "d3ef41caa69d5d8e",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "59e95dc040c7e7a0",
-      "occ": 0,
-      "name": "instructionContext",
-      "src": "llm"
-    },
-    {
-      "ctx": "cf148819f96b597e",
+      "ctx": "11d35400a9b84f5c",
       "occ": 0,
       "name": "config",
       "src": "llm"
     },
     {
-      "ctx": "a12d9bcaef453700",
+      "ctx": "5706fdf93ba15a87",
       "occ": 0,
-      "name": "transport",
+      "name": "server",
       "src": "llm"
     },
     {
-      "ctx": "5ef6f6699251e99f",
+      "ctx": "c458484f12e841b1",
       "occ": 0,
       "name": "initialized",
       "src": "llm"
     },
     {
-      "ctx": "0598ac5f1a18e682",
+      "ctx": "9d12858ac975446a",
       "occ": 0,
       "name": "attachedThreadId",
       "src": "llm"
     },
     {
-      "ctx": "beee93eb94c8c4cb",
+      "ctx": "751b67262dad6ae8",
       "occ": 0,
       "name": "pendingInterrupt",
       "src": "llm"
     },
     {
-      "ctx": "bace72c948a0f37a",
+      "ctx": "f489e415b57abe88",
       "occ": 0,
-      "name": "takeInterruptMarkerText",
+      "name": "takeInterruptMarker",
       "src": "llm"
     },
     {
-      "ctx": "c48b8bc5bc7ed600",
+      "ctx": "9bff5c7fe67e96ce",
       "occ": 0,
-      "name": "interrupt",
+      "name": "wasInterrupted",
       "src": "llm"
     },
     {
-      "ctx": "ebe5bd7bc7d2f80c",
+      "ctx": "a74b8f479acb9cbc",
       "occ": 0,
       "name": "activeTurn",
       "src": "llm"
     },
     {
-      "ctx": "fa66894750e90b45",
+      "ctx": "b1aa40487f4e464a",
       "occ": 0,
       "name": "onToolCallObserved",
       "src": "llm"
     },
     {
-      "ctx": "b5aac66f704c5356",
+      "ctx": "bf7f9cd29f551a4e",
       "occ": 0,
-      "name": "toolName",
+      "name": "observedToolId",
       "src": "llm"
     },
     {
-      "ctx": "a7ac6f5d3ec84c8e",
+      "ctx": "b508c5e45ebe9fdb",
       "occ": 0,
       "name": "onToolCallSettled",
       "src": "llm"
     },
     {
-      "ctx": "aec9062e580e38ab",
+      "ctx": "e9970cebf963e8e5",
       "occ": 0,
-      "name": "toolName",
+      "name": "settledToolId",
       "src": "llm"
     },
     {
-      "ctx": "f9d4542f1e8a554d",
+      "ctx": "51b1fcb357bb744e",
       "occ": 0,
-      "name": "success",
+      "name": "succeeded",
       "src": "llm"
     },
     {
-      "ctx": "b2eee23736526265",
+      "ctx": "9f7259c2c0c3fbf2",
       "occ": 0,
-      "name": "observedTurnId",
+      "name": "settledTurnId",
       "src": "llm"
     },
     {
-      "ctx": "8f8561d1fc9687ac",
+      "ctx": "0c35262f5e2a8c3a",
+      "occ": 0,
+      "name": "retireServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "dc3c8c2c76faad17",
+      "occ": 0,
+      "name": "retiringServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "b0edd02e25628417",
+      "occ": 0,
+      "name": "endReason",
+      "src": "llm"
+    },
+    {
+      "ctx": "bbe30b91b0885a3c",
+      "occ": 0,
+      "name": "listenerSnapshot",
+      "src": "llm"
+    },
+    {
+      "ctx": "69fa77e73ebcb570",
+      "occ": 0,
+      "name": "listener",
+      "src": "llm"
+    },
+    {
+      "ctx": "cf0e9ebe4f6d1c42",
+      "occ": 0,
+      "name": "addListener",
+      "src": "llm"
+    },
+    {
+      "ctx": "6e006aa9004d9925",
+      "occ": 0,
+      "name": "subscriber",
+      "src": "llm"
+    },
+    {
+      "ctx": "cbb59ea0296951ce",
+      "occ": 0,
+      "name": "liveServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "1105d100f30856e3",
+      "occ": 0,
+      "name": "sendRequest",
+      "src": "llm"
+    },
+    {
+      "ctx": "1b066e17640ff2b4",
+      "occ": 0,
+      "name": "method",
+      "src": "llm"
+    },
+    {
+      "ctx": "b9a032a26e1f858c",
+      "occ": 0,
+      "name": "requestParams",
+      "src": "llm"
+    },
+    {
+      "ctx": "e2b4018a5e97123a",
+      "occ": 0,
+      "name": "requestOptions",
+      "src": "llm"
+    },
+    {
+      "ctx": "e80b7035dc98f209",
+      "occ": 0,
+      "name": "runningServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "9cc4032b7fdb5893",
+      "occ": 0,
+      "name": "handleServerRequest",
+      "src": "llm"
+    },
+    {
+      "ctx": "7afd67b4f84567e6",
+      "occ": 0,
+      "name": "requestMethod",
+      "src": "llm"
+    },
+    {
+      "ctx": "e29da08bf220d408",
+      "occ": 0,
+      "name": "rawParams",
+      "src": "llm"
+    },
+    {
+      "ctx": "7725976a063869e2",
+      "occ": 0,
+      "name": "toolCallParams",
+      "src": "llm"
+    },
+    {
+      "ctx": "f48f078170f50c9d",
+      "occ": 0,
+      "name": "dynamicTool",
+      "src": "llm"
+    },
+    {
+      "ctx": "b106bcfc811d3b0f",
+      "occ": 0,
+      "name": "callTurnId",
+      "src": "llm"
+    },
+    {
+      "ctx": "f2740de7a3e99a7a",
+      "occ": 0,
+      "name": "runDynamicTool",
+      "src": "llm"
+    },
+    {
+      "ctx": "6f938c33fd253bc9",
+      "occ": 0,
+      "name": "calledToolName",
+      "src": "llm"
+    },
+    {
+      "ctx": "9c004bfb905ef4ac",
+      "occ": 0,
+      "name": "toolHandler",
+      "src": "llm"
+    },
+    {
+      "ctx": "3511c0e8883f5b13",
+      "occ": 0,
+      "name": "toolArgs",
+      "src": "llm"
+    },
+    {
+      "ctx": "bbb1ba4d2822423e",
+      "occ": 0,
+      "name": "toolTurnId",
+      "src": "llm"
+    },
+    {
+      "ctx": "7ef32d406c66fe40",
+      "occ": 0,
+      "name": "toolResult",
+      "src": "llm"
+    },
+    {
+      "ctx": "ef562ed2815a62d7",
+      "occ": 0,
+      "name": "ensureServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "999dd2b89b8ed32e",
+      "occ": 0,
+      "name": "serverCwd",
+      "src": "llm"
+    },
+    {
+      "ctx": "5ad34dba5d28cf3e",
+      "occ": 0,
+      "name": "initOptions",
+      "src": "llm"
+    },
+    {
+      "ctx": "9ca49cc0b281cd8d",
+      "occ": 0,
+      "name": "newServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "b4d26d972f76e42b",
+      "occ": 0,
+      "name": "notificationMethod",
+      "src": "llm"
+    },
+    {
+      "ctx": "bbffa5d305776fc0",
+      "occ": 0,
+      "name": "notificationParams",
+      "src": "llm"
+    },
+    {
+      "ctx": "f66c5ba1d1971fc9",
+      "occ": 0,
+      "name": "serverListener",
+      "src": "llm"
+    },
+    {
+      "ctx": "dc81c773dd478c92",
+      "occ": 0,
+      "name": "serverRequestMethod",
+      "src": "llm"
+    },
+    {
+      "ctx": "d1df10dd69649659",
+      "occ": 0,
+      "name": "serverRequestParams",
+      "src": "llm"
+    },
+    {
+      "ctx": "987e6c457aab952b",
+      "occ": 0,
+      "name": "exitError",
+      "src": "llm"
+    },
+    {
+      "ctx": "69785a2d5a720b8b",
+      "occ": 0,
+      "name": "startedServer",
+      "src": "llm"
+    },
+    {
+      "ctx": "134ab32351e760f9",
       "occ": 0,
       "name": "attachToThread",
       "src": "llm"
     },
     {
-      "ctx": "5be3459cf52d084c",
+      "ctx": "9b1e65c686452ddd",
       "occ": 0,
       "name": "targetThreadId",
       "src": "llm"
     },
     {
-      "ctx": "f3883f300ebe1b31",
+      "ctx": "dd1f44430d0cbae6",
       "occ": 0,
-      "name": "cwd",
+      "name": "attachCwd",
       "src": "llm"
     },
     {
-      "ctx": "9fe277e497a28303",
+      "ctx": "fce78eb328fee94f",
       "occ": 0,
-      "name": "signal",
+      "name": "attachOptions",
       "src": "llm"
     },
     {
-      "ctx": "f65d46870d80cf7b",
-      "occ": 0,
-      "name": "tool",
-      "src": "llm"
-    },
-    {
-      "ctx": "32d3e1d1e879bf32",
+      "ctx": "950467deb1edad18",
       "occ": 0,
       "name": "runOptions",
       "src": "llm"
     },
     {
-      "ctx": "fb5df3e200a251e6",
+      "ctx": "aae240fcb3e5cd32",
       "occ": 0,
       "name": "promptText",
       "src": "llm"
     },
     {
-      "ctx": "0a88ee09a87b5ed1",
+      "ctx": "c7794fe870c30f7e",
       "occ": 0,
-      "name": "textParts",
+      "name": "guardAbort",
       "src": "llm"
     },
     {
-      "ctx": "72cec18e3e7e10d7",
+      "ctx": "162e9a3a329e37dc",
       "occ": 0,
-      "name": "message",
+      "name": "pendingRequest",
       "src": "llm"
     },
     {
-      "ctx": "ae94d604139bd314",
+      "ctx": "21a074a00db22a4e",
       "occ": 0,
-      "name": "block",
+      "name": "requestError",
       "src": "llm"
     },
     {
-      "ctx": "740a195485e019b3",
+      "ctx": "2e75d7e89a4c18c5",
       "occ": 0,
-      "name": "cwd",
-      "src": "llm"
-    },
-    {
-      "ctx": "f65d46870d80cf7b",
-      "occ": 1,
-      "name": "tool",
-      "src": "llm"
-    },
-    {
-      "ctx": "2c684e1aa4128884",
-      "occ": 0,
-      "name": "tool",
+      "name": "offeredTool",
       "src": "llm"
     },
     {
@@ -6595,81 +6303,69 @@
       "src": "llm"
     },
     {
-      "ctx": "9e4dca3647edc80b",
+      "ctx": "0155fe40c4bff16b",
       "occ": 0,
-      "name": "requestThread",
+      "name": "sendThreadRequest",
       "src": "llm"
     },
     {
-      "ctx": "97ddade494a8b06d",
+      "ctx": "ca26259acb5f768e",
       "occ": 0,
-      "name": "aborted",
+      "name": "isAbort",
       "src": "llm"
     },
     {
-      "ctx": "9a5050c6e264ceb4",
+      "ctx": "11bdaaac2736beff",
       "occ": 0,
       "name": "threadResponse",
       "src": "llm"
     },
     {
-      "ctx": "558aa715a513c073",
+      "ctx": "b229620ad0eb7a60",
       "occ": 0,
       "name": "textChunks",
       "src": "llm"
     },
     {
-      "ctx": "8b6d414c47b660f4",
-      "occ": 0,
-      "name": "commentaryItemIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "79d72f0aa12ecac7",
-      "occ": 0,
-      "name": "inFlightToolUseIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "5cbb544d791c40b7",
+      "ctx": "979628246bd47832",
       "occ": 0,
       "name": "usageState",
       "src": "llm"
     },
     {
-      "ctx": "8709a3c1eeec0720",
+      "ctx": "8265cf7ce5bd4295",
       "occ": 0,
-      "name": "firstTokenLatencyMs",
+      "name": "firstTokenMs",
       "src": "llm"
     },
     {
-      "ctx": "f3c61871ef3f65a0",
+      "ctx": "2e8d39bd1061433b",
       "occ": 0,
       "name": "firstTokenSeen",
       "src": "llm"
     },
     {
-      "ctx": "7a97d95c8953fbc1",
+      "ctx": "807b0a1fe8d45b09",
       "occ": 0,
       "name": "currentTurnId",
       "src": "llm"
     },
     {
-      "ctx": "64467fe7c48c298d",
+      "ctx": "0987ca42dd7ffe94",
       "occ": 0,
       "name": "imageWarningLogged",
       "src": "llm"
     },
     {
-      "ctx": "166a3202f820fe9c",
+      "ctx": "4c344100474836c3",
       "occ": 0,
       "name": "collectGeneratedImage",
       "src": "llm"
     },
     {
-      "ctx": "d7fcbd861ad142ad",
+      "ctx": "f94d1bdebaccdfc6",
       "occ": 0,
-      "name": "payload",
+      "name": "eventPayload",
       "src": "llm"
     },
     {
@@ -6679,61 +6375,55 @@
       "src": "llm"
     },
     {
-      "ctx": "77558c10af89bbd4",
+      "ctx": "eed9c8701bea93c9",
       "occ": 0,
       "name": "settled",
       "src": "llm"
     },
     {
-      "ctx": "f8a5f607e9524bfe",
+      "ctx": "ee1eb6a04f4f691f",
       "occ": 0,
-      "name": "resolve",
+      "name": "resolveTurn",
       "src": "llm"
     },
     {
-      "ctx": "5646be540010a263",
+      "ctx": "edebda493c017cc7",
       "occ": 0,
-      "name": "reject",
+      "name": "rejectTurn",
       "src": "llm"
     },
     {
-      "ctx": "271a2c0ad855f04f",
+      "ctx": "9df09d6fece29bd2",
       "occ": 0,
       "name": "settleOnce",
       "src": "llm"
     },
     {
-      "ctx": "bf678da6a4d0b0d9",
+      "ctx": "6d2cf45963520f36",
       "occ": 0,
-      "name": "settle",
+      "name": "settleAction",
       "src": "llm"
     },
     {
-      "ctx": "1ef849d4ea5a6931",
+      "ctx": "fe22c0d557e70402",
       "occ": 0,
-      "name": "onNotification",
+      "name": "detachListener",
       "src": "llm"
     },
     {
-      "ctx": "761121bf4b598470",
+      "ctx": "b40d13708dc50830",
       "occ": 0,
       "name": "notification",
       "src": "llm"
     },
     {
-      "ctx": "c86c35489ffc32b1",
-      "occ": 0,
-      "name": "notificationParams",
-      "src": "llm"
-    },
-    {
-      "ctx": "d1179ebaea5d276c",
+      "ctx": "661376ed9d685222",
       "occ": 0,
       "name": "startedEvent",
       "src": "llm"
     },
     {
-      "ctx": "dfb36982ef50fe12",
+      "ctx": "47deb188fc9906da",
       "occ": 0,
       "name": "completedEvent",
       "src": "llm"
@@ -6751,13 +6441,13 @@
       "src": "llm"
     },
     {
-      "ctx": "2b2b5ae0136c453f",
+      "ctx": "c97a75c3b105352e",
       "occ": 0,
-      "name": "detachListener",
+      "name": "endError",
       "src": "llm"
     },
     {
-      "ctx": "e50bc934774fd037",
+      "ctx": "5b83948b9657e368",
       "occ": 0,
       "name": "onAbort",
       "src": "llm"
@@ -6769,31 +6459,37 @@
       "src": "llm"
     },
     {
-      "ctx": "af15e106bdcb1b0d",
+      "ctx": "6ec0eb96ee521018",
       "occ": 0,
       "name": "turnStartResponse",
       "src": "llm"
     },
     {
-      "ctx": "94b523fd1d418d07",
+      "ctx": "1f817e3dd6162c30",
+      "occ": 0,
+      "name": "skipObserved",
+      "src": "llm"
+    },
+    {
+      "ctx": "1fec65053bcf8047",
       "occ": 0,
       "name": "outputText",
       "src": "llm"
     },
     {
-      "ctx": "8f7bab2636019e8e",
+      "ctx": "9c5a9866e548ef37",
       "occ": 0,
-      "name": "usage",
+      "name": "turnUsage",
       "src": "llm"
     },
     {
-      "ctx": "4f27293136806212",
+      "ctx": "04f05428bf5fc438",
       "occ": 0,
       "name": "compactOptions",
       "src": "llm"
     },
     {
-      "ctx": "9341df4783496398",
+      "ctx": "41a8377606ac980c",
       "occ": 0,
       "name": "triggeredAt",
       "src": "llm"
@@ -6805,45 +6501,39 @@
       "src": "llm"
     },
     {
-      "ctx": "453b910528ecda40",
+      "ctx": "fb10360831c30355",
       "occ": 0,
       "name": "compactResult",
       "src": "llm"
     },
     {
-      "ctx": "e31cf2cd7ea386b4",
+      "ctx": "70c06d34562dfaef",
       "occ": 0,
       "name": "setResultOnce",
       "src": "llm"
     },
     {
-      "ctx": "5b87caa99744acdc",
+      "ctx": "f2fbf95708e0a2d0",
       "occ": 0,
-      "name": "result",
+      "name": "candidateResult",
       "src": "llm"
     },
     {
-      "ctx": "1b64630f15c8960a",
+      "ctx": "3b44675a07d8cac6",
       "occ": 0,
-      "name": "resolve",
+      "name": "resolveCompact",
       "src": "llm"
     },
     {
-      "ctx": "de3f012b8290163c",
+      "ctx": "aa25faf5f339cd09",
       "occ": 0,
-      "name": "onNotification",
+      "name": "detachCompactListener",
       "src": "llm"
     },
     {
-      "ctx": "737dbe7edab83415",
+      "ctx": "2889644a30fa5334",
       "occ": 0,
-      "name": "notification",
-      "src": "llm"
-    },
-    {
-      "ctx": "b1995bdc4f9c9e47",
-      "occ": 0,
-      "name": "notificationParams",
+      "name": "compactNotification",
       "src": "llm"
     },
     {
@@ -6853,33 +6543,39 @@
       "src": "llm"
     },
     {
-      "ctx": "6e3a40d381a94a60",
+      "ctx": "8052216de7cf4f8c",
       "occ": 0,
-      "name": "detachListener",
+      "name": "endedError",
       "src": "llm"
     },
     {
-      "ctx": "0850b3311d425b9f",
+      "ctx": "ad900e995eb25ec3",
       "occ": 0,
-      "name": "text",
+      "name": "steerText",
       "src": "llm"
     },
     {
-      "ctx": "23a431b58d200fb5",
+      "ctx": "c8bae9c816d64ad5",
       "occ": 0,
       "name": "expectedTurnId",
       "src": "llm"
     },
     {
-      "ctx": "38c6a8912086965b",
+      "ctx": "5327ae1140004bbd",
       "occ": 0,
-      "name": "attachments",
+      "name": "steerAttachments",
       "src": "llm"
     },
     {
-      "ctx": "bc7a2fbaafc1024c",
+      "ctx": "1679086aa1e5ed12",
       "occ": 0,
       "name": "turn",
+      "src": "llm"
+    },
+    {
+      "ctx": "d5dc6c66d1395c4b",
+      "occ": 0,
+      "name": "stoppingServer",
       "src": "llm"
     }
   ],
@@ -7161,19 +6857,19 @@
       "src": "llm"
     },
     {
-      "ctx": "4f790d8df87a7913",
+      "ctx": "866154a9f1ff352c",
       "occ": 0,
-      "name": "jobStore",
+      "name": "jobManager",
       "src": "llm"
     },
     {
-      "ctx": "991e9e5535191002",
+      "ctx": "6d55e623224780cc",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "7e791258e888e6f2",
+      "ctx": "0809381e131b820c",
       "occ": 0,
       "name": "changeKind",
       "src": "llm"
@@ -7281,13 +6977,13 @@
       "src": "llm"
     },
     {
-      "ctx": "6511c2b4d618356d",
+      "ctx": "8fac8f5174c8a53d",
       "occ": 0,
       "name": "gatewayCommands",
       "src": "llm"
     },
     {
-      "ctx": "ffda4a7659c79367",
+      "ctx": "ff786e0d7ca66371",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
@@ -7401,39 +7097,15 @@
       "src": "llm"
     },
     {
-      "ctx": "7a0fb56855ec8adf",
+      "ctx": "99a3619e030223c5",
       "occ": 0,
-      "name": "jobManageOutput",
+      "name": "toolSpec",
       "src": "llm"
     },
     {
-      "ctx": "c44d3e1ea8d0078a",
+      "ctx": "216429310896b9f9",
       "occ": 0,
-      "name": "notifyOutput",
-      "src": "llm"
-    },
-    {
-      "ctx": "b4e9b9e6d8fe12a0",
-      "occ": 0,
-      "name": "wakeOutput",
-      "src": "llm"
-    },
-    {
-      "ctx": "6039d7a0498621fd",
-      "occ": 0,
-      "name": "attachmentOutput",
-      "src": "llm"
-    },
-    {
-      "ctx": "8b3236c912dc63cf",
-      "occ": 0,
-      "name": "viewSessionsOutput",
-      "src": "llm"
-    },
-    {
-      "ctx": "07600d9584b14bcb",
-      "occ": 0,
-      "name": "actorSessionKey",
+      "name": "spec",
       "src": "llm"
     },
     {
@@ -7647,19 +7319,7 @@
       "src": "llm"
     },
     {
-      "ctx": "8fb02798b4bd6314",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "35dd64c18390ccf4",
-      "occ": 0,
-      "name": "playlistRound",
-      "src": "llm"
-    },
-    {
-      "ctx": "41a8298fbefe5e54",
+      "ctx": "579f8b2c2e339d89",
       "occ": 0,
       "name": "cadenceIntervalMs",
       "src": "llm"
@@ -7749,7 +7409,7 @@
       "src": "llm"
     },
     {
-      "ctx": "1fe964ba9ad3e3bb",
+      "ctx": "12349c9731caa555",
       "occ": 0,
       "name": "statusResult",
       "src": "llm"
@@ -8025,55 +7685,43 @@
       "src": "llm"
     },
     {
-      "ctx": "490764f96933a3f5",
+      "ctx": "de09e8f85af96efb",
       "occ": 0,
       "name": "message",
       "src": "llm"
     },
     {
-      "ctx": "0ba2baa21a734f7f",
+      "ctx": "4774bc07bcf09315",
       "occ": 0,
       "name": "pullParams",
       "src": "llm"
     },
     {
-      "ctx": "cbd7ba2dab098d5f",
+      "ctx": "889a8de21336e36e",
       "occ": 0,
       "name": "replaySessionKey",
       "src": "llm"
     },
     {
-      "ctx": "2cb6bcfa773fa206",
+      "ctx": "05575a1b973c06e1",
       "occ": 0,
       "name": "ackMode",
       "src": "llm"
     },
     {
-      "ctx": "bdb268ed7e03f902",
-      "occ": 0,
-      "name": "replayLimitRaw",
-      "src": "llm"
-    },
-    {
-      "ctx": "907fb5a95a84bb34",
-      "occ": 0,
-      "name": "replayLimit",
-      "src": "llm"
-    },
-    {
-      "ctx": "9b208fcc2e9250e5",
+      "ctx": "60dbbf6ce4341a36",
       "occ": 0,
       "name": "replayedCount",
       "src": "llm"
     },
     {
-      "ctx": "da54abeef267d593",
+      "ctx": "7dc351b844e5826b",
       "occ": 0,
       "name": "message",
       "src": "llm"
     },
     {
-      "ctx": "decfd246f766d2d3",
+      "ctx": "2edf5969d7158e86",
       "occ": 0,
       "name": "deliveredRecord",
       "src": "llm"
@@ -8501,177 +8149,141 @@
       "src": "llm"
     },
     {
-      "ctx": "574673499f671abb",
+      "ctx": "58fb11124d8bfe9f",
       "occ": 0,
       "name": "child",
       "src": "llm"
     },
     {
-      "ctx": "95a3388e13cdd4cc",
+      "ctx": "23851641373560b7",
       "occ": 0,
       "name": "activeSessionId",
       "src": "llm"
     },
     {
-      "ctx": "e2990f13decd4692",
+      "ctx": "4de96fb15943720d",
       "occ": 0,
       "name": "shuttingDown",
       "src": "llm"
     },
     {
-      "ctx": "c1793411792f0ee6",
+      "ctx": "d4f31f77118fe649",
       "occ": 0,
       "name": "connectPromise",
       "src": "llm"
     },
     {
-      "ctx": "8797f08694f9af01",
+      "ctx": "b1f149334944ef15",
       "occ": 0,
       "name": "runInFlight",
       "src": "llm"
     },
     {
-      "ctx": "8e9fa17dbc9be3bc",
+      "ctx": "0df8fc95e4bf0579",
       "occ": 0,
       "name": "activeTurn",
       "src": "llm"
     },
     {
-      "ctx": "3b225d7e12035982",
+      "ctx": "80294f1ca5ac1094",
+      "occ": 0,
+      "name": "toolUpdate",
+      "src": "llm"
+    },
+    {
+      "ctx": "19514be8df96ca10",
+      "occ": 0,
+      "name": "resultUpdate",
+      "src": "llm"
+    },
+    {
+      "ctx": "984d845e1b3322c1",
+      "occ": 0,
+      "name": "trackedToolName",
+      "src": "llm"
+    },
+    {
+      "ctx": "8e96e006805287b5",
+      "occ": 0,
+      "name": "cancelSessionId",
+      "src": "llm"
+    },
+    {
+      "ctx": "a673ad2a600f2ae7",
       "occ": 0,
       "name": "detachedStreamSink",
       "src": "llm"
     },
     {
-      "ctx": "c72792556290469a",
+      "ctx": "ec1e98e6f771a439",
       "occ": 0,
       "name": "loadingSession",
       "src": "llm"
     },
     {
-      "ctx": "740c210e36422c95",
+      "ctx": "77f2e8a16248411d",
       "occ": 0,
       "name": "loadSession",
       "src": "llm"
     },
     {
-      "ctx": "f5d555b9f1c2fc29",
+      "ctx": "62349295cc8efb96",
       "occ": 0,
       "name": "loadParams",
       "src": "llm"
     },
     {
-      "ctx": "d3023b49d2fe65dd",
+      "ctx": "3fc90e17ae86eb99",
       "occ": 0,
       "name": "loadSignal",
       "src": "llm"
     },
     {
-      "ctx": "6e4399ec2e2caeca",
+      "ctx": "104c798cc3b71add",
       "occ": 0,
       "name": "detachedTextParts",
       "src": "llm"
     },
     {
-      "ctx": "656fc210067d650b",
-      "occ": 0,
-      "name": "activeTurnId",
-      "src": "llm"
-    },
-    {
-      "ctx": "2dd24fd8e2400da9",
-      "occ": 0,
-      "name": "activeTurnStartedAt",
-      "src": "llm"
-    },
-    {
-      "ctx": "f3ce195ba08e4e9f",
-      "occ": 0,
-      "name": "skipObserved",
-      "src": "llm"
-    },
-    {
-      "ctx": "168f2b821ad63568",
-      "occ": 0,
-      "name": "selfCancelled",
-      "src": "llm"
-    },
-    {
-      "ctx": "3ef6341bdfbe1c3a",
-      "occ": 0,
-      "name": "toolsInFlight",
-      "src": "llm"
-    },
-    {
-      "ctx": "30cac9427142a9e2",
-      "occ": 0,
-      "name": "pendingInterrupt",
-      "src": "llm"
-    },
-    {
-      "ctx": "333cfa55f8d5b3b5",
-      "occ": 0,
-      "name": "turnCounter",
-      "src": "llm"
-    },
-    {
-      "ctx": "643c069c9a16c635",
+      "ctx": "e698707def869553",
       "occ": 0,
       "name": "currentModelId",
       "src": "llm"
     },
     {
-      "ctx": "4abd8157d4348b68",
+      "ctx": "49a42a9d8207cf59",
       "occ": 0,
-      "name": "reportedReasoningEffort",
+      "name": "reportedEffort",
       "src": "llm"
     },
     {
-      "ctx": "a9d84b82a13fea1e",
+      "ctx": "60bc71f8eddabfc3",
       "occ": 0,
-      "name": "appliedReasoningEffort",
+      "name": "appliedEffort",
       "src": "llm"
     },
     {
-      "ctx": "e91ab1aad455390b",
+      "ctx": "622849da79fa1275",
       "occ": 0,
       "name": "systemPromptSpec",
       "src": "llm"
     },
     {
-      "ctx": "b42dacb46ce87d7c",
+      "ctx": "425f900e8203a608",
       "occ": 0,
       "name": "loadedOverrideLayers",
       "src": "llm"
     },
     {
-      "ctx": "a7419deff658c115",
-      "occ": 0,
-      "name": "resetTurnState",
-      "src": "llm"
-    },
-    {
-      "ctx": "6cb754a7ce6b01f3",
-      "occ": 0,
-      "name": "takeInterruptMarker",
-      "src": "llm"
-    },
-    {
-      "ctx": "b462dc6f80ffe4ba",
-      "occ": 0,
-      "name": "interrupt",
-      "src": "llm"
-    },
-    {
-      "ctx": "876a33628d166d7b",
+      "ctx": "24c3d6b2e9815194",
       "occ": 0,
       "name": "flushDetachedTurn",
       "src": "llm"
     },
     {
-      "ctx": "d48352324616130a",
+      "ctx": "9dfb1bcb71e01802",
       "occ": 0,
-      "name": "text",
+      "name": "detachedText",
       "src": "llm"
     },
     {
@@ -8681,85 +8293,43 @@
       "src": "llm"
     },
     {
-      "ctx": "88cae58d35447993",
+      "ctx": "8f298af9ea09c003",
       "occ": 0,
       "name": "handleSessionUpdate",
       "src": "llm"
     },
     {
-      "ctx": "a117580dc6a5fb66",
+      "ctx": "4602ca97820049a3",
       "occ": 0,
       "name": "notification",
       "src": "llm"
     },
     {
-      "ctx": "56e8e8319cf25ef6",
-      "occ": 0,
-      "name": "notificationParams",
-      "src": "llm"
-    },
-    {
-      "ctx": "efc4ff11c4a54c94",
+      "ctx": "f3bafdd870a8fea1",
       "occ": 0,
       "name": "update",
       "src": "llm"
     },
     {
-      "ctx": "90a7decce680229a",
+      "ctx": "0301ebc902ef0620",
       "occ": 0,
       "name": "updateKind",
       "src": "llm"
     },
     {
-      "ctx": "230e1433f5677e62",
+      "ctx": "26caf79b9a4e4d13",
       "occ": 0,
-      "name": "text",
+      "name": "messageText",
       "src": "llm"
     },
     {
-      "ctx": "ae2d93ac78c934d1",
-      "occ": 0,
-      "name": "thought",
-      "src": "llm"
-    },
-    {
-      "ctx": "2efdff1293d49cf8",
-      "occ": 0,
-      "name": "toolCallId",
-      "src": "llm"
-    },
-    {
-      "ctx": "b38a1920b0a9b4d9",
-      "occ": 0,
-      "name": "toolName",
-      "src": "llm"
-    },
-    {
-      "ctx": "fd8b07fec34ca08a",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "3592bfb81d0e9810",
-      "occ": 0,
-      "name": "toolCallId",
-      "src": "llm"
-    },
-    {
-      "ctx": "df99977bb72500b3",
-      "occ": 0,
-      "name": "calledToolName",
-      "src": "llm"
-    },
-    {
-      "ctx": "2c3cc71af02c8770",
+      "ctx": "0ddd1bbd1a76e616",
       "occ": 0,
       "name": "setSystemPromptSpec",
       "src": "llm"
     },
     {
-      "ctx": "b36987f766accfa7",
+      "ctx": "3406583a83c3b719",
       "occ": 0,
       "name": "systemPrompt",
       "src": "llm"
@@ -8921,49 +8491,55 @@
       "src": "llm"
     },
     {
-      "ctx": "7106559f137b0144",
+      "ctx": "fa0708edabc9fd17",
       "occ": 0,
       "name": "notifyPayload",
       "src": "llm"
     },
     {
-      "ctx": "2ed8b9bd48fd16ae",
+      "ctx": "299cc2dfb64b2bda",
       "occ": 0,
       "name": "requestMethod",
       "src": "llm"
     },
     {
-      "ctx": "a0aa96d169832281",
+      "ctx": "1bb1f444354235fc",
       "occ": 0,
       "name": "requestParams",
       "src": "llm"
     },
     {
-      "ctx": "e2a59da2af13b218",
+      "ctx": "d5bd2ceee48c495b",
       "occ": 0,
       "name": "gate",
       "src": "llm"
     },
     {
-      "ctx": "ff538a32eaa9919b",
+      "ctx": "753e01c3b1f0f8f9",
+      "occ": 0,
+      "name": "liveTurn",
+      "src": "llm"
+    },
+    {
+      "ctx": "2fd8e64658869c32",
       "occ": 0,
       "name": "exitError",
       "src": "llm"
     },
     {
-      "ctx": "49e58269383733ad",
+      "ctx": "acdd44fd7ff7d2eb",
       "occ": 0,
       "name": "handleChildGone",
       "src": "llm"
     },
     {
-      "ctx": "f9ce707803248dca",
+      "ctx": "7f46bc3b20e7c579",
       "occ": 0,
       "name": "goneChild",
       "src": "llm"
     },
     {
-      "ctx": "4c9046471e140d41",
+      "ctx": "1fa55b055a3c0c88",
       "occ": 0,
       "name": "exitReason",
       "src": "llm"
@@ -9011,21 +8587,21 @@
       "src": "llm"
     },
     {
-      "ctx": "8f7b08f3ddc0f0b4",
+      "ctx": "440410c4bc5cebde",
       "occ": 0,
-      "name": "shutdown",
+      "name": "stopChild",
       "src": "llm"
     },
     {
-      "ctx": "441fac01694f09aa",
+      "ctx": "ba6225076ada062e",
       "occ": 0,
       "name": "oldChild",
       "src": "llm"
     },
     {
-      "ctx": "7f4fb527149e420e",
+      "ctx": "53cb88978f062af0",
       "occ": 0,
-      "name": "closeAdapter",
+      "name": "shutdown",
       "src": "llm"
     },
     {
@@ -9101,37 +8677,25 @@
       "src": "llm"
     },
     {
-      "ctx": "30b98dd0e0f1a641",
+      "ctx": "857f1c4bd0395264",
       "occ": 0,
       "name": "steerText",
       "src": "llm"
     },
     {
-      "ctx": "c3bfb3f29937d826",
+      "ctx": "b7c2032f295c4129",
       "occ": 0,
       "name": "turnId",
       "src": "llm"
     },
     {
-      "ctx": "8b64bb18ba62a4a5",
+      "ctx": "070229e34d4fd566",
       "occ": 0,
       "name": "attachments",
       "src": "llm"
     },
     {
-      "ctx": "9770703f744baf45",
-      "occ": 0,
-      "name": "skipObservedAtStart",
-      "src": "llm"
-    },
-    {
-      "ctx": "bf990d0005b4f737",
-      "occ": 0,
-      "name": "attachmentBlocks",
-      "src": "llm"
-    },
-    {
-      "ctx": "17dc5c7deb699200",
+      "ctx": "6852e11f510e111b",
       "occ": 0,
       "name": "interjectParams",
       "src": "llm"
@@ -9161,63 +8725,69 @@
       "src": "llm"
     },
     {
-      "ctx": "8bdea58827c8a72f",
+      "ctx": "4ff13310fd250406",
       "occ": 0,
-      "name": "effortNotice",
+      "name": "effortNoticeText",
       "src": "llm"
     },
     {
-      "ctx": "d6888ed065d8c92d",
+      "ctx": "805a829ea935f851",
       "occ": 0,
-      "name": "turnSessionId",
+      "name": "guardAbort",
       "src": "llm"
     },
     {
-      "ctx": "be3fcb2bc5114918",
+      "ctx": "732805494207b6d2",
+      "occ": 0,
+      "name": "pendingCall",
+      "src": "llm"
+    },
+    {
+      "ctx": "e280ae068a5cb1fa",
+      "occ": 0,
+      "name": "failure",
+      "src": "llm"
+    },
+    {
+      "ctx": "7d9a6325b28d58e0",
+      "occ": 0,
+      "name": "runSessionId",
+      "src": "llm"
+    },
+    {
+      "ctx": "8e5ad62d643689ae",
       "occ": 0,
       "name": "targetModelId",
       "src": "llm"
     },
     {
-      "ctx": "4564326fec4dc25c",
+      "ctx": "2ac1fa53b10f0751",
       "occ": 0,
       "name": "errMessage",
       "src": "llm"
     },
     {
-      "ctx": "0709b6146948c408",
+      "ctx": "92ff20e9b49c8575",
       "occ": 0,
-      "name": "firstTokenMs",
+      "name": "abortedError",
       "src": "llm"
     },
     {
-      "ctx": "00785bc3e62bc925",
+      "ctx": "29fc0f353d820afa",
       "occ": 0,
-      "name": "textParts",
+      "name": "turnState",
       "src": "llm"
     },
     {
-      "ctx": "0b541a2f3bf50134",
+      "ctx": "6b0f272876f4f043",
       "occ": 0,
-      "name": "onAbort",
+      "name": "disarmAbort",
       "src": "llm"
     },
     {
-      "ctx": "2239f674874ee8d9",
-      "occ": 0,
-      "name": "interruptMarker",
-      "src": "llm"
-    },
-    {
-      "ctx": "af2009d1303837d3",
+      "ctx": "726c612411a9c524",
       "occ": 0,
       "name": "promptResponse",
-      "src": "llm"
-    },
-    {
-      "ctx": "b7de013b62e6fdfe",
-      "occ": 0,
-      "name": "promptResult",
       "src": "llm"
     }
   ],
@@ -9653,6 +9223,18 @@
       "src": "llm"
     },
     {
+      "ctx": "496cda505f95a9e3",
+      "occ": 0,
+      "name": "lastRunStartedMs",
+      "src": "llm"
+    },
+    {
+      "ctx": "22037bcaa3ddbffb",
+      "occ": 0,
+      "name": "claimCursorMs",
+      "src": "llm"
+    },
+    {
       "ctx": "291ebf83e92be75f",
       "occ": 0,
       "name": "finalizeState",
@@ -9881,43 +9463,49 @@
   ],
   "createMetaSession": [
     {
-      "ctx": "d6e053a6eafb3759",
+      "ctx": "6b1fc82b24b49703",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "45f76e7ecda2b705",
+      "ctx": "e4906fd2323494bf",
       "occ": 0,
-      "name": "sessionKey",
+      "name": "buildToolContext",
       "src": "llm"
     },
     {
-      "ctx": "5e785852ecebea85",
+      "ctx": "8c904f049da1500d",
       "occ": 0,
-      "name": "codexAvailability",
+      "name": "contextKind",
       "src": "llm"
     },
     {
-      "ctx": "096211e7cce1d06f",
+      "ctx": "4b2d222273dedaf8",
       "occ": 0,
-      "name": "codexAdapterFactory",
+      "name": "callerRuntime",
       "src": "llm"
     },
     {
-      "ctx": "dedb965b2f996cba",
+      "ctx": "8f1c0070df2d6ff2",
       "occ": 0,
       "name": "piSessionDir",
       "src": "llm"
     },
     {
-      "ctx": "923b709e82dc04fc",
+      "ctx": "47387c40b64052c8",
       "occ": 0,
       "name": "workerToolContext",
       "src": "llm"
     },
     {
-      "ctx": "a79617a873960660",
+      "ctx": "37b983256ff7a6e1",
+      "occ": 0,
+      "name": "targetSessionKey",
+      "src": "llm"
+    },
+    {
+      "ctx": "62c2accd11433b8e",
       "occ": 0,
       "name": "message",
       "src": "llm"
@@ -10067,111 +9655,111 @@
       "src": "llm"
     },
     {
-      "ctx": "c6262b9251ab7757",
+      "ctx": "62c1b3074bb1e942",
       "occ": 0,
       "name": "executePartition",
       "src": "llm"
     },
     {
-      "ctx": "b6a6fb1d42471ee5",
+      "ctx": "06f24ce95518741c",
       "occ": 0,
       "name": "partition",
       "src": "llm"
     },
     {
-      "ctx": "67e170def9c2640f",
+      "ctx": "e0795d22f64f2eb6",
       "occ": 0,
       "name": "runtimeContext",
       "src": "llm"
     },
     {
-      "ctx": "acc2fc7fd439c95b",
+      "ctx": "5b6f24542c6c465c",
       "occ": 0,
       "name": "currentTick",
       "src": "llm"
     },
     {
-      "ctx": "d49b8a54996c6736",
+      "ctx": "23793734cb8b8b86",
       "occ": 0,
       "name": "outcome",
       "src": "llm"
     },
     {
-      "ctx": "b2ac5a93b7c4b69e",
+      "ctx": "4b0b995cea7820ea",
       "occ": 0,
       "name": "runResult",
       "src": "llm"
     },
     {
-      "ctx": "b9a1414efa2e870a",
+      "ctx": "d07695e25a4b1639",
       "occ": 0,
       "name": "toolCalls",
       "src": "llm"
     },
     {
-      "ctx": "58c7c066793a5581",
+      "ctx": "57ce93f3770ec772",
       "occ": 0,
       "name": "toolErrors",
       "src": "llm"
     },
     {
-      "ctx": "2f493333301f9d3e",
+      "ctx": "220ff48e0738b757",
       "occ": 0,
       "name": "effectiveRuntime",
       "src": "llm"
     },
     {
-      "ctx": "0ae1e938bac4de3d",
+      "ctx": "2e46b5ddd8ec8fa0",
       "occ": 0,
       "name": "runAdapter",
       "src": "llm"
     },
     {
-      "ctx": "dc249a9e60249df0",
+      "ctx": "9ffbff7bb7d7f916",
       "occ": 0,
       "name": "shutdownCodex",
       "src": "llm"
     },
     {
-      "ctx": "4a1dedec2471399e",
+      "ctx": "d5d54339e85d899f",
       "occ": 0,
       "name": "shutdownGrok",
       "src": "llm"
     },
     {
-      "ctx": "75052720cd016c8f",
+      "ctx": "919fae121bd3a9ea",
       "occ": 0,
       "name": "shutdownAgy",
       "src": "llm"
     },
     {
-      "ctx": "a29eb585771a61b1",
+      "ctx": "fcf8980baf1a423b",
       "occ": 0,
       "name": "shutdownPi",
       "src": "llm"
     },
     {
-      "ctx": "4501cf35dcd13562",
+      "ctx": "11e551aa652dafc9",
       "occ": 0,
       "name": "skipUnavailable",
       "src": "llm"
     },
     {
-      "ctx": "823360238778f474",
+      "ctx": "d992b4c58eb87398",
       "occ": 0,
       "name": "reason",
       "src": "llm"
     },
     {
-      "ctx": "409e375152917b07",
+      "ctx": "d8302ab665402606",
       "occ": 0,
       "name": "skipOutcome",
       "src": "llm"
     },
     {
-      "ctx": "91a9974ab7ac199d",
+      "ctx": "53fb51accd7b8b51",
       "occ": 0,
-      "name": "durationMs",
+      "name": "skipDurationMs",
       "src": "llm"
     },
     {
@@ -10193,37 +9781,37 @@
       "src": "llm"
     },
     {
-      "ctx": "4b6275c0be1b26e0",
+      "ctx": "1a89c49a476b46f9",
       "occ": 0,
       "name": "sessionMcpConfig",
       "src": "llm"
     },
     {
-      "ctx": "256335a36db8fb19",
+      "ctx": "6c45f6ba052e19ac",
       "occ": 0,
-      "name": "allowedTools",
+      "name": "toolNames",
       "src": "llm"
     },
     {
-      "ctx": "d758e80daec2870a",
+      "ctx": "8e109ba10690cdae",
       "occ": 0,
       "name": "codexProbe",
       "src": "llm"
     },
     {
-      "ctx": "a8ec9f50e6dce7d7",
+      "ctx": "ee9f4e5ce107c0a7",
       "occ": 0,
       "name": "codexAdapter",
       "src": "llm"
     },
     {
-      "ctx": "9de277a07b470e06",
+      "ctx": "ce368396e384782d",
       "occ": 0,
       "name": "grokProbe",
       "src": "llm"
     },
     {
-      "ctx": "384e1b0f6df1a089",
+      "ctx": "c21d48cf3ec0ff1e",
       "occ": 0,
       "name": "grokAdapter",
       "src": "llm"
@@ -10235,7 +9823,7 @@
       "src": "llm"
     },
     {
-      "ctx": "07e99180610c9c58",
+      "ctx": "7f686b7a3fbe8881",
       "occ": 0,
       "name": "piAdapter",
       "src": "llm"
@@ -10289,7 +9877,7 @@
       "src": "llm"
     },
     {
-      "ctx": "fca33a1fc08ff2c7",
+      "ctx": "9604f5c531e258a3",
       "occ": 0,
       "name": "partitionTools",
       "src": "llm"
@@ -10349,15 +9937,9 @@
       "src": "llm"
     },
     {
-      "ctx": "aaef2ae32a54bf1a",
+      "ctx": "d13f98d6cfd18a55",
       "occ": 0,
       "name": "durationMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "a52d382134cb4df2",
-      "occ": 0,
-      "name": "usage",
       "src": "llm"
     },
     {
@@ -10421,31 +10003,31 @@
       "src": "llm"
     },
     {
-      "ctx": "30a6047232a95deb",
+      "ctx": "5602bf9bfc9ff3a1",
       "occ": 0,
-      "name": "partition",
+      "name": "itemPartition",
       "src": "llm"
     },
     {
-      "ctx": "4e84925d9afed836",
+      "ctx": "2aa269f44a9790cc",
       "occ": 0,
       "name": "candidate",
       "src": "llm"
     },
     {
-      "ctx": "ac720ebfad30821a",
+      "ctx": "37c5b7cf60031ac1",
       "occ": 0,
       "name": "runState",
       "src": "llm"
     },
     {
-      "ctx": "8034c1ddbe0df7ff",
+      "ctx": "632d82fdc6ac339b",
       "occ": 0,
       "name": "cooldownTicks",
       "src": "llm"
     },
     {
-      "ctx": "11de6f39cc660f6c",
+      "ctx": "a1855bf79d89e00a",
       "occ": 0,
       "name": "lastRunTick",
       "src": "llm"
@@ -10493,43 +10075,19 @@
       "src": "llm"
     },
     {
-      "ctx": "f1daa613552e89ec",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "4986a0f07a8638a9",
+      "ctx": "a0aac837976b9b52",
       "occ": 0,
       "name": "firstResult",
       "src": "llm"
     },
     {
-      "ctx": "129b6a22c00682c7",
-      "occ": 0,
-      "name": "i",
-      "src": "llm"
-    },
-    {
-      "ctx": "63b9475d8dd3880e",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "4e64a9a02668add9",
-      "occ": 0,
-      "name": "status",
-      "src": "llm"
-    },
-    {
-      "ctx": "5a2321fc93e02155",
+      "ctx": "fe2d4f88a2fb7788",
       "occ": 0,
       "name": "onCadenceTick",
       "src": "llm"
     },
     {
-      "ctx": "bdcd1bcb26a8de83",
+      "ctx": "9b2f99c45a3281b9",
       "occ": 0,
       "name": "tickPromise",
       "src": "llm"
@@ -10538,12 +10096,6 @@
       "ctx": "a4c4df9881f0bc15",
       "occ": 0,
       "name": "clearInFlight",
-      "src": "llm"
-    },
-    {
-      "ctx": "eb885f578d4cf6bc",
-      "occ": 0,
-      "name": "status",
       "src": "llm"
     }
   ],
@@ -10573,19 +10125,19 @@
       "src": "llm"
     },
     {
-      "ctx": "8733f9fd69086a54",
+      "ctx": "6f5c9cff75777d35",
       "occ": 0,
       "name": "resolveCommandRuntime",
       "src": "llm"
     },
     {
-      "ctx": "f830e48e0cda0824",
+      "ctx": "99ff84edd51e2b8d",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "d7681eab9c95bbf1",
+      "ctx": "a64b8000322d914a",
       "occ": 0,
       "name": "actorOptions",
       "src": "llm"
@@ -10761,25 +10313,25 @@
       "src": "llm"
     },
     {
-      "ctx": "c4237ad4c9aa819b",
+      "ctx": "3c10eac4d2580258",
       "occ": 0,
       "name": "sentRecord",
       "src": "llm"
     },
     {
-      "ctx": "dcf090f4cd9f9abe",
+      "ctx": "8f40c2641eadbf54",
       "occ": 0,
       "name": "pendingFlushes",
       "src": "llm"
     },
     {
-      "ctx": "e712c433bdb99fd0",
+      "ctx": "a33aa0f3583552f0",
       "occ": 0,
       "name": "flushPending",
       "src": "llm"
     },
     {
-      "ctx": "65a31e8c6b9e3dba",
+      "ctx": "8d581ea233400b6d",
       "occ": 0,
       "name": "flushPromise",
       "src": "llm"
@@ -11125,21 +10677,27 @@
       "src": "llm"
     },
     {
-      "ctx": "ade319c1319deddc",
+      "ctx": "7d1c56e6c1cc3e4d",
       "occ": 0,
-      "name": "err",
+      "name": "connectError",
       "src": "llm"
     },
     {
-      "ctx": "a796a1335835a152",
+      "ctx": "da115cc0ba95c35b",
       "occ": 0,
       "name": "run",
       "src": "llm"
     },
     {
-      "ctx": "d847a3e2c4c36e07",
+      "ctx": "6ed7e293f839601f",
       "occ": 0,
-      "name": "input",
+      "name": "runInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "d6482e696cd24956",
+      "occ": 0,
+      "name": "abortedError",
       "src": "llm"
     },
     {
@@ -11173,43 +10731,55 @@
       "src": "llm"
     },
     {
-      "ctx": "d20a18f28e83d883",
+      "ctx": "28edf112651b616a",
       "occ": 0,
       "name": "detachAbortListener",
       "src": "llm"
     },
     {
-      "ctx": "c4d6a071e27ea4c7",
+      "ctx": "257e81a1939f9b22",
       "occ": 0,
       "name": "resolve",
       "src": "llm"
     },
     {
-      "ctx": "61c9610812b9789c",
+      "ctx": "d1ba94d8ccee67a4",
       "occ": 0,
       "name": "reject",
       "src": "llm"
     },
     {
-      "ctx": "475014c3d9b853b4",
+      "ctx": "0becb656195b03a3",
       "occ": 0,
       "name": "onAbort",
       "src": "llm"
     },
     {
-      "ctx": "65aedfa725407c23",
+      "ctx": "404a875db4d6b0eb",
+      "occ": 0,
+      "name": "promptText",
+      "src": "llm"
+    },
+    {
+      "ctx": "7e022a537567c43d",
+      "occ": 0,
+      "name": "abortedAfterPrompt",
+      "src": "llm"
+    },
+    {
+      "ctx": "6969cccc00f48bf5",
       "occ": 0,
       "name": "images",
       "src": "llm"
     },
     {
-      "ctx": "66c1577c29f08d91",
+      "ctx": "719bba5d87ffa567",
       "occ": 0,
       "name": "ackWaiter",
       "src": "llm"
     },
     {
-      "ctx": "250d8db033655483",
+      "ctx": "3859fdc35c7338f4",
       "occ": 0,
       "name": "frame",
       "src": "llm"
@@ -11373,19 +10943,19 @@
   ],
   "createSessionManager": [
     {
-      "ctx": "331ac0a10874cfa0",
+      "ctx": "34fdc203a50432ab",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "c980be0c72247474",
+      "ctx": "a667f4497b859a6b",
       "occ": 0,
       "name": "resolvedSdk",
       "src": "llm"
     },
     {
-      "ctx": "7c4e6391b0248e59",
+      "ctx": "daab5f36b624e4b5",
       "occ": 0,
       "name": "jobManager",
       "src": "llm"
@@ -11451,19 +11021,7 @@
       "src": "llm"
     },
     {
-      "ctx": "052269173e642fd4",
-      "occ": 0,
-      "name": "maxConcurrentChannel",
-      "src": "llm"
-    },
-    {
-      "ctx": "7aea0a9e9bc729f6",
-      "occ": 0,
-      "name": "maxConcurrentJob",
-      "src": "llm"
-    },
-    {
-      "ctx": "479dab22cf220800",
+      "ctx": "a341a4fbfe42935b",
       "occ": 0,
       "name": "channelPool",
       "src": "llm"
@@ -11505,25 +11063,19 @@
       "src": "llm"
     },
     {
-      "ctx": "0883d1c402ae9ba4",
+      "ctx": "2883ce47802d087d",
       "occ": 0,
       "name": "dequeueQueuedWake",
       "src": "llm"
     },
     {
-      "ctx": "d9f791e23d225eb8",
+      "ctx": "3521f0b42f02aa58",
       "occ": 0,
       "name": "pool",
       "src": "llm"
     },
     {
-      "ctx": "02d40ccc00e1041b",
-      "occ": 0,
-      "name": "readyIndex",
-      "src": "llm"
-    },
-    {
-      "ctx": "3a267aad899d55de",
+      "ctx": "3bd27632ada1e464",
       "occ": 0,
       "name": "queuedKey",
       "src": "llm"
@@ -11541,43 +11093,37 @@
       "src": "llm"
     },
     {
-      "ctx": "380b30f932c4ba0a",
+      "ctx": "c36852da0879ee4a",
       "occ": 0,
       "name": "inferredOrigin",
       "src": "llm"
     },
     {
-      "ctx": "301c61bce388313c",
+      "ctx": "baa73bbcefe605cf",
       "occ": 0,
       "name": "running",
       "src": "llm"
     },
     {
-      "ctx": "a7b879aa679f2bef",
+      "ctx": "049b51b9a4bd80ad",
       "occ": 0,
       "name": "actorRunCounter",
       "src": "llm"
     },
     {
-      "ctx": "1c381a5718e9c689",
+      "ctx": "0cdbebce9a44e480",
       "occ": 0,
       "name": "onSessionWake",
       "src": "llm"
     },
     {
-      "ctx": "4d33a4abe3e293aa",
+      "ctx": "f0a02f2179ac6e7d",
       "occ": 0,
-      "name": "onShutdown",
+      "name": "onStreamingInvalid",
       "src": "llm"
     },
     {
-      "ctx": "88b33f8ecb14c315",
-      "occ": 0,
-      "name": "onStreamingInvalidated",
-      "src": "llm"
-    },
-    {
-      "ctx": "7bf338726b475b59",
+      "ctx": "bf941fa2eabe256c",
       "occ": 0,
       "name": "actor",
       "src": "llm"
@@ -11655,21 +11201,9 @@
       "src": "llm"
     },
     {
-      "ctx": "e923f9deb7d110be",
+      "ctx": "27d519bc1cb16dba",
       "occ": 0,
-      "name": "preempt",
-      "src": "llm"
-    },
-    {
-      "ctx": "93d1f304e4e146de",
-      "occ": 0,
-      "name": "preemptBoundary",
-      "src": "llm"
-    },
-    {
-      "ctx": "2b62a20d3755dac0",
-      "occ": 0,
-      "name": "actor",
+      "name": "existingActor",
       "src": "llm"
     },
     {
@@ -11682,18 +11216,6 @@
       "ctx": "512f8baa01adc664",
       "occ": 0,
       "name": "adapterTurnActive",
-      "src": "llm"
-    },
-    {
-      "ctx": "0e2db85c3f79c479",
-      "occ": 0,
-      "name": "forcedPreemptResult",
-      "src": "llm"
-    },
-    {
-      "ctx": "a7d2ecf310065e1c",
-      "occ": 0,
-      "name": "softPreemptResult",
       "src": "llm"
     },
     {
@@ -11715,43 +11237,37 @@
       "src": "llm"
     },
     {
-      "ctx": "628617ed72c63a14",
+      "ctx": "bea8ce467bdd5928",
       "occ": 0,
       "name": "startActor",
       "src": "llm"
     },
     {
-      "ctx": "8ff3aef894ce1857",
+      "ctx": "4de4df51f1963075",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "5f1005e522c3da68",
+      "ctx": "161324958372cb82",
       "occ": 0,
       "name": "startOptions",
       "src": "llm"
     },
     {
-      "ctx": "c36d4d7670096ae9",
+      "ctx": "8cdd417e7ae12287",
       "occ": 0,
       "name": "previousActor",
       "src": "llm"
     },
     {
-      "ctx": "94957f9e146e2ed3",
-      "occ": 0,
-      "name": "attachedChannels",
-      "src": "llm"
-    },
-    {
-      "ctx": "86f9d13dfa31a00a",
+      "ctx": "c80e49cb29c7b05b",
       "occ": 0,
       "name": "actorRunId",
       "src": "llm"
     },
     {
-      "ctx": "ac1b5c49e3dedb7e",
+      "ctx": "88f60acdff2b47bc",
       "occ": 0,
       "name": "actor",
       "src": "llm"
@@ -11763,31 +11279,25 @@
       "src": "llm"
     },
     {
-      "ctx": "9fd6b758642270ad",
+      "ctx": "86bd0203c2f7520d",
       "occ": 0,
       "name": "displayName",
       "src": "llm"
     },
     {
-      "ctx": "38d835af99cb7719",
-      "occ": 0,
-      "name": "err",
-      "src": "llm"
-    },
-    {
-      "ctx": "65f8d807a9e8c209",
+      "ctx": "e82b5b9ec59b25dc",
       "occ": 0,
       "name": "runActorDrainLoop",
       "src": "llm"
     },
     {
-      "ctx": "4f4b5c8df76b6f8a",
+      "ctx": "96d002028bfe5fb9",
       "occ": 0,
       "name": "actor",
       "src": "llm"
     },
     {
-      "ctx": "d84ed8f7729d81db",
+      "ctx": "63355fa12ce93e99",
       "occ": 0,
       "name": "drainError",
       "src": "llm"
@@ -11931,7 +11441,7 @@
       "src": "llm"
     },
     {
-      "ctx": "6ea28b40ffb53198",
+      "ctx": "bc0f0f1b0d999bc6",
       "occ": 0,
       "name": "stateless",
       "src": "llm"
@@ -12051,43 +11561,61 @@
       "src": "llm"
     },
     {
-      "ctx": "ac678a8cdc33d730",
+      "ctx": "39edaa04823cf7a1",
       "occ": 0,
-      "name": "notifyDepth",
+      "name": "toolContext",
       "src": "llm"
     },
     {
-      "ctx": "8f5f4b8785983051",
+      "ctx": "861f4da3f2a2829e",
       "occ": 0,
-      "name": "perf",
+      "name": "drainStatusSessionKey",
       "src": "llm"
     },
     {
-      "ctx": "e171abd70d253657",
+      "ctx": "546c28d8f97dbc36",
+      "occ": 0,
+      "name": "startTurnId",
+      "src": "llm"
+    },
+    {
+      "ctx": "e35ca3640f5ca41c",
+      "occ": 0,
+      "name": "pendingItems",
+      "src": "llm"
+    },
+    {
+      "ctx": "04c8e96d0c129d12",
+      "occ": 0,
+      "name": "pendingItem",
+      "src": "llm"
+    },
+    {
+      "ctx": "7a1e2aadf405e17a",
       "occ": 0,
       "name": "drainBatch",
       "src": "llm"
     },
     {
-      "ctx": "035998c941028acf",
+      "ctx": "05776336a62250db",
       "occ": 0,
       "name": "admittedEntries",
       "src": "llm"
     },
     {
-      "ctx": "89253793a105bec8",
+      "ctx": "b602f26579f695d4",
       "occ": 0,
-      "name": "processedEventIds",
+      "name": "doneEventIds",
       "src": "llm"
     },
     {
-      "ctx": "60a7485fc980654c",
+      "ctx": "d5e2656381b2a2d2",
       "occ": 0,
-      "name": "item",
+      "name": "batchItem",
       "src": "llm"
     },
     {
-      "ctx": "6b87710a452e9b43",
+      "ctx": "6ca3b6c7b09fe109",
       "occ": 0,
       "name": "readOptions",
       "src": "llm"
@@ -12099,109 +11627,115 @@
       "src": "llm"
     },
     {
-      "ctx": "378c04f0a988f838",
+      "ctx": "e0d555276fb67ddf",
       "occ": 0,
-      "name": "value",
+      "name": "batchEventIds",
       "src": "llm"
     },
     {
-      "ctx": "996b857415166662",
+      "ctx": "de9bf10e113d8a28",
+      "occ": 0,
+      "name": "admittedEntry",
+      "src": "llm"
+    },
+    {
+      "ctx": "43cf14ebe4d346c5",
+      "occ": 0,
+      "name": "notifyOnlyBatch",
+      "src": "llm"
+    },
+    {
+      "ctx": "48ee76feaae8844c",
+      "occ": 0,
+      "name": "candidate",
+      "src": "llm"
+    },
+    {
+      "ctx": "0d2e55901eb3e2d2",
       "occ": 0,
       "name": "consumedEventIds",
       "src": "llm"
     },
     {
-      "ctx": "5634e703c122a9e1",
+      "ctx": "80f54a5a23766f4a",
       "occ": 0,
-      "name": "entry",
+      "name": "admittedEntry2",
       "src": "llm"
     },
     {
-      "ctx": "d1960ee9d5fc10b6",
+      "ctx": "d993171979b4fb4a",
       "occ": 0,
-      "name": "eventId",
+      "name": "itemEventId",
       "src": "llm"
     },
     {
-      "ctx": "d8c06c46ebc40428",
+      "ctx": "20ad308faac7b5ad",
       "occ": 0,
       "name": "activeTurnId",
       "src": "llm"
     },
     {
-      "ctx": "8c9829b9f27c6c38",
-      "occ": 0,
-      "name": "activeTurnStartedAt",
-      "src": "llm"
-    },
-    {
-      "ctx": "d048e80c754427a2",
+      "ctx": "c49791c29fad8474",
       "occ": 0,
       "name": "sealedBySkip",
       "src": "llm"
     },
     {
-      "ctx": "e949348d65102a21",
+      "ctx": "a959508d5d162768",
       "occ": 0,
-      "name": "latestState",
+      "name": "turnChanged",
       "src": "llm"
     },
     {
-      "ctx": "400114c99e5663e7",
-      "occ": 0,
-      "name": "skippedAtMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "6d1ac63948416777",
+      "ctx": "52ac38bd1988b2f8",
       "occ": 0,
       "name": "claimedEventIds",
       "src": "llm"
     },
     {
-      "ctx": "1cebcb13a1a3eff3",
+      "ctx": "78495de19ea68d6d",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "d17816a341bb0681",
+      "ctx": "3a33ef00e7ae5642",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "e4fe254c57481686",
+      "ctx": "e5fd0c5345fe2a3a",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "9b93f7c265ab5dcb",
+      "ctx": "8ab9ff8688e58be1",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "e089d2775ba0d27d",
+      "ctx": "0e90fdc33a1f9eca",
       "occ": 0,
       "name": "hasAttachments",
       "src": "llm"
     },
     {
-      "ctx": "df7cfe1236c3cfbe",
+      "ctx": "f678d42a0e001b94",
       "occ": 0,
       "name": "claimedEventIds",
       "src": "llm"
     },
     {
-      "ctx": "1d7cc773d66258a2",
+      "ctx": "eb8818d0073a7207",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "d8f6c6b7f002ef6b",
+      "ctx": "bd828af5ab2762cf",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
@@ -12219,67 +11753,31 @@
       "src": "llm"
     },
     {
-      "ctx": "9bd9707dfec6736f",
+      "ctx": "1c914c63951a64fd",
       "occ": 0,
       "name": "claimedEventIds",
       "src": "llm"
     },
     {
-      "ctx": "06d8a8b8e5b4430f",
+      "ctx": "b0564e073824534c",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "5b7bf2080c6b53ae",
+      "ctx": "570886a59e408273",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "1ff54016421001d1",
+      "ctx": "8c6be1365a6ff38b",
       "occ": 0,
       "name": "steer",
       "src": "llm"
     },
     {
-      "ctx": "ce6d48bfc77cacfa",
-      "occ": 0,
-      "name": "requeuedEventIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "be802f7b9238b1c9",
-      "occ": 0,
-      "name": "i",
-      "src": "llm"
-    },
-    {
-      "ctx": "146a70afbc87858f",
-      "occ": 0,
-      "name": "line",
-      "src": "llm"
-    },
-    {
-      "ctx": "a3fe0dcdaabc2fa5",
-      "occ": 0,
-      "name": "eventId",
-      "src": "llm"
-    },
-    {
-      "ctx": "ed162a6f763052fa",
-      "occ": 0,
-      "name": "doneEventIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "fa2b5f3f627e91a4",
-      "occ": 0,
-      "name": "eventId",
-      "src": "llm"
-    },
-    {
-      "ctx": "411979b34379465c",
+      "ctx": "00b966be08869699",
       "occ": 0,
       "name": "entry",
       "src": "llm"
@@ -12297,31 +11795,19 @@
       "src": "llm"
     },
     {
-      "ctx": "f68613711933e20d",
-      "occ": 0,
-      "name": "actorSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "a4d504a7ad0e354c",
+      "ctx": "85eca8a8ed6dc6f0",
       "occ": 0,
       "name": "sessionMcpConfig",
       "src": "llm"
     },
     {
-      "ctx": "fb2185a48ef89b0a",
+      "ctx": "6b0137180bae92d0",
       "occ": 0,
-      "name": "allowedTools",
+      "name": "toolNames",
       "src": "llm"
     },
     {
-      "ctx": "861f4da3f2a2829e",
-      "occ": 0,
-      "name": "drainStatusSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "6f307cdd8e740dfe",
+      "ctx": "bc94b54f0b4fdbb2",
       "occ": 0,
       "name": "grokSavedState",
       "src": "llm"
@@ -12399,25 +11885,19 @@
       "src": "llm"
     },
     {
-      "ctx": "dbca45bf6c5139a9",
+      "ctx": "a3410fc9ce997313",
       "occ": 0,
       "name": "piSessionDir",
       "src": "llm"
     },
     {
-      "ctx": "e5d528d1d77230e0",
-      "occ": 0,
-      "name": "toolContext",
-      "src": "llm"
-    },
-    {
-      "ctx": "5b294e0a8b49f22d",
+      "ctx": "43642f82828d485e",
       "occ": 0,
       "name": "observation",
       "src": "llm"
     },
     {
-      "ctx": "77e83ee42ee6b213",
+      "ctx": "e4c1237d3706a634",
       "occ": 0,
       "name": "message",
       "src": "llm"
@@ -12435,25 +11915,19 @@
       "src": "llm"
     },
     {
-      "ctx": "414f8a40705149f0",
+      "ctx": "9912041cc24270cc",
       "occ": 0,
       "name": "batchContext",
       "src": "llm"
     },
     {
-      "ctx": "101197f5abe89017",
+      "ctx": "0a7113c3bd27ce0b",
       "occ": 0,
       "name": "eventId",
       "src": "llm"
     },
     {
-      "ctx": "861f4da3f2a2829e",
-      "occ": 1,
-      "name": "turnStatusSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "d6b39eb08bba0830",
+      "ctx": "b2535fe940a5a479",
       "occ": 0,
       "name": "turnInfo",
       "src": "llm"
@@ -12483,31 +11957,31 @@
       "src": "llm"
     },
     {
-      "ctx": "9d88dc878ddbcd32",
+      "ctx": "293647bc64f5b22b",
       "occ": 0,
       "name": "chunk",
       "src": "llm"
     },
     {
-      "ctx": "31ba0e62cfa329c2",
+      "ctx": "7506fde5f2961fad",
       "occ": 0,
       "name": "isSidechain",
       "src": "llm"
     },
     {
-      "ctx": "22b929135260712b",
+      "ctx": "b26d93c932f55dc6",
       "occ": 0,
       "name": "anchorEventId",
       "src": "llm"
     },
     {
-      "ctx": "a064730117eded8b",
+      "ctx": "aab10103f68d383d",
       "occ": 0,
       "name": "executionEvent",
       "src": "llm"
     },
     {
-      "ctx": "edff8b22584b9ee7",
+      "ctx": "50ed639fa946cbc7",
       "occ": 0,
       "name": "anchorEventId",
       "src": "llm"
@@ -12579,7 +12053,7 @@
       "src": "llm"
     },
     {
-      "ctx": "f5b0629667258302",
+      "ctx": "df989c022bcb0137",
       "occ": 0,
       "name": "pool",
       "src": "llm"
@@ -12651,13 +12125,13 @@
       "src": "llm"
     },
     {
-      "ctx": "e6ff79584186dee5",
+      "ctx": "01899d3ea9045934",
       "occ": 0,
       "name": "stopAllActors",
       "src": "llm"
     },
     {
-      "ctx": "b98aa439e9fe2f3a",
+      "ctx": "f581ed111a28f844",
       "occ": 0,
       "name": "actor",
       "src": "llm"
@@ -12729,7 +12203,7 @@
       "src": "llm"
     },
     {
-      "ctx": "928709ec6051ad11",
+      "ctx": "6c2e9e944206073a",
       "occ": 0,
       "name": "sessionKeys",
       "src": "llm"
@@ -12747,7 +12221,7 @@
       "src": "llm"
     },
     {
-      "ctx": "86ecb6f4bb21003c",
+      "ctx": "429cdd93bf082fe2",
       "occ": 0,
       "name": "drainPromises",
       "src": "llm"
@@ -12879,13 +12353,13 @@
       "src": "llm"
     },
     {
-      "ctx": "4f38eea6b7de0b6f",
+      "ctx": "0e38c7068dddc2cd",
       "occ": 0,
       "name": "actor",
       "src": "llm"
     },
     {
-      "ctx": "73e079498bdb3e52",
+      "ctx": "184ddbdfaa315413",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
@@ -13303,18 +12777,6 @@
       "occ": 0,
       "name": "actor",
       "src": "llm"
-    },
-    {
-      "ctx": "2bca331e46388511",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "c4d2e06d5d72fbed",
-      "occ": 0,
-      "name": "actor",
-      "src": "llm"
     }
   ],
   "createSessionMcpRegistry": [
@@ -13525,25 +12987,19 @@
       "src": "llm"
     },
     {
-      "ctx": "4aaf4c1e97a3c3f9",
+      "ctx": "b5e6fdb0d189b10a",
       "occ": 0,
       "name": "subscriberId",
       "src": "llm"
     },
     {
-      "ctx": "d16752e8fda18124",
+      "ctx": "83dae502a29eaad1",
       "occ": 0,
       "name": "subscriber",
       "src": "llm"
     },
     {
-      "ctx": "53c04288b16995e8",
-      "occ": 0,
-      "name": "deliveredReason",
-      "src": "llm"
-    },
-    {
-      "ctx": "fd5147f038f09064",
+      "ctx": "d44f5384adee7529",
       "occ": 0,
       "name": "message",
       "src": "llm"
@@ -14235,19 +13691,19 @@
   ],
   "deliverRouteEventToSession": [
     {
-      "ctx": "36fc5fa83b73f974",
+      "ctx": "dd7e7c3ce9fe618e",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "99a605ffad863678",
+      "ctx": "a78e452c55bf2c74",
       "occ": 0,
       "name": "bus",
       "src": "llm"
     },
     {
-      "ctx": "fb889a42bb0da673",
+      "ctx": "757ccf3ca10ad573",
       "occ": 0,
       "name": "delivery",
       "src": "llm"
@@ -14773,87 +14229,63 @@
   ],
   "drainSessionMailbox": [
     {
-      "ctx": "a3828494595f1a92",
+      "ctx": "721893b0caf274d9",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "ac4a0d2cd639877c",
+      "ctx": "6ad8cfba2b55f243",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "7189de89bd1b2c50",
+      "ctx": "9f38f7b9bf69b3a9",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "e67630167b220f25",
-      "occ": 0,
-      "name": "sessionRef",
-      "src": "llm"
-    },
-    {
-      "ctx": "bf2d43dd0fdab843",
-      "occ": 0,
-      "name": "heartbeatIntervalMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "85c5cdfdfe53720e",
-      "occ": 0,
-      "name": "heartbeatTimer",
-      "src": "llm"
-    },
-    {
-      "ctx": "023c546576b78716",
+      "ctx": "728b162322658496",
       "occ": 0,
       "name": "sdkDurationMs",
       "src": "llm"
     },
     {
-      "ctx": "b629e5c970cb2d64",
+      "ctx": "5d7ea6c5aac9de14",
       "occ": 0,
       "name": "toolCalls",
       "src": "llm"
     },
     {
-      "ctx": "23ecf2525c732b29",
+      "ctx": "4314f8d84ad58b62",
       "occ": 0,
       "name": "toolErrors",
       "src": "llm"
     },
     {
-      "ctx": "4e2c8fc31abe8b5c",
+      "ctx": "e17b52f1bb1a9f5d",
       "occ": 0,
       "name": "sdkSessionId",
       "src": "llm"
     },
     {
-      "ctx": "59346263dc42e361",
+      "ctx": "a898af86bbafd75e",
       "occ": 0,
       "name": "usageTotals",
       "src": "llm"
     },
     {
-      "ctx": "7e083451743fd12f",
+      "ctx": "cb318ea5d94b0756",
       "occ": 0,
       "name": "compactStats",
       "src": "llm"
     },
     {
-      "ctx": "9439af5de1616ce4",
+      "ctx": "4472cc9fc0e5eea6",
       "occ": 0,
       "name": "perf",
-      "src": "llm"
-    },
-    {
-      "ctx": "8156fcb9c92584ff",
-      "occ": 0,
-      "name": "initialStreamGeneration",
       "src": "llm"
     },
     {
@@ -14935,49 +14367,25 @@
       "src": "llm"
     },
     {
-      "ctx": "902b129d62eefccd",
+      "ctx": "9345eed9ba257551",
       "occ": 0,
       "name": "pendingItems",
       "src": "llm"
     },
     {
-      "ctx": "2ec633a844201c86",
+      "ctx": "21d36bfb5ffe1734",
       "occ": 0,
       "name": "item",
       "src": "llm"
     },
     {
-      "ctx": "cb7a42b0396ee7f2",
-      "occ": 0,
-      "name": "orphanCleanup",
-      "src": "llm"
-    },
-    {
-      "ctx": "69198742ce41954e",
-      "occ": 0,
-      "name": "batchSize",
-      "src": "llm"
-    },
-    {
-      "ctx": "b9de3d460acd7be6",
-      "occ": 0,
-      "name": "mergeWindowMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "96725d320ca1cfad",
-      "occ": 0,
-      "name": "sdk",
-      "src": "llm"
-    },
-    {
-      "ctx": "277b59635a8e315c",
+      "ctx": "5317809a81e6c28f",
       "occ": 0,
       "name": "batch",
       "src": "llm"
     },
     {
-      "ctx": "b9478790a455dfba",
+      "ctx": "360d0f570aae7c5a",
       "occ": 0,
       "name": "jobReceiptsConsumed",
       "src": "llm"
@@ -15085,31 +14493,25 @@
       "src": "llm"
     },
     {
-      "ctx": "f69797e23be14783",
+      "ctx": "681f804a848c17c0",
       "occ": 0,
       "name": "recordPrimaryOutbox",
       "src": "llm"
     },
     {
-      "ctx": "b6b447c7142c6cf6",
+      "ctx": "74df4cc4bf34e87d",
       "occ": 0,
       "name": "primaryRecord",
       "src": "llm"
     },
     {
-      "ctx": "3f4780fe6911ac1a",
+      "ctx": "f78eb5686c8a23e2",
       "occ": 0,
       "name": "replyTextOverride",
       "src": "llm"
     },
     {
-      "ctx": "d3f596904b56a083",
-      "occ": 0,
-      "name": "finishCancelled",
-      "src": "llm"
-    },
-    {
-      "ctx": "4522d8407747fd64",
+      "ctx": "48dfc7f64994601f",
       "occ": 0,
       "name": "sessionState",
       "src": "llm"
@@ -15319,19 +14721,19 @@
       "src": "llm"
     },
     {
-      "ctx": "623a7ed0628246a1",
+      "ctx": "6abe65dd3671284b",
       "occ": 0,
       "name": "refuseBatch",
       "src": "llm"
     },
     {
-      "ctx": "2ee3d6f80beabe77",
+      "ctx": "8ca5fb5d7ac2f5c8",
       "occ": 0,
       "name": "refusal",
       "src": "llm"
     },
     {
-      "ctx": "fe278c29645170e9",
+      "ctx": "8e1d22e021fedd04",
       "occ": 0,
       "name": "refusedItem",
       "src": "llm"
@@ -15355,19 +14757,7 @@
       "src": "llm"
     },
     {
-      "ctx": "735301c7511642b3",
-      "occ": 0,
-      "name": "activeRuntime",
-      "src": "llm"
-    },
-    {
-      "ctx": "2d2cfbdc2670fcdc",
-      "occ": 0,
-      "name": "runtimeUnavailableReason",
-      "src": "llm"
-    },
-    {
-      "ctx": "dc7a55256be2562f",
+      "ctx": "27f7405a3f22f03c",
       "occ": 0,
       "name": "resolvedItem",
       "src": "llm"
@@ -15391,199 +14781,115 @@
       "src": "llm"
     },
     {
-      "ctx": "839b530542aaefc4",
+      "ctx": "b879a6f2fe5f3e6a",
       "occ": 0,
       "name": "persistSdkSessionId",
       "src": "llm"
     },
     {
-      "ctx": "e90bc9fe91344787",
+      "ctx": "bcdb80c2e9034381",
       "occ": 0,
       "name": "sdkSessionIdToSave",
       "src": "llm"
     },
     {
-      "ctx": "a26a0c9f5ecd3d2c",
+      "ctx": "863b6285b7b16d3f",
       "occ": 0,
-      "name": "saveInterruptedContext",
+      "name": "saveInterruptedCtx",
       "src": "llm"
     },
     {
-      "ctx": "1f276908904936bb",
+      "ctx": "b400b020a47675a8",
       "occ": 0,
       "name": "promptText",
       "src": "llm"
     },
     {
-      "ctx": "5f83980ca4accc66",
+      "ctx": "609f8afeb403392b",
       "occ": 0,
       "name": "includePrevious",
       "src": "llm"
     },
     {
-      "ctx": "5921fe1509da04bd",
+      "ctx": "86ede264b0281d47",
+      "occ": 0,
+      "name": "skipIfRewindPending",
+      "src": "llm"
+    },
+    {
+      "ctx": "cf8b570bf51a8f29",
       "occ": 0,
       "name": "clearInjectedPending",
       "src": "llm"
     },
     {
-      "ctx": "50c3bca64133d152",
+      "ctx": "d310f78cf153720d",
       "occ": 0,
       "name": "injection",
       "src": "llm"
     },
     {
-      "ctx": "17097e9574c1d645",
+      "ctx": "615b739c4d3e96fd",
       "occ": 0,
-      "name": "kindlessConfig",
+      "name": "resumeSessionId",
       "src": "llm"
     },
     {
-      "ctx": "76e0cea3766febdf",
-      "occ": 0,
-      "name": "sdkTurn",
-      "src": "llm"
-    },
-    {
-      "ctx": "0284f778f4425de5",
-      "occ": 0,
-      "name": "queryResult",
-      "src": "llm"
-    },
-    {
-      "ctx": "be826d707363d148",
-      "occ": 0,
-      "name": "streamHandler",
-      "src": "llm"
-    },
-    {
-      "ctx": "ef678d7969fd3206",
-      "occ": 0,
-      "name": "chunk",
-      "src": "llm"
-    },
-    {
-      "ctx": "547218aa353610fa",
-      "occ": 0,
-      "name": "streamMeta",
-      "src": "llm"
-    },
-    {
-      "ctx": "936e0067d6d1ef1f",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "e2118e46e5727916",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "814c9dba2e9723d3",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "465d54a499d2b5ff",
-      "occ": 0,
-      "name": "emitResult",
-      "src": "llm"
-    },
-    {
-      "ctx": "d15fa639edb7a0c1",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "adbedccf151e2803",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "aedae90e6f386a70",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "f398ef807eb9f7a0",
-      "occ": 0,
-      "name": "collectedReceiptIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "7b5a17ed0bd24380",
-      "occ": 0,
-      "name": "skipEventIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "0549cd0feaea2952",
-      "occ": 0,
-      "name": "batchItem",
-      "src": "llm"
-    },
-    {
-      "ctx": "85386b9c95158690",
-      "occ": 0,
-      "name": "id",
-      "src": "llm"
-    },
-    {
-      "ctx": "ea71e0aa5fa3b182",
-      "occ": 0,
-      "name": "statePatch",
-      "src": "llm"
-    },
-    {
-      "ctx": "1ebb06bab921023e",
-      "occ": 0,
-      "name": "compactBoundary",
-      "src": "llm"
-    },
-    {
-      "ctx": "3e9790a575081cb9",
-      "occ": 0,
-      "name": "measuredAt",
-      "src": "llm"
-    },
-    {
-      "ctx": "fd8e474a5bf619a5",
-      "occ": 0,
-      "name": "gapCounts",
-      "src": "llm"
-    },
-    {
-      "ctx": "f4b7630bd42946fc",
-      "occ": 0,
-      "name": "sessionIdForResume",
-      "src": "llm"
-    },
-    {
-      "ctx": "2c570e70f9d0c2fc",
+      "ctx": "d1558647d665df96",
       "occ": 0,
       "name": "pendingForkFrom",
       "src": "llm"
     },
     {
-      "ctx": "207bd71cc6af1255",
+      "ctx": "581167200354f18e",
       "occ": 0,
-      "name": "resolvedItem",
+      "name": "turnBatches",
       "src": "llm"
     },
     {
-      "ctx": "ccd8a2e792547d22",
+      "ctx": "e4bc80933cb0fc5f",
+      "occ": 0,
+      "name": "batchItem",
+      "src": "llm"
+    },
+    {
+      "ctx": "13c0b8533d29a2b1",
+      "occ": 0,
+      "name": "turnBatch",
+      "src": "llm"
+    },
+    {
+      "ctx": "b65f7dce3439d11b",
+      "occ": 0,
+      "name": "anchorItem",
+      "src": "llm"
+    },
+    {
+      "ctx": "885ee24ed5b30eb7",
+      "occ": 0,
+      "name": "batchEventIds",
+      "src": "llm"
+    },
+    {
+      "ctx": "387281c47cbb6e18",
+      "occ": 0,
+      "name": "batchEntry",
+      "src": "llm"
+    },
+    {
+      "ctx": "6005e134b95ec11d",
+      "occ": 0,
+      "name": "eventId",
+      "src": "llm"
+    },
+    {
+      "ctx": "9aefa6ce6099ec4d",
       "occ": 0,
       "name": "inBandCompact",
       "src": "llm"
     },
     {
-      "ctx": "b75bd8c6c58b60d9",
+      "ctx": "68e0faf77b1b9db5",
       "occ": 0,
       "name": "compactCompletion",
       "src": "llm"
@@ -15601,9 +14907,9 @@
       "src": "llm"
     },
     {
-      "ctx": "bedc663cb1558f81",
+      "ctx": "593aa3a517236d9d",
       "occ": 0,
-      "name": "notice",
+      "name": "unavailableNotice",
       "src": "llm"
     },
     {
@@ -15655,43 +14961,49 @@
       "src": "llm"
     },
     {
-      "ctx": "d4f6a5012ca76d62",
+      "ctx": "4e3746561e49095e",
       "occ": 0,
       "name": "forkFrom",
       "src": "llm"
     },
     {
-      "ctx": "6a487d35ed206d4c",
+      "ctx": "89ed10fc0b2122de",
       "occ": 0,
       "name": "resumeId",
       "src": "llm"
     },
     {
-      "ctx": "f4a83606675fd5e5",
+      "ctx": "efdc72e7ec6eecf2",
       "occ": 0,
       "name": "isUserMessage",
       "src": "llm"
     },
     {
-      "ctx": "19629b6febfb44d1",
+      "ctx": "3e282d960c764bf7",
       "occ": 0,
       "name": "isChannelSession",
       "src": "llm"
     },
     {
-      "ctx": "1a988c4a58bafbc2",
+      "ctx": "465d1120661a44c3",
       "occ": 0,
       "name": "notifyOnly",
       "src": "llm"
     },
     {
-      "ctx": "be79a221ed24cbd7",
+      "ctx": "7eeef504d0311bcc",
       "occ": 0,
       "name": "jobTick",
       "src": "llm"
     },
     {
-      "ctx": "27cfebdd1f388e9e",
+      "ctx": "f7b113e53fbb8416",
+      "occ": 0,
+      "name": "turnPrompt",
+      "src": "llm"
+    },
+    {
+      "ctx": "8af4c7bed59d0c36",
       "occ": 0,
       "name": "tick",
       "src": "llm"
@@ -15751,25 +15063,37 @@
       "src": "llm"
     },
     {
-      "ctx": "ced4e59be04a6291",
+      "ctx": "18b8a2d795c7466b",
       "occ": 0,
-      "name": "emitResult",
+      "name": "isPromptRejected",
       "src": "llm"
     },
     {
-      "ctx": "a22f8c6919a0d368",
+      "ctx": "f3ec997de252d549",
       "occ": 0,
-      "name": "receiptEventIds",
+      "name": "isNonCancelReject",
       "src": "llm"
     },
     {
-      "ctx": "2ba3b6b796577390",
+      "ctx": "f8dbc8a11842b740",
+      "occ": 0,
+      "name": "turnEmit",
+      "src": "llm"
+    },
+    {
+      "ctx": "ce485eac6f2b4c9f",
+      "occ": 0,
+      "name": "batchedEventId",
+      "src": "llm"
+    },
+    {
+      "ctx": "741464e90efd5dba",
       "occ": 0,
       "name": "isIdleCompact",
       "src": "llm"
     },
     {
-      "ctx": "7d736198d320d09a",
+      "ctx": "21a8e8865d6e812d",
       "occ": 0,
       "name": "compactBoundary",
       "src": "llm"
@@ -15793,8 +15117,8 @@
       "src": "llm"
     },
     {
-      "ctx": "ea71e0aa5fa3b182",
-      "occ": 1,
+      "ctx": "b93ca2b91b0cd972",
+      "occ": 0,
       "name": "statePatch",
       "src": "llm"
     },
@@ -15809,77 +15133,41 @@
       "occ": 0,
       "name": "gapCounts",
       "src": "llm"
-    },
-    {
-      "ctx": "1f5c0e16b414ef2a",
-      "occ": 0,
-      "name": "note",
-      "src": "llm"
     }
   ],
   "emitDrainOutputRecords": [
     {
-      "ctx": "65ae0b91a94cb41e",
+      "ctx": "46417c519a78ecf2",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "9484ec85eec9a2e9",
+      "ctx": "121ee09baccaa681",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "704817d98abf6011",
+      "ctx": "d1fd8d21d96ddb5d",
       "occ": 0,
       "name": "params",
       "src": "llm"
     },
     {
-      "ctx": "f6e7ac3a2f53629f",
-      "occ": 0,
-      "name": "records",
-      "src": "llm"
-    },
-    {
-      "ctx": "e2a4c309870993c5",
-      "occ": 0,
-      "name": "primaryRecord",
-      "src": "llm"
-    },
-    {
-      "ctx": "914939123394ec39",
-      "occ": 0,
-      "name": "replyOverride",
-      "src": "llm"
-    },
-    {
-      "ctx": "7b94e00e3161951d",
-      "occ": 0,
-      "name": "index",
-      "src": "llm"
-    },
-    {
-      "ctx": "2bef09c4827ac5dc",
-      "occ": 0,
-      "name": "targetSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "97e852d736934cb6",
+      "ctx": "1e4b34866e48dceb",
       "occ": 0,
       "name": "channelKind",
       "src": "llm"
     },
     {
-      "ctx": "50da4d6c79bb112f",
+      "ctx": "5b0222d6394c70ad",
       "occ": 0,
       "name": "includeTurnMeta",
       "src": "llm"
     },
     {
-      "ctx": "2992db8776884bc5",
+      "ctx": "8670b24efe079fa5",
       "occ": 0,
       "name": "resultPayload",
       "src": "llm"
@@ -16137,13 +15425,13 @@
   ],
   "ensureSessionMailboxPendingDir": [
     {
-      "ctx": "f946479432849260",
+      "ctx": "d5c3afd0983a4660",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "57f86413b098b5ea",
+      "ctx": "357d9488d6f66d7d",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
@@ -16305,19 +15593,13 @@
       "src": "llm"
     },
     {
-      "ctx": "7533513da8a1b2bc",
-      "occ": 0,
-      "name": "actors",
-      "src": "llm"
-    },
-    {
-      "ctx": "1488346a7e289482",
+      "ctx": "552754ca863e5b77",
       "occ": 0,
       "name": "persistentSessions",
       "src": "llm"
     },
     {
-      "ctx": "1da6e2dff9bf4a6e",
+      "ctx": "5647456ffcb2839a",
       "occ": 0,
       "name": "liveSessionKeys",
       "src": "llm"
@@ -16359,183 +15641,9 @@
       "src": "llm"
     },
     {
-      "ctx": "74883a8c74eab39d",
+      "ctx": "8b04dd9e245ad282",
       "occ": 0,
       "name": "totalCount",
-      "src": "llm"
-    },
-    {
-      "ctx": "0e6ec1e98aae2bd3",
-      "occ": 0,
-      "name": "sessionSummaries",
-      "src": "llm"
-    },
-    {
-      "ctx": "b7c856bf36d86d37",
-      "occ": 0,
-      "name": "totalDrains",
-      "src": "llm"
-    },
-    {
-      "ctx": "9b72195a7849b8e5",
-      "occ": 0,
-      "name": "totalInputTokens",
-      "src": "llm"
-    },
-    {
-      "ctx": "d4bb260eaddadd9e",
-      "occ": 0,
-      "name": "totalOutputTokens",
-      "src": "llm"
-    },
-    {
-      "ctx": "1c0dcefeb57265b2",
-      "occ": 0,
-      "name": "totalCostUsd",
-      "src": "llm"
-    },
-    {
-      "ctx": "5ff30c81a420fa30",
-      "occ": 0,
-      "name": "totalSdkSeconds",
-      "src": "llm"
-    },
-    {
-      "ctx": "5877bc7030c8df90",
-      "occ": 0,
-      "name": "summary",
-      "src": "llm"
-    },
-    {
-      "ctx": "029b29aeb18a934d",
-      "occ": 0,
-      "name": "taskActors",
-      "src": "llm"
-    },
-    {
-      "ctx": "ed25f543ba109fe6",
-      "occ": 0,
-      "name": "taskPersistentSessions",
-      "src": "llm"
-    },
-    {
-      "ctx": "a4e89b8345f694ab",
-      "occ": 0,
-      "name": "session",
-      "src": "llm"
-    },
-    {
-      "ctx": "cddf1f7048429f0a",
-      "occ": 0,
-      "name": "activeTasks",
-      "src": "llm"
-    },
-    {
-      "ctx": "b27d120503b79b5a",
-      "occ": 0,
-      "name": "actor",
-      "src": "llm"
-    },
-    {
-      "ctx": "17f704da960dc2c9",
-      "occ": 0,
-      "name": "persistentSession",
-      "src": "llm"
-    },
-    {
-      "ctx": "5557409a6093ff3a",
-      "occ": 0,
-      "name": "left",
-      "src": "llm"
-    },
-    {
-      "ctx": "7c3bd8bed96d38e6",
-      "occ": 0,
-      "name": "right",
-      "src": "llm"
-    },
-    {
-      "ctx": "26941d084dfc6e54",
-      "occ": 0,
-      "name": "taskNumberText",
-      "src": "llm"
-    },
-    {
-      "ctx": "f75ead5d8a3753ec",
-      "occ": 0,
-      "name": "taskNumber",
-      "src": "llm"
-    },
-    {
-      "ctx": "0bbed9cd6b902b85",
-      "occ": 0,
-      "name": "task",
-      "src": "llm"
-    },
-    {
-      "ctx": "dadd63b43226048d",
-      "occ": 0,
-      "name": "killResult",
-      "src": "llm"
-    },
-    {
-      "ctx": "44201103c89c5079",
-      "occ": 0,
-      "name": "recentDrains",
-      "src": "llm"
-    },
-    {
-      "ctx": "5d69260170c997c1",
-      "occ": 0,
-      "name": "activeTaskRows",
-      "src": "llm"
-    },
-    {
-      "ctx": "1526c68c0c804ba0",
-      "occ": 0,
-      "name": "task",
-      "src": "llm"
-    },
-    {
-      "ctx": "a00f5ada686e1505",
-      "occ": 0,
-      "name": "i",
-      "src": "llm"
-    },
-    {
-      "ctx": "0d6034baf30ab3ee",
-      "occ": 0,
-      "name": "recentTaskRows",
-      "src": "llm"
-    },
-    {
-      "ctx": "6380446389c473c3",
-      "occ": 0,
-      "name": "drain",
-      "src": "llm"
-    },
-    {
-      "ctx": "e860d33f7694647c",
-      "occ": 0,
-      "name": "i",
-      "src": "llm"
-    },
-    {
-      "ctx": "99185ac1919be148",
-      "occ": 0,
-      "name": "lines",
-      "src": "llm"
-    },
-    {
-      "ctx": "50b38dac7d08bee1",
-      "occ": 0,
-      "name": "row",
-      "src": "llm"
-    },
-    {
-      "ctx": "396a8d80d989cd04",
-      "occ": 0,
-      "name": "row",
       "src": "llm"
     },
     {
@@ -17321,99 +16429,57 @@
   ],
   "forgetMemoryEntry": [
     {
-      "ctx": "5b3b4756d5d6ecee",
+      "ctx": "ac67924bccfc765f",
       "occ": 0,
       "name": "states",
       "src": "llm"
     },
     {
-      "ctx": "800d2190d3b844e4",
+      "ctx": "c0f1200cd37a9edb",
       "occ": 0,
       "name": "kernelDir",
       "src": "llm"
     },
     {
-      "ctx": "474b4645aa65f1bc",
+      "ctx": "f71c885e8494a613",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "8e67b174252cf26a",
+      "ctx": "7b7e83bd2984e4db",
       "occ": 0,
-      "name": "staleNodes",
+      "name": "staleRelPaths",
       "src": "llm"
     },
     {
-      "ctx": "fcc947823caa5572",
+      "ctx": "ade7a5a515e9e4f4",
       "occ": 0,
-      "name": "entry",
+      "name": "state",
       "src": "llm"
     },
     {
-      "ctx": "da31612c99ad9bb5",
-      "occ": 0,
-      "name": "left",
-      "src": "llm"
-    },
-    {
-      "ctx": "696aaa894362c282",
-      "occ": 0,
-      "name": "b",
-      "src": "llm"
-    },
-    {
-      "ctx": "d15a4721f234eeb4",
-      "occ": 0,
-      "name": "relPaths",
-      "src": "llm"
-    },
-    {
-      "ctx": "6d1587db844d2a78",
+      "ctx": "e138fddb85c40302",
       "occ": 0,
       "name": "node",
       "src": "llm"
     },
     {
-      "ctx": "a7ebf118dba718d4",
+      "ctx": "d3c99d9b15ae6ca1",
       "occ": 0,
       "name": "memoryDir",
       "src": "llm"
     },
     {
-      "ctx": "71088cc4798c20b9",
-      "occ": 0,
-      "name": "rmResult",
-      "src": "llm"
-    },
-    {
-      "ctx": "48e7f80033da79ef",
-      "occ": 0,
-      "name": "diffResult",
-      "src": "llm"
-    },
-    {
-      "ctx": "285b9ccc35df06e5",
+      "ctx": "430493b17d90b747",
       "occ": 0,
       "name": "deletedPaths",
       "src": "llm"
     },
     {
-      "ctx": "1b699ef9bcae0f0d",
+      "ctx": "13e2fae346edfaf5",
       "occ": 0,
-      "name": "line",
-      "src": "llm"
-    },
-    {
-      "ctx": "1cd54ba593b05037",
-      "occ": 0,
-      "name": "filePath",
-      "src": "llm"
-    },
-    {
-      "ctx": "b45efb7649815671",
-      "occ": 0,
-      "name": "commitResult",
+      "name": "relPath",
       "src": "llm"
     }
   ],
@@ -17468,14 +16534,6 @@
       "ctx": "130e6d39552af75e",
       "occ": 0,
       "name": "date",
-      "src": "llm"
-    }
-  ],
-  "formatForgetCommitMessage": [
-    {
-      "ctx": "8612fb13756c6267",
-      "occ": 0,
-      "name": "staleNodes",
       "src": "llm"
     }
   ],
@@ -17647,19 +16705,19 @@
       "src": "llm"
     },
     {
-      "ctx": "bbd9447fa4b17ab0",
+      "ctx": "655882016ffa8a80",
       "occ": 0,
       "name": "entry",
       "src": "llm"
     },
     {
-      "ctx": "30842e8086b01dd5",
+      "ctx": "9609348b1ff95860",
       "occ": 0,
       "name": "partitionDir",
       "src": "llm"
     },
     {
-      "ctx": "7f83008ad77cd0e4",
+      "ctx": "e144395df4b509bd",
       "occ": 0,
       "name": "result",
       "src": "llm"
@@ -17973,6 +17031,74 @@
       "src": "llm"
     }
   ],
+  "handleAgentSdkStreamMessage": [
+    {
+      "ctx": "b87056fdd9ef4941",
+      "occ": 0,
+      "name": "message",
+      "src": "llm"
+    },
+    {
+      "ctx": "7029e2d71a2ae68d",
+      "occ": 0,
+      "name": "sink",
+      "src": "llm"
+    },
+    {
+      "ctx": "b1c8ec3b987a3953",
+      "occ": 0,
+      "name": "isSidechain",
+      "src": "llm"
+    },
+    {
+      "ctx": "9ce0dc5c271a0a9f",
+      "occ": 0,
+      "name": "textChunk",
+      "src": "llm"
+    },
+    {
+      "ctx": "68e3b2309b28c644",
+      "occ": 0,
+      "name": "thought",
+      "src": "llm"
+    },
+    {
+      "ctx": "5d776894d2e7aeed",
+      "occ": 0,
+      "name": "toolBlock",
+      "src": "llm"
+    },
+    {
+      "ctx": "903ccda66ac1c04a",
+      "occ": 0,
+      "name": "assistantSidechain",
+      "src": "llm"
+    },
+    {
+      "ctx": "53a29eb9d1f3cc72",
+      "occ": 0,
+      "name": "chunk",
+      "src": "llm"
+    },
+    {
+      "ctx": "ec4651ff2784f3cc",
+      "occ": 0,
+      "name": "contentBlock",
+      "src": "llm"
+    },
+    {
+      "ctx": "5af367eec9b3d753",
+      "occ": 0,
+      "name": "userSidechain",
+      "src": "llm"
+    },
+    {
+      "ctx": "e37fba39b7d1ee2f",
+      "occ": 0,
+      "name": "resultBlock",
+      "src": "llm"
+    }
+  ],
   "handleDrainError": [
     {
       "ctx": "c963de90d42eb429",
@@ -18031,19 +17157,19 @@
   ],
   "handlePiToolEndObservation": [
     {
-      "ctx": "0e8d21e9a84db1ff",
+      "ctx": "579b40800e36e91e",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "cdcc4608cc06236b",
+      "ctx": "56049351df6f6925",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "6f3e71ddcbe5e252",
+      "ctx": "cb8cff4f7e48a2f7",
       "occ": 0,
       "name": "toolEnd",
       "src": "llm"
@@ -18123,38 +17249,6 @@
       "src": "llm"
     }
   ],
-  "hasSkipRewindRecordSince": [
-    {
-      "ctx": "d7c0f6a6fb165159",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "14e14e2e7ae17c07",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "97386c5bc73d9892",
-      "occ": 0,
-      "name": "sinceMs",
-      "src": "llm"
-    },
-    {
-      "ctx": "761f04631d28db4a",
-      "occ": 0,
-      "name": "skippedAt",
-      "src": "llm"
-    },
-    {
-      "ctx": "80957c1b36f37dd0",
-      "occ": 0,
-      "name": "skippedAtMs",
-      "src": "llm"
-    }
-  ],
   "hasUniformDrainCoalesceKey": [
     {
       "ctx": "143098137bcca5b6",
@@ -18178,26 +17272,6 @@
       "ctx": "216650a7ba8ae850",
       "occ": 0,
       "name": "entry",
-      "src": "llm"
-    }
-  ],
-  "hasUnqueuedPendingOutboxRecords": [
-    {
-      "ctx": "526bf3f75284de2e",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "a198cefb67bacfcb",
-      "occ": 0,
-      "name": "queuedIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "9b0c93ef99d0ba76",
-      "occ": 0,
-      "name": "record",
       "src": "llm"
     }
   ],
@@ -18269,55 +17343,49 @@
   ],
   "ingestChannelCommand": [
     {
-      "ctx": "30c562d2248979d2",
+      "ctx": "30d875587a153c96",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "75816ff0c08b84f6",
+      "ctx": "ba744af06ddd887a",
       "occ": 0,
       "name": "request",
       "src": "llm"
     },
     {
-      "ctx": "98a193a2de8e9bea",
+      "ctx": "866f93d4e280b74f",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "36a04c3126f27273",
+      "ctx": "ceb0b6677172c42d",
       "occ": 0,
       "name": "gatewayCommand",
       "src": "llm"
     },
     {
-      "ctx": "4776836532ea4269",
+      "ctx": "88b8b6b49655ce31",
       "occ": 0,
       "name": "intent",
       "src": "llm"
     },
     {
-      "ctx": "1f6016cbf195f62b",
+      "ctx": "6125beae45585d64",
       "occ": 0,
       "name": "hasInjectionArgs",
       "src": "llm"
     },
     {
-      "ctx": "abf346abd4a07f26",
-      "occ": 0,
-      "name": "defaultTarget",
-      "src": "llm"
-    },
-    {
-      "ctx": "2296442197794af7",
+      "ctx": "8a258ad9d2d1b6a7",
       "occ": 0,
       "name": "target",
       "src": "llm"
     },
     {
-      "ctx": "9e07cf28db08a225",
+      "ctx": "97faaa8d927badcd",
       "occ": 0,
       "name": "expanded",
       "src": "llm"
@@ -18325,37 +17393,37 @@
   ],
   "ingestChannelMessage": [
     {
-      "ctx": "dce6b66ff327eff5",
+      "ctx": "83f7538160a88e0f",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "ba09234fab0cd2f3",
+      "ctx": "0d4f28aea98d54a9",
       "occ": 0,
       "name": "message",
       "src": "llm"
     },
     {
-      "ctx": "995c061fbe4f6373",
+      "ctx": "75941417a439eaf0",
       "occ": 0,
       "name": "options",
       "src": "llm"
     },
     {
-      "ctx": "45ad4ca5262cc702",
+      "ctx": "5857162dc4466150",
       "occ": 0,
       "name": "gatewayCommand",
       "src": "llm"
     },
     {
-      "ctx": "b01faed534103c4e",
+      "ctx": "b2bd1d23c5b4cefb",
       "occ": 0,
       "name": "intent",
       "src": "llm"
     },
     {
-      "ctx": "2c14970188e2cf71",
+      "ctx": "2935f769121efd83",
       "occ": 0,
       "name": "expanded",
       "src": "llm"
@@ -18431,9 +17499,15 @@
       "src": "llm"
     },
     {
-      "ctx": "03364ac6f55f1e34",
+      "ctx": "ed705071ed5774a7",
       "occ": 0,
       "name": "message",
+      "src": "llm"
+    },
+    {
+      "ctx": "66ae513fd8e94021",
+      "occ": 0,
+      "name": "reason",
       "src": "llm"
     }
   ],
@@ -18448,260 +17522,6 @@
       "ctx": "9bd5ba8549d2161b",
       "occ": 0,
       "name": "toolName",
-      "src": "llm"
-    }
-  ],
-  "initCodexAppServerModule": [
-    {
-      "ctx": "8dd08eb05740c311",
-      "occ": 0,
-      "name": "binary",
-      "src": "llm"
-    },
-    {
-      "ctx": "2f7690035999ed47",
-      "occ": 0,
-      "name": "cwd",
-      "src": "llm"
-    },
-    {
-      "ctx": "231747dd5d6daf4f",
-      "occ": 0,
-      "name": "env",
-      "src": "llm"
-    },
-    {
-      "ctx": "3e02c17e9966dfdb",
-      "occ": 0,
-      "name": "err",
-      "src": "llm"
-    },
-    {
-      "ctx": "b51d66b4990c406c",
-      "occ": 0,
-      "name": "startError",
-      "src": "llm"
-    },
-    {
-      "ctx": "9eea272db1e2bf61",
-      "occ": 0,
-      "name": "code",
-      "src": "llm"
-    },
-    {
-      "ctx": "1304d8c766c65f67",
-      "occ": 0,
-      "name": "signal",
-      "src": "llm"
-    },
-    {
-      "ctx": "dad0b7b7c23eb52e",
-      "occ": 0,
-      "name": "line",
-      "src": "llm"
-    },
-    {
-      "ctx": "e5d0cbc43601f838",
-      "occ": 0,
-      "name": "line",
-      "src": "llm"
-    },
-    {
-      "ctx": "7a4e2a7bc1c4429c",
-      "occ": 0,
-      "name": "method",
-      "src": "llm"
-    },
-    {
-      "ctx": "b1f57042b6fe336e",
-      "occ": 0,
-      "name": "params",
-      "src": "llm"
-    },
-    {
-      "ctx": "82fb530adebc76fa",
-      "occ": 0,
-      "name": "signal",
-      "src": "llm"
-    },
-    {
-      "ctx": "1d0a99c81e29b0f3",
-      "occ": 0,
-      "name": "id",
-      "src": "llm"
-    },
-    {
-      "ctx": "3689e5257d939b15",
-      "occ": 0,
-      "name": "resolve",
-      "src": "llm"
-    },
-    {
-      "ctx": "81a8e234a4c7cbcf",
-      "occ": 0,
-      "name": "reject",
-      "src": "llm"
-    },
-    {
-      "ctx": "b80e1170bdcb6502",
-      "occ": 0,
-      "name": "onAbort",
-      "src": "llm"
-    },
-    {
-      "ctx": "4bb744db37e12287",
-      "occ": 0,
-      "name": "pendingRequest",
-      "src": "llm"
-    },
-    {
-      "ctx": "47cbc7dedacf7026",
-      "occ": 0,
-      "name": "method",
-      "src": "llm"
-    },
-    {
-      "ctx": "c23adaaec288dbff",
-      "occ": 0,
-      "name": "params",
-      "src": "llm"
-    },
-    {
-      "ctx": "6572641756dc575d",
-      "occ": 0,
-      "name": "resolve",
-      "src": "llm"
-    },
-    {
-      "ctx": "e7197abe09b415e3",
-      "occ": 0,
-      "name": "message",
-      "src": "llm"
-    },
-    {
-      "ctx": "24c95242c0c51582",
-      "occ": 0,
-      "name": "line",
-      "src": "llm"
-    },
-    {
-      "ctx": "690c1fee772158b4",
-      "occ": 0,
-      "name": "message",
-      "src": "llm"
-    },
-    {
-      "ctx": "cc8c4c437dd0efba",
-      "occ": 0,
-      "name": "pendingRequest",
-      "src": "llm"
-    },
-    {
-      "ctx": "9e34ce01f08fcc6e",
-      "occ": 0,
-      "name": "handlers",
-      "src": "llm"
-    },
-    {
-      "ctx": "d0e8415b9ccbe4b8",
-      "occ": 0,
-      "name": "callback",
-      "src": "llm"
-    },
-    {
-      "ctx": "1821a78ca16af092",
-      "occ": 0,
-      "name": "callback",
-      "src": "llm"
-    },
-    {
-      "ctx": "ecb875519467de4b",
-      "occ": 0,
-      "name": "request",
-      "src": "llm"
-    },
-    {
-      "ctx": "542ddcbd7c4992ab",
-      "occ": 0,
-      "name": "toolName",
-      "src": "llm"
-    },
-    {
-      "ctx": "e6cbe07ead451e79",
-      "occ": 0,
-      "name": "toolArgs",
-      "src": "llm"
-    },
-    {
-      "ctx": "9f96a33a92a3cd6d",
-      "occ": 0,
-      "name": "observedTurnId",
-      "src": "llm"
-    },
-    {
-      "ctx": "d980426c1b282d59",
-      "occ": 0,
-      "name": "handler",
-      "src": "llm"
-    },
-    {
-      "ctx": "3e24073828cc5cc8",
-      "occ": 0,
-      "name": "result",
-      "src": "llm"
-    },
-    {
-      "ctx": "a933cce0a43d3abf",
-      "occ": 0,
-      "name": "err",
-      "src": "llm"
-    },
-    {
-      "ctx": "e850c7c848c8ab7b",
-      "occ": 0,
-      "name": "id",
-      "src": "llm"
-    },
-    {
-      "ctx": "5b1aa0f504730f62",
-      "occ": 0,
-      "name": "result",
-      "src": "llm"
-    },
-    {
-      "ctx": "ad8420b1ae0bbcf6",
-      "occ": 0,
-      "name": "id",
-      "src": "llm"
-    },
-    {
-      "ctx": "ad8fbca0888f4bc0",
-      "occ": 0,
-      "name": "code",
-      "src": "llm"
-    },
-    {
-      "ctx": "016790c69f5472f8",
-      "occ": 0,
-      "name": "message",
-      "src": "llm"
-    },
-    {
-      "ctx": "5a5c5808c9e970b1",
-      "occ": 0,
-      "name": "error",
-      "src": "llm"
-    },
-    {
-      "ctx": "e2feec4f600da85a",
-      "occ": 0,
-      "name": "id",
-      "src": "llm"
-    },
-    {
-      "ctx": "e70819abcda7a77e",
-      "occ": 0,
-      "name": "pendingRequest",
       "src": "llm"
     }
   ],
@@ -18727,7 +17547,7 @@
   ],
   "initJobManagerModule": [
     {
-      "ctx": "48923b85f0613f42",
+      "ctx": "48b4b43db89145a9",
       "occ": 0,
       "name": "paths",
       "src": "llm"
@@ -19371,6 +18191,14 @@
       "src": "llm"
     }
   ],
+  "initMailboxMergeModule": [
+    {
+      "ctx": "a90bd48d5c1c96c4",
+      "occ": 0,
+      "name": "cause",
+      "src": "llm"
+    }
+  ],
   "initReservedMainAliasModule": [
     {
       "ctx": "ece0ab676aa4d0ee",
@@ -19407,43 +18235,175 @@
       "src": "llm"
     }
   ],
+  "initSharedToolSpecListModule": [
+    {
+      "ctx": "373101a0de1ef5fb",
+      "occ": 0,
+      "name": "isJobSession",
+      "src": "llm"
+    },
+    {
+      "ctx": "733336bd5974727b",
+      "occ": 0,
+      "name": "isNotMetaOrSystem",
+      "src": "llm"
+    },
+    {
+      "ctx": "09215002a9c480c4",
+      "occ": 0,
+      "name": "isForeground",
+      "src": "llm"
+    },
+    {
+      "ctx": "f2c8afa389e40590",
+      "occ": 0,
+      "name": "notifyContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "be0802297aa1b111",
+      "occ": 0,
+      "name": "manageJobDescContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "190ea10747a23731",
+      "occ": 0,
+      "name": "manageJobShapeContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "7d024694a382f9a9",
+      "occ": 0,
+      "name": "manageJobInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "d9451ffc2b1e47b0",
+      "occ": 0,
+      "name": "manageJobContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "819c43b6a28c3d01",
+      "occ": 0,
+      "name": "remindDescContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "5abf3cf9a389145a",
+      "occ": 0,
+      "name": "remindShapeContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "9f8614ecf1e8321e",
+      "occ": 0,
+      "name": "remindInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "313381b295702375",
+      "occ": 0,
+      "name": "remindContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "651d7ba231dbf0e3",
+      "occ": 0,
+      "name": "viewSessionsInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "4ab4a63448de5845",
+      "occ": 0,
+      "name": "viewSessionsContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "9bba234cf0d2fc06",
+      "occ": 0,
+      "name": "attachmentInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "6641fc74e1b5eb3c",
+      "occ": 0,
+      "name": "attachmentContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "eb99a2ba2b507830",
+      "occ": 0,
+      "name": "skipDescContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "95ad61efe61986f1",
+      "occ": 0,
+      "name": "skipInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "3bbb5276c4275934",
+      "occ": 0,
+      "name": "skipContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "826739449a783543",
+      "occ": 0,
+      "name": "notifyDescContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "b67ded4f538d14ae",
+      "occ": 0,
+      "name": "notifyShapeContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "134582e7950c4832",
+      "occ": 0,
+      "name": "notifyInput",
+      "src": "llm"
+    },
+    {
+      "ctx": "ace833d33e8f69fd",
+      "occ": 0,
+      "name": "notifyToolContext",
+      "src": "llm"
+    },
+    {
+      "ctx": "a2b659d5acf2a59f",
+      "occ": 0,
+      "name": "notifyResult",
+      "src": "llm"
+    }
+  ],
   "initializeRuntime": [
     {
-      "ctx": "ae45362760f8de79",
+      "ctx": "dc1a8d14ba6120a4",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "7368f90b6da0f65d",
+      "ctx": "a172609d9ab660b2",
       "occ": 0,
       "name": "env",
       "src": "llm"
     },
     {
-      "ctx": "38d7531d1c55d93b",
+      "ctx": "56061ebd116cc06a",
       "occ": 0,
       "name": "requiredDirs",
       "src": "llm"
     },
     {
-      "ctx": "a248b08543973878",
+      "ctx": "fab70a78040adc68",
       "occ": 0,
       "name": "dir",
-      "src": "llm"
-    },
-    {
-      "ctx": "0ba58ea90224279d",
-      "occ": 0,
-      "name": "statusFilePath",
-      "src": "llm"
-    }
-  ],
-  "interruptActorQuery": [
-    {
-      "ctx": "c723a9815e6c24e2",
-      "occ": 0,
-      "name": "actor",
       "src": "llm"
     }
   ],
@@ -19695,7 +18655,7 @@
   ],
   "isClaudeRuntimeOrDefault": [
     {
-      "ctx": "c3925cde8a061ce9",
+      "ctx": "05cbb6a115e42628",
       "occ": 0,
       "name": "runtime",
       "src": "llm"
@@ -20029,25 +18989,19 @@
   ],
   "isMergeableDrainBatch": [
     {
-      "ctx": "6a2f3273dede3f8f",
+      "ctx": "847a3e160977ef71",
       "occ": 0,
       "name": "entries",
       "src": "llm"
     },
     {
-      "ctx": "93307bd3f5b83beb",
+      "ctx": "fd927408706167a9",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "a336df65f4626cf7",
-      "occ": 0,
-      "name": "entry",
-      "src": "llm"
-    },
-    {
-      "ctx": "f72a6c27c1ae7cd7",
+      "ctx": "7ac9ae182e5aac39",
       "occ": 0,
       "name": "entry",
       "src": "llm"
@@ -20140,14 +19094,6 @@
       "ctx": "31f47ab35c8457da",
       "occ": 0,
       "name": "now",
-      "src": "llm"
-    }
-  ],
-  "isPathAccessible": [
-    {
-      "ctx": "f07b95e58c7fc8dd",
-      "occ": 0,
-      "name": "targetPath",
       "src": "llm"
     }
   ],
@@ -20499,6 +19445,14 @@
       "src": "llm"
     }
   ],
+  "isSuccessfulSkipToolCall": [
+    {
+      "ctx": "d31f7841ad395e3a",
+      "occ": 0,
+      "name": "toolCall",
+      "src": "llm"
+    }
+  ],
   "isSupportedRuntime": [
     {
       "ctx": "ed3a7b41288e8375",
@@ -20536,6 +19490,14 @@
       "ctx": "da9901f1991e3e00",
       "occ": 0,
       "name": "env",
+      "src": "llm"
+    }
+  ],
+  "isToolErrorResultText": [
+    {
+      "ctx": "77deded1305ab3ee",
+      "occ": 0,
+      "name": "resultText",
       "src": "llm"
     }
   ],
@@ -20597,41 +19559,21 @@
       "src": "llm"
     }
   ],
-  "isWorkerTaskNotifyDelivery": [
-    {
-      "ctx": "379d21b4c521ce70",
-      "occ": 0,
-      "name": "event",
-      "src": "llm"
-    },
-    {
-      "ctx": "93177ab59ca1a964",
-      "occ": 0,
-      "name": "routePayload",
-      "src": "llm"
-    },
-    {
-      "ctx": "add22d2e6ba7ce7e",
-      "occ": 0,
-      "name": "innerPayload",
-      "src": "llm"
-    }
-  ],
   "issueWorkerToolContextToken": [
     {
-      "ctx": "3f5e2c294122b233",
+      "ctx": "db8a9e2a0c1c0a03",
       "occ": 0,
       "name": "context",
       "src": "llm"
     },
     {
-      "ctx": "d42ce98d94ed6e48",
+      "ctx": "c4d744dc209af714",
       "occ": 0,
       "name": "token",
       "src": "llm"
     },
     {
-      "ctx": "cda0341e6695277b",
+      "ctx": "525b32e27dbdb9da",
       "occ": 0,
       "name": "previousToken",
       "src": "llm"
@@ -20975,6 +19917,32 @@
       "src": "llm"
     }
   ],
+  "listKernelGitTrackedPaths": [
+    {
+      "ctx": "d95c7c2f2e55b506",
+      "occ": 0,
+      "name": "memoryDir",
+      "src": "llm"
+    },
+    {
+      "ctx": "39026cd9c11046b4",
+      "occ": 0,
+      "name": "relPaths",
+      "src": "llm"
+    },
+    {
+      "ctx": "e7de910fece9212d",
+      "occ": 0,
+      "name": "lsFilesResult",
+      "src": "llm"
+    },
+    {
+      "ctx": "07cc0996d67959d3",
+      "occ": 0,
+      "name": "line",
+      "src": "llm"
+    }
+  ],
   "listMailboxPendingItems": [
     {
       "ctx": "363919ce1fbb3fd7",
@@ -21117,6 +20085,76 @@
       "src": "llm"
     }
   ],
+  "listOfferedToolSpecs": [
+    {
+      "ctx": "c16fdbf289e7680b",
+      "occ": 0,
+      "name": "context",
+      "src": "llm"
+    },
+    {
+      "ctx": "bc09943ef3727f38",
+      "occ": 0,
+      "name": "onlyNames",
+      "src": "llm"
+    },
+    {
+      "ctx": "fe3ae04066217224",
+      "occ": 0,
+      "name": "spec",
+      "src": "llm"
+    },
+    {
+      "ctx": "eb2700afab40c390",
+      "occ": 0,
+      "name": "offeredSpec",
+      "src": "llm"
+    },
+    {
+      "ctx": "954f92e95c05dab6",
+      "occ": 0,
+      "name": "input",
+      "src": "llm"
+    }
+  ],
+  "listPartitionContractStatuses": [
+    {
+      "ctx": "0b795b9cfbc4ab6d",
+      "occ": 0,
+      "name": "partitionsDir",
+      "src": "llm"
+    },
+    {
+      "ctx": "20e041293894399e",
+      "occ": 0,
+      "name": "dirEntries",
+      "src": "llm"
+    },
+    {
+      "ctx": "494bcac8d5daa39b",
+      "occ": 0,
+      "name": "statuses",
+      "src": "llm"
+    },
+    {
+      "ctx": "ab1cc84e57d882ce",
+      "occ": 0,
+      "name": "dirEntry",
+      "src": "llm"
+    },
+    {
+      "ctx": "c548ddc12b5d6643",
+      "occ": 0,
+      "name": "left",
+      "src": "llm"
+    },
+    {
+      "ctx": "8df4e518d7a7d15a",
+      "occ": 0,
+      "name": "right",
+      "src": "llm"
+    }
+  ],
   "listPendingInboxFiles": [
     {
       "ctx": "866295b04f74500d",
@@ -21163,7 +20201,7 @@
       "src": "llm"
     },
     {
-      "ctx": "f6666a65353fe3fa",
+      "ctx": "5f93d8f3fd80b90c",
       "occ": 0,
       "name": "queueCache",
       "src": "llm"
@@ -21701,6 +20739,38 @@
       "src": "llm"
     }
   ],
+  "loadOutboxPendingIndex": [
+    {
+      "ctx": "958aaba800356501",
+      "occ": 0,
+      "name": "paths",
+      "src": "llm"
+    },
+    {
+      "ctx": "ceb3eec6e09bee41",
+      "occ": 0,
+      "name": "queueIndex",
+      "src": "llm"
+    },
+    {
+      "ctx": "e0b5e8e080b862e2",
+      "occ": 0,
+      "name": "pendingRecords",
+      "src": "llm"
+    },
+    {
+      "ctx": "27985ef3d08d3703",
+      "occ": 0,
+      "name": "outboxRecord",
+      "src": "llm"
+    },
+    {
+      "ctx": "98df0e2b75a76b76",
+      "occ": 0,
+      "name": "pendingRecord",
+      "src": "llm"
+    }
+  ],
   "loadRegistryDedupStore": [
     {
       "ctx": "fe349889b4551ae9",
@@ -21735,37 +20805,37 @@
       "src": "llm"
     },
     {
-      "ctx": "9a2d78d1a6dad0b8",
+      "ctx": "8b5a16d2fc90fb7a",
       "occ": 0,
       "name": "partitionNames",
       "src": "llm"
     },
     {
-      "ctx": "c7039ab01c59ea16",
+      "ctx": "b7708de7f5678753",
       "occ": 0,
       "name": "dirEntry",
       "src": "llm"
     },
     {
-      "ctx": "5f3c5d5747226d5a",
+      "ctx": "eb986be74e145ea5",
       "occ": 0,
-      "name": "dirEntry",
+      "name": "directory",
       "src": "llm"
     },
     {
-      "ctx": "6ff10f211d57f33f",
+      "ctx": "2266d892fe218372",
       "occ": 0,
       "name": "partitions",
       "src": "llm"
     },
     {
-      "ctx": "c1b50c06699c6252",
+      "ctx": "5cd88ce6c9af4e18",
       "occ": 0,
       "name": "partitionName",
       "src": "llm"
     },
     {
-      "ctx": "23a176aced9c9264",
+      "ctx": "5c9edffab6792eb4",
       "occ": 0,
       "name": "partitionDir",
       "src": "llm"
@@ -21848,26 +20918,6 @@
       "ctx": "0507a6a16668e3c8",
       "occ": 0,
       "name": "args",
-      "src": "llm"
-    }
-  ],
-  "logLatencyStageTelemetry": [
-    {
-      "ctx": "cdd13efff0efbdd7",
-      "occ": 0,
-      "name": "stage",
-      "src": "llm"
-    },
-    {
-      "ctx": "57f2ee353d4b45e5",
-      "occ": 0,
-      "name": "eventId",
-      "src": "llm"
-    },
-    {
-      "ctx": "81dee87ded096cf7",
-      "occ": 0,
-      "name": "extra",
       "src": "llm"
     }
   ],
@@ -22059,7 +21109,13 @@
       "src": "llm"
     },
     {
-      "ctx": "846db38f377b10a7",
+      "ctx": "904e62aae782ed01",
+      "occ": 0,
+      "name": "cadenceStatus",
+      "src": "llm"
+    },
+    {
+      "ctx": "9bd65cdf9689f6c8",
       "occ": 0,
       "name": "port",
       "src": "llm"
@@ -22125,19 +21181,19 @@
       "src": "llm"
     },
     {
-      "ctx": "790623e436703f2b",
+      "ctx": "741fa6d553348d14",
       "occ": 0,
       "name": "shuttingDown",
       "src": "llm"
     },
     {
-      "ctx": "361fdbd54f866908",
+      "ctx": "bfbbb731bf58d392",
       "occ": 0,
       "name": "shutdown",
       "src": "llm"
     },
     {
-      "ctx": "ab683c1f59abe26e",
+      "ctx": "147a21bcc2275afc",
       "occ": 0,
       "name": "signal",
       "src": "llm"
@@ -22431,32 +21487,6 @@
       "src": "llm"
     }
   ],
-  "markTurnSkippedFromSkipRecord": [
-    {
-      "ctx": "e2724bb53922c14b",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "159e2d84d254f572",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "4556f5437266f518",
-      "occ": 0,
-      "name": "runtime",
-      "src": "llm"
-    },
-    {
-      "ctx": "07c99595f7d79e92",
-      "occ": 0,
-      "name": "turnResult",
-      "src": "llm"
-    }
-  ],
   "matchNearMissSessionKey": [
     {
       "ctx": "547a9358efd49b4d",
@@ -22715,19 +21745,19 @@
       "src": "llm"
     },
     {
-      "ctx": "81c03d13a7ab77fb",
+      "ctx": "ffdbd461dfd47d35",
       "occ": 0,
-      "name": "merged",
+      "name": "mergedCount",
       "src": "llm"
     },
     {
-      "ctx": "abc6551e0f9d5fac",
+      "ctx": "df29f87cc985c2f9",
       "occ": 0,
       "name": "fileName",
       "src": "llm"
     },
     {
-      "ctx": "d12a40577a6988ec",
+      "ctx": "77f17a07895aebed",
       "occ": 0,
       "name": "filePath",
       "src": "llm"
@@ -22917,56 +21947,6 @@
       "src": "llm"
     }
   ],
-  "migrateLegacyJobSessionKeys": [
-    {
-      "ctx": "f49d7030e05531a6",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "6257dd955e3383ba",
-      "occ": 0,
-      "name": "summary",
-      "src": "llm"
-    },
-    {
-      "ctx": "607ca009a1c9c267",
-      "occ": 0,
-      "name": "scope",
-      "src": "llm"
-    },
-    {
-      "ctx": "48b75fde4933da96",
-      "occ": 0,
-      "name": "dir",
-      "src": "llm"
-    },
-    {
-      "ctx": "5a8ac1651af4a914",
-      "occ": 0,
-      "name": "fileNames",
-      "src": "llm"
-    },
-    {
-      "ctx": "87c6f72760ea6fa9",
-      "occ": 0,
-      "name": "fileName",
-      "src": "llm"
-    },
-    {
-      "ctx": "c220bf9d2bd45fcd",
-      "occ": 0,
-      "name": "jobId",
-      "src": "llm"
-    },
-    {
-      "ctx": "8754dcc81fb07a25",
-      "occ": 0,
-      "name": "outcome",
-      "src": "llm"
-    }
-  ],
   "moveFileIntoDirectory": [
     {
       "ctx": "0ef151780e2209a6",
@@ -23135,20 +22115,6 @@
       "src": "llm"
     }
   ],
-  "normalizeDirPathForCompare": [
-    {
-      "ctx": "ab5d0f815a95fb63",
-      "occ": 0,
-      "name": "dirPath",
-      "src": "llm"
-    },
-    {
-      "ctx": "68a6544f656fb815",
-      "occ": 0,
-      "name": "resolvedPath",
-      "src": "llm"
-    }
-  ],
   "normalizeIncludePathKey": [
     {
       "ctx": "ab5d0f815a95fb63",
@@ -23283,9 +22249,17 @@
   ],
   "normalizeTurnAbortReason": [
     {
-      "ctx": "32836abf22e76ad1",
+      "ctx": "8d917e48cfd11ffe",
       "occ": 0,
       "name": "reason",
+      "src": "llm"
+    }
+  ],
+  "notAcceptedIfAborted": [
+    {
+      "ctx": "4ae9dcc128ec0332",
+      "occ": 0,
+      "name": "signal",
       "src": "llm"
     }
   ],
@@ -23725,19 +22699,13 @@
       "src": "llm"
     },
     {
-      "ctx": "48451c041805d2fb",
+      "ctx": "2169cb66f980a71a",
       "occ": 0,
       "name": "autoCompactMinContextTokens",
       "src": "llm"
     },
     {
-      "ctx": "363dbf618b697951",
-      "occ": 0,
-      "name": "stream",
-      "src": "llm"
-    },
-    {
-      "ctx": "c5c73b157e5e583e",
+      "ctx": "7e6e7a8eaaa74b23",
       "occ": 0,
       "name": "requireMention",
       "src": "llm"
@@ -23768,6 +22736,38 @@
       "ctx": "b3a93f43ba36c618",
       "occ": 0,
       "name": "claudeBlock",
+      "src": "llm"
+    }
+  ],
+  "parseClaudeModelProfiles": [
+    {
+      "ctx": "ffb8799ad54ba9ad",
+      "occ": 0,
+      "name": "rawProfiles",
+      "src": "llm"
+    },
+    {
+      "ctx": "4c814aaf631449f6",
+      "occ": 0,
+      "name": "profiles",
+      "src": "llm"
+    },
+    {
+      "ctx": "6a8c9e473e828d8c",
+      "occ": 0,
+      "name": "issues",
+      "src": "llm"
+    },
+    {
+      "ctx": "4721ff4e16e3f474",
+      "occ": 0,
+      "name": "keyReason",
+      "src": "llm"
+    },
+    {
+      "ctx": "26f713810849e9c8",
+      "occ": 0,
+      "name": "parsedProfile",
       "src": "llm"
     }
   ],
@@ -23999,6 +22999,78 @@
       "src": "llm"
     }
   ],
+  "parseManageJobBooleanArg": [
+    {
+      "ctx": "93df3e3f490a848e",
+      "occ": 0,
+      "name": "argName",
+      "src": "llm"
+    },
+    {
+      "ctx": "c84ff91c73a10b1c",
+      "occ": 0,
+      "name": "value",
+      "src": "llm"
+    },
+    {
+      "ctx": "09ffcd4945f56873",
+      "occ": 0,
+      "name": "lowered",
+      "src": "llm"
+    }
+  ],
+  "parseManageJobPromptMode": [
+    {
+      "ctx": "bb5966c581cecead",
+      "occ": 0,
+      "name": "value",
+      "src": "llm"
+    }
+  ],
+  "parseManageJobStringListArg": [
+    {
+      "ctx": "3ce76dd478a9c475",
+      "occ": 0,
+      "name": "argName",
+      "src": "llm"
+    },
+    {
+      "ctx": "93b86bebe7da2e60",
+      "occ": 0,
+      "name": "value",
+      "src": "llm"
+    },
+    {
+      "ctx": "115e3c82b466bcd7",
+      "occ": 0,
+      "name": "isStringArray",
+      "src": "llm"
+    },
+    {
+      "ctx": "f33591e111d842a0",
+      "occ": 0,
+      "name": "candidate",
+      "src": "llm"
+    },
+    {
+      "ctx": "f40315fdf6c0b210",
+      "occ": 0,
+      "name": "element",
+      "src": "llm"
+    },
+    {
+      "ctx": "eac2c9548e10bb16",
+      "occ": 0,
+      "name": "makeError",
+      "src": "llm"
+    },
+    {
+      "ctx": "4200a3480283ab58",
+      "occ": 0,
+      "name": "parsedList",
+      "src": "llm"
+    }
+  ],
   "parseOriginHostname": [
     {
       "ctx": "a7ad759bc63ae10a",
@@ -24027,25 +23099,19 @@
       "src": "llm"
     },
     {
-      "ctx": "c987767c8a8859f7",
+      "ctx": "07351c3aa4c48aaf",
       "occ": 0,
       "name": "parsed",
       "src": "llm"
     },
     {
-      "ctx": "631b583b97501676",
+      "ctx": "5daf1d6ac924b6fc",
       "occ": 0,
-      "name": "rawSchedule",
+      "name": "scheduleConfig",
       "src": "llm"
     },
     {
-      "ctx": "703b074994638fdb",
-      "occ": 0,
-      "name": "schedule",
-      "src": "llm"
-    },
-    {
-      "ctx": "6928293a19a6f4b2",
+      "ctx": "b2835c760555f79d",
       "occ": 0,
       "name": "runtimeCheck",
       "src": "llm"
@@ -24463,161 +23529,27 @@
       "src": "llm"
     }
   ],
-  "prepareDrainTurnContext": [
-    {
-      "ctx": "61b55de366b8302e",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "f622849d90819a42",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "3785ccd9db33f4a6",
-      "occ": 0,
-      "name": "options",
-      "src": "llm"
-    },
-    {
-      "ctx": "d04385620a3f6267",
-      "occ": 0,
-      "name": "batch",
-      "src": "llm"
-    },
-    {
-      "ctx": "856efce3d118c454",
-      "occ": 0,
-      "name": "sessionInfo",
-      "src": "llm"
-    },
-    {
-      "ctx": "5676eaa35ca7e7cd",
-      "occ": 0,
-      "name": "injectionState",
-      "src": "llm"
-    },
-    {
-      "ctx": "4b54f5387be4e546",
-      "occ": 0,
-      "name": "perf",
-      "src": "llm"
-    },
-    {
-      "ctx": "d4fdac9f2353dff4",
-      "occ": 0,
-      "name": "wrapHandler",
-      "src": "llm"
-    },
-    {
-      "ctx": "b9a812a1115c00cf",
-      "occ": 0,
-      "name": "anchor",
-      "src": "llm"
-    },
-    {
-      "ctx": "c71848c96d0a58fd",
-      "occ": 0,
-      "name": "statelessJob",
-      "src": "llm"
-    },
-    {
-      "ctx": "438dc8ce3a579d8c",
-      "occ": 0,
-      "name": "forkFromSessionId",
-      "src": "llm"
-    },
-    {
-      "ctx": "21df1ed26904b667",
-      "occ": 0,
-      "name": "resumeSessionId",
-      "src": "llm"
-    },
-    {
-      "ctx": "53160ef85484d32b",
-      "occ": 0,
-      "name": "handleExecutionEvent",
-      "src": "llm"
-    },
-    {
-      "ctx": "b747f793602d11fc",
-      "occ": 0,
-      "name": "batchEventIds",
-      "src": "llm"
-    },
-    {
-      "ctx": "11e80834e51a5024",
-      "occ": 0,
-      "name": "entry",
-      "src": "llm"
-    },
-    {
-      "ctx": "b2b197f9bd1a5271",
-      "occ": 0,
-      "name": "anchorChannelConfig",
-      "src": "llm"
-    },
-    {
-      "ctx": "d8a6139bec69c40f",
-      "occ": 0,
-      "name": "isChannelSession",
-      "src": "llm"
-    },
-    {
-      "ctx": "b10866a95a931f29",
-      "occ": 0,
-      "name": "isUserMessage",
-      "src": "llm"
-    },
-    {
-      "ctx": "b025c50fa792c6e2",
-      "occ": 0,
-      "name": "entry",
-      "src": "llm"
-    },
-    {
-      "ctx": "ead27c25fcaba007",
-      "occ": 0,
-      "name": "compactNotice",
-      "src": "llm"
-    },
-    {
-      "ctx": "a9574833363c1e9d",
-      "occ": 0,
-      "name": "timeGapConsumed",
-      "src": "llm"
-    }
-  ],
   "prepareJobExecutionWorkspace": [
     {
-      "ctx": "ba25a3154bf0c1b1",
+      "ctx": "73e1be07fe58854d",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "2c639428eefa3af7",
+      "ctx": "dab2b1c45d1dfb4e",
       "occ": 0,
       "name": "jobId",
       "src": "llm"
     },
     {
-      "ctx": "572718b10d203718",
+      "ctx": "b586e1225e72d141",
       "occ": 0,
       "name": "cwdRelText",
       "src": "llm"
     },
     {
-      "ctx": "06d00ea62ec82dd3",
-      "occ": 0,
-      "name": "runtimeWorkspaceDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "481d1c45c4947929",
+      "ctx": "dbc83dbaae9e555c",
       "occ": 0,
       "name": "systemWorkspace",
       "src": "llm"
@@ -24638,12 +23570,6 @@
       "ctx": "d7a036edd4635275",
       "occ": 0,
       "name": "claudeMdStat",
-      "src": "llm"
-    },
-    {
-      "ctx": "456dbfc2c73e0189",
-      "occ": 0,
-      "name": "workspaceInfo",
       "src": "llm"
     }
   ],
@@ -24776,6 +23702,14 @@
       "ctx": "1e3ef2eaea304c08",
       "occ": 0,
       "name": "partitionPath",
+      "src": "llm"
+    }
+  ],
+  "probeRuntimeCliVersion": [
+    {
+      "ctx": "1e782349f25045d2",
+      "occ": 0,
+      "name": "probeOptions",
       "src": "llm"
     }
   ],
@@ -24987,15 +23921,9 @@
   ],
   "readClaudeAuthSourceEnv": [
     {
-      "ctx": "a27ce69d01d9bb3b",
+      "ctx": "cf0813cecad882fa",
       "occ": 0,
       "name": "env",
-      "src": "llm"
-    },
-    {
-      "ctx": "81e58f322bfcfa9f",
-      "occ": 0,
-      "name": "authSource",
       "src": "llm"
     }
   ],
@@ -25025,13 +23953,13 @@
       "src": "llm"
     },
     {
-      "ctx": "0b6e87aeb74d37a4",
+      "ctx": "4ed4b8c9c738b9b6",
       "occ": 0,
       "name": "optimisticLastOutboxCreatedAt",
       "src": "llm"
     },
     {
-      "ctx": "6ec853ef5edfcc77",
+      "ctx": "f28f033cb7870798",
       "occ": 0,
       "name": "ackLastOutboxId",
       "src": "llm"
@@ -25052,14 +23980,6 @@
       "ctx": "7a0dfa821e811048",
       "occ": 0,
       "name": "ackReplayOffset",
-      "src": "llm"
-    }
-  ],
-  "readDrainLockFile": [
-    {
-      "ctx": "a2e8006d4eaf7e38",
-      "occ": 0,
-      "name": "lockPath",
       "src": "llm"
     }
   ],
@@ -25191,11 +24111,63 @@
       "src": "llm"
     }
   ],
+  "readEventSourceChannelDescriptor": [
+    {
+      "ctx": "4f0c50691619f545",
+      "occ": 0,
+      "name": "paths",
+      "src": "llm"
+    },
+    {
+      "ctx": "f2b39b3f0d47d756",
+      "occ": 0,
+      "name": "event",
+      "src": "llm"
+    },
+    {
+      "ctx": "16acf655895c8ff8",
+      "occ": 0,
+      "name": "channelId",
+      "src": "llm"
+    }
+  ],
   "readFileAsBase64": [
     {
       "ctx": "a20f6ab51cee472c",
       "occ": 0,
       "name": "filePath",
+      "src": "llm"
+    }
+  ],
+  "readFrontmatterStringList": [
+    {
+      "ctx": "11bfe38dfe16189e",
+      "occ": 0,
+      "name": "frontmatter",
+      "src": "llm"
+    },
+    {
+      "ctx": "84916ace4a03f29c",
+      "occ": 0,
+      "name": "key",
+      "src": "llm"
+    },
+    {
+      "ctx": "1b80bd7c2ab3603c",
+      "occ": 0,
+      "name": "entry",
+      "src": "llm"
+    },
+    {
+      "ctx": "9795499378952ab3",
+      "occ": 0,
+      "name": "text",
+      "src": "llm"
+    },
+    {
+      "ctx": "0dff670693c9a87e",
+      "occ": 0,
+      "name": "trimmedText",
       "src": "llm"
     }
   ],
@@ -26039,6 +25011,14 @@
       "src": "llm"
     }
   ],
+  "readPiSkipToolReason": [
+    {
+      "ctx": "fa4c81d0523aaf9a",
+      "occ": 0,
+      "name": "toolEnd",
+      "src": "llm"
+    }
+  ],
   "readPlaylistRound": [
     {
       "ctx": "9191feb36ecf1e1d",
@@ -26065,73 +25045,11 @@
       "src": "llm"
     }
   ],
-  "readRecentDrainRecords": [
-    {
-      "ctx": "5a5b9e05f3794598",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "4c4daf05eb4af514",
-      "occ": 0,
-      "name": "limit",
-      "src": "llm"
-    },
-    {
-      "ctx": "d22521361538d786",
-      "occ": 0,
-      "name": "fileNames",
-      "src": "llm"
-    },
-    {
-      "ctx": "3b48866c29f47b37",
-      "occ": 0,
-      "name": "records",
-      "src": "llm"
-    },
-    {
-      "ctx": "4b9c1662494b3e26",
-      "occ": 0,
-      "name": "fileName",
-      "src": "llm"
-    },
-    {
-      "ctx": "c5a4ecfac4795b21",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "3f3ff27f6e700c52",
-      "occ": 0,
-      "name": "sessionRecords",
-      "src": "llm"
-    },
-    {
-      "ctx": "baa8620829b3bbdb",
-      "occ": 0,
-      "name": "a",
-      "src": "llm"
-    },
-    {
-      "ctx": "569a14fc456d1ad6",
-      "occ": 0,
-      "name": "b",
-      "src": "llm"
-    }
-  ],
   "readRoutingTarget": [
     {
-      "ctx": "9589b0ce70ac261d",
+      "ctx": "c6383feef91b12c4",
       "occ": 0,
       "name": "event",
-      "src": "llm"
-    },
-    {
-      "ctx": "d353a3de80ef7a55",
-      "occ": 0,
-      "name": "target",
       "src": "llm"
     }
   ],
@@ -26300,14 +25218,6 @@
       "ctx": "5f62f11cb985071b",
       "occ": 0,
       "name": "statePath",
-      "src": "llm"
-    }
-  ],
-  "readStatus": [
-    {
-      "ctx": "35f970504b98334d",
-      "occ": 0,
-      "name": "paths",
       "src": "llm"
     }
   ],
@@ -26687,20 +25597,6 @@
       "src": "llm"
     }
   ],
-  "recordPendingInterruptMarker": [
-    {
-      "ctx": "fd570de24ae97849",
-      "occ": 0,
-      "name": "actor",
-      "src": "llm"
-    },
-    {
-      "ctx": "f1465a45ea440e26",
-      "occ": 0,
-      "name": "reason",
-      "src": "llm"
-    }
-  ],
   "recordTelemetryMetric": [
     {
       "ctx": "6d370e8d47f01e2b",
@@ -26853,26 +25749,6 @@
       "src": "llm"
     }
   ],
-  "refreshSessionDrainLockHeartbeat": [
-    {
-      "ctx": "442f22b98e1be2d8",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "f476b3caa3d60c50",
-      "occ": 0,
-      "name": "sessionRef",
-      "src": "llm"
-    },
-    {
-      "ctx": "b4ab54e905d12e37",
-      "occ": 0,
-      "name": "now",
-      "src": "llm"
-    }
-  ],
   "refreshSessionIndexEntry": [
     {
       "ctx": "82a967ca0fb67835",
@@ -26979,23 +25855,13 @@
       "occ": 0,
       "name": "sessionDir",
       "src": "llm"
-    },
+    }
+  ],
+  "rejectAdditionalDirectoriesArg": [
     {
-      "ctx": "f5b4d37aaddcde4b",
+      "ctx": "a69e441846b33627",
       "occ": 0,
-      "name": "registryFile",
-      "src": "llm"
-    },
-    {
-      "ctx": "1b535f63f0ae5d54",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "99d4131d0eb6cb1f",
-      "occ": 0,
-      "name": "statePath",
+      "name": "value",
       "src": "llm"
     }
   ],
@@ -27010,20 +25876,6 @@
       "ctx": "e4ba7fbf80449875",
       "occ": 0,
       "name": "lock",
-      "src": "llm"
-    }
-  ],
-  "releaseSessionDrainLock": [
-    {
-      "ctx": "a76edeafa9ffd4cf",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "b59c4254cc8a1bc5",
-      "occ": 0,
-      "name": "sessionRef",
       "src": "llm"
     }
   ],
@@ -27114,6 +25966,26 @@
       "ctx": "784b65a23b288491",
       "occ": 0,
       "name": "filePath",
+      "src": "llm"
+    }
+  ],
+  "removeOutboxPendingQueueRecord": [
+    {
+      "ctx": "26c35e556f30f005",
+      "occ": 0,
+      "name": "paths",
+      "src": "llm"
+    },
+    {
+      "ctx": "8168af2fd8238e75",
+      "occ": 0,
+      "name": "recordId",
+      "src": "llm"
+    },
+    {
+      "ctx": "62e93729e9d15b73",
+      "occ": 0,
+      "name": "queueIndex",
       "src": "llm"
     }
   ],
@@ -27677,19 +26549,19 @@
       "src": "llm"
     },
     {
-      "ctx": "0694c9041c7a0d78",
+      "ctx": "caa6d4c51877f0a0",
       "occ": 0,
       "name": "listKey",
       "src": "llm"
     },
     {
-      "ctx": "ac61cfa025f3e842",
+      "ctx": "9e4a1c5997436ef2",
       "occ": 0,
       "name": "listValues",
       "src": "llm"
     },
     {
-      "ctx": "2dfa9332fbe40958",
+      "ctx": "a81a0d41056c2b80",
       "occ": 0,
       "name": "item",
       "src": "llm"
@@ -27925,19 +26797,13 @@
       "src": "llm"
     },
     {
-      "ctx": "48ebc223ae99d7f5",
+      "ctx": "4111f5a8fe5ed01f",
       "occ": 0,
       "name": "sessionKind",
       "src": "llm"
     },
     {
-      "ctx": "a6c2a9d0b9be4b2a",
-      "occ": 0,
-      "name": "hasTaskId",
-      "src": "llm"
-    },
-    {
-      "ctx": "ccddebf3904061b0",
+      "ctx": "4e6f6bd6ee5f35ab",
       "occ": 0,
       "name": "attributes",
       "src": "llm"
@@ -28431,47 +27297,71 @@
       "src": "llm"
     }
   ],
-  "renderSessionMailboxFile": [
+  "renderSessionNotifyBlock": [
     {
-      "ctx": "b3483bd9b1319c49",
+      "ctx": "dae9e7ed480e79fb",
       "occ": 0,
-      "name": "paths",
+      "name": "sessionKind",
       "src": "llm"
     },
     {
-      "ctx": "0b245d9ccb82737f",
+      "ctx": "4d9a3f8021224335",
       "occ": 0,
-      "name": "sessionKey",
+      "name": "sourceKind",
       "src": "llm"
     },
     {
-      "ctx": "38d0c3d81d4cf71f",
+      "ctx": "3aefb94042a02100",
       "occ": 0,
-      "name": "items",
+      "name": "scheduleType",
       "src": "llm"
     },
     {
-      "ctx": "d9fe2ec013aac155",
+      "ctx": "e15210851dd07050",
       "occ": 0,
-      "name": "lines",
+      "name": "notifyContent",
       "src": "llm"
     },
     {
-      "ctx": "ac261480600c1056",
+      "ctx": "7d46cad50abc8f05",
       "occ": 0,
-      "name": "item",
+      "name": "attributes",
       "src": "llm"
     },
     {
-      "ctx": "674d645bbf4caafe",
+      "ctx": "54d443631bb91b7d",
       "occ": 0,
-      "name": "noteLines",
+      "name": "timing",
       "src": "llm"
     },
     {
-      "ctx": "5d5a985a4ab6c28b",
+      "ctx": "07f932637a68832b",
       "occ": 0,
-      "name": "noteLine",
+      "name": "replyTo",
+      "src": "llm"
+    },
+    {
+      "ctx": "5c794e2dadd53cb2",
+      "occ": 0,
+      "name": "timingAttrs",
+      "src": "llm"
+    },
+    {
+      "ctx": "c3901813c5d3de19",
+      "occ": 0,
+      "name": "contentBlock",
+      "src": "llm"
+    },
+    {
+      "ctx": "d843e7618b429843",
+      "occ": 0,
+      "name": "replyHint",
+      "src": "llm"
+    },
+    {
+      "ctx": "8e0ac84e9f2202eb",
+      "occ": 0,
+      "name": "isChannelLike",
       "src": "llm"
     }
   ],
@@ -28723,7 +27613,7 @@
       "src": "llm"
     },
     {
-      "ctx": "f6a0afac71c6ad76",
+      "ctx": "dcc849e5eb866d98",
       "occ": 0,
       "name": "record",
       "src": "llm"
@@ -28776,38 +27666,6 @@
       "ctx": "ccda801e6a2344e9",
       "occ": 0,
       "name": "channelKind",
-      "src": "llm"
-    }
-  ],
-  "requestBoundaryAwarePreempt": [
-    {
-      "ctx": "81abaf3e74198b9c",
-      "occ": 0,
-      "name": "actor",
-      "src": "llm"
-    },
-    {
-      "ctx": "2dfd4b4c45155dba",
-      "occ": 0,
-      "name": "mode",
-      "src": "llm"
-    },
-    {
-      "ctx": "a6a65efcc0af6e4c",
-      "occ": 0,
-      "name": "boundary",
-      "src": "llm"
-    },
-    {
-      "ctx": "f2aba353eeb3fa6b",
-      "occ": 0,
-      "name": "reason",
-      "src": "llm"
-    },
-    {
-      "ctx": "b94812ce71aaf5d0",
-      "occ": 0,
-      "name": "currentTurn",
       "src": "llm"
     }
   ],
@@ -28869,39 +27727,15 @@
   ],
   "resolveAdditionalDirClaudeMdAutoload": [
     {
-      "ctx": "16c3a8f41f9de16d",
+      "ctx": "c186c57f8717eb76",
       "occ": 0,
       "name": "runtime",
       "src": "llm"
     },
     {
-      "ctx": "a1f6d853cd75b3de",
+      "ctx": "4da822fbea1c8684",
       "occ": 0,
       "name": "boardFile",
-      "src": "llm"
-    },
-    {
-      "ctx": "b4f1661f4983249f",
-      "occ": 0,
-      "name": "additionalDirectories",
-      "src": "llm"
-    },
-    {
-      "ctx": "5474385852428f00",
-      "occ": 0,
-      "name": "cwd",
-      "src": "llm"
-    },
-    {
-      "ctx": "6ef69fb10c7d1ae7",
-      "occ": 0,
-      "name": "cwdKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "085b9a59e2231b27",
-      "occ": 0,
-      "name": "directory",
       "src": "llm"
     }
   ],
@@ -29131,20 +27965,6 @@
       "src": "llm"
     }
   ],
-  "resolveConsumerOffsetPath": [
-    {
-      "ctx": "35d248c01a790399",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "dc28c66f7c87709c",
-      "occ": 0,
-      "name": "consumerId",
-      "src": "llm"
-    }
-  ],
   "resolveContextCapToken": [
     {
       "ctx": "4b00bbe7f14ebfa3",
@@ -29343,15 +28163,9 @@
   ],
   "resolveEventSourceChannelId": [
     {
-      "ctx": "e755e46dd9c38d21",
+      "ctx": "202e6fdd03edc7a8",
       "occ": 0,
       "name": "event",
-      "src": "llm"
-    },
-    {
-      "ctx": "447ee07a4b8e7f90",
-      "occ": 0,
-      "name": "descriptorId",
       "src": "llm"
     }
   ],
@@ -29378,20 +28192,6 @@
       "ctx": "6faf78e79ca3cb82",
       "occ": 0,
       "name": "stats",
-      "src": "llm"
-    }
-  ],
-  "resolveGitToplevelSync": [
-    {
-      "ctx": "12af09a6eff73993",
-      "occ": 0,
-      "name": "cwd",
-      "src": "llm"
-    },
-    {
-      "ctx": "c5070376a16c5e6d",
-      "occ": 0,
-      "name": "result",
       "src": "llm"
     }
   ],
@@ -29423,39 +28223,27 @@
       "src": "llm"
     },
     {
-      "ctx": "3580a930b254659c",
-      "occ": 0,
-      "name": "plane",
-      "src": "llm"
-    },
-    {
-      "ctx": "d6fed1c15b68b801",
-      "occ": 0,
-      "name": "permissionProfile",
-      "src": "llm"
-    },
-    {
-      "ctx": "9935b5be44c87072",
+      "ctx": "8bc168dc9cdbfbb9",
       "occ": 0,
       "name": "effectiveConfig",
       "src": "llm"
     },
     {
-      "ctx": "8988f19a588af586",
+      "ctx": "5bb5fd4c1f4af5ff",
       "occ": 0,
       "name": "bindCwd",
       "src": "llm"
     },
     {
-      "ctx": "77050e51bcdf1572",
+      "ctx": "928e0204d938dc04",
       "occ": 0,
-      "name": "cwd",
+      "name": "dirPath",
       "src": "llm"
     },
     {
-      "ctx": "701141bdbaaee541",
+      "ctx": "b607341182089020",
       "occ": 0,
-      "name": "cwd",
+      "name": "realCwd",
       "src": "llm"
     },
     {
@@ -29701,19 +28489,19 @@
   ],
   "resolveMetaPromptText": [
     {
-      "ctx": "2d11e550dd025555",
+      "ctx": "8d4e56a83e398296",
       "occ": 0,
       "name": "candidatePaths",
       "src": "llm"
     },
     {
-      "ctx": "2614fce8f436a328",
+      "ctx": "9c535fcfe7224fb9",
       "occ": 0,
-      "name": "candidate",
+      "name": "path",
       "src": "llm"
     },
     {
-      "ctx": "670af5bfe26fa6a3",
+      "ctx": "6259beac61ed0ee8",
       "occ": 0,
       "name": "candidatePath",
       "src": "llm"
@@ -29901,14 +28689,6 @@
       "src": "llm"
     }
   ],
-  "resolveOutboxPendingQueuePath": [
-    {
-      "ctx": "2924f2278b0d823d",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    }
-  ],
   "resolveOutboxRecordPath": [
     {
       "ctx": "edb7e6a5ec51c483",
@@ -30071,15 +28851,9 @@
   ],
   "resolvePreemptFromCommandText": [
     {
-      "ctx": "eea73dc949506ff0",
+      "ctx": "92c93fb9020cdc33",
       "occ": 0,
       "name": "commandText",
-      "src": "llm"
-    },
-    {
-      "ctx": "abfbdd7017bce847",
-      "occ": 0,
-      "name": "trimmed",
       "src": "llm"
     }
   ],
@@ -30147,119 +28921,65 @@
   ],
   "resolveReplyTargetSessionKeys": [
     {
-      "ctx": "96f1f44be3f6e28d",
+      "ctx": "92476e34d6e2b0c0",
       "occ": 0,
       "name": "item",
       "src": "llm"
     },
     {
-      "ctx": "9f201181877a6ae4",
+      "ctx": "1339db57c260dda8",
       "occ": 0,
       "name": "event",
       "src": "llm"
     },
     {
-      "ctx": "f79e93a17001de03",
+      "ctx": "34cad96e92850969",
       "occ": 0,
       "name": "fallbackSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "3de6e6f063674509",
-      "occ": 0,
-      "name": "primaryTarget",
-      "src": "llm"
-    },
-    {
-      "ctx": "ace5b0e54e262ee0",
-      "occ": 0,
-      "name": "rawFanout",
-      "src": "llm"
-    },
-    {
-      "ctx": "061ebff2849f3a64",
-      "occ": 0,
-      "name": "fanoutKeys",
-      "src": "llm"
-    },
-    {
-      "ctx": "5671535d2eca7d1b",
-      "occ": 0,
-      "name": "key",
-      "src": "llm"
-    },
-    {
-      "ctx": "6c6b5bcfcc52a91c",
-      "occ": 0,
-      "name": "key",
-      "src": "llm"
-    },
-    {
-      "ctx": "7231751b8f41af40",
-      "occ": 0,
-      "name": "key",
-      "src": "llm"
-    },
-    {
-      "ctx": "8fc2903692366360",
-      "occ": 0,
-      "name": "targetKeys",
-      "src": "llm"
-    },
-    {
-      "ctx": "5515a996d0b61b50",
-      "occ": 0,
-      "name": "key",
       "src": "llm"
     }
   ],
   "resolveRolePromptText": [
     {
-      "ctx": "ff6a77557dd23553",
+      "ctx": "458b2512175e0006",
       "occ": 0,
       "name": "role",
       "src": "llm"
     },
     {
-      "ctx": "535b66943eb2c37e",
+      "ctx": "8b2da92916a169f1",
       "occ": 0,
       "name": "candidatePaths",
       "src": "llm"
     },
     {
-      "ctx": "d343045bb1ad4a51",
+      "ctx": "3ab8a592d9678d19",
       "occ": 0,
-      "name": "candidatePath",
+      "name": "path",
       "src": "llm"
     },
     {
-      "ctx": "e0548fdbdb3f5935",
+      "ctx": "133eafcbbbde59c0",
       "occ": 0,
-      "name": "rolePath",
+      "name": "candidatePath",
       "src": "llm"
     }
   ],
   "resolveRoutingTarget": [
     {
-      "ctx": "280b3b6996bd00f7",
-      "occ": 0,
-      "name": "message",
-      "src": "llm"
-    },
-    {
-      "ctx": "b8d84de98f2acc7f",
+      "ctx": "371f460f4136178f",
       "occ": 0,
       "name": "gatewayCommand",
       "src": "llm"
     },
     {
-      "ctx": "c54590e37a480acb",
+      "ctx": "01c8604fd3859b5d",
       "occ": 0,
       "name": "injectionCommand",
       "src": "llm"
     },
     {
-      "ctx": "3521fa29f88dbd4b",
+      "ctx": "46cdf8d47c238f8c",
       "occ": 0,
       "name": "commandIntent",
       "src": "llm"
@@ -30303,31 +29023,25 @@
       "src": "llm"
     },
     {
-      "ctx": "d20e4f94c8b50de1",
-      "occ": 0,
-      "name": "bootstrapDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "5948ca4faf7fafd3",
+      "ctx": "2c08c8eff4c0c353",
       "occ": 0,
       "name": "channelConfigDir",
       "src": "llm"
     },
     {
-      "ctx": "5ff18151de4f3984",
+      "ctx": "0232897695b03a95",
       "occ": 0,
       "name": "varDir",
       "src": "llm"
     },
     {
-      "ctx": "afc29294819a4f75",
+      "ctx": "97e09c0eebbb1378",
       "occ": 0,
       "name": "runDir",
       "src": "llm"
     },
     {
-      "ctx": "7f602cbededb3743",
+      "ctx": "5a950ac7b0ecaa8e",
       "occ": 0,
       "name": "eventsDir",
       "src": "llm"
@@ -30381,37 +29095,31 @@
       "src": "llm"
     },
     {
-      "ctx": "0c00e0c9811b2611",
+      "ctx": "218344b528ba99c7",
       "occ": 0,
       "name": "telemetryDir",
       "src": "llm"
     },
     {
-      "ctx": "6d649e112ce4ad24",
+      "ctx": "4215f49fe46e5b75",
       "occ": 0,
       "name": "usageDir",
       "src": "llm"
     },
     {
-      "ctx": "dc2caaa4cbf06678",
-      "occ": 0,
-      "name": "registrySessionsDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "6fa4dff7af67dab1",
+      "ctx": "db73b74dab2d3ed7",
       "occ": 0,
       "name": "memoryDir",
       "src": "llm"
     },
     {
-      "ctx": "765040184b36b8cf",
+      "ctx": "2c5b7f6097501ee2",
       "occ": 0,
       "name": "memoryEntitiesDir",
       "src": "llm"
     },
     {
-      "ctx": "a75ed75d6425e76a",
+      "ctx": "15e1fb32e0c87790",
       "occ": 0,
       "name": "memoryTopicsDir",
       "src": "llm"
@@ -30423,37 +29131,31 @@
       "src": "llm"
     },
     {
-      "ctx": "6f293c99573716ce",
+      "ctx": "6cd848ed7a0a7622",
       "occ": 0,
       "name": "memoryStateDir",
       "src": "llm"
     },
     {
-      "ctx": "7e66fbf391c3c3ab",
+      "ctx": "a5d3a1bd4a803a9a",
       "occ": 0,
       "name": "memoryBroadcastPath",
       "src": "llm"
     },
     {
-      "ctx": "f242cc3544dcd98d",
-      "occ": 0,
-      "name": "cadenceDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "92b497e140a88f6c",
+      "ctx": "d2642bc1aac0367c",
       "occ": 0,
       "name": "subconsciousDir",
       "src": "llm"
     },
     {
-      "ctx": "9849bb098e5ff7bd",
+      "ctx": "db4bca7e1533ecf9",
       "occ": 0,
       "name": "subconsciousVarDir",
       "src": "llm"
     },
     {
-      "ctx": "bc2849be1b0d0914",
+      "ctx": "14f57ea5bc84ec84",
       "occ": 0,
       "name": "subconsciousPlaylistPath",
       "src": "llm"
@@ -30465,25 +29167,19 @@
       "src": "llm"
     },
     {
-      "ctx": "ae293dd6bbb49ccb",
+      "ctx": "257d5d601d1313d2",
       "occ": 0,
       "name": "partitionStateDir",
       "src": "llm"
     },
     {
-      "ctx": "065b07150ade53d1",
+      "ctx": "1337f5f65c6af031",
       "occ": 0,
       "name": "runLocksDir",
       "src": "llm"
     },
     {
-      "ctx": "5e5a01e6a0396616",
-      "occ": 0,
-      "name": "runQueueOffsetsDir",
-      "src": "llm"
-    },
-    {
-      "ctx": "28e6afd0b6c263f8",
+      "ctx": "e0980c70d9e138c6",
       "occ": 0,
       "name": "daemonSocketPath",
       "src": "llm"
@@ -30495,25 +29191,13 @@
       "src": "llm"
     },
     {
-      "ctx": "6ef48da89febf610",
+      "ctx": "05cd0b0e5fe38915",
       "occ": 0,
       "name": "daemonStderrLogPath",
       "src": "llm"
     },
     {
-      "ctx": "cc416fda0f461f91",
-      "occ": 0,
-      "name": "metaPromptSrcPath",
-      "src": "llm"
-    },
-    {
-      "ctx": "7e83681b3379d767",
-      "occ": 0,
-      "name": "metaPromptDstPath",
-      "src": "llm"
-    },
-    {
-      "ctx": "3f5fb82770ef3fd3",
+      "ctx": "f3bb421971bb0e8e",
       "occ": 0,
       "name": "cliEntryPath",
       "src": "llm"
@@ -30655,20 +29339,6 @@
       "src": "llm"
     }
   ],
-  "resolveSessionDrainLockPath": [
-    {
-      "ctx": "e5efd86ce522d147",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "b8ea75b728c359b4",
-      "occ": 0,
-      "name": "sessionRef",
-      "src": "llm"
-    }
-  ],
   "resolveSessionInboxDir": [
     {
       "ctx": "72c47a42da4b6d8f",
@@ -30678,48 +29348,6 @@
     },
     {
       "ctx": "d185450fa2516f2e",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    }
-  ],
-  "resolveSessionMailboxDir": [
-    {
-      "ctx": "ae476fa2c18cd9c2",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "905ff94ca69abb87",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    }
-  ],
-  "resolveSessionMailboxMarkdownPath": [
-    {
-      "ctx": "69373bb79d067eb8",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "56fc35aec20ef248",
-      "occ": 0,
-      "name": "sessionKey",
-      "src": "llm"
-    }
-  ],
-  "resolveSessionMailboxNotesPath": [
-    {
-      "ctx": "fd94f2eb37b6070a",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "144914f3c9395ae9",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
@@ -30832,126 +29460,6 @@
       "ctx": "38ca6e296778b359",
       "occ": 0,
       "name": "explicitModel",
-      "src": "llm"
-    }
-  ],
-  "retireListedPartitions": [
-    {
-      "ctx": "198eaa3a497b4c04",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "cd6aafe340fd4998",
-      "occ": 0,
-      "name": "results",
-      "src": "llm"
-    },
-    {
-      "ctx": "c9f902c89225a104",
-      "occ": 0,
-      "name": "partition",
-      "src": "llm"
-    }
-  ],
-  "retirePartitionOnce": [
-    {
-      "ctx": "a1f51b7d987c5fc0",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "310a1615beb4be9e",
-      "occ": 0,
-      "name": "partition",
-      "src": "llm"
-    },
-    {
-      "ctx": "5a899c30b4d092fd",
-      "occ": 0,
-      "name": "skipped",
-      "src": "llm"
-    },
-    {
-      "ctx": "6d55f4af4d68b2e6",
-      "occ": 0,
-      "name": "reason",
-      "src": "llm"
-    },
-    {
-      "ctx": "d500c2d306a8c103",
-      "occ": 0,
-      "name": "markerPath",
-      "src": "llm"
-    },
-    {
-      "ctx": "2867cdd2568965c4",
-      "occ": 0,
-      "name": "claudeMdPath",
-      "src": "llm"
-    },
-    {
-      "ctx": "5900a1bc4339bc1a",
-      "occ": 0,
-      "name": "parsed",
-      "src": "llm"
-    },
-    {
-      "ctx": "0e57c5c8262224a8",
-      "occ": 0,
-      "name": "frontmatter",
-      "src": "llm"
-    },
-    {
-      "ctx": "cdca0ca02df91053",
-      "occ": 0,
-      "name": "nextFrontmatter",
-      "src": "llm"
-    }
-  ],
-  "rewriteSessionKeyInStateAndMeta": [
-    {
-      "ctx": "1fff74e1d66201b5",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "ddafc822095b0d97",
-      "occ": 0,
-      "name": "oldSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "e311c4d279b86cb7",
-      "occ": 0,
-      "name": "newSessionKey",
-      "src": "llm"
-    },
-    {
-      "ctx": "0032392017ae6347",
-      "occ": 0,
-      "name": "stateSource",
-      "src": "llm"
-    },
-    {
-      "ctx": "93e9406b37bfba12",
-      "occ": 0,
-      "name": "metaSource",
-      "src": "llm"
-    },
-    {
-      "ctx": "ca31cef439393986",
-      "occ": 0,
-      "name": "state",
-      "src": "llm"
-    },
-    {
-      "ctx": "8e2fc75857ca52e3",
-      "occ": 0,
-      "name": "meta",
       "src": "llm"
     }
   ],
@@ -31299,13 +29807,13 @@
   ],
   "runCadenceTick": [
     {
-      "ctx": "10ec6fbd01d99eef",
+      "ctx": "ec0683de1787521b",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "d518617f3623ddf9",
+      "ctx": "45558317136afac0",
       "occ": 0,
       "name": "status",
       "src": "llm"
@@ -31465,105 +29973,99 @@
       "src": "llm"
     },
     {
-      "ctx": "93b68aefb3c1900e",
+      "ctx": "a9fd52cfbbe4fa9f",
       "occ": 0,
       "name": "isNonClaude",
       "src": "llm"
     },
     {
-      "ctx": "037b76ea73120ac9",
+      "ctx": "81ce3a248d50fede",
       "occ": 0,
       "name": "claudeAttachments",
       "src": "llm"
     },
     {
-      "ctx": "cd13d546e936a092",
+      "ctx": "2511ef4dcfc96a27",
       "occ": 0,
       "name": "adapterAttachments",
       "src": "llm"
     },
     {
-      "ctx": "8419ae5b31dd631e",
+      "ctx": "fda7a34385bdae2f",
       "occ": 0,
       "name": "buildPrompt",
       "src": "llm"
     },
     {
-      "ctx": "2b5185779ce4b0cb",
+      "ctx": "30a5356602f2c7b8",
       "occ": 0,
       "name": "promptInput",
       "src": "llm"
     },
     {
-      "ctx": "95c106d454db61d9",
+      "ctx": "bdea4ee06903597b",
       "occ": 0,
       "name": "buildRunRequest",
       "src": "llm"
     },
     {
-      "ctx": "d27d7923a9178036",
+      "ctx": "c7e94b9e73a9ecc9",
       "occ": 0,
       "name": "promptArg",
       "src": "llm"
     },
     {
-      "ctx": "9aa6702f1dff80c8",
+      "ctx": "9a6e8569d1f28137",
       "occ": 0,
       "name": "resumeSessionId",
       "src": "llm"
     },
     {
-      "ctx": "55850e08b578058d",
+      "ctx": "edf450f76f6682d5",
       "occ": 0,
       "name": "forkFromSessionId",
       "src": "llm"
     },
     {
-      "ctx": "934945b05dbd379c",
+      "ctx": "6b98e55330e47d22",
       "occ": 0,
       "name": "resolvedMcpServers",
       "src": "llm"
     },
     {
-      "ctx": "0f2a62106d19d54b",
+      "ctx": "3ed21e0c3b8ce3cc",
       "occ": 0,
       "name": "runRequest",
       "src": "llm"
     },
     {
-      "ctx": "84e06b06c807f2ad",
+      "ctx": "ae89ba102ffee529",
       "occ": 0,
-      "name": "result",
+      "name": "forkResult",
       "src": "llm"
     },
     {
-      "ctx": "5a5f8577e3a0adf3",
+      "ctx": "29f986e027061cfd",
       "occ": 0,
-      "name": "result",
+      "name": "freshResult",
       "src": "llm"
     },
     {
-      "ctx": "64502e76ad2272d6",
+      "ctx": "2c52d3cfb8020139",
       "occ": 0,
-      "name": "result",
+      "name": "resumeResult",
       "src": "llm"
     },
     {
-      "ctx": "99b44cf9c4890127",
+      "ctx": "3c303ff2388ec883",
       "occ": 0,
       "name": "chunk",
       "src": "llm"
     },
     {
-      "ctx": "7546a255dc033ea8",
+      "ctx": "bab742be992b7b87",
       "occ": 0,
       "name": "isFinal",
-      "src": "llm"
-    },
-    {
-      "ctx": "f83c6104c742ad01",
-      "occ": 0,
-      "name": "skippedAt",
       "src": "llm"
     },
     {
@@ -31573,15 +30075,15 @@
       "src": "llm"
     },
     {
-      "ctx": "97f8fb4a38889603",
+      "ctx": "c3658bdd9a56aa08",
       "occ": 0,
       "name": "freshPrompt",
       "src": "llm"
     },
     {
-      "ctx": "cefca56ecdbbb412",
+      "ctx": "00c85f6ab563b8fc",
       "occ": 0,
-      "name": "result",
+      "name": "fallbackResult",
       "src": "llm"
     }
   ],
@@ -31785,7 +30287,7 @@
       "src": "llm"
     },
     {
-      "ctx": "888ad3edbd4b605d",
+      "ctx": "436f8bdac91eb4c6",
       "occ": 0,
       "name": "result",
       "src": "llm"
@@ -31799,57 +30301,39 @@
   ],
   "runInstructionsFingerprintGuard": [
     {
-      "ctx": "f9c50af5fcdfb078",
+      "ctx": "831e9eec33b96529",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "23e7cd27fc2f01e5",
+      "ctx": "a95bf9f433a4805f",
       "occ": 0,
       "name": "sessionKey",
       "src": "llm"
     },
     {
-      "ctx": "8be1d9d3f129f6ec",
+      "ctx": "049b34a0ed3e82ab",
       "occ": 0,
       "name": "instructions",
       "src": "llm"
     },
     {
-      "ctx": "fa834f597f3dda62",
+      "ctx": "bb4df5999f6550e4",
       "occ": 0,
       "name": "runtime",
       "src": "llm"
     },
     {
-      "ctx": "a10a26f54e88ae79",
+      "ctx": "88cbc3aa10441aac",
       "occ": 0,
       "name": "sessionState",
       "src": "llm"
     },
     {
-      "ctx": "e68012ca0617a192",
+      "ctx": "894a1a353a1df4a3",
       "occ": 0,
       "name": "context",
-      "src": "llm"
-    },
-    {
-      "ctx": "180a835007c72ccf",
-      "occ": 0,
-      "name": "previousFingerprint",
-      "src": "llm"
-    },
-    {
-      "ctx": "fffd8de5be47aa44",
-      "occ": 0,
-      "name": "schemaVersion",
-      "src": "llm"
-    },
-    {
-      "ctx": "224503586d4f9c53",
-      "occ": 0,
-      "name": "jobId",
       "src": "llm"
     },
     {
@@ -31887,37 +30371,55 @@
   ],
   "runManageJobTool": [
     {
-      "ctx": "d856f6a5912d175d",
+      "ctx": "2144517766007436",
       "occ": 0,
       "name": "input",
       "src": "llm"
     },
     {
-      "ctx": "2c513baee4accaf9",
+      "ctx": "7f38c1c67ad5fec0",
       "occ": 0,
       "name": "ctx",
       "src": "llm"
     },
     {
-      "ctx": "1415dd8d1daf6c55",
+      "ctx": "8f69b058c63df754",
+      "occ": 0,
+      "name": "args",
+      "src": "llm"
+    },
+    {
+      "ctx": "b97ebf123cc37a22",
+      "occ": 0,
+      "name": "fieldValue",
+      "src": "llm"
+    },
+    {
+      "ctx": "4898622b5f291acf",
       "occ": 0,
       "name": "jobManager",
       "src": "llm"
     },
     {
-      "ctx": "a4e927b9290e7fce",
+      "ctx": "5a2be07095e79127",
+      "occ": 0,
+      "name": "createArgs",
+      "src": "llm"
+    },
+    {
+      "ctx": "f40a63e3cfb5d80f",
       "occ": 0,
       "name": "missingFields",
       "src": "llm"
     },
     {
-      "ctx": "3da771654e258b31",
+      "ctx": "ec415d98fbed67c9",
       "occ": 0,
       "name": "fieldName",
       "src": "llm"
     },
     {
-      "ctx": "b5b1bc9594d049e4",
+      "ctx": "da41601e11480fca",
       "occ": 0,
       "name": "runtimeCheck",
       "src": "llm"
@@ -31947,15 +30449,9 @@
       "src": "llm"
     },
     {
-      "ctx": "6a3542fd084bc883",
+      "ctx": "eab671ab7e22eb58",
       "occ": 0,
-      "name": "createdJob",
-      "src": "llm"
-    },
-    {
-      "ctx": "5f3df83e71a30541",
-      "occ": 0,
-      "name": "message",
+      "name": "resultText",
       "src": "llm"
     },
     {
@@ -32607,7 +31103,7 @@
       "src": "llm"
     },
     {
-      "ctx": "6e20c36bb76d93c5",
+      "ctx": "1a388a85db6a4f86",
       "occ": 0,
       "name": "reason",
       "src": "llm"
@@ -33245,20 +31741,6 @@
       "src": "llm"
     }
   ],
-  "selectInterruptMarkerText": [
-    {
-      "ctx": "a57a325cb38ca4b2",
-      "occ": 0,
-      "name": "abortReason",
-      "src": "llm"
-    },
-    {
-      "ctx": "327703ba2e244cdb",
-      "occ": 0,
-      "name": "interrupted",
-      "src": "llm"
-    }
-  ],
   "selectProfileIssuesForModel": [
     {
       "ctx": "4a6528628b65cc50",
@@ -33322,6 +31804,26 @@
       "ctx": "4dcf1d83a9c10ab0",
       "occ": 0,
       "name": "colonIndex",
+      "src": "llm"
+    }
+  ],
+  "setClaudeModelAliasEntry": [
+    {
+      "ctx": "8a1009390e9bd427",
+      "occ": 0,
+      "name": "claudeBlock",
+      "src": "llm"
+    },
+    {
+      "ctx": "f850167c767acaf3",
+      "occ": 0,
+      "name": "tier",
+      "src": "llm"
+    },
+    {
+      "ctx": "d58c0e9cfc8f0753",
+      "occ": 0,
+      "name": "model",
       "src": "llm"
     }
   ],
@@ -33599,45 +32101,99 @@
       "src": "llm"
     },
     {
-      "ctx": "27cc97e4cff43293",
+      "ctx": "6006de4c18fd45cf",
+      "occ": 0,
+      "name": "replyToRequest",
+      "src": "llm"
+    },
+    {
+      "ctx": "59e725c71c4ee8c7",
+      "occ": 0,
+      "name": "requestId",
+      "src": "llm"
+    },
+    {
+      "ctx": "822c7dd9624b0cf4",
+      "occ": 0,
+      "name": "requestMethod",
+      "src": "llm"
+    },
+    {
+      "ctx": "a28e5fc75de228c1",
+      "occ": 0,
+      "name": "replyResult",
+      "src": "llm"
+    },
+    {
+      "ctx": "37e956a50a31f1f6",
       "occ": 0,
       "name": "handleLine",
       "src": "llm"
     },
     {
-      "ctx": "f9300beaaaccec9b",
+      "ctx": "d0ab1711df491038",
       "occ": 0,
       "name": "line",
       "src": "llm"
     },
     {
-      "ctx": "b104050be2ceea34",
+      "ctx": "9b4cd870a331c777",
       "occ": 0,
       "name": "parsed",
       "src": "llm"
     },
     {
-      "ctx": "111afe723e5935de",
+      "ctx": "e4b33fff6bf650dd",
       "occ": 0,
       "name": "handlerResult",
       "src": "llm"
     },
     {
-      "ctx": "83222a5f3a213c0e",
+      "ctx": "db516b5327c92816",
       "occ": 0,
-      "name": "pending",
+      "name": "sendAsyncReply",
       "src": "llm"
     },
     {
-      "ctx": "bbbac8cdb9b7aa1f",
+      "ctx": "8f8ffa21d7c678ca",
+      "occ": 0,
+      "name": "asyncResult",
+      "src": "llm"
+    },
+    {
+      "ctx": "c20cb781513fa9e7",
+      "occ": 0,
+      "name": "pendingRequest",
+      "src": "llm"
+    },
+    {
+      "ctx": "89a8121cb671b84b",
       "occ": 0,
       "name": "stdinError",
       "src": "llm"
     },
     {
-      "ctx": "8923efea591ba158",
+      "ctx": "630e04070dc11708",
+      "occ": 0,
+      "name": "stderrLine",
+      "src": "llm"
+    },
+    {
+      "ctx": "4a005e084a775b75",
       "occ": 0,
       "name": "spawnError",
+      "src": "llm"
+    },
+    {
+      "ctx": "91c8d6ef5112df9c",
+      "occ": 0,
+      "name": "exitCode",
+      "src": "llm"
+    },
+    {
+      "ctx": "243f2d612ab02ad6",
+      "occ": 0,
+      "name": "exitSignal",
       "src": "llm"
     },
     {
@@ -33830,14 +32386,6 @@
       "ctx": "f30e0d78943b821d",
       "occ": 0,
       "name": "text",
-      "src": "llm"
-    }
-  ],
-  "statusPath": [
-    {
-      "ctx": "7e5d21c9278d64ba",
-      "occ": 0,
-      "name": "paths",
       "src": "llm"
     }
   ],
@@ -34063,21 +32611,15 @@
   ],
   "teardownStreamingSession": [
     {
-      "ctx": "f9970f5c4f8ec534",
+      "ctx": "5120bebdbfa043cb",
       "occ": 0,
       "name": "actor",
       "src": "llm"
     },
     {
-      "ctx": "a88aab459fd2e838",
+      "ctx": "7adbc55fd1ad4fa9",
       "occ": 0,
       "name": "teardownReason",
-      "src": "llm"
-    },
-    {
-      "ctx": "136a26c67b82007a",
-      "occ": 0,
-      "name": "abortReason",
       "src": "llm"
     }
   ],
@@ -34113,25 +32655,31 @@
       "src": "llm"
     }
   ],
+  "toAcpJsonRpcError": [
+    {
+      "ctx": "a05d1326dfef0519",
+      "occ": 0,
+      "name": "rawError",
+      "src": "llm"
+    },
+    {
+      "ctx": "337f5cf673d38f36",
+      "occ": 0,
+      "name": "errorObject",
+      "src": "llm"
+    },
+    {
+      "ctx": "d1e1391cae3e78e8",
+      "occ": 0,
+      "name": "errorMessage",
+      "src": "llm"
+    }
+  ],
   "transcludeBroadcastBoard": [
     {
       "ctx": "1160c8fa79c203f8",
       "occ": 0,
       "name": "boardPath",
-      "src": "llm"
-    }
-  ],
-  "triggerDeferredPreempt": [
-    {
-      "ctx": "bbdf3f698d7f9a9f",
-      "occ": 0,
-      "name": "actor",
-      "src": "llm"
-    },
-    {
-      "ctx": "8931458c64d76a33",
-      "occ": 0,
-      "name": "reason",
       "src": "llm"
     }
   ],
@@ -34221,6 +32769,56 @@
       "src": "llm"
     }
   ],
+  "updateInstanceClaudeBlockCas": [
+    {
+      "ctx": "efe4c80b810cc32d",
+      "occ": 0,
+      "name": "paths",
+      "src": "llm"
+    },
+    {
+      "ctx": "d91341668dd42f7f",
+      "occ": 0,
+      "name": "channelId",
+      "src": "llm"
+    },
+    {
+      "ctx": "b4ba045088cc8f7a",
+      "occ": 0,
+      "name": "mutate",
+      "src": "llm"
+    },
+    {
+      "ctx": "1bd7b77745ec6227",
+      "occ": 0,
+      "name": "maxAttempts",
+      "src": "llm"
+    },
+    {
+      "ctx": "2c2f0e1e7b3d3d65",
+      "occ": 0,
+      "name": "attempt",
+      "src": "llm"
+    },
+    {
+      "ctx": "809fd52a4f03eb89",
+      "occ": 0,
+      "name": "current",
+      "src": "llm"
+    },
+    {
+      "ctx": "174687895ee58a92",
+      "occ": 0,
+      "name": "mutated",
+      "src": "llm"
+    },
+    {
+      "ctx": "758a43d25b22d910",
+      "occ": 0,
+      "name": "patch",
+      "src": "llm"
+    }
+  ],
   "updateSessionDisplayName": [
     {
       "ctx": "8593f6a6c5e39b35",
@@ -34274,38 +32872,6 @@
       "ctx": "f30fc0e89e4fd6c0",
       "occ": 0,
       "name": "nextMeta",
-      "src": "llm"
-    }
-  ],
-  "updateStatus": [
-    {
-      "ctx": "8965d9239aca77e2",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "ef32edcc6c395f7c",
-      "occ": 0,
-      "name": "mutate",
-      "src": "llm"
-    },
-    {
-      "ctx": "a0fb4ab1d2eadd46",
-      "occ": 0,
-      "name": "now",
-      "src": "llm"
-    },
-    {
-      "ctx": "91ef1848e30a6f91",
-      "occ": 0,
-      "name": "current",
-      "src": "llm"
-    },
-    {
-      "ctx": "7a8eb9d2ed797565",
-      "occ": 0,
-      "name": "next",
       "src": "llm"
     }
   ],
@@ -34685,26 +33251,6 @@
       "src": "llm"
     }
   ],
-  "writeConsumerOffsetFile": [
-    {
-      "ctx": "08c5276b14d6e1ae",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "98b3de1a4ed45764",
-      "occ": 0,
-      "name": "consumerId",
-      "src": "llm"
-    },
-    {
-      "ctx": "2cf210b92cc3da29",
-      "occ": 0,
-      "name": "offset",
-      "src": "llm"
-    }
-  ],
   "writeFileAtomic": [
     {
       "ctx": "57987a2b99e08680",
@@ -34941,37 +33487,37 @@
   ],
   "writeInstanceModelAlias": [
     {
-      "ctx": "7e7d04571c84d8d2",
+      "ctx": "aa34f3cf94df32c2",
       "occ": 0,
       "name": "paths",
       "src": "llm"
     },
     {
-      "ctx": "4bb4aae3369bfa0c",
+      "ctx": "174c37555ad65923",
       "occ": 0,
-      "name": "sessionKey",
+      "name": "channelId",
       "src": "llm"
     },
     {
-      "ctx": "66be087ddc269c18",
+      "ctx": "fe24ae5a80ce0401",
       "occ": 0,
       "name": "tier",
       "src": "llm"
     },
     {
-      "ctx": "b4b58f7d967b3d36",
+      "ctx": "6c5db39f9908e4fa",
       "occ": 0,
       "name": "model",
       "src": "llm"
     },
     {
-      "ctx": "ab7597905ffc70b3",
+      "ctx": "55677278c0d086d8",
       "occ": 0,
       "name": "maxAttempts",
       "src": "llm"
     },
     {
-      "ctx": "ec7206b6bdb06267",
+      "ctx": "cfd0f47f52d2db45",
       "occ": 0,
       "name": "claudeBlock",
       "src": "llm"
@@ -35035,6 +33581,26 @@
       "src": "llm"
     }
   ],
+  "writeOutboxRecordFile": [
+    {
+      "ctx": "d479220afbe1349c",
+      "occ": 0,
+      "name": "paths",
+      "src": "llm"
+    },
+    {
+      "ctx": "b92b717298ed6135",
+      "occ": 0,
+      "name": "record",
+      "src": "llm"
+    },
+    {
+      "ctx": "5934005e31dd2a70",
+      "occ": 0,
+      "name": "isNewRecord",
+      "src": "llm"
+    }
+  ],
   "writePartitionRunState": [
     {
       "ctx": "e7b852bb606e29dc",
@@ -35052,20 +33618,6 @@
       "ctx": "0310c71fe0fa74a4",
       "occ": 0,
       "name": "state",
-      "src": "llm"
-    }
-  ],
-  "writeStatus": [
-    {
-      "ctx": "088191dee2f1813b",
-      "occ": 0,
-      "name": "paths",
-      "src": "llm"
-    },
-    {
-      "ctx": "4ecb91ccac55f093",
-      "occ": 0,
-      "name": "status",
       "src": "llm"
     }
   ],

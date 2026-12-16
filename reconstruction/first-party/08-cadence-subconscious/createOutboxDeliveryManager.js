@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: createOutboxDeliveryManager  (minified: XRt, daemon.pretty.js:89380)
+// symbol: createOutboxDeliveryManager  (minified: fRt, daemon.pretty.js:87906)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.5.0, v0.5.6, v0.6.0, v0.8.0 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.5.0, v0.5.6, v0.6.0, v0.8.0, v0.9.1 (maps/history_daemon.json)
 // locals: 28 renamed — 8 from the code at the binding (rule), 20 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -42,7 +42,7 @@ function createOutboxDeliveryManager(options) {
         inFlightIds.add(record.id);
         try {
             if (record = await readOutboxRecord(paths, record.channel_kind, record.id) ?? record, record.status === "sent") return await recordOutboxSentId(paths, record.id), !0;
-            if (await cme(paths, record.id)) return await recordOutboxDeliveryAttempt(paths, record, {
+            if (await hpe(paths, record.id)) return await recordOutboxDeliveryAttempt(paths, record, {
                 status: "sent"
             }), !0;
             if (isJobOrMetaOutboxRecord(record)) {
@@ -59,10 +59,7 @@ function createOutboxDeliveryManager(options) {
             let sentRecord = await recordOutboxDeliveryAttempt(paths, record, {
                 status: "sent"
             });
-            return await recordOutboxSentId(paths, sentRecord.id), logLatencyStageTelemetry("delivered", sentRecord.id, {
-                outboxId: sentRecord.id,
-                sessionKey: sentRecord.session_key
-            }), !0
+            return await recordOutboxSentId(paths, sentRecord.id), !0
         } finally {
             inFlightIds.delete(record.id)
         }

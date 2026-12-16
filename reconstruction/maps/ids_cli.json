@@ -12,10 +12,10 @@
     "since": "v0.8.7"
   },
   "createStdioDaemonClient": {
-    "id": "f_9be8c52967931a2c",
+    "id": "f_4d5e3226ee00fa0e",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "generateDaemonTokenHex": {
     "id": "f_c1a659e0171c66a8",
@@ -66,10 +66,10 @@
     "since": "v0.8.9"
   },
   "runChannelCommand": {
-    "id": "f_aa55b3f7177d68a3",
+    "id": "f_eca48e7e4e75fcde",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "runSessionAliasCommand": {
     "id": "f_ed8d119a641f433d",
@@ -84,10 +84,10 @@
     "since": "v0.8.7"
   },
   "runUpgradeCommand": {
-    "id": "f_0776390b85f061a9",
+    "id": "f_827defecba323135",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.9.1"
   },
   "sessionHelpText": {
     "id": "f_a80e0429f5d2c88b",

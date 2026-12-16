@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 06-runtime-claude
-// symbol: materializeClaudeSettingsFile  (minified: cxe, daemon.pretty.js:68014)
+// symbol: materializeClaudeSettingsFile  (minified: Kke, daemon.pretty.js:67848)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 4 renamed — 1 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,10 +10,10 @@
 async function materializeClaudeSettingsFile(params) {
     let claudeSettingsEnvOverrides = buildClaudeSettingsEnvOverrides(params);
     if (!claudeSettingsEnvOverrides) return;
-    Vgt();
-    let settingsJson = Bgt(claudeSettingsEnvOverrides),
-        settingsPath = uxe.join(params.dir, Hgt(settingsJson));
-    return sJ.has(settingsPath) || (await writeFileAtomic(settingsPath, settingsJson, {
+    agt();
+    let settingsJson = ogt(claudeSettingsEnvOverrides),
+        settingsPath = Jke.join(params.dir, sgt(settingsJson));
+    return gW.has(settingsPath) || (await writeFileAtomic(settingsPath, settingsJson, {
         mode: 384
-    }), await oJ.chmod(settingsPath, 384), sJ.add(settingsPath)), settingsPath
+    }), await hW.chmod(settingsPath, 384), gW.add(settingsPath)), settingsPath
 }

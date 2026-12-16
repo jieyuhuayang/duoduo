@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: createSessionSubscriptionRegistry  (minified: vJ, daemon.pretty.js:91504)
+// symbol: createSessionSubscriptionRegistry  (minified: OW, daemon.pretty.js:89893)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.7, v0.5.0, v0.5.6, v0.5.7, v0.5.10, v0.8.0, v0.8.2 (maps/history_daemon.json)
-// locals: 69 renamed — 16 from the code at the binding (rule), 53 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.7, v0.5.0, v0.5.6, v0.5.7, v0.5.10, v0.8.0, v0.8.2, v0.9.1 (maps/history_daemon.json)
+// locals: 68 renamed — 16 from the code at the binding (rule), 52 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -100,16 +100,15 @@ function createSessionSubscriptionRegistry() {
                 for (let subscriberId of subscriberIds) {
                     let subscriber = map.get(subscriberId);
                     if (subscriber && acceptsKind(subscriber, "stream_end")) {
-                        let deliveredReason = reason === "interrupted" || subscriber.acceptStreamEndReasons?.includes(reason) ? reason : "interrupted",
-                            message = {
-                                jsonrpc: "2.0",
-                                method: "session.stream_end",
-                                params: {
-                                    session_key: sessionKey,
-                                    reason: deliveredReason,
-                                    anchor_event_id: anchorEventId
-                                }
-                            };
+                        let message = {
+                            jsonrpc: "2.0",
+                            method: "session.stream_end",
+                            params: {
+                                session_key: sessionKey,
+                                reason,
+                                anchor_event_id: anchorEventId
+                            }
+                        };
                         try {
                             subscriber.send(message)
                         } catch {

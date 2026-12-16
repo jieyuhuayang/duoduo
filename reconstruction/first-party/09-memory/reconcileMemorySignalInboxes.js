@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: reconcileMemorySignalInboxes  (minified: e0e, daemon.pretty.js:69903)
+// symbol: reconcileMemorySignalInboxes  (minified: FEe, daemon.pretty.js:69734)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.1 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
 // locals: 17 renamed — 3 from the code at the binding (rule), 14 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -13,36 +13,36 @@ function reconcileMemorySignalInboxes(signals, postedPaths, ctx) {
             errors: []
         },
         map = new Map;
-    for (let partition of BJ) map.set(partition, new Set);
+    for (let partition of nJ) map.set(partition, new Set);
     for (let signal of signals) try {
         if (!ctx.force && enforceContractGate(signal.kind, getCachedPartitionContract(ctx, signal.partition), ctx.flagFallback) !== null) continue;
-        HJ(signal.pendingFilename) && map.get(signal.partition)?.add(signal.pendingFilename)
+        rJ(signal.pendingFilename) && map.get(signal.partition)?.add(signal.pendingFilename)
     } catch (err) {
         result.errors.push(`${signal.kind} → ${signal.partition}: ${String(err)}`)
     }
-    for (let partition of BJ) try {
+    for (let partition of nJ) try {
         let expected = map.get(partition) ?? new Set,
             inboxDir = partitionInboxDirFromVar(ctx.varDir, partition);
-        if (expected.size === 0 && !xu.existsSync(inboxDir)) continue;
+        if (expected.size === 0 && !uu.existsSync(inboxDir)) continue;
         let keep = new Set;
         for (let postedPath of postedPaths) {
-            if (Jy.dirname(postedPath) !== inboxDir) continue;
-            let fileName = Jy.basename(postedPath);
-            HJ(fileName) && keep.add(fileName)
+            if (Sy.dirname(postedPath) !== inboxDir) continue;
+            let fileName = Sy.basename(postedPath);
+            rJ(fileName) && keep.add(fileName)
         }
-        for (let pendingName of v_t(ctx.varDir, partition)) {
+        for (let pendingName of Myt(ctx.varDir, partition)) {
             if (expected.has(pendingName)) {
                 keep.add(pendingName);
                 continue
             }
-            let pendingPath = Jy.join(inboxDir, pendingName);
-            xu.existsSync(pendingPath) && (xu.rmSync(pendingPath, {
+            let pendingPath = Sy.join(inboxDir, pendingName);
+            uu.existsSync(pendingPath) && (uu.rmSync(pendingPath, {
                 force: !0
             }), result.removed.push(pendingPath))
         }
-        xu.mkdirSync(inboxDir, {
+        uu.mkdirSync(inboxDir, {
             recursive: !0
-        }), xu.writeFileSync(QEe(ctx.varDir, partition), `${JSON.stringify([...keep].sort())}
+        }), uu.writeFileSync(LEe(ctx.varDir, partition), `${JSON.stringify([...keep].sort())}
 `, "utf8")
     } catch (err) {
         result.errors.push(`${partition}: ${String(err)}`)

@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: createDaemon  (minified: UIt, daemon.pretty.js:97060)
+// symbol: createDaemon  (minified: eIt, daemon.pretty.js:95430)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.10, v0.3.0, v0.3.2, v0.3.3, v0.3.4, v0.3.6, v0.3.7, v0.4.0, v0.4.2, v0.4.3, v0.4.4, v0.5.0, v0.5.4, v0.5.5, v0.5.6, v0.5.8, v0.5.10, v0.6.0, v0.7.0, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.8.7, v0.8.9, v0.8.10, v0.9.0 (maps/history_daemon.json)
-// locals: 301 renamed — 86 from the code at the binding (rule), 215 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.2.10, v0.3.0, v0.3.2, v0.3.3, v0.3.4, v0.3.6, v0.3.7, v0.4.0, v0.4.2, v0.4.3, v0.4.4, v0.5.0, v0.5.4, v0.5.5, v0.5.6, v0.5.8, v0.5.10, v0.6.0, v0.7.0, v0.8.0, v0.8.1, v0.8.2, v0.8.3, v0.8.4, v0.8.7, v0.8.9, v0.8.10, v0.9.0, v0.9.1 (maps/history_daemon.json)
+// locals: 296 renamed — 89 from the code at the binding (rule), 207 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.7.0 (high): That interface now lives on a socket file that carries owner-only permissions, so the operating system enforces what nothing was enforcing before.
 // changelog v0.8.7 (high): **Uploads over `/rpc` match WebSocket.** The full-access HTTP `/rpc` body limit now equals the WebSocket message limit, so an upload that works over WebSocket also works over `/rpc`.
 // changelog v0.8.9 (medium): `duoduo dashboard share [--ttl <min>]` opens a temporary tunnel through tailcat to the daemon's read-only port and prints a browser link plus Feishu and Lark sidebar links
@@ -11,18 +11,18 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function createDaemon(options) {
-    let app = (0, aM.default)({
+    let app = (0, VN.default)({
             logger: !1
         }),
         maxPayload = wsDefaultMaxPayload(),
-        socketApp = (0, aM.default)({
+        socketApp = (0, VN.default)({
             logger: !1,
             bodyLimit: maxPayload
         }),
         remoteApp = null,
         tcpPort = null,
         sharesStopped = !1,
-        socketParentDir = Wi.dirname(options.paths.daemonSocketPath),
+        socketParentDir = Oi.dirname(options.paths.daemonSocketPath),
         openShareListener = async (shareKind, {
             expiresAt,
             pin,
@@ -72,7 +72,7 @@ function createDaemon(options) {
                                 message: spineCatProblem
                             }
                         }
-                    } else if (!SAe.has(shareMethod)) return shareContext.refused(), {
+                    } else if (!RCe.has(shareMethod)) return shareContext.refused(), {
                         error: READ_ONLY_METHOD_ERROR
                     };
                     let runShareRequest = async () => {
@@ -93,7 +93,7 @@ function createDaemon(options) {
             })
         }, notifyShareEvent = shareEvent => {
             deliverExternalSessionNotify(paths, bus, sessionIndex, {
-                target: Vn,
+                target: An,
                 message: renderDashboardShareNotice(shareEvent),
                 force: !0,
                 source: "dashboard-share"
@@ -133,7 +133,10 @@ Content-Length: 0\r
         }), {
             paths,
             bus
-        } = options, jobStore = new Xr(paths), usageSummaryCache = createUsageSummaryCache(paths), sessionIndex = options.sessionIndex ?? createEmptySessionIndex();
+        } = options, jobManager = new Mr(paths), usageSummaryCache = createUsageSummaryCache(paths), sessionIndex = options.sessionIndex ?? createEmptySessionIndex(), cadenceStatus = options.cadenceStatus ?? {
+            lastTick: null,
+            metaSession: "starting"
+        };
     setSessionFileChangedListener((sessionKey, changeKind) => {
         if (changeKind === "removed") {
             sessionIndex.remove(sessionKey);
@@ -149,12 +152,12 @@ Content-Length: 0\r
         sessionIndex.remove(sessionKey)
     });
     let runtimeInfo = {
-            version: QRt(import.meta.url)("../../package.json").version,
+            version: pRt(import.meta.url)("../../package.json").version,
             runtime_id: computeRuntimeId(paths.runtimeDir),
             runtime_mode: "host",
-            runtime_dir: Wi.resolve(paths.runtimeDir),
-            work_dir: Wi.resolve(paths.workDir),
-            kernel_dir: Wi.resolve(paths.kernelDir)
+            runtime_dir: Oi.resolve(paths.runtimeDir),
+            work_dir: Oi.resolve(paths.workDir),
+            kernel_dir: Oi.resolve(paths.kernelDir)
         },
         subscriptions = options.subscriptions ?? createSessionSubscriptionRegistry();
     subscriptions.start(bus);
@@ -182,15 +185,15 @@ Content-Length: 0\r
                 worker_token: workerToken,
                 ...restParams
             } = request.params;
-            if (piWorkerContext = jve(workerToken), !piWorkerContext) return logWarnMessage("[daemon] rejected pi worker RPC: unknown token", {
+            if (piWorkerContext = Fbe(workerToken), !piWorkerContext) return logWarnMessage("[daemon] rejected pi worker RPC: unknown token", {
                 method: request.method
             }), response.error = {
                 code: -32001,
                 message: "invalid pi worker token"
             }, response;
-            if (!Mve.has(request.method)) return logWarnMessage("[daemon] rejected pi worker RPC: method not whitelisted", {
+            if (!Lbe.has(request.method)) return logWarnMessage("[daemon] rejected pi worker RPC: method not whitelisted", {
                 method: request.method,
-                session_key: piWorkerContext.session_key
+                session_key: piWorkerContext.sessionKey
             }), response.error = {
                 code: -32601,
                 message: `Method not available to pi worker callers: ${request.method}`
@@ -198,6 +201,7 @@ Content-Length: 0\r
             request.params = restParams
         }
         let gatewayCommands = {
+            cadenceStatus,
             cancelSession: async sessionKey => {
                 if (!options.sessionManager) return {
                     interrupted: !1,
@@ -280,7 +284,7 @@ Content-Length: 0\r
             } else if (request.method === "session.list") {
                 if (!isSessionListParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
                 let listParams = request.params ?? {};
-                response.result = await listSessionIndexSummaries(sessionIndex, jobStore, listParams, paths, finalSubscriberCount)
+                response.result = await listSessionIndexSummaries(sessionIndex, jobManager, listParams, paths, finalSubscriberCount)
             } else if (request.method === "session.set_alias") {
                 if (!isSessionSetAliasParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
                 let params = request.params;
@@ -292,63 +296,18 @@ Content-Length: 0\r
             } else if (request.method === "session.wake") {
                 if (!isSessionWakeParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
                 response.result = await scheduleSessionWakeRecord(paths, sessionIndex, request.params)
-            } else if (request.method === "job.manage" || request.method === "session.manage" || request.method === "notify.send" || request.method === "wake.set" || request.method === "attachment.queue") {
+            } else if (request.method === "tool.call") {
                 if (!piWorkerContext) return response.error = {
                     code: -32001,
-                    message: `${request.method} requires a pi worker token`
+                    message: "tool.call requires a pi worker token"
                 }, response;
-                if (typeof request.params != "object" || request.params === null) throw new JsonRpcInvalidParamsError("Invalid params");
-                if (request.method === "job.manage") {
-                    let jobManageOutput = await runManageJobTool(request.params, {
-                        paths,
-                        sessionKey: piWorkerContext.session_key,
-                        callerJobCron: piWorkerContext.job_cron,
-                        callerRuntime: "pi",
-                        bus
-                    });
-                    response.result = {
-                        output: jobManageOutput
-                    }
-                } else if (request.method === "notify.send") {
-                    let notifyOutput = await runNotifyTool(request.params, {
-                        paths,
-                        bus,
-                        sessionKey: piWorkerContext.session_key,
-                        sessionContextKind: piWorkerContext.session_context_kind,
-                        jobScheduleType: piWorkerContext.job_schedule_type,
-                        resolveMain: () => resolveMainSessionFromIndex(sessionIndex),
-                        finalSubscriberCount
-                    });
-                    notifyOutput.startsWith("Error:") || options.sessionManager?.markAgentNotified(piWorkerContext.session_key), response.result = {
-                        output: notifyOutput
-                    }
-                } else if (request.method === "wake.set") {
-                    let wakeOutput = await runRemindDuoduoTool(request.params, {
-                        paths,
-                        sessionKey: piWorkerContext.session_key,
-                        sessionContextKind: piWorkerContext.session_context_kind
-                    });
-                    response.result = {
-                        output: wakeOutput
-                    }
-                } else if (request.method === "attachment.queue") {
-                    let attachmentOutput = await runQueueOutboundAttachmentTool(request.params, {
-                        paths,
-                        sessionKey: piWorkerContext.session_key
-                    });
-                    response.result = {
-                        output: attachmentOutput
-                    }
-                } else {
-                    let viewSessionsOutput = await runViewSessionsTool(request.params, {
-                        paths,
-                        sessionKey: piWorkerContext.session_key,
-                        finalSubscriberCount,
-                        getSessionStatus: actorSessionKey => options.sessionManager?.listActors().get(actorSessionKey)?.status
-                    });
-                    response.result = {
-                        output: viewSessionsOutput
-                    }
+                let {
+                    name,
+                    args
+                } = request.params ?? {}, toolSpec = listOfferedToolSpecs(piWorkerContext).find(spec => spec.name === name);
+                if (!toolSpec) throw new JsonRpcInvalidParamsError(`tool not available to this session: ${String(name)}`);
+                response.result = {
+                    output: await toolSpec.call(args ?? {})
                 }
             } else if (request.method === "session.model") {
                 if (!isSessionModelParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
@@ -407,9 +366,7 @@ Content-Length: 0\r
                     bus,
                     gatewayCommands
                 });
-                logLatencyStageTelemetry("ingress_received", ingestResult.event.id, {
-                    sessionKey: params.session_key
-                }), ingestResult.routing.enqueued && bus.emit("session.wake", {
+                ingestResult.routing.enqueued && bus.emit("session.wake", {
                     sessionKey: params.session_key,
                     displayName: params.display_name,
                     preempt: resolvePreemptFromCommandText(params.text)
@@ -505,7 +462,7 @@ Content-Length: 0\r
                     paths,
                     sessionKey: params.session_key,
                     consumerId: trimmed,
-                    limit: params.limit ?? Number(process.env.ALADUO_PULL_LIMIT ?? 50),
+                    limit: params.limit ?? 50,
                     cursorOverride: params.cursor
                 }) : [];
                 response.result = {
@@ -548,8 +505,8 @@ Content-Length: 0\r
                     channelKind = colonIndex > 0 ? params.session_key.slice(0, colonIndex) : null,
                     outboxRecord = null;
                 if (channelKind && (outboxRecord = await readOutboxRecord(paths, channelKind, trimmed2)), !outboxRecord || outboxRecord.session_key !== params.session_key) {
-                    let fallbackCursorRecord = await ame(paths, params.session_key, trimmed2);
-                    return fallbackCursorRecord ? (await JW(paths, params.session_key, trimmed, fallbackCursorRecord), response.result = {
+                    let fallbackCursorRecord = await fpe(paths, params.session_key, trimmed2);
+                    return fallbackCursorRecord ? (await X6(paths, params.session_key, trimmed, fallbackCursorRecord), response.result = {
                         session_key: params.session_key,
                         consumer_id: trimmed,
                         committed_cursor: fallbackCursorRecord.id,
@@ -563,7 +520,7 @@ Content-Length: 0\r
                 if (!outboxByIdIndexEntry) try {
                     await backfillOutboxByIdIndexFromReplay(paths, params.session_key), outboxByIdIndexEntry = await lookupOutboxByIdIndexEntry(paths, trimmed2)
                 } catch {}
-                outboxByIdIndexEntry ? await Oke(paths, params.session_key, trimmed, outboxByIdIndexEntry) : await JW(paths, params.session_key, trimmed, outboxRecord), response.result = {
+                outboxByIdIndexEntry ? await YSe(paths, params.session_key, trimmed, outboxByIdIndexEntry) : await X6(paths, params.session_key, trimmed, outboxRecord), response.result = {
                     session_key: params.session_key,
                     consumer_id: trimmed,
                     committed_cursor: outboxRecord.id,
@@ -572,7 +529,7 @@ Content-Length: 0\r
             } else if (request.method === "job.create") {
                 if (!isJobCreateParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
                 let params = request.params;
-                await jobStore.init(), await jobStore.createJob(params.id, {
+                await jobManager.init(), await jobManager.createJob(params.id, {
                     cron: params.cron,
                     owner_session: params.owner_session,
                     cwd_rel: params.cwd_rel,
@@ -596,8 +553,8 @@ Content-Length: 0\r
             } else if (request.method === "job.get") {
                 if (!isJobGetParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
                 let params = request.params;
-                await jobStore.init();
-                let wakeRecord = await jobStore.getWakeRecord(params.id).catch(() => null);
+                await jobManager.init();
+                let wakeRecord = await jobManager.getWakeRecord(params.id).catch(() => null);
                 if (wakeRecord) return response.result = {
                     kind: "active",
                     type: "wake",
@@ -607,36 +564,36 @@ Content-Length: 0\r
                     created_at: wakeRecord.frontmatter.created_at,
                     content: wakeRecord.context
                 }, response;
-                let jobClassification = await jobStore.classifyActiveJob(params.id);
+                let jobClassification = await jobManager.classifyActiveJob(params.id);
                 if (jobClassification.kind === "active") response.result = {
                     ...redactJobModelProfileTokens(jobClassification.job),
                     kind: "active"
                 };
                 else if (jobClassification.kind === "invalid") response.error = {
-                    code: kh.INVALID_ACTIVE,
+                    code: pv.INVALID_ACTIVE,
                     message: `Job '${params.id}' active job file exists but is invalid: ${jobClassification.reason}`
                 };
                 else {
-                    let archivedJob = await jobStore.getArchivedJob(params.id);
+                    let archivedJob = await jobManager.getArchivedJob(params.id);
                     archivedJob ? response.result = {
                         ...redactJobModelProfileTokens(archivedJob),
                         kind: "archived",
                         archived: !0
                     } : response.error = {
-                        code: kh.NOT_FOUND,
+                        code: pv.NOT_FOUND,
                         message: "Job not found"
                     }
                 }
             } else if (request.method === "job.list") {
                 if (!isJobListParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
-                await jobStore.init();
+                await jobManager.init();
                 let date = new Date,
-                    jobs = qSe(await jobStore.listJobs()).map(job => ({
+                    jobs = Vwe(await jobManager.listJobs()).map(job => ({
                         type: "job",
                         ...job,
                         next_run_at: computeJobNextRunAt(job.frontmatter, job.state, date)
                     })),
-                    wakes = (rpcContext?.publicRead ? [] : await jobStore.listWakeRecords()).map(wakeRecord => ({
+                    wakes = (rpcContext?.publicRead ? [] : await jobManager.listWakeRecords()).map(wakeRecord => ({
                         type: "wake",
                         id: wakeRecord.id,
                         owner_session: wakeRecord.frontmatter.owner_session,
@@ -656,15 +613,15 @@ Content-Length: 0\r
             } else if (request.method === "job.archive") {
                 if (!isJobArchiveParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
                 let params = request.params;
-                await jobStore.init();
-                let job = await jobStore.getJob(params.id),
-                    archiveResult = await jobStore.archiveJob(params.id),
+                await jobManager.init();
+                let job = await jobManager.getJob(params.id),
+                    archiveResult = await jobManager.archiveJob(params.id),
                     jobSessionKey = job?.session_key ?? buildJobSessionKey({
                         jobId: params.id,
                         cron: job?.frontmatter.cron,
                         cwdRel: job?.frontmatter.cwd_rel
                     });
-                await moveSessionDirToArchive(paths, jobSessionKey), response.result = {
+                await archiveSessionDirUnlessAlreadyArchiving(paths, jobSessionKey), response.result = {
                     id: params.id,
                     archived: !0,
                     session_key: jobSessionKey,
@@ -675,9 +632,9 @@ Content-Length: 0\r
                 let params = request.params,
                     trimmed = params.when.trim();
                 if (!trimmed) throw new JsonRpcInvalidParamsError("job.reschedule requires a non-empty 'when': '@in <duration>' (e.g. '@in 30m') or a future ISO 8601 timestamp with an explicit zone.");
-                await jobStore.init();
-                let job = await jobStore.getJob(params.id),
-                    runAt = await jobStore.rescheduleJob(params.id, trimmed);
+                await jobManager.init();
+                let job = await jobManager.getJob(params.id),
+                    runAt = await jobManager.rescheduleJob(params.id, trimmed);
                 response.result = {
                     id: params.id,
                     run_at: runAt,
@@ -688,10 +645,10 @@ Content-Length: 0\r
                 let params = request.params,
                     trimmed = params.reason.trim();
                 if (!trimmed) throw new JsonRpcInvalidParamsError("job.interrupt requires a non-empty 'reason' — it is what the interrupted session is told.");
-                await jobStore.init();
-                let job = await jobStore.getJob(params.id) ?? await jobStore.getArchivedJob(params.id);
+                await jobManager.init();
+                let job = await jobManager.getJob(params.id) ?? await jobManager.getArchivedJob(params.id);
                 if (!job) response.error = {
-                    code: kh.NOT_FOUND,
+                    code: pv.NOT_FOUND,
                     message: `Job '${params.id}' not found`
                 };
                 else if (!options.sessionManager) response.error = {
@@ -750,19 +707,25 @@ Content-Length: 0\r
                 }
             } else if (request.method === "system.status") {
                 if (!isSystemStatusParams(request.params)) throw new JsonRpcInvalidParamsError("Invalid params");
-                let [status, playlistRound] = await Promise.all([readStatus(paths), readPlaylistRound(paths)]), cadenceIntervalMs = parseInt(process.env.ALADUO_CADENCE_INTERVAL_MS ?? "2220000", 10) || 222e4, actors = options.sessionManager?.listActors(), seenSessionKeys = new Set, sessions = [], describeModel = entry => {
-                    let servedModel = entry?.last_served_model ?? null,
-                        pendingModel = entry?.model ?? null;
-                    return {
-                        served: servedModel,
-                        pending: pendingModel !== null && pendingModel !== servedModel ? pendingModel : null
-                    }
-                }, readDeliveryInfo = async channelSessionKey => classifySessionKey(channelSessionKey) !== "channel" ? {} : {
-                    last_cursor_advance_at: await readLatestDeliveryCursorUpdate(paths, channelSessionKey, {
-                        telemetry: !rpcContext?.publicRead
-                    }),
-                    final_subscriber_count: subscriptions.finalSubscriberCount(channelSessionKey)
-                };
+                let playlistRound = await readPlaylistRound(paths),
+                    cadenceIntervalMs = parseInt(process.env.ALADUO_CADENCE_INTERVAL_MS ?? "2220000", 10) || 222e4,
+                    actors = options.sessionManager?.listActors(),
+                    seenSessionKeys = new Set,
+                    sessions = [],
+                    describeModel = entry => {
+                        let servedModel = entry?.last_served_model ?? null,
+                            pendingModel = entry?.model ?? null;
+                        return {
+                            served: servedModel,
+                            pending: pendingModel !== null && pendingModel !== servedModel ? pendingModel : null
+                        }
+                    },
+                    readDeliveryInfo = async channelSessionKey => classifySessionKey(channelSessionKey) !== "channel" ? {} : {
+                        last_cursor_advance_at: await readLatestDeliveryCursorUpdate(paths, channelSessionKey, {
+                            telemetry: !rpcContext?.publicRead
+                        }),
+                        final_subscriber_count: subscriptions.finalSubscriberCount(channelSessionKey)
+                    };
                 if (actors)
                     for (let [sessionKey, actor] of actors) {
                         if (actor.status === "ended" || !isUserVisibleSessionKey(sessionKey)) continue;
@@ -800,16 +763,16 @@ Content-Length: 0\r
                 });
                 let statusResult = {
                     health: {
-                        gateway: status?.health?.gateway ?? "down",
-                        meta_session: status?.health?.meta_session ?? "down"
+                        gateway: "ok",
+                        meta_session: cadenceStatus.metaSession
                     },
                     cadence: {
-                        mode: status?.cadence?.mode ?? "unknown",
-                        last_tick: status?.cadence?.last_tick ?? null,
+                        mode: "layered",
+                        last_tick: cadenceStatus.lastTick,
                         interval_ms: cadenceIntervalMs
                     },
                     sessions,
-                    main_session: _It(sessionIndex),
+                    main_session: ORt(sessionIndex),
                     subconscious: {
                         partitions: playlistRound.items.map(partition => ({
                             name: partition.name,
@@ -860,7 +823,7 @@ Content-Length: 0\r
             } : err instanceof DashboardShareError ? response.error = {
                 code: -32603,
                 message: err.message
-            } : err instanceof Lv ? response.error = {
+            } : err instanceof mv ? response.error = {
                 code: -32603,
                 message: err.message
             } : response.error = {
@@ -877,7 +840,7 @@ Content-Length: 0\r
         bearerToken
     }) => {
         if (bearerToken) {
-            let sha256 = value => uM.createHash("sha256").update(value).digest(),
+            let sha256 = value => HN.createHash("sha256").update(value).digest(),
                 expectedTokenHash = sha256(bearerToken);
             app.addHook("onRequest", async (request, reply) => {
                 let authorization = request.headers.authorization,
@@ -885,14 +848,14 @@ Content-Length: 0\r
                 if (!presentedToken) return logWarnMessage("[daemon] rejected request: missing/invalid bearer", {
                     url: request.url
                 }), sendUnauthorized(request, reply);
-                if (!uM.timingSafeEqual(sha256(presentedToken), expectedTokenHash)) return logWarnMessage("[daemon] rejected request: bearer mismatch", {
+                if (!HN.timingSafeEqual(sha256(presentedToken), expectedTokenHash)) return logWarnMessage("[daemon] rejected request: bearer mismatch", {
                     url: request.url
                 }), sendUnauthorized(request, reply)
             })
         }
         hostGuard && app.addHook("onRequest", async (request, reply) => {
             let routeOptionsUrl = request.routeOptions.url;
-            if (routeOptionsUrl !== void 0 && nIt.has(routeOptionsUrl)) return;
+            if (routeOptionsUrl !== void 0 && gRt.has(routeOptionsUrl)) return;
             let requestUrl = request.url ?? "",
                 host = request.headers.host,
                 hostname = host ? parseHostHeaderHostname(host) : null;
@@ -915,10 +878,10 @@ Content-Length: 0\r
             error: "upgrade_required",
             message: "This TCP port serves the daemon's read-only HTTP surface; it has no WebSocket endpoint and rejects all write methods. Full-access clients (the duoduo CLI and channel gateways) connect over the daemon's unix socket instead. If a channel gateway is stuck retrying this port, reinstall/upgrade the channel and restart it (`duoduo channel <kind> stop`, then `start`) so it picks up the socket transport.",
             socket_path: paths.daemonSocketPath
-        }))) : app.register(CAe.default), app.get("/healthz", async () => Xme()), app.get("/dashboard", async (request, reply) => {
-            let dashboardPath = Wi.join(paths.bootstrapDir, "dashboard.html");
+        }))) : app.register(DCe.default), app.get("/healthz", async () => Zpe()), app.get("/dashboard", async (request, reply) => {
+            let dashboardPath = Oi.join(paths.bootstrapDir, "dashboard.html");
             try {
-                let content = await Ks.readFile(dashboardPath, "utf8");
+                let content = await Ps.readFile(dashboardPath, "utf8");
                 return reply.type("text/html").send(content)
             } catch {
                 return reply.code(404).send("Dashboard not found")
@@ -932,7 +895,7 @@ Content-Length: 0\r
             if (!isJsonRpcRequest(body)) return logWarnMessage("[daemon] invalid JSON-RPC request"), reply.code(400).send({
                 error: "Invalid JSON-RPC request"
             });
-            if (readOnly && !SAe.has(body.method)) return logWarnMessage("[daemon] rejected write method on read-only port", {
+            if (readOnly && !RCe.has(body.method)) return logWarnMessage("[daemon] rejected write method on read-only port", {
                 method: body.method,
                 id: body.id ?? null
             }), reply.code(200).send({
@@ -1029,7 +992,6 @@ Content-Length: 0\r
                                 id: subscriberId,
                                 sessionKey,
                                 returnMask,
-                                acceptStreamEndReasons: params.channel_capabilities?.outbound?.accept_stream_end_reasons,
                                 send: message => sendMessage(message),
                                 close: () => {
                                     try {
@@ -1045,15 +1007,12 @@ Content-Length: 0\r
                                 return
                             }
                             let replaySessionKey = pullSessionKey,
-                                ackMode = pullParams?.advance === "ack",
-                                replayLimitRaw = Number(process.env.ALADUO_SUBSCRIBE_REPLAY_LIMIT ?? 0),
-                                replayLimit = Number.isFinite(replayLimitRaw) ? replayLimitRaw : 0;
+                                ackMode = pullParams?.advance === "ack";
                             try {
                                 let replayedCount = await replayOutboxBacklogToSubscriber({
                                     paths,
                                     sessionKey: replaySessionKey,
                                     consumerId: pullConsumerId,
-                                    limit: replayLimit,
                                     cursorOverride: pullCursor,
                                     send: message => sendMessage(message, !1),
                                     onDelivered: async deliveredRecord => {
@@ -1140,10 +1099,10 @@ Content-Length: 0\r
             try {
                 let socketPathBytes = Buffer.byteLength(daemonSocketPath);
                 if (socketPathBytes > SUN_PATH_MAX_BYTES) throw new Error(`daemon socket path is too long (${socketPathBytes} bytes > ${SUN_PATH_MAX_BYTES}-byte unix-socket limit): ${daemonSocketPath}. Shorten it via a shorter ALADUO_RUNTIME_DIR or set ALADUO_DAEMON_SOCKET to a shorter absolute path.`);
-                let socketDir = Wi.dirname(daemonSocketPath),
+                let socketDir = Oi.dirname(daemonSocketPath),
                     socketDirStat;
                 try {
-                    socketDirStat = await Ks.stat(socketDir)
+                    socketDirStat = await Ps.stat(socketDir)
                 } catch (err) {
                     throw new Error(`daemon socket directory is not accessible: ${socketDir} (${String(err)}). Point ALADUO_DAEMON_SOCKET at an absolute path inside a directory you own with mode 0700.`)
                 }
@@ -1152,21 +1111,21 @@ Content-Length: 0\r
                 if (dirMode !== 448 || uid !== void 0 && socketDirStat.uid !== uid) throw new Error(`daemon socket directory must be owned by this user and mode 0700 (found mode 0${dirMode.toString(8)}, uid ${socketDirStat.uid}): ${socketDir}. Use the default ALADUO_RUNTIME_DIR/run or point ALADUO_DAEMON_SOCKET at a 0700 directory you own.`);
                 let existingStat = null;
                 try {
-                    existingStat = await Ks.lstat(daemonSocketPath)
+                    existingStat = await Ps.lstat(daemonSocketPath)
                 } catch {
                     existingStat = null
                 }
                 if (existingStat)
-                    if (existingStat.isSocket()) await Ks.unlink(daemonSocketPath);
+                    if (existingStat.isSocket()) await Ps.unlink(daemonSocketPath);
                     else throw new Error(`daemon socket path is occupied by a non-socket file: ${daemonSocketPath}. Refusing to delete it — check ALADUO_DAEMON_SOCKET.`);
                 await socketApp.listen({
                     path: daemonSocketPath
-                }), socketListening = !0, await Ks.chmod(daemonSocketPath, 384), await app.listen({
+                }), socketListening = !0, await Ps.chmod(daemonSocketPath, 384), await app.listen({
                     port,
                     host: "127.0.0.1"
                 });
                 let tcpAddress = app.server.address();
-                tcpPort = tcpAddress && typeof tcpAddress == "object" ? tcpAddress.port : null, remoteListenerConfig.enabled && (remoteApp = (0, aM.default)({
+                tcpPort = tcpAddress && typeof tcpAddress == "object" ? tcpAddress.port : null, remoteListenerConfig.enabled && (remoteApp = (0, VN.default)({
                     logger: !1,
                     bodyLimit: maxPayload
                 }), registerRoutes(remoteApp, {
@@ -1178,18 +1137,17 @@ Content-Length: 0\r
                     host: remoteListenerConfig.host
                 }), logAlwaysAtLevel("info", `[daemon] remote full-access listener on ${remoteListenerConfig.host}:${remoteListenerConfig.port} (bearer-gated)`))
             } catch (err) {
-                throw await app.close().catch(() => {}), await socketApp.close().catch(() => {}), remoteApp && (await remoteApp.close().catch(() => {}), remoteApp = null), socketListening && await Ks.unlink(daemonSocketPath).catch(() => {}), runtimeLockHeld && (await releaseRuntimeWriterLock(paths), runtimeLockHeld = !1), err
+                throw await app.close().catch(() => {}), await socketApp.close().catch(() => {}), remoteApp && (await remoteApp.close().catch(() => {}), remoteApp = null), socketListening && await Ps.unlink(daemonSocketPath).catch(() => {}), runtimeLockHeld && (await releaseRuntimeWriterLock(paths), runtimeLockHeld = !1), err
             }
-            let envIntegerOrFallback = readEnvIntegerOrFallback("ALADUO_RUNTIME_LOCK_HEARTBEAT_MS", 3e4, 1e3);
             lockHeartbeatTimer = setInterval(() => {
                 refreshRuntimeWriterLockHeartbeat(paths).catch(() => {})
-            }, envIntegerOrFallback), lockHeartbeatTimer.unref?.()
+            }, 3e4), lockHeartbeatTimer.unref?.()
         },
         endShares,
         async stop() {
             endShares(), tcpPort = null, subscriptions.stop();
             let closePromises = [app.close(), socketApp.close()];
-            remoteApp && closePromises.push(remoteApp.close()), await Promise.all(closePromises), remoteApp = null, await Promise.allSettled(map2.values()), await Promise.allSettled(map.values()), await Ks.unlink(daemonSocketPath).catch(() => {}), lockHeartbeatTimer && (clearInterval(lockHeartbeatTimer), lockHeartbeatTimer = null), runtimeLockHeld && (await releaseRuntimeWriterLock(paths), runtimeLockHeld = !1)
+            remoteApp && closePromises.push(remoteApp.close()), await Promise.all(closePromises), remoteApp = null, await Promise.allSettled(map2.values()), await Promise.allSettled(map.values()), await Ps.unlink(daemonSocketPath).catch(() => {}), lockHeartbeatTimer && (clearInterval(lockHeartbeatTimer), lockHeartbeatTimer = null), runtimeLockHeld && (await releaseRuntimeWriterLock(paths), runtimeLockHeld = !1)
         }
     }
 }

@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: createModelCommandResolvers  (minified: QCe, daemon.pretty.js:85187)
+// symbol: createModelCommandResolvers  (minified: rCe, daemon.pretty.js:84035)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.3, v0.8.4, v0.9.0 (maps/history_daemon.json)
+// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.3, v0.8.4, v0.9.0, v0.9.1 (maps/history_daemon.json)
 // locals: 29 renamed — 7 from the code at the binding (rule), 22 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.4 (high): Model commands (`/model`, `/effort`, `/compact`) refuse it.
 // changelog v0.9.0 (medium): `/model`, `/effort`, `/compact`, `/clear`, `/cancel`, dashboard cache rates and Feishu runtime badges support `agy`.
@@ -16,16 +16,13 @@ function createModelCommandResolvers(deps) {
         displayName: model.displayName
     }));
     async function resolveCommandRuntime(sessionKey, actorOptions) {
-        if (actorOptions?.runtime === "grok") return "grok";
-        if (actorOptions?.runtime === "agy") return "agy";
-        if (actorOptions?.runtime === "codex") return "codex";
-        if (actorOptions?.runtime === "pi") return "pi";
+        if (isSupportedRuntime(actorOptions?.runtime) && actorOptions.runtime !== "claude") return actorOptions.runtime;
         let sessionChannelRuntime = await resolveSessionChannelRuntime(paths, sessionKey);
         return (sessionChannelRuntime.ok ? sessionChannelRuntime.runtime : void 0) ?? resolveDefaultRuntime()
     }
     async function runtimeCommandRefusal(sessionKey) {
         let sessionChannelRuntime = await resolveSessionChannelRuntime(paths, sessionKey);
-        return sessionChannelRuntime.ok ? sessionChannelRuntime.runtime === "void" ? `${pl} It has no model or effort to show or set.` : void 0 : sessionChannelRuntime.reason
+        return sessionChannelRuntime.ok ? sessionChannelRuntime.runtime === "void" ? `${Ju} It has no model or effort to show or set.` : void 0 : sessionChannelRuntime.reason
     }
     async function resolveModelProfileScope(sessionKey, source) {
         let channelConfigBySession = await resolveChannelConfigBySession(paths, sessionKey);
@@ -41,7 +38,7 @@ function createModelCommandResolvers(deps) {
     }
     async function classifyModelTargetAgainstLiveGeneration(sessionKey, actor, model, source) {
         let liveContextToken = actor ? readLiveStreamContextToken(actor) : void 0,
-            liveProfileSignature = actor ? XCe(actor) : void 0,
+            liveProfileSignature = actor ? nCe(actor) : void 0,
             profileScope = await resolveModelProfileScope(sessionKey, source),
             cwd = model ? void 0 : buildSessionInfoFromState(paths, sessionKey, await readSessionRuntimeState(paths, sessionKey).catch(() => null) ?? void 0).cwd,
             claudeContextRequirement = await resolveClaudeContextRequirement({
@@ -55,9 +52,9 @@ function createModelCommandResolvers(deps) {
             profileIssuesForModel = selectProfileIssuesForModel(claudeContextRequirement, profileScope.claudeModelProfileIssues);
         if (profileIssuesForModel.length > 0) return {
             outcome: "blocked",
-            detail: cD(profileIssuesForModel)
+            detail: VA(profileIssuesForModel)
         };
-        let contextWindow = CTe(claudeContextRequirement);
+        let contextWindow = aTe(claudeContextRequirement);
         return liveContextToken === void 0 || liveProfileSignature === void 0 ? {
             outcome: "unknown",
             requirementKind: claudeContextRequirement.kind,
@@ -70,7 +67,7 @@ function createModelCommandResolvers(deps) {
                     liveGenerationToken: liveContextToken
                 }),
                 requirement: claudeContextRequirement,
-                aliases: FO(profileScope.claudeModelAliases)
+                aliases: kO(profileScope.claudeModelAliases)
             }) === liveProfileSignature ? "compatible" : "rebuild",
             requirementKind: claudeContextRequirement.kind,
             contextWindow

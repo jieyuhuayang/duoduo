@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: generateSharePin  (minified: Hbt, daemon.pretty.js:92061)
+// symbol: generateSharePin  (minified: fbt, daemon.pretty.js:90448)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.10 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // changelog v0.8.10 (medium): **Every share asks for a PIN.**
@@ -7,5 +7,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function generateSharePin() {
-    return String(Fbt(10 ** oRe)).padStart(oRe, "0")
+    return String(abt(10 ** Z0e)).padStart(Z0e, "0")
 }

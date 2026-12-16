@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: registerSessionMcpRoute  (minified: TIe, daemon.pretty.js:94368)
+// symbol: registerSessionMcpRoute  (minified: bIe, daemon.pretty.js:92755)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 7 renamed — 0 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,10 +9,10 @@
 
 function registerSessionMcpRoute(app, mcpRegistry) {
     app.post("/mcp", async (request, reply) => {
-        let createServer = mcpRegistry.resolve(HSt(request.headers.authorization));
+        let createServer = mcpRegistry.resolve(fSt(request.headers.authorization));
         if (!createServer) return reply.code(401).send();
         let mcpServer = createServer(),
-            transport = new tD({
+            transport = new jA({
                 sessionIdGenerator: void 0,
                 enableJsonResponse: !0
             });

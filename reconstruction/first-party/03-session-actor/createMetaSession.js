@@ -1,8 +1,8 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: createMetaSession  (minified: VRt, daemon.pretty.js:88439)
+// symbol: createMetaSession  (minified: oRt, daemon.pretty.js:87049)
 // name: authoritative — upstream's own name, from an esbuild __export block or the bundle's export statement
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.3.1, v0.3.3, v0.5.0, v0.5.2, v0.5.3, v0.5.4, v0.5.7, v0.5.8, v0.5.10, v0.7.1, v0.8.0, v0.8.1, v0.8.4, v0.8.7, v0.9.0 (maps/history_daemon.json)
-// locals: 162 renamed — 51 from the code at the binding (rule), 111 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.0, v0.3.1, v0.3.3, v0.5.0, v0.5.2, v0.5.3, v0.5.4, v0.5.7, v0.5.8, v0.5.10, v0.7.1, v0.8.0, v0.8.1, v0.8.4, v0.8.7, v0.9.0, v0.9.1 (maps/history_daemon.json)
+// locals: 164 renamed — 58 from the code at the binding (rule), 106 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.3.1 (medium): **cadence**: Settle subconscious partition scheduling — fix round-robin stalls and idle-tick fanout.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -12,17 +12,21 @@ function createMetaSession(options) {
         paths,
         bus,
         sessionManager
-    } = options, sdk = options.sdk, sessionKey = options.sessionKey ?? "meta:subconscious", codexAvailability = options.codexAvailability ?? checkCodexAvailability, codexAdapterFactory = options.codexAdapterFactory ?? (() => createCodexAppServerAdapter({
+    } = options, status = options.status ?? {
+        lastTick: null,
+        metaSession: "starting"
+    }, sdk = options.sdk, sessionKey = options.sessionKey ?? "meta:subconscious", buildToolContext = (contextKind, callerRuntime) => ({
+        paths,
+        sessionKey,
+        bus,
+        sessionContextKind: contextKind,
+        callerRuntime,
+        resolveMain: options.resolveMain,
+        finalSubscriberCount: options.finalSubscriberCount
+    }), codexAvailability = options.codexAvailability ?? checkCodexAvailability, codexAdapterFactory = options.codexAdapterFactory ?? (() => createCodexAppServerAdapter({
         sandbox: resolveCodexSandbox(),
         ephemeral: !0,
-        dynamicTools: buildCodexDynamicTools({
-            paths,
-            sessionKey,
-            bus,
-            sessionContextKind: "meta",
-            resolveMain: options.resolveMain,
-            finalSubscriberCount: options.finalSubscriberCount
-        })
+        dynamicTools: buildCodexDynamicTools(buildToolContext("meta"))
     })), grokAvailability = options.grokAvailability ?? checkGrokAvailability, grokAdapterFactory = options.grokAdapterFactory, agyAvailability = options.agyAvailability ?? checkAgyAvailability, sessionMcp = options.sessionMcp ?? createSessionMcpRegistry(), piAdapterFactory = options.piAdapterFactory ?? (({
         cwd,
         model,
@@ -33,18 +37,19 @@ function createMetaSession(options) {
                 settingsSeed,
                 defaultProjectTrust
             } = readPiAgentSettings(piAgentDir),
-            piSessionDir = NRt($_.join(MRt(), "aladuo-pi-partition-")),
+            piSessionDir = G0t(t_.join(Z0t(), "aladuo-pi-partition-")),
             workerToolContext = {
-                session_context_kind: "system"
+                ...buildToolContext("system", "pi"),
+                getSessionStatus: targetSessionKey => sessionManager?.listActors().get(targetSessionKey)?.status
             },
             piWorkerAdapter = createPiWorkerAdapter({
                 cwd,
                 sdkSessionId: crypto.randomUUID(),
                 sessionDir: piSessionDir,
                 agentDir: piAgentDir,
-                authPath: $_.join(piAgentDir, "auth.json"),
-                modelsPath: $_.join(piAgentDir, "models.json"),
-                modelsStorePath: $_.join(piSessionDir, "models-store.json"),
+                authPath: t_.join(piAgentDir, "auth.json"),
+                modelsPath: t_.join(piAgentDir, "models.json"),
+                modelsStorePath: t_.join(piSessionDir, "models-store.json"),
                 settingsSeed,
                 resources: {
                     extensions: "all",
@@ -56,12 +61,12 @@ function createMetaSession(options) {
                 inMemorySession: !0,
                 workerCommand: resolvePiWorkerCommand(),
                 env: {
-                    [pA]: paths.daemonSocketPath,
-                    [mA]: issueWorkerToolContextToken({
-                        session_key: sessionKey,
-                        ...workerToolContext
+                    [jg]: paths.daemonSocketPath,
+                    [Lg]: issueWorkerToolContextToken({
+                        ...workerToolContext,
+                        sessionKey
                     }),
-                    [hA]: JSON.stringify(workerToolContext)
+                    [lC]: JSON.stringify(buildWorkerToolSpecs(workerToolContext))
                 },
                 logDebug: message => logDebugMessage(message, {
                     sessionKey
@@ -73,14 +78,14 @@ function createMetaSession(options) {
                 try {
                     await piWorkerAdapter.shutdown()
                 } finally {
-                    DRt(piSessionDir, {
+                    K0t(piSessionDir, {
                         recursive: !0,
                         force: !0
                     })
                 }
             }
         }
-    }), maxPartitionsPerIdleTick = options.maxPartitionsPerIdleTick ?? 2, cadenceIntervalMs = options.cadenceIntervalMs ?? By, processing = !1, stopRequested = !1, inFlightTick = null, listening = !1, lastActivityFingerprint = null, tickCount = 0, map = new Map;
+    }), maxPartitionsPerIdleTick = options.maxPartitionsPerIdleTick ?? 2, cadenceIntervalMs = options.cadenceIntervalMs ?? _y, processing = !1, stopRequested = !1, inFlightTick = null, listening = !1, lastActivityFingerprint = null, tickCount = 0, map = new Map;
     async function runNextPartition(partitions, runtimeContext, currentTick) {
         let runStateEntries = await Promise.all(partitions.map(async partition => [partition.name, await readPartitionRunState(paths, partition.name)])),
             map = new Map(runStateEntries);
@@ -122,55 +127,49 @@ function createMetaSession(options) {
             outcome, runResult, toolCalls = 0,
             toolErrors = 0,
             runtime = partition.runtime,
-            effectiveRuntime = runtime ?? resolveDefaultRuntime();
-        logInfoMessage("[v12-observe] partition runtime selected", {
-            partition: partition.name,
-            runtime: effectiveRuntime,
-            requestedRuntime: runtime ?? null,
-            sdkInjected: !!sdk
-        });
-        let runAdapter, shutdownCodex, shutdownGrok, shutdownAgy, shutdownPi, skipUnavailable = async (reason, skipOutcome = "runtime_unavailable") => {
-            let durationMs = Date.now() - now,
-                spineEvent = createSpineEvent({
-                    type: "agent.error",
-                    source: {
-                        kind: "meta",
-                        name: `subconscious:${partition.name}`
-                    },
-                    session_key: sessionKey,
-                    payload: {
-                        stage: "partition_execution",
-                        partition: partition.name,
-                        outcome: skipOutcome,
-                        runtime: effectiveRuntime,
-                        runtime_source: runtime ? "explicit" : "default",
-                        error: skipOutcome === "runtime_refused" ? reason : `runtime '${effectiveRuntime}' is unavailable: ${reason}`
-                    }
-                });
-            await atomicAppendEvent(paths, spineEvent), await advanceConsumerWatermark(paths, "meta_session", spineEvent.id, new Date(spineEvent.ts)), logWarnMessage("[meta-session] partition skipped: requested runtime unavailable", {
-                partition: partition.name,
-                runtime: effectiveRuntime,
-                requestedFrom: runtime ? "frontmatter" : "default",
-                reason
-            }), await markPlaylistItemExecuted(paths, partition.name), map.set(partition.name, currentTick);
-            let partitionRunState = await readPartitionRunState(paths, partition.name),
-                date = new Date,
-                nextRunState = {
-                    last_started_at: new Date(now).toISOString(),
-                    last_finished_at: date.toISOString(),
-                    last_result: "error",
-                    consecutive_failures: partitionRunState.consecutive_failures + 1,
-                    backoff_until: computePartitionBackoffUntil("error", partitionRunState.consecutive_failures + 1, date, cadenceIntervalMs)
-                };
-            return await writePartitionRunState(paths, partition.name, nextRunState), {
-                name: partition.name,
-                outcome: "error",
-                durationMs,
-                backedOff: []
-            }
-        };
+            effectiveRuntime = runtime ?? resolveDefaultRuntime(),
+            runAdapter, shutdownCodex, shutdownGrok, shutdownAgy, shutdownPi, skipUnavailable = async (reason, skipOutcome = "runtime_unavailable") => {
+                let skipDurationMs = Date.now() - now,
+                    spineEvent = createSpineEvent({
+                        type: "agent.error",
+                        source: {
+                            kind: "meta",
+                            name: `subconscious:${partition.name}`
+                        },
+                        session_key: sessionKey,
+                        payload: {
+                            stage: "partition_execution",
+                            partition: partition.name,
+                            outcome: skipOutcome,
+                            runtime: effectiveRuntime,
+                            runtime_source: runtime ? "explicit" : "default",
+                            error: skipOutcome === "runtime_refused" ? reason : `runtime '${effectiveRuntime}' is unavailable: ${reason}`
+                        }
+                    });
+                await atomicAppendEvent(paths, spineEvent), logWarnMessage("[meta-session] partition skipped: requested runtime unavailable", {
+                    partition: partition.name,
+                    runtime: effectiveRuntime,
+                    requestedFrom: runtime ? "frontmatter" : "default",
+                    reason
+                }), await markPlaylistItemExecuted(paths, partition.name), map.set(partition.name, currentTick);
+                let partitionRunState = await readPartitionRunState(paths, partition.name),
+                    date = new Date,
+                    nextRunState = {
+                        last_started_at: new Date(now).toISOString(),
+                        last_finished_at: date.toISOString(),
+                        last_result: "error",
+                        consecutive_failures: partitionRunState.consecutive_failures + 1,
+                        backoff_until: computePartitionBackoffUntil("error", partitionRunState.consecutive_failures + 1, date, cadenceIntervalMs)
+                    };
+                return await writePartitionRunState(paths, partition.name, nextRunState), {
+                    name: partition.name,
+                    outcome: "error",
+                    durationMs: skipDurationMs,
+                    backedOff: []
+                }
+            };
         if (partition.runtimeRefusal) return await skipUnavailable(partition.runtimeRefusal, "runtime_refused");
-        if (isAgyPromptOverrideRefused(effectiveRuntime, partition.prompt_mode)) return await skipUnavailable(tu, "runtime_refused");
+        if (isAgyPromptOverrideRefused(effectiveRuntime, partition.prompt_mode)) return await skipUnavailable(Ua, "runtime_refused");
         let claudeUnavailable = claudeUnavailableReason();
         if (effectiveRuntime === "claude" && !sdk && claudeUnavailable) return await skipUnavailable(claudeUnavailable);
         let globalModelConfigLayers = mergeGlobalModelConfigLayers(await loadGlobalRuntimeConfig(paths.channelConfigDir)),
@@ -179,41 +178,20 @@ function createMetaSession(options) {
             sessionMcpConfig = {
                 registry: sessionMcp,
                 socketPath: paths.daemonSocketPath,
-                factory: allowedTools => createAladuoMcpServer(paths, {
-                    tools: allowedTools,
-                    sessionKey,
-                    bus,
-                    sessionContextKind: "meta",
-                    notifyDepth: 0,
-                    callerRuntime: effectiveRuntime,
-                    resolveMain: options.resolveMain,
-                    finalSubscriberCount: options.finalSubscriberCount
+                factory: toolNames => createAladuoMcpServer(paths, {
+                    ...buildToolContext("meta", effectiveRuntime),
+                    tools: toolNames
                 }).instance
             };
         if (sdk && effectiveRuntime === "claude") runAdapter = sdk;
         else if (effectiveRuntime === "codex") {
             let codexProbe = await codexAvailability();
-            if (logInfoMessage("[v12-observe] codex probe result", {
-                    partition: partition.name,
-                    probeOk: codexProbe.ok,
-                    probeReason: codexProbe.ok ? null : codexProbe.reason
-                }), !codexProbe.ok) return await skipUnavailable(codexProbe.reason);
-            logInfoMessage("[v12-observe] codex adapter spawn", {
-                partition: partition.name,
-                sandbox: resolveCodexSandbox()
-            });
+            if (!codexProbe.ok) return await skipUnavailable(codexProbe.reason);
             let codexAdapter = codexAdapterFactory();
             runAdapter = codexAdapter, shutdownCodex = () => codexAdapter.shutdown()
         } else if (effectiveRuntime === "grok") {
             let grokProbe = await grokAvailability();
-            if (logInfoMessage("[v12-observe] grok probe result", {
-                    partition: partition.name,
-                    probeOk: grokProbe.ok,
-                    probeReason: grokProbe.ok ? null : grokProbe.reason
-                }), !grokProbe.ok) return await skipUnavailable(grokProbe.reason);
-            logInfoMessage("[v12-observe] grok adapter spawn", {
-                partition: partition.name
-            });
+            if (!grokProbe.ok) return await skipUnavailable(grokProbe.reason);
             let grokAdapter = grokAdapterFactory ? grokAdapterFactory() : createGrokAcpAdapter({
                 cwd: partition.dir,
                 sessionKind: "partition",
@@ -232,9 +210,6 @@ function createMetaSession(options) {
             runAdapter = agyAcpAdapter, shutdownAgy = () => agyAcpAdapter.shutdown()
         } else if (effectiveRuntime === "pi") {
             if (!model) return await skipUnavailable("pi partition has no model: set `model: provider/modelId` in the partition CLAUDE.md frontmatter, or `pi.model` in the global runtime config");
-            logInfoMessage("[v12-observe] pi adapter spawn", {
-                partition: partition.name
-            });
             let piAdapter = piAdapterFactory({
                 cwd: partition.dir,
                 model,
@@ -266,14 +241,7 @@ ${partitionInboxSection}` : `${partition.promptContent}
 
 ${partitionSection}
 ${runtimeContext}`,
-                aladuoMcpServer = createAladuoMcpServer(paths, {
-                    sessionKey,
-                    bus,
-                    sessionContextKind: "meta",
-                    callerRuntime: effectiveRuntime,
-                    resolveMain: options.resolveMain,
-                    finalSubscriberCount: options.finalSubscriberCount
-                }),
+                aladuoMcpServer = createAladuoMcpServer(paths, buildToolContext("meta", effectiveRuntime)),
                 partitionTools = [...new Set([...PARTITION_CORE_TOOLS, ...partition.claudeTools ?? []])];
             logInfoMessage("[meta-session] executing partition", {
                 partition: partition.name
@@ -345,35 +313,21 @@ ${runtimeContext}`,
             outcome = detectEmptyRequiredPartitionOutput(partition.name, partitionOutputText) ? "invalid_output" : "success"
         }
         let durationMs = Date.now() - now;
-        if (shutdownCodex) {
-            logInfoMessage("[v12-observe] codex adapter shutdown", {
+        if (shutdownCodex) try {
+            await shutdownCodex()
+        } catch (err) {
+            logWarnMessage("[meta-session] codex adapter shutdown threw", {
                 partition: partition.name,
-                outcome,
-                durationMs
-            });
-            try {
-                await shutdownCodex()
-            } catch (err) {
-                logWarnMessage("[meta-session] codex adapter shutdown threw", {
-                    partition: partition.name,
-                    error: err instanceof Error ? err.message : String(err)
-                })
-            }
+                error: err instanceof Error ? err.message : String(err)
+            })
         }
-        if (shutdownGrok) {
-            logInfoMessage("[v12-observe] grok adapter shutdown", {
+        if (shutdownGrok) try {
+            await shutdownGrok()
+        } catch (err) {
+            logWarnMessage("[meta-session] grok adapter shutdown threw", {
                 partition: partition.name,
-                outcome,
-                durationMs
-            });
-            try {
-                await shutdownGrok()
-            } catch (err) {
-                logWarnMessage("[meta-session] grok adapter shutdown threw", {
-                    partition: partition.name,
-                    error: err instanceof Error ? err.message : String(err)
-                })
-            }
+                error: err instanceof Error ? err.message : String(err)
+            })
         }
         if (shutdownAgy) try {
             await shutdownAgy()
@@ -383,20 +337,13 @@ ${runtimeContext}`,
                 error: err instanceof Error ? err.message : String(err)
             })
         }
-        if (shutdownPi) {
-            logInfoMessage("[v12-observe] pi adapter shutdown", {
+        if (shutdownPi) try {
+            await shutdownPi()
+        } catch (err) {
+            logWarnMessage("[meta-session] pi adapter shutdown threw", {
                 partition: partition.name,
-                outcome,
-                durationMs
-            });
-            try {
-                await shutdownPi()
-            } catch (err) {
-                logWarnMessage("[meta-session] pi adapter shutdown threw", {
-                    partition: partition.name,
-                    error: err instanceof Error ? err.message : String(err)
-                })
-            }
+                error: err instanceof Error ? err.message : String(err)
+            })
         }
         let usage = runResult?.usage;
         if (appendDrainRecord(paths, {
@@ -430,7 +377,7 @@ ${runtimeContext}`,
                         runtime_source: runtime ? "explicit" : "default"
                     }
                 });
-            await atomicAppendEvent(paths, spineEvent), await advanceConsumerWatermark(paths, "meta_session", spineEvent.id, new Date(spineEvent.ts)), logInfoMessage("[meta-session] partition completed", {
+            await atomicAppendEvent(paths, spineEvent), logInfoMessage("[meta-session] partition completed", {
                 partition: partition.name,
                 runtime: effectiveRuntime,
                 eventId: spineEvent.id
@@ -454,7 +401,7 @@ ${runtimeContext}`,
                         runtime_source: runtime ? "explicit" : "default"
                     }
                 });
-            await atomicAppendEvent(paths, spineEvent), await advanceConsumerWatermark(paths, "meta_session", spineEvent.id, new Date(spineEvent.ts)), logWarnMessage("[meta-session] partition settled with non-success outcome", {
+            await atomicAppendEvent(paths, spineEvent), logWarnMessage("[meta-session] partition settled with non-success outcome", {
                 partition: partition.name,
                 runtime: effectiveRuntime,
                 outcome,
@@ -483,11 +430,13 @@ ${runtimeContext}`,
     function pickNextPlaylistItem(items, partitions, currentTick, runStates, now) {
         for (let item of items) {
             if (item.done) continue;
-            let partition = partitions.find(candidate => candidate.name === item.name);
-            if (!partition || !partition.schedule.enabled) return item;
+            let itemPartition = partitions.find(candidate => candidate.name === item.name);
+            if (!itemPartition) return item;
+            let cooldownTicks2 = itemPartition.schedule.cooldown_ticks;
+            if (!itemPartition.schedule.enabled || cooldownTicks2 === void 0) return item;
             let runState = runStates.get(item.name);
             if (runState && isPartitionBackedOff(runState, now)) continue;
-            let cooldownTicks = Math.max(0, partition.schedule.cooldown_ticks),
+            let cooldownTicks = Math.max(0, cooldownTicks2),
                 lastRunTick = map.get(item.name);
             if (lastRunTick === void 0 || currentTick - lastRunTick >= cooldownTicks) return item
         }
@@ -509,38 +458,20 @@ ${runtimeContext}`,
                 logDebugMessage("[meta-session] activity gate: skipping tick (fingerprint unchanged)"), processing = !1;
                 return
             }
-            lastActivityFingerprint = fingerprint, await updateStatus(paths, status => ({
-                ...status,
-                health: {
-                    ...status.health,
-                    meta_session: "starting"
-                }
-            }));
+            lastActivityFingerprint = fingerprint, status.metaSession = "starting";
             let subconsciousPartitions = await loadSubconsciousPartitions(paths),
                 partitionRuntimeContext = await renderPartitionRuntimeContext(paths, sessionManager),
                 firstResult = await runNextPartition(subconsciousPartitions, partitionRuntimeContext, tickCount);
             if (firstResult?.name && maxPartitionsPerIdleTick > 1 && (!sessionManager || sessionManager.activeCount() <= 1))
                 for (let i = 1; i < maxPartitionsPerIdleTick && await runNextPartition(subconsciousPartitions, partitionRuntimeContext, tickCount); i++);
-            await updateStatus(paths, status => ({
-                ...status,
-                health: {
-                    ...status.health,
-                    meta_session: "ok"
-                }
-            })), logInfoMessage("[meta-session] tick completed", {
+            status.metaSession = "ok", logInfoMessage("[meta-session] tick completed", {
                 executed: firstResult?.name ?? null,
                 outcome: firstResult?.outcome ?? null,
                 durationMs: firstResult?.durationMs ?? null,
                 backedOff: firstResult?.backedOff ?? []
             })
         } catch (err) {
-            logErrorMessage("[meta-session] tick error:", err), lastActivityFingerprint = null, await updateStatus(paths, status => ({
-                ...status,
-                health: {
-                    ...status.health,
-                    meta_session: "down"
-                }
-            }));
+            logErrorMessage("[meta-session] tick error:", err), lastActivityFingerprint = null, status.metaSession = "down";
             let spineEvent = createSpineEvent({
                 type: "agent.error",
                 source: {
@@ -553,7 +484,7 @@ ${runtimeContext}`,
                     error: err instanceof Error ? err.message : String(err)
                 }
             });
-            await atomicAppendEvent(paths, spineEvent), await advanceConsumerWatermark(paths, "meta_session", spineEvent.id, new Date(spineEvent.ts))
+            await atomicAppendEvent(paths, spineEvent)
         } finally {
             processing = !1
         }
@@ -571,13 +502,7 @@ ${runtimeContext}`,
     };
     return {
         start() {
-            stopRequested || listening || (bus.on("cadence.tick", onCadenceTick), listening = !0, updateStatus(paths, status => ({
-                ...status,
-                health: {
-                    ...status.health,
-                    meta_session: "starting"
-                }
-            })), logAlwaysAtLevel("info", "[meta-session] started, listening for cadence ticks"))
+            stopRequested || listening || (bus.on("cadence.tick", onCadenceTick), listening = !0, status.metaSession = "starting", logAlwaysAtLevel("info", "[meta-session] started, listening for cadence ticks"))
         },
         async stop() {
             if (stopRequested = !0, listening && (bus.off("cadence.tick", onCadenceTick), listening = !1), inFlightTick) try {

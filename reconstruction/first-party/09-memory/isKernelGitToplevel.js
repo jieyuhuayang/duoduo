@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: isKernelGitToplevel  (minified: Fkt, daemon.pretty.js:72163)
+// symbol: isKernelGitToplevel  (minified: j_t, daemon.pretty.js:70712)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.5.2 (maps/history_daemon.json)
 // locals: 4 renamed — 1 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,10 +10,10 @@ async function isKernelGitToplevel(dir) {
     try {
         let {
             stdout
-        } = await oTe("git", buildSafeDirectoryGitArgs(dir, ["rev-parse", "--show-toplevel"]), {
+        } = await _0e("git", buildSafeDirectoryGitArgs(dir, ["rev-parse", "--show-toplevel"]), {
             cwd: dir,
             env: buildKernelGitEnv()
-        }), toplevel = await Gk.realpath(stdout.trim()), resolvedDir = await Gk.realpath(dir);
+        }), toplevel = await ik.realpath(stdout.trim()), resolvedDir = await ik.realpath(dir);
         return toplevel === resolvedDir
     } catch {
         return !1

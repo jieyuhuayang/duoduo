@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: renderParamsProblem  (minified: vh, daemon.pretty.js:32930)
+// symbol: renderParamsProblem  (minified: rh, daemon.pretty.js:33149)
 // name: INFERRED — upstream's own spelling, confirmed against the published source @openduo/protocol@0.8.4 system.ts (maps/published_daemon.json)
 // since: v0.8.4 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 4 renamed — 0 from the code at the binding (rule), 4 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 function renderParamsProblem(method, problem) {
     if (/[.!?]$/.test(problem)) return problem;
-    let acceptedKeys = Object.hasOwn(jv, method) ? jv[method] : null,
+    let acceptedKeys = Object.hasOwn(dv, method) ? dv[method] : null,
         acceptedKeysText = acceptedKeys === null ? "" : ` Accepted keys for ${method}: ${acceptedKeys.join(", ")}.`;
-    return `${problem}. Nothing was ${Vtt[method]??"done"}.${acceptedKeysText} Send it again with that fixed.`
+    return `${problem}. Nothing was ${dtt[method]??"done"}.${acceptedKeysText} Send it again with that fixed.`
 }

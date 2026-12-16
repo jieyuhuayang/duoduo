@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 07-runtime-codex
-// symbol: warnUnmappedCodexItemOnce  (minified: tke, daemon.pretty.js:64525)
+// symbol: warnUnmappedCodexItemOnce  (minified: oSe, daemon.pretty.js:64301)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.6.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 0 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,7 +8,7 @@
 
 function warnUnmappedCodexItemOnce(phase, type) {
     let key = `${phase}:${type}`;
-    VSe.has(key) || (VSe.add(key), logAlwaysAtLevel("info", "[codex] item/" + phase + " has no execution-event mapping — dropping silently", {
+    Kwe.has(key) || (Kwe.add(key), logAlwaysAtLevel("info", "[codex] item/" + phase + " has no execution-event mapping — dropping silently", {
         phase,
         type
     }))

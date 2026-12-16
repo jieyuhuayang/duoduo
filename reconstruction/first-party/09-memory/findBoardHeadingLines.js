@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: findBoardHeadingLines  (minified: hbt, daemon.pretty.js:70785)
+// symbol: findBoardHeadingLines  (minified: C_t, daemon.pretty.js:70616)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 5 renamed — 1 from the code at the binding (rule), 4 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -12,11 +12,11 @@ function findBoardHeadingLines(text) {
 `),
         inFence = !1;
     for (let index = 0; index < parts.length; index += 1) {
-        if (mbt.test(parts[index])) {
+        if (P_t.test(parts[index])) {
             inFence = !inFence;
             continue
         }
-        inFence || pbt.test(parts[index]) && headings.push({
+        inFence || $_t.test(parts[index]) && headings.push({
             line: index + 1,
             text: parts[index]
         })

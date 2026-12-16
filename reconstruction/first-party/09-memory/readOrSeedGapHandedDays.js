@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: readOrSeedGapHandedDays  (minified: T_t, daemon.pretty.js:70062)
+// symbol: readOrSeedGapHandedDays  (minified: Vyt, daemon.pretty.js:69893)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 8 renamed — 3 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,14 +8,14 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function readOrSeedGapHandedDays(memoryDir, varDir, dryRun) {
-    let handedPath = _d.join(varDir, "memory", c0e);
+    let handedPath = nd.join(varDir, "memory", KEe);
     try {
         return {
-            coverage: Tk(Eu.readFileSync(handedPath, "utf8")),
+            coverage: nk(lu.readFileSync(handedPath, "utf8")),
             readFault: !1
         }
     } catch (err) {
-        if (!d0e(err)) return recordUnreadableMemoryPath(err), {
+        if (!ZEe(err)) return recordUnreadableMemoryPath(err), {
             coverage: new Map,
             readFault: !0
         }
@@ -29,22 +29,22 @@ function readOrSeedGapHandedDays(memoryDir, varDir, dryRun) {
 `)}
 ` : "";
     if (dryRun) return {
-        coverage: Tk(seedText),
+        coverage: nk(seedText),
         readFault: !1
     };
-    Eu.mkdirSync(_d.dirname(handedPath), {
+    lu.mkdirSync(nd.dirname(handedPath), {
         recursive: !0
     });
     try {
-        return Eu.writeFileSync(handedPath, seedText, {
+        return lu.writeFileSync(handedPath, seedText, {
             encoding: "utf8",
             flag: "wx"
         }), {
-            coverage: Tk(seedText),
+            coverage: nk(seedText),
             readFault: !1
         }
     } catch (err) {
         if (err?.code !== "EEXIST") throw err;
-        return I_t(handedPath)
+        return Byt(handedPath)
     }
 }
