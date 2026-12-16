@@ -16,8 +16,9 @@
 //   carried-wrong      the carried map puts it on a declaration the truth names
 //                      otherwise, or elsewhere than the truth: the worst outcome,
 //                      because every later gate passes with the name misplaced
-//   confirmed-correct  not carried; confirm_reanchor's witnesses `confirmed` the
-//                      candidate (what --write adds unasked) and the truth agrees
+//   confirmed-correct  not carried; confirm_reanchor `confirmed` the candidate (by
+//                      witnesses, an extended literal or a call site: every
+//                      verdict --write adds unasked) and the truth agrees
 //   confirmed-wrong    ... and the truth disagrees
 //   proposed-correct   not carried, not confirmed; the candidate a reviewer is
 //                      shown (the pairing proposal, else the top-ranked anchor
@@ -123,7 +124,7 @@ for (const bundle of BUNDLES) {
         rec.ranking = { top: ranking[0].name, rankOfTruth: i < 0 ? null : i + 1, candidates: ranking.length, margin: +((ranking[0].score ?? 0) - (ranking[1]?.score ?? 0)).toFixed(3) };
       }
       if (t === null) { rec.verdict = "gone"; rec.note = cand ? `candidate ${cand}${truth[cand] ? `, which the truth names ${truth[cand]} (respelled?)` : ""}` : "no candidate"; }
-      else if (c?.verdict === "confirmed") rec.verdict = cand === t ? "confirmed-correct" : "confirmed-wrong";
+      else if (c?.verdict?.startsWith("confirmed")) rec.verdict = cand === t ? "confirmed-correct" : "confirmed-wrong";
       else if (cand) rec.verdict = cand === t ? "proposed-correct" : "proposed-wrong";
       else rec.verdict = "unresolved";
       if ((rec.verdict === "confirmed-wrong" || rec.verdict === "proposed-wrong") && !rec.note) rec.note = `candidate ${cand}, truth ${t}${truth[cand] ? ` (truth names ${cand} ${truth[cand]})` : ""}`;
