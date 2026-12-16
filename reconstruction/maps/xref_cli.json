@@ -2,14 +2,14 @@
  "bundle": "cli",
  "version": "v0.9.1",
  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.9.1/cli.pretty.js",
- "symbolCount": 89,
+ "symbolCount": 91,
  "counts": {
   "env": 3,
   "logPrefixes": 0,
   "dotted": 22,
   "paths": 12,
   "strings": 586,
-  "unnamedUsed": 127
+  "unnamedUsed": 130
  },
  "symbols": {
   "MCP_BRIDGE_SOCKET_ENV": {
@@ -1428,6 +1428,29 @@
     "unknown"
    ]
   },
+  "readDaemonLogTail": {
+   "mangled": "Aee",
+   "line": 25277,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "resolveDaemonLogFilePath"
+   ],
+   "refsUnnamed": [
+    "EYe",
+    "fYe"
+   ],
+   "refBy": [],
+   "refByUnnamed": [
+    "Wot"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
+  },
   "readDaemonTokenFromEnvFile": {
    "mangled": "x3",
    "line": 2639,
@@ -1928,6 +1951,30 @@
     " share stopped.\n",
     "No dashboard share was running.\n"
    ]
+  },
+  "resolveDaemonLogFilePath": {
+   "mangled": "iU",
+   "line": 25274,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "jZ",
+    "xi",
+    "xu"
+   ],
+   "refBy": [
+    "readDaemonLogTail"
+   ],
+   "refByUnnamed": [
+    "Wot"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
   },
   "resolveHostEnvFilePath": {
    "mangled": "Cu",
@@ -5124,6 +5171,15 @@
     "runSessionNotifyCommand"
    ]
   },
+  "xi": {
+   "line": 2430,
+   "kind": "function",
+   "usedBy": [
+    "resolveDaemonLogFilePath",
+    "runSpineCommand",
+    "runUpgradeCommand"
+   ]
+  },
   "_c": {
    "line": 72500,
    "kind": "function",
@@ -5244,12 +5300,12 @@
     "runSessionNotifyCommand"
    ]
   },
-  "xi": {
-   "line": 2430,
+  "xu": {
+   "line": 24745,
    "kind": "function",
    "usedBy": [
-    "runSpineCommand",
-    "runUpgradeCommand"
+    "resolveDaemonLogFilePath",
+    "restartDaemonWithReason"
    ]
   },
   "YF": {
@@ -5422,6 +5478,13 @@
     "runPromptsSubcommand"
    ]
   },
+  "EYe": {
+   "line": 25316,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "readDaemonLogTail"
+   ]
+  },
   "Fee": {
    "line": 25656,
    "kind": "var",
@@ -5448,6 +5511,13 @@
    "kind": "function-expr",
    "usedBy": [
     "initCliHostEnvKeysModule"
+   ]
+  },
+  "fYe": {
+   "line": 25294,
+   "kind": "async function",
+   "usedBy": [
+    "readDaemonLogTail"
    ]
   },
   "Gst": {
@@ -5546,6 +5616,13 @@
    "kind": "function",
    "usedBy": [
     "runMcpBridge"
+   ]
+  },
+  "jZ": {
+   "line": 24753,
+   "kind": "function",
+   "usedBy": [
+    "resolveDaemonLogFilePath"
    ]
   },
   "k_e": {
@@ -5875,13 +5952,6 @@
    "kind": "var (uninitialised)",
    "usedBy": [
     "viewerLimitWarning"
-   ]
-  },
-  "xu": {
-   "line": 24745,
-   "kind": "function",
-   "usedBy": [
-    "restartDaemonWithReason"
    ]
   },
   "xYe": {

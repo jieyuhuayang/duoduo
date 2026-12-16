@@ -2,7 +2,7 @@
   "bundle": "cli",
   "version": "v0.9.1",
   "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.9.1/cli.pretty.js",
-  "symbolCount": 89,
+  "symbolCount": 91,
   "notTopLevel": [],
   "symbols": {
     "PLIST_LABEL": {
@@ -716,6 +716,22 @@
       "kind": "async function",
       "bytes": 5771,
       "signature": "eca48e7e4e75fcdeb5ba"
+    },
+    "resolveDaemonLogFilePath": {
+      "mangled": "iU",
+      "line": 25274,
+      "endLine": 25276,
+      "kind": "function",
+      "bytes": 88,
+      "signature": "2d2d7e5dfd4542bd2667"
+    },
+    "readDaemonLogTail": {
+      "mangled": "Aee",
+      "line": 25277,
+      "endLine": 25293,
+      "kind": "async function",
+      "bytes": 379,
+      "signature": "10f953bbe88cc9933e9b"
     }
   }
 }

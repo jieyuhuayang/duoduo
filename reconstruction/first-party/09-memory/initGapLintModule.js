@@ -8,7 +8,7 @@
 
 var jyt, GEe, KEe, Lyt, initGapLintModule = N(() => {
     "use strict";
-    Da();
+    initPackageRootModule();
     initGapSpanModule();
     initMemorySignalDeliveryModule();
     Gi();

@@ -12,7 +12,7 @@
 async function main() {
     let {
         resolveRuntimePaths
-    } = await Promise.resolve().then(() => (Da(), Vle)), {
+    } = await Promise.resolve().then(() => (initPackageRootModule(), Vle)), {
         initializeRuntime
     } = await Promise.resolve().then(() => (initRuntimeInitializationModule(), rTe)), {
         createAgentSdkAdapter

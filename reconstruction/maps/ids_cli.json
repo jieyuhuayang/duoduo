@@ -35,6 +35,12 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "readDaemonLogTail": {
+    "id": "f_10f953bbe88cc993",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "readDaemonTokenFromEnvFile": {
     "id": "f_a8e9da322ff7a859",
     "kind": "function",
@@ -46,6 +52,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "resolveDaemonLogFilePath": {
+    "id": "f_2d2d7e5dfd4542bd",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "resolveHostEnvFilePath": {
     "id": "f_7f5a783cf9b36aa0",

@@ -237,7 +237,8 @@ node tools/trace_report.mjs <trace.jsonl> [--depth N] [--filter regex] [--out re
 
 # replay a past bump against the committed record of both releases and score the automatic
 # re-anchoring against the hand-reviewed maps of the new one (baseline: reconstruction/VERIFICATION.md §5.1);
-# run all four pairs (v0.8.3..v0.8.7) before and after changing any bump tool
+# run all four pairs (v0.8.3..v0.8.7) before and after changing any bump tool; a shallow clone (the default in a
+# cloud session) hides the older releases' commits, so run `git fetch --unshallow origin` first
 bash tools/replay_bump.sh <vOLD> <vNEW> [--out <dir>] [--fixture <dir>]   # writes .build/replay/runs/<vOLD>__<vNEW>/{bump,score.json,score.md}
 node tools/replay_score.mjs --old-maps <dir> --new-maps <dir> --bump <bump OUT> [--old-label v] [--new-label v] [--json <o.json>] [--md <o.md>]
 

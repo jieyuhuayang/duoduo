@@ -13860,6 +13860,78 @@
         "title",
         "toolName"
       ]
+    },
+    "splitListOutsideParens": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "filter",
+        "length",
+        "map",
+        "push",
+        "trim"
+      ]
+    },
+    "isBlankOrNullArgValue": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "trim"
+      ]
+    },
+    "buildUninterpretableArgError": {
+      "kind": "function",
+      "params": 3,
+      "literals": [
+        " Send the whole create call again with every argument.",
+        " has a value this tool cannot interpret: ",
+        ". No job was created. "
+      ],
+      "props": [
+        "stringify"
+      ]
+    },
+    "lookupWorkerToolContext": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string"
+      ],
+      "props": [
+        "get",
+        "length"
+      ]
+    },
+    "ensureIngestChannelDescriptor": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        " names the global config file",
+        "\" (channel_id=\"",
+        "\") — ",
+        "[gateway] refusing to auto-create a channel descriptor for reserved kind \""
+      ],
+      "props": [
+        "has",
+        "toLowerCase"
+      ]
+    },
+    "initPackageRootModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [],
+      "props": [
+        "dirname",
+        "resolve",
+        "url"
+      ],
+      "values": [
+        "5ef6fdf32513aa7c"
+      ]
     }
   }
 }
