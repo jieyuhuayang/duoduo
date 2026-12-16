@@ -87,5 +87,7 @@
   "rU": "restartDaemonWithReason",
   "u0": "createStdioDaemonClient",
   "zot": "runUpgradeCommand",
-  "$ot": "runChannelCommand"
+  "$ot": "runChannelCommand",
+  "iU": "resolveDaemonLogFilePath",
+  "Aee": "readDaemonLogTail"
 }

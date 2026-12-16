@@ -954,5 +954,11 @@
   "YC": "initCliVersionProbeModule",
   "Jpt": "toAcpJsonRpcError",
   "nO": "createAcpTurnTracker",
-  "VS": "initSharedToolSpecListModule"
+  "VS": "initSharedToolSpecListModule",
+  "lht": "splitListOutsideParens",
+  "lO": "isBlankOrNullArgValue",
+  "K6": "buildUninterpretableArgError",
+  "Fbe": "lookupWorkerToolContext",
+  "Lpe": "ensureIngestChannelDescriptor",
+  "Da": "initPackageRootModule"
 }

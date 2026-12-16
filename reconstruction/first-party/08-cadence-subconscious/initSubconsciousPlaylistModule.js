@@ -8,7 +8,7 @@
 var fEe, dEe, initSubconsciousPlaylistModule = N(() => {
     "use strict";
     fEe = Hn(za(), 1);
-    Da();
+    initPackageRootModule();
     $r();
     initChannelConfigFrontmatterModule();
     initRuntimeValidationModule();

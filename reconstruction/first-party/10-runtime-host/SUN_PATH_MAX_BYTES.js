@@ -4,7 +4,7 @@
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
-var SUN_PATH_MAX_BYTES, Ble, Da = N(() => {
+var SUN_PATH_MAX_BYTES, Ble, initPackageRootModule = N(() => {
     "use strict";
     SUN_PATH_MAX_BYTES = 104, Ble = Lt.resolve(Lt.dirname(ott(import.meta.url)), "..", "..")
 });

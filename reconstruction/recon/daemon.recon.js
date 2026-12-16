@@ -33013,7 +33013,7 @@ function partitionInboxDir(runtimePaths, partition) {
 function partitionInboxDirFromVar(varDir, partition) {
     return Lt.join(varDir, "subconscious", partition, "inbox")
 }
-var SUN_PATH_MAX_BYTES, Ble, Da = N(() => {
+var SUN_PATH_MAX_BYTES, Ble, initPackageRootModule = N(() => {
     "use strict";
     SUN_PATH_MAX_BYTES = 104, Ble = Lt.resolve(Lt.dirname(ott(import.meta.url)), "..", "..")
 });
@@ -56956,7 +56956,7 @@ var CLAUDE_CORE_TOOLS, PARTITION_CORE_TOOLS, Rbe, Fct, zct, AgentSdkTurnInterrup
     initLogLevelModule();
     initSkipToolModule();
     initCallerSessionEnvModule();
-    Da();
+    initPackageRootModule();
     iH();
     nC();
     CLAUDE_CORE_TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob", "Agent", "TaskStop", "Skill", "ToolSearch", "TaskCreate", "TaskGet", "TaskUpdate", "TaskList", "SendMessage"], PARTITION_CORE_TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob"];
@@ -56983,7 +56983,7 @@ function issueWorkerToolContextToken(context) {
     return previousToken && fH.delete(previousToken), jbe.set(context.sessionKey, token), fH.set(token, context), token
 }
 
-function Fbe(e) {
+function lookupWorkerToolContext(e) {
     if (!(typeof e != "string" || e.length === 0)) return fH.get(e)
 }
 var jg, Lg, lC, Lbe, fH, jbe, initWorkerToolContextModule = N(() => {
@@ -66083,31 +66083,31 @@ function renderCronUtcScheduleNote(jobRecord) {
     return jobNextRunAt ? `Schedule "${cron}" is a standard cron expression, evaluated in UTC, not in local time. Next run: ${jobNextRunAt} (${formatLocalTimestampWithZone(jobNextRunAt)}). If that is not the time you meant, edit the cron line in ${jobRecord.path}; the scheduler reads the file on every scan.` : null
 }
 
-function lO(e) {
+function isBlankOrNullArgValue(e) {
     return e == null || typeof e == "string" && !e.trim()
 }
 
-function K6(e, t, n) {
+function buildUninterpretableArgError(e, t, n) {
     return new Error(`${e} has a value this tool cannot interpret: ${JSON.stringify(t)}. No job was created. ${n} Send the whole create call again with every argument.`)
 }
 
 function rejectAdditionalDirectoriesArg(value) {
-    if (!(lO(value) || Array.isArray(value) && value.length === 0)) throw new Error("additionalDirectories is no longer a ManageJob argument. No job was created. Name any directory the job needs by its path in the instruction text, and send the whole create call again without additionalDirectories.")
+    if (!(isBlankOrNullArgValue(value) || Array.isArray(value) && value.length === 0)) throw new Error("additionalDirectories is no longer a ManageJob argument. No job was created. Name any directory the job needs by its path in the instruction text, and send the whole create call again without additionalDirectories.")
 }
 
 function parseManageJobBooleanArg(argName, value) {
-    if (!lO(value)) {
+    if (!isBlankOrNullArgValue(value)) {
         if (typeof value == "boolean") return value;
         if (typeof value == "string") {
             let lowered = value.trim().toLowerCase();
             if (lowered === "true") return !0;
             if (lowered === "false") return !1
         }
-        throw K6(argName, value, "Send the boolean true or false.")
+        throw buildUninterpretableArgError(argName, value, "Send the boolean true or false.")
     }
 }
 
-function lht(e) {
+function splitListOutsideParens(e) {
     let t = [],
         n = 0,
         r = "";
@@ -66118,8 +66118,8 @@ function lht(e) {
 
 function parseManageJobStringListArg(argName, value) {
     let isStringArray = candidate => Array.isArray(candidate) && candidate.every(element => typeof element == "string"),
-        makeError = () => K6(argName, value, 'Send a JSON array of strings, such as ["Read", "Bash(git diff:*)"].');
-    if (!lO(value)) {
+        makeError = () => buildUninterpretableArgError(argName, value, 'Send a JSON array of strings, such as ["Read", "Bash(git diff:*)"].');
+    if (!isBlankOrNullArgValue(value)) {
         if (isStringArray(value)) return value;
         if (typeof value != "string") throw makeError();
         if (value.trim().startsWith("[")) {
@@ -66132,14 +66132,14 @@ function parseManageJobStringListArg(argName, value) {
             if (!isStringArray(parsedList)) throw makeError();
             return parsedList
         }
-        return lht(value)
+        return splitListOutsideParens(value)
     }
 }
 
 function parseManageJobPromptMode(value) {
-    if (!lO(value)) {
+    if (!isBlankOrNullArgValue(value)) {
         if (value === "append" || value === "override") return value;
-        throw K6("prompt_mode", value, 'Send "append" or "override", or leave it out.')
+        throw buildUninterpretableArgError("prompt_mode", value, 'Send "append" or "override", or leave it out.')
     }
 }
 async function runManageJobTool(input, ctx) {
@@ -68740,7 +68740,7 @@ async function readPartitionInboxEntries(paths, partition) {
 var fEe, dEe, initSubconsciousPlaylistModule = N(() => {
     "use strict";
     fEe = Hn(za(), 1);
-    Da();
+    initPackageRootModule();
     $r();
     initChannelConfigFrontmatterModule();
     initRuntimeValidationModule();
@@ -69788,7 +69788,7 @@ function isOrphanWarningDeliverable(ctx, partition) {
 }
 var nJ, Nyt, Dyt, initMemorySignalDeliveryModule = N(() => {
     "use strict";
-    Da();
+    initPackageRootModule();
     tJ();
     initMemorySignalKindsModule();
     nJ = ["pattern-tracker", "gradient-distiller", "intuition-weaver"], Nyt = ".memory-signals.json", Dyt = "scan-gap.md.pending"
@@ -70115,7 +70115,7 @@ function deliverScanGapSignal(eventsDir, memoryDir, nowMs, ctx, options) {
 }
 var jyt, GEe, KEe, Lyt, initGapLintModule = N(() => {
     "use strict";
-    Da();
+    initPackageRootModule();
     initGapSpanModule();
     initMemorySignalDeliveryModule();
     Gi();
@@ -87577,7 +87577,7 @@ var X0t, initMetaSessionModule = N(() => {
     initLogLevelModule();
     initDrainRecordModule();
     initSubconsciousPlaylistModule();
-    Da();
+    initPackageRootModule();
     initPartitionRunStateModule();
     X0t = new Set(["gradient-distiller", "intuition-weaver"])
 });
@@ -87998,7 +87998,7 @@ var Yet = Hn(Mz(), 1),
     ntt = Hn(vR(), 1),
     rtt = Hn(Zb(), 1),
     _U = Hn(Lz(), 1);
-Da();
+initPackageRootModule();
 initRuntimeValidationModule();
 import HN from "node:crypto";
 import {
@@ -88237,7 +88237,7 @@ OI();
 Qq();
 initVoidRuntimeModule();
 var Kot = new Set(["rpc", "ws"]);
-async function Lpe(e, t, n) {
+async function ensureIngestChannelDescriptor(e, t, n) {
     if (!(!n || Kot.has(t))) {
         if (t.toLowerCase() === qr) {
             logWarnMessage(`[gateway] refusing to auto-create a channel descriptor for reserved kind "${t}" (channel_id="${n}") — ${qr} names the global config file`);
@@ -88435,7 +88435,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             });
             if (eventById) {
                 let outboxRecordByEventId = await findOutboxRecordByEventId(paths, eventById.id);
-                return await Lpe(paths, request.sourceKind, request.sourceChannelId), {
+                return await ensureIngestChannelDescriptor(paths, request.sourceKind, request.sourceChannelId), {
                     event: eventById,
                     routing: {
                         target: readRoutingTarget(eventById),
@@ -88457,7 +88457,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
         dedupSourceId: request.dedupSourceId,
         rawPayload: request.rawPayload
     }, spineEvent);
-    spineEvent.payload && (spineEvent.payload.raw_path = rawPath), await atomicAppendEvent(paths, spineEvent), await Lpe(paths, request.sourceKind, request.sourceChannelId);
+    spineEvent.payload && (spineEvent.payload.raw_path = rawPath), await atomicAppendEvent(paths, spineEvent), await ensureIngestChannelDescriptor(paths, request.sourceKind, request.sourceChannelId);
     let mailboxFile, enqueued = !1,
         gatewayResponse, gatewayOutboxId, routingTarget = readRoutingTarget(spineEvent);
     if (routingTarget === "gateway") {
@@ -90954,7 +90954,7 @@ function fRe(e, t) {
 }
 var hRe = Hn(gz(), 1);
 ir();
-Da();
+initPackageRootModule();
 import OJ from "node:crypto";
 import {
     promises as Obt
@@ -92768,7 +92768,7 @@ function registerSessionMcpRoute(app, mcpRegistry) {
 }
 initAladuoMcpServerNameModule();
 ir();
-Da();
+initPackageRootModule();
 import RG from "node:fs";
 import IG from "node:path";
 initGapSpanModule();
@@ -95602,7 +95602,7 @@ Content-Length: 0\r
                 worker_token: workerToken,
                 ...restParams
             } = request.params;
-            if (piWorkerContext = Fbe(workerToken), !piWorkerContext) return logWarnMessage("[daemon] rejected pi worker RPC: unknown token", {
+            if (piWorkerContext = lookupWorkerToolContext(workerToken), !piWorkerContext) return logWarnMessage("[daemon] rejected pi worker RPC: unknown token", {
                 method: request.method
             }), response.error = {
                 code: -32001,
@@ -96574,7 +96574,7 @@ async function shutdownDaemon(services) {
 async function main() {
     let {
         resolveRuntimePaths
-    } = await Promise.resolve().then(() => (Da(), Vle)), {
+    } = await Promise.resolve().then(() => (initPackageRootModule(), Vle)), {
         initializeRuntime
     } = await Promise.resolve().then(() => (initRuntimeInitializationModule(), rTe)), {
         createAgentSdkAdapter

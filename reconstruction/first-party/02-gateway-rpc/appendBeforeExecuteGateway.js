@@ -58,7 +58,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
             });
             if (eventById) {
                 let outboxRecordByEventId = await findOutboxRecordByEventId(paths, eventById.id);
-                return await Lpe(paths, request.sourceKind, request.sourceChannelId), {
+                return await ensureIngestChannelDescriptor(paths, request.sourceKind, request.sourceChannelId), {
                     event: eventById,
                     routing: {
                         target: readRoutingTarget(eventById),
@@ -80,7 +80,7 @@ async function appendBeforeExecuteGateway(paths, request, options) {
         dedupSourceId: request.dedupSourceId,
         rawPayload: request.rawPayload
     }, spineEvent);
-    spineEvent.payload && (spineEvent.payload.raw_path = rawPath), await atomicAppendEvent(paths, spineEvent), await Lpe(paths, request.sourceKind, request.sourceChannelId);
+    spineEvent.payload && (spineEvent.payload.raw_path = rawPath), await atomicAppendEvent(paths, spineEvent), await ensureIngestChannelDescriptor(paths, request.sourceKind, request.sourceChannelId);
     let mailboxFile, enqueued = !1,
         gatewayResponse, gatewayOutboxId, routingTarget = readRoutingTarget(spineEvent);
     if (routingTarget === "gateway") {

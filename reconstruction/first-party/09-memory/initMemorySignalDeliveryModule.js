@@ -8,7 +8,7 @@
 
 var nJ, Nyt, Dyt, initMemorySignalDeliveryModule = N(() => {
     "use strict";
-    Da();
+    initPackageRootModule();
     tJ();
     initMemorySignalKindsModule();
     nJ = ["pattern-tracker", "gradient-distiller", "intuition-weaver"], Nyt = ".memory-signals.json", Dyt = "scan-gap.md.pending"

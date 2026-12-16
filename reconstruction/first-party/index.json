@@ -37,7 +37,7 @@
     "mangled": "eIt",
     "origLine": 95430,
     "inferred": false,
-    "bytes": 65017
+    "bytes": 65037
   },
   {
     "subsystem": "00-daemon-entry",
@@ -117,7 +117,7 @@
     "mangled": "nIt",
     "origLine": 96574,
     "inferred": false,
-    "bytes": 9280
+    "bytes": 9299
   },
   {
     "subsystem": "00-daemon-entry",
@@ -573,7 +573,7 @@
     "mangled": "Gpe",
     "origLine": 88387,
     "inferred": true,
-    "bytes": 5850
+    "bytes": 5902
   },
   {
     "subsystem": "02-gateway-rpc",
@@ -870,6 +870,14 @@
     "origLine": 94067,
     "inferred": true,
     "bytes": 275
+  },
+  {
+    "subsystem": "02-gateway-rpc",
+    "symbol": "ensureIngestChannelDescriptor",
+    "mangled": "Lpe",
+    "origLine": 88240,
+    "inferred": true,
+    "bytes": 441
   },
   {
     "subsystem": "02-gateway-rpc",
@@ -2577,6 +2585,14 @@
   },
   {
     "subsystem": "03-session-actor",
+    "symbol": "lookupWorkerToolContext",
+    "mangled": "Fbe",
+    "origLine": 56986,
+    "inferred": true,
+    "bytes": 107
+  },
+  {
+    "subsystem": "03-session-actor",
     "symbol": "memoizeAvailabilityProbeUntilOk",
     "mangled": "OZ",
     "origLine": 84934,
@@ -3965,7 +3981,7 @@
     "mangled": "Vr",
     "origLine": 56954,
     "inferred": false,
-    "bytes": 1842
+    "bytes": 1861
   },
   {
     "subsystem": "06-runtime-claude",
@@ -3973,7 +3989,7 @@
     "mangled": "Gn",
     "origLine": 56954,
     "inferred": false,
-    "bytes": 1842
+    "bytes": 1861
   },
   {
     "subsystem": "06-runtime-claude",
@@ -4029,7 +4045,7 @@
     "mangled": "Mg",
     "origLine": 56954,
     "inferred": false,
-    "bytes": 1842
+    "bytes": 1861
   },
   {
     "subsystem": "06-runtime-claude",
@@ -4173,7 +4189,7 @@
     "mangled": "ui",
     "origLine": 56954,
     "inferred": true,
-    "bytes": 1842
+    "bytes": 1861
   },
   {
     "subsystem": "06-runtime-claude",
@@ -4745,6 +4761,14 @@
   },
   {
     "subsystem": "08-cadence-subconscious",
+    "symbol": "buildUninterpretableArgError",
+    "mangled": "K6",
+    "origLine": 66090,
+    "inferred": true,
+    "bytes": 220
+  },
+  {
+    "subsystem": "08-cadence-subconscious",
     "symbol": "classifyConsumerStaleness",
     "mangled": "ske",
     "origLine": 66711,
@@ -4917,7 +4941,7 @@
     "mangled": "hCe",
     "origLine": 87557,
     "inferred": true,
-    "bytes": 750
+    "bytes": 769
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -4957,7 +4981,7 @@
     "mangled": "FW",
     "origLine": 68740,
     "inferred": true,
-    "bytes": 302
+    "bytes": 321
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -4974,6 +4998,14 @@
     "origLine": 81591,
     "inferred": true,
     "bytes": 110
+  },
+  {
+    "subsystem": "08-cadence-subconscious",
+    "symbol": "isBlankOrNullArgValue",
+    "mangled": "lO",
+    "origLine": 66086,
+    "inferred": true,
+    "bytes": 95
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5125,7 +5157,7 @@
     "mangled": "uht",
     "origLine": 66098,
     "inferred": true,
-    "bytes": 400
+    "bytes": 445
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5133,7 +5165,7 @@
     "mangled": "cht",
     "origLine": 66139,
     "inferred": true,
-    "bytes": 230
+    "bytes": 275
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5141,7 +5173,7 @@
     "mangled": "J6",
     "origLine": 66119,
     "inferred": true,
-    "bytes": 763
+    "bytes": 827
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5173,7 +5205,7 @@
     "mangled": "aH",
     "origLine": 56954,
     "inferred": false,
-    "bytes": 1842
+    "bytes": 1861
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5245,7 +5277,7 @@
     "mangled": "aht",
     "origLine": 66094,
     "inferred": true,
-    "bytes": 352
+    "bytes": 371
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5446,6 +5478,14 @@
     "origLine": 87679,
     "inferred": false,
     "bytes": 3511
+  },
+  {
+    "subsystem": "08-cadence-subconscious",
+    "symbol": "splitListOutsideParens",
+    "mangled": "lht",
+    "origLine": 66110,
+    "inferred": true,
+    "bytes": 298
   },
   {
     "subsystem": "08-cadence-subconscious",
@@ -5829,7 +5869,7 @@
     "mangled": "XEe",
     "origLine": 70116,
     "inferred": true,
-    "bytes": 366
+    "bytes": 385
   },
   {
     "subsystem": "09-memory",
@@ -5861,7 +5901,7 @@
     "mangled": "iJ",
     "origLine": 69789,
     "inferred": true,
-    "bytes": 267
+    "bytes": 286
   },
   {
     "subsystem": "09-memory",
@@ -6657,6 +6697,14 @@
   },
   {
     "subsystem": "10-runtime-host",
+    "symbol": "initPackageRootModule",
+    "mangled": "Da",
+    "origLine": 33016,
+    "inferred": true,
+    "bytes": 177
+  },
+  {
+    "subsystem": "10-runtime-host",
     "symbol": "initPiWorkerAdapterModule",
     "mangled": "aK",
     "origLine": 75380,
@@ -7165,7 +7213,7 @@
     "mangled": "df",
     "origLine": 33016,
     "inferred": false,
-    "bytes": 158
+    "bytes": 177
   },
   {
     "subsystem": "10-runtime-host",

@@ -9,7 +9,7 @@ var CLAUDE_CORE_TOOLS, PARTITION_CORE_TOOLS, Rbe, Fct, zct, AgentSdkTurnInterrup
     initLogLevelModule();
     initSkipToolModule();
     initCallerSessionEnvModule();
-    Da();
+    initPackageRootModule();
     iH();
     nC();
     CLAUDE_CORE_TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob", "Agent", "TaskStop", "Skill", "ToolSearch", "TaskCreate", "TaskGet", "TaskUpdate", "TaskList", "SendMessage"], PARTITION_CORE_TOOLS = ["Bash", "Read", "Write", "Edit", "Grep", "Glob"];

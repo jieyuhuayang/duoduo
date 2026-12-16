@@ -403,7 +403,7 @@ v0.8.8→v0.8.9 上，改动前第 1 档里的 29 处、第 2 档里的 96 处�
 | v0.8.6→v0.8.7 | cli | 2 / 0 → 2 / 0 | 0 / 0 → 0 / 0 | 12 / 0 | 0 |
 | v0.8.10→v0.9.0 | daemon | 25 / 0 → 41 / 0 | 15 / 2 → 1 / 0 | 761 / 0 | 0 |
 
-v0.8.10→v0.9.0 剩下的 1 个 proposed 是 `initGrokAcpRuntimeModule`（上游重写了整个模块，证人只核实了一部分），另有 7 个名字的代码被上游删除或内联，记为 `gone`，都与人工复核一致。v0.8.3→v0.8.4 这次没有回放：`replay_bump.sh` 在 `origin/main` 上找不到同时记录 v0.8.3 的 `docs/.pretty-anchor-target` 与 `maps/pipeline_report.json` 的提交，以 exit 2 退出，与本次改动无关。
+v0.8.10→v0.9.0 剩下的 1 个 proposed 是 `initGrokAcpRuntimeModule`（上游重写了整个模块，证人只核实了一部分），另有 7 个名字的代码被上游删除或内联，记为 `gone`，都与人工复核一致。v0.8.3→v0.8.4 在改动合入之后补做了回放（2026-12-16，Node 22，工具为合入 #56、#57 之后的 main）：daemon 489 个旧名，carried 454 / 0，confirmed 26 / 0，proposed 4 / 0，unresolved 0，gone 5（4 respelled），与 5.1 节基线（confirmed 18 / 0，proposed 11 / 1）相比，自动核实多了 8 个，基线里唯一的 `proposed-wrong`（`isSupportedRuntime`）不再出现，没有一个 `*-wrong`；cli 在 OLD 一侧没有推断表，与基线相同。此前这一对无法回放，是因为会话容器里的仓库是浅克隆，看不到记录 v0.8.3 的提交（`git fetch --unshallow origin` 之后即可），与工具无关。
 
 互换检测的改动。`verify_inferred.mjs` 的互换检测原来只看两个形态的 Jaccard 相似度。一个没有字符串字面量、成员属性或常量的函数体只剩种类与参数个数两个特征，与所有同参数的薄函数体都完全吻合：v0.9.0 的 `renderManageJobToolDescription`（`return jht`）对 `buildCodexDirectOnlyToolConfig` 的基线是 1.00，对自己的基线是 0.50，被判为互换（FATAL）。现在只有更吻合的那个基线与当前函数体至少共享一个字面量、属性或常量时才判失败，否则告警，由调用位置判断。用 v0.8.10 的形态基线对 v0.9.0 复核时的推断表重跑，这一条从失败变为告警，另两条失败（`initGrokAcpRuntimeModule`、`CHANNEL_CONFIG_KEY_TYPES`）不变；把 `renderDrainErrorRuntimeHint` 与 `renderRuntimeUnavailableGuidance` 两个有字面量的函数名互换，两条仍各自报为互换失败；当前提交的推断表仍为 `pass`。
 
