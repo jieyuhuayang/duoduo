@@ -242,7 +242,7 @@ bash tools/replay_bump.sh <vOLD> <vNEW> [--out <dir>] [--fixture <dir>]   # writ
 node tools/replay_score.mjs --old-maps <dir> --new-maps <dir> --bump <bump OUT> [--old-label v] [--new-label v] [--json <o.json>] [--md <o.md>]
 
 # bump internals (bump.sh runs these; run by hand to inspect one step)
-node tools/confirm_reanchor.mjs --impact <impact.json> --bundle <daemon|cli> [--proposed <p.json>] [--md <o.md>] [--json <o.json>] [--write <bump inferred.json> [--accept <oldShort>[=<newShort>]]...] <old.pretty.js> <new.pretty.js>
+node tools/confirm_reanchor.mjs --impact <impact.json> --bundle <daemon|cli> [--proposed <p.json>] [--md <o.md>] [--json <o.json>] [--rename-old <maps/rename.json> [--rename-new <rename.new.json>] [--blocks-new <blocks.new.json>] [--inferred-new <bump inferred.json>] [--pairing <pairing.json>]] [--write <bump inferred.json> [--accept <oldShort>[=<newShort>]]...] <old.pretty.js> <new.pretty.js>   # witnesses, then extended literals and known callers' call positions (VERIFICATION §5.12)
 node tools/anchor_candidates.mjs <old.pretty.js> <new.pretty.js> <fp.json> [--pairs <pairs.json>] [--align <align.json>] [--abs <x>] [--rel <x>] [--rounds <n>] [--exclude <new>,...] [--json <o.json>] <oldShort>[=<cand>,...]...   # rarity-weighted callers/callees/literals, propagated along the call graph; accept or abstain per name
 node tools/align_releases.mjs <old.pretty.js> <new.pretty.js> <out.json>
 node tools/pair_releases.mjs <old.pretty.js> <new.pretty.js> <fp.json> <pairs.json> <out.json> [--min 0.5] [--lead 0.1] [--creation 0.6] [--relaxed-min 0.6] [--moved-min 0.6]   # five layers: identical, twin by order, positional, assignment per window, moved
