@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 12-runtime-agy
-// symbol: mapAgyUsageToDrainUsage  (minified: Oht, daemon.pretty.js:65953)
+// symbol: mapAgyUsageToDrainUsage  (minified: Fmt, daemon.pretty.js:65450)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 12 renamed — 0 from the code at the binding (rule), 12 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -10,7 +10,7 @@ function mapAgyUsageToDrainUsage(responses, contextUsed, model) {
     let sumField = fieldName => {
             let total;
             for (let response of responses) {
-                let amount = bu(coerceToPlainObject(response.usage)[fieldName]);
+                let amount = ru(coerceToPlainObject(response.usage)[fieldName]);
                 amount !== void 0 && (total = (total ?? 0) + amount)
             }
             return total

@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 04-cognition-prompt
-// symbol: isBoardIncludePathCandidate  (minified: SRt, daemon.pretty.js:84856)
+// symbol: isBoardIncludePathCandidate  (minified: j0t, daemon.pretty.js:83713)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.2 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 1 renamed — 0 from the code at the binding (rule), 1 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,5 +8,5 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function isBoardIncludePathCandidate(candidate) {
-    return candidate.startsWith("./") || candidate.startsWith("~/") || Oa.isAbsolute(candidate) && candidate !== Oa.parse(candidate).root || !candidate.startsWith("@") && !/^[#%^&*()]+/.test(candidate) && /^[a-zA-Z0-9._-]/.test(candidate)
+    return candidate.startsWith("./") || candidate.startsWith("~/") || fa.isAbsolute(candidate) && candidate !== fa.parse(candidate).root || !candidate.startsWith("@") && !/^[#%^&*()]+/.test(candidate) && /^[a-zA-Z0-9._-]/.test(candidate)
 }

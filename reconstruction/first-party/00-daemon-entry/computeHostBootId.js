@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: computeHostBootId  (minified: Tyt, daemon.pretty.js:91710)
+// symbol: computeHostBootId  (minified: Vgt, daemon.pretty.js:90097)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.3.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 4 renamed — 1 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -7,18 +7,18 @@
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function computeHostBootId() {
-    let hostname = yEe.hostname();
+    let hostname = tEe.hostname();
     try {
-        let trimmed = Eyt("/proc/sys/kernel/random/boot_id", "utf8").trim();
+        let trimmed = Ugt("/proc/sys/kernel/random/boot_id", "utf8").trim();
         if (trimmed) return `${hostname}:${trimmed}`
     } catch {}
     try {
-        let bootTimeMatch = kyt("sysctl", ["-n", "kern.boottime"], {
+        let bootTimeMatch = Fgt("sysctl", ["-n", "kern.boottime"], {
             encoding: "utf8",
             stdio: ["ignore", "pipe", "ignore"]
         }).trim().match(/sec = (\d+)/);
         if (bootTimeMatch?.[1]) return `${hostname}:${bootTimeMatch[1]}`
     } catch {}
-    let bootMinute = Math.floor((Date.now() - yEe.uptime() * 1e3) / 6e4);
+    let bootMinute = Math.floor((Date.now() - tEe.uptime() * 1e3) / 6e4);
     return `${hostname}:fallback-${bootMinute}`
 }

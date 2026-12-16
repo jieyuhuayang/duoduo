@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: listAllOutboxRecords  (minified: mw, daemon.pretty.js:37478)
+// symbol: listAllOutboxRecords  (minified: EI, daemon.pretty.js:37421)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 6 renamed — 0 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,19 +9,19 @@
 async function listAllOutboxRecords(paths) {
     let entries = [];
     try {
-        entries = await Dn.readdir(paths.outboxDir)
+        entries = await sr.readdir(paths.outboxDir)
     } catch {
         return []
     }
     let records = [];
     for (let channelKind of entries) {
-        let channelDir = Gr.join(paths.outboxDir, channelKind);
+        let channelDir = mo.join(paths.outboxDir, channelKind);
         try {
-            if (!(await Dn.stat(channelDir)).isDirectory()) continue
+            if (!(await sr.stat(channelDir)).isDirectory()) continue
         } catch {
             continue
         }
-        let channelRecords = await sme(paths, channelKind);
+        let channelRecords = await cpe(paths, channelKind);
         records.push(...channelRecords)
     }
     return records

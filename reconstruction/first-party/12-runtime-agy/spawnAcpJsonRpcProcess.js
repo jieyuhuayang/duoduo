@@ -1,15 +1,15 @@
 // duoduo reconstruction — subsystem: 12-runtime-agy
-// symbol: spawnAcpJsonRpcProcess  (minified: uO, daemon.pretty.js:65071)
+// symbol: spawnAcpJsonRpcProcess  (minified: ty, daemon.pretty.js:63356)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
-// locals: 38 renamed — 3 from the code at the binding (rule), 35 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.9.0 — first release whose bundle holds this declaration; body changed in v0.9.1 (maps/history_daemon.json)
+// locals: 49 renamed — 5 from the code at the binding (rule), 44 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function spawnAcpJsonRpcProcess(options) {
     let {
         label
-    } = options, child = iht(options.command, options.args, {
+    } = options, child = Vpt(options.command, options.args, {
         cwd: options.cwd,
         env: options.env,
         stdio: ["pipe", "pipe", "pipe"]
@@ -23,6 +23,23 @@ function spawnAcpJsonRpcProcess(options) {
         if (exited || !child.stdin.writable) throw new Error(`${label} stdin is closed`);
         child.stdin.write(`${JSON.stringify(message)}
 `)
+    }, replyToRequest = (requestId, requestMethod, replyResult) => {
+        if (replyResult !== void 0) {
+            writeMessage({
+                jsonrpc: "2.0",
+                id: requestId,
+                result: replyResult
+            });
+            return
+        }
+        writeMessage({
+            jsonrpc: "2.0",
+            id: requestId,
+            error: {
+                code: Hpt,
+                message: `${label} does not implement ${requestMethod}`
+            }
+        })
     }, handleLine = line => {
         try {
             let trimmed = line.trim();
@@ -31,6 +48,7 @@ function spawnAcpJsonRpcProcess(options) {
             try {
                 parsed = JSON.parse(trimmed)
             } catch {
+                logWarnMessage(`${label} unparseable stdout line: ${trimmed.slice(0,200)}`);
                 return
             }
             if (typeof parsed.method == "string" && parsed.id !== void 0) {
@@ -40,22 +58,18 @@ function spawnAcpJsonRpcProcess(options) {
                 } catch {
                     handlerResult = void 0
                 }
-                if (handlerResult !== void 0) {
-                    writeMessage({
-                        jsonrpc: "2.0",
-                        id: parsed.id,
-                        result: handlerResult
-                    });
+                if (handlerResult instanceof Promise) {
+                    let id = parsed.id,
+                        method = parsed.method,
+                        sendAsyncReply = asyncResult => {
+                            try {
+                                replyToRequest(id, method, asyncResult)
+                            } catch {}
+                        };
+                    handlerResult.then(sendAsyncReply, () => sendAsyncReply(void 0));
                     return
                 }
-                writeMessage({
-                    jsonrpc: "2.0",
-                    id: parsed.id,
-                    error: {
-                        code: oht,
-                        message: `${label} does not implement ${parsed.method}`
-                    }
-                });
+                replyToRequest(parsed.id, parsed.method, handlerResult);
                 return
             }
             if (typeof parsed.method == "string") {
@@ -63,15 +77,15 @@ function spawnAcpJsonRpcProcess(options) {
                 return
             }
             if (typeof parsed.id == "number") {
-                let pending = map.get(parsed.id);
-                if (!pending) return;
-                map.delete(parsed.id), parsed.error ? pending.reject(new Error(JSON.stringify(parsed.error))) : pending.resolve(parsed)
+                let pendingRequest = map.get(parsed.id);
+                if (!pendingRequest) return;
+                map.delete(parsed.id), parsed.error ? pendingRequest.reject(toAcpJsonRpcError(parsed.error)) : pendingRequest.resolve(parsed)
             }
         } catch {}
     };
     return child.stdin.on("error", stdinError => {
         logDebugMessage(`${label} stdin error: ${String(stdinError)}`)
-    }), child.stderr.resume(), child.on("error", spawnError => finishExit(spawnError)), child.on("exit", () => finishExit(new Error(`${label} process exited`))), logDebugMessage(`${label} spawn pid=${child.pid??"unknown"}`), attachStreamLineReader(child.stdout, handleLine, {
+    }), attachStreamLineReader(child.stderr, stderrLine => logDebugMessage(`${label} stderr: ${stderrLine}`)), child.on("error", spawnError => finishExit(spawnError)), child.on("exit", (exitCode, exitSignal) => finishExit(new Error(`${label} process exited with code ${exitCode} (signal ${exitSignal})`))), logDebugMessage(`${label} spawn pid=${child.pid??"unknown"}`), attachStreamLineReader(child.stdout, handleLine, {
         onEof: () => {
             !stopping && !exited && child.kill("SIGKILL")
         }
@@ -107,7 +121,7 @@ function spawnAcpJsonRpcProcess(options) {
         stop: () => (stopping = !0, exited ? Promise.resolve() : (stopPromise ??= new Promise(resolveStopWait => {
             resolveStop = resolveStopWait, killTimer = setTimeout(() => {
                 child.kill("SIGKILL"), resolveStopWait()
-            }, sht), child.kill("SIGTERM")
+            }, Wpt), child.kill("SIGTERM")
         }), stopPromise))
     }
 }

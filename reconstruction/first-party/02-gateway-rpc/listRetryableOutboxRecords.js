@@ -1,21 +1,20 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: listRetryableOutboxRecords  (minified: vme, daemon.pretty.js:38063)
+// symbol: listRetryableOutboxRecords  (minified: xpe, daemon.pretty.js:37919)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.3.1 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
-// locals: 8 renamed — 2 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.3.1 — first release whose bundle holds this declaration; body changed in v0.8.0, v0.9.1 (maps/history_daemon.json)
+// locals: 7 renamed — 1 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 async function listRetryableOutboxRecords(paths, maxAttempts = 5) {
-    let pendingQueue = await bme(paths),
+    let pendingQueue = await loadOutboxPendingIndex(paths),
         records = [];
     for (let queueEntry of pendingQueue.values()) {
         if (queueEntry.status === "failed" && queueEntry.attempts >= maxAttempts || queueEntry.status !== "pending" && queueEntry.status !== "failed") continue;
         let outboxRecord = await readOutboxRecord(paths, queueEntry.channel_kind, queueEntry.record_id);
         if (outboxRecord) {
             if (outboxRecord.status !== "pending" && outboxRecord.status !== "failed") {
-                let outboxPendingQueuePath = resolveOutboxPendingQueuePath(paths),
-                    queueCache = Gh.get(outboxPendingQueuePath);
+                let queueCache = Fv.get(paths.outboxDir);
                 queueCache?.load && queueCache.map.delete(queueEntry.record_id);
                 continue
             }

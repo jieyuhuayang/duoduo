@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 12-runtime-agy
-// symbol: flattenAcpContentText  (minified: _u, daemon.pretty.js:65033)
+// symbol: flattenAcpContentText  (minified: Jc, daemon.pretty.js:64618)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.1 — first release whose bundle holds this declaration; body changed in v0.9.0 (maps/history_daemon.json)
 // locals: 2 renamed — 0 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)

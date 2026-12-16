@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 08-cadence-subconscious
-// symbol: loadSubconsciousPartitions  (minified: Ek, daemon.pretty.js:68700)
+// symbol: loadSubconsciousPartitions  (minified: QS, daemon.pretty.js:68531)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.8.1 (maps/history_daemon.json)
+// since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.3.1, v0.8.1, v0.9.1 (maps/history_daemon.json)
 // locals: 12 renamed — 1 from the code at the binding (rule), 11 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -9,19 +9,19 @@
 async function loadSubconsciousPartitions(paths) {
     let dirEntries;
     try {
-        dirEntries = await Tl.readdir(paths.subconsciousDir, {
+        dirEntries = await ll.readdir(paths.subconsciousDir, {
             withFileTypes: !0
         })
     } catch {
         return []
     }
-    let partitionNames = dirEntries.filter(dirEntry => dirEntry.isDirectory() && !TJ.has(dirEntry.name)).map(dirEntry => dirEntry.name),
+    let partitionNames = dirEntries.filter(dirEntry => dirEntry.isDirectory()).map(directory => directory.name),
         partitions = [];
     for (let partitionName of partitionNames) {
-        let partitionDir = YO.join(paths.subconsciousDir, partitionName),
-            claudeMdPath = YO.join(partitionDir, "CLAUDE.md");
+        let partitionDir = NO.join(paths.subconsciousDir, partitionName),
+            claudeMdPath = NO.join(partitionDir, "CLAUDE.md");
         try {
-            await Tl.access(claudeMdPath)
+            await ll.access(claudeMdPath)
         } catch {
             continue
         }

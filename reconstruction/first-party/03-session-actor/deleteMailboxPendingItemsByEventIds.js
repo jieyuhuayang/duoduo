@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: deleteMailboxPendingItemsByEventIds  (minified: Wo, daemon.pretty.js:34076)
+// symbol: deleteMailboxPendingItemsByEventIds  (minified: Ws, daemon.pretty.js:34189)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.3.1 — first release whose bundle holds this declaration; body changed in v0.5.4 (maps/history_daemon.json)
 // locals: 10 renamed — 3 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -12,7 +12,7 @@ async function deleteMailboxPendingItemsByEventIds(paths, sessionKey, eventIds) 
     let sessionMailboxPendingDir = resolveSessionMailboxPendingDir(paths, sessionKey),
         entries;
     try {
-        entries = await Ar.readdir(sessionMailboxPendingDir)
+        entries = await Po.readdir(sessionMailboxPendingDir)
     } catch {
         return
     }
@@ -23,14 +23,14 @@ async function deleteMailboxPendingItemsByEventIds(paths, sessionKey, eventIds) 
         if (!fileName.endsWith(".item.json")) continue;
         let eventId;
         try {
-            let content = await Ar.readFile(fa.join(sessionMailboxPendingDir, fileName), "utf8");
+            let content = await Po.readFile(mc.join(sessionMailboxPendingDir, fileName), "utf8");
             eventId = JSON.parse(content).event_id ?? void 0
         } catch {
             continue
         }
         if (eventId !== void 0 && remainingIds.has(eventId)) {
             try {
-                await Ar.unlink(fa.join(sessionMailboxPendingDir, fileName))
+                await Po.unlink(mc.join(sessionMailboxPendingDir, fileName))
             } catch {}
             size -= 1
         }

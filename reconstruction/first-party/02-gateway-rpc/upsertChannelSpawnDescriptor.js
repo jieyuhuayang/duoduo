@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: upsertChannelSpawnDescriptor  (minified: NIt, daemon.pretty.js:96886)
+// symbol: upsertChannelSpawnDescriptor  (minified: GRt, daemon.pretty.js:95256)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.5.0 — first release whose bundle holds this declaration; body changed in v0.6.0, v0.7.0, v0.8.3, v0.8.4, v0.8.7 (maps/history_daemon.json)
 // locals: 20 renamed — 5 from the code at the binding (rule), 15 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -16,9 +16,9 @@ async function upsertChannelSpawnDescriptor(paths, sessionIndex, params) {
         ok: !1,
         reason: `Invalid channel_id "${trimmed}". Must match [A-Za-z0-9_-]{1,128}.`
     };
-    if (channelKind.toLowerCase() === oi) return {
+    if (channelKind.toLowerCase() === qr) return {
         ok: !1,
-        reason: `"${oi}" is a reserved name for the global config file (kernel/config/${oi}.md), not a channel kind. Pick a different channel_kind.`
+        reason: `"${qr}" is a reserved name for the global config file (kernel/config/${qr}.md), not a channel kind. Pick a different channel_kind.`
     };
     let sessionKey = params.session_key?.trim();
     if (sessionKey !== void 0 && classifySessionKey(sessionKey) !== "channel") return {
@@ -42,9 +42,9 @@ async function upsertChannelSpawnDescriptor(paths, sessionIndex, params) {
         ok: !1,
         reason: "runtime is required on first-time channel.spawn (no prior descriptor to inherit from)."
     };
-    if (!IAe.includes(runtime)) return {
+    if (!CCe.includes(runtime)) return {
         ok: !1,
-        reason: `Unsupported runtime "${runtime}". Must be one of: ${IAe.join(", ")}.`
+        reason: `Unsupported runtime "${runtime}". Must be one of: ${CCe.join(", ")}.`
     };
     if (channelDescriptor && runtime !== channelDescriptor.runtime) {
         let conflict = await checkChannelRuntimeRebindConflict(paths, sessionIndex, trimmed, runtime);
@@ -58,7 +58,7 @@ async function upsertChannelSpawnDescriptor(paths, sessionIndex, params) {
         ok: !1,
         reason: "cwd_abs is required on first-time channel.spawn (no prior descriptor to inherit from)."
     };
-    if (!Wi.isAbsolute(cwd)) return {
+    if (!Oi.isAbsolute(cwd)) return {
         ok: !1,
         reason: `cwd_abs must be an absolute path (got "${cwd}").`
     };
@@ -69,14 +69,14 @@ async function upsertChannelSpawnDescriptor(paths, sessionIndex, params) {
     };
     let requireMention = params.require_mention !== void 0 ? params.require_mention : channelDescriptor?.require_mention,
         displayName = params.display_name ?? channelDescriptor?.display_name;
-    if (displayName?.trim() === Vn) return {
+    if (displayName?.trim() === An) return {
         ok: !1,
-        reason: `"${Vn}" is reserved for the main session and cannot be set by channel.spawn. Nothing was written. Spawn with another display name; the owner makes a session main with: duoduo session alias <session_key> ${Vn} --move`
+        reason: `"${An}" is reserved for the main session and cannot be set by channel.spawn. Nothing was written. Spawn with another display name; the owner makes a session main with: duoduo session alias <session_key> ${An} --move`
     };
     let boundBy = params.bound_by?.trim() || channelDescriptor?.bound_by,
         boundAt = new Date().toISOString();
     try {
-        await tme(paths, {
+        await ope(paths, {
             channel_id: trimmed,
             channel_kind: channelKind,
             display_name: displayName,

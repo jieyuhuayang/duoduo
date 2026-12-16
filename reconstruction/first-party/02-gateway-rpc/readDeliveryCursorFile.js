@@ -1,7 +1,7 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: readDeliveryCursorFile  (minified: Ake, daemon.pretty.js:66651)
+// symbol: readDeliveryCursorFile  (minified: ZSe, daemon.pretty.js:66401)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
+// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.9.1 (maps/history_daemon.json)
 // locals: 12 renamed — 3 from the code at the binding (rule), 9 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
@@ -9,11 +9,11 @@
 async function readDeliveryCursorFile(paths, sessionKey, consumerId) {
     let deliveryCursorPath = resolveDeliveryCursorPath(paths, sessionKey, consumerId);
     try {
-        let content = await Yht.readFile(deliveryCursorPath, "utf8"),
+        let content = await fht.readFile(deliveryCursorPath, "utf8"),
             parsed = JSON.parse(content);
         if (parsed.session_key !== sessionKey) return null;
-        let optimisticLastOutboxId = typeof parsed.optimistic_last_outbox_id == "string" ? parsed.optimistic_last_outbox_id : typeof parsed.last_outbox_id == "string" ? parsed.last_outbox_id : void 0,
-            optimisticLastOutboxCreatedAt = typeof parsed.optimistic_last_outbox_created_at == "string" ? parsed.optimistic_last_outbox_created_at : typeof parsed.last_outbox_created_at == "string" ? parsed.last_outbox_created_at : void 0,
+        let optimisticLastOutboxId = typeof parsed.optimistic_last_outbox_id == "string" ? parsed.optimistic_last_outbox_id : void 0,
+            optimisticLastOutboxCreatedAt = typeof parsed.optimistic_last_outbox_created_at == "string" ? parsed.optimistic_last_outbox_created_at : void 0,
             ackLastOutboxId = typeof parsed.ack_last_outbox_id == "string" ? parsed.ack_last_outbox_id : void 0,
             ackLastOutboxCreatedAt = typeof parsed.ack_last_outbox_created_at == "string" ? parsed.ack_last_outbox_created_at : void 0,
             optimisticReplayOffset = typeof parsed.optimistic_replay_offset == "number" ? parsed.optimistic_replay_offset : void 0,

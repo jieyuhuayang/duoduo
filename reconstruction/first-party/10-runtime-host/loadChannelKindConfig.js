@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 10-runtime-host
-// symbol: loadChannelKindConfig  (minified: au, daemon.pretty.js:38163)
+// symbol: loadChannelKindConfig  (minified: Ja, daemon.pretty.js:38018)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.7.0 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
 // locals: 7 renamed — 1 from the code at the binding (rule), 6 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,17 +9,17 @@
 
 async function loadChannelKindConfig(channelConfigDir, channelKind) {
     let normalizedKind = channelKind.trim().toLowerCase();
-    if (!Dst(normalizedKind)) return logWarnMessage(`[channel-config] invalid channel kind "${channelKind}"`), null;
-    let filePath = Rme.join(channelConfigDir, `${normalizedKind}.md`),
-        readResult = await Tme(filePath);
+    if (!Vot(normalizedKind)) return logWarnMessage(`[channel-config] invalid channel kind "${channelKind}"`), null;
+    let filePath = Ppe.join(channelConfigDir, `${normalizedKind}.md`),
+        readResult = await Ope(filePath);
     if (readResult.status !== "ok") return null;
     let channelConfigFields = parseChannelConfigFields(readResult.data);
-    TT(filePath, channelConfigFields.claudeModelProfileIssues), TT(filePath, channelConfigFields.claudeModelAliasIssues, "claude.model_aliases");
-    let channelPrompt = Mst(readResult.body);
+    $I(filePath, channelConfigFields.claudeModelProfileIssues), $I(filePath, channelConfigFields.claudeModelAliasIssues, "claude.model_aliases");
+    let channelPrompt = Hot(readResult.body);
     return {
         channel_kind: normalizedKind,
         ...channelConfigFields,
         channel_prompt: channelPrompt,
-        kind_config: wT(readResult.data, normalizedKind, filePath)
+        kind_config: wI(readResult.data, normalizedKind, filePath)
     }
 }

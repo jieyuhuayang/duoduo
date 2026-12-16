@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 00-daemon-entry
-// symbol: createSessionMcpRegistry  (minified: Np, daemon.pretty.js:64953)
+// symbol: createSessionMcpRegistry  (minified: dp, daemon.pretty.js:64538)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.9.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 6 renamed — 1 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,7 +11,7 @@ function createSessionMcpRegistry() {
     let map = new Map;
     return {
         mint(serverFactory, factoryArg) {
-            let token = Xmt(Qmt).toString("base64url");
+            let token = lmt(cmt).toString("base64url");
             return map.set(token, () => serverFactory(factoryArg)), token
         },
         revoke(revokedToken) {

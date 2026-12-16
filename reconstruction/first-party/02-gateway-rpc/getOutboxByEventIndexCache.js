@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: getOutboxByEventIndexCache  (minified: gst, daemon.pretty.js:37550)
+// symbol: getOutboxByEventIndexCache  (minified: Pot, daemon.pretty.js:37493)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in v0.8.0 (maps/history_daemon.json)
 // locals: 4 renamed — 1 from the code at the binding (rule), 3 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -8,10 +8,10 @@
 
 function getOutboxByEventIndexCache(paths) {
     let outboxByEventIndexPath = resolveOutboxByEventIndexPath(paths),
-        cachedIndex = D2.get(outboxByEventIndexPath);
+        cachedIndex = Hq.get(outboxByEventIndexPath);
     if (cachedIndex) return cachedIndex;
     let newIndex = {
         map: new Map
     };
-    return D2.set(outboxByEventIndexPath, newIndex), newIndex
+    return Hq.set(outboxByEventIndexPath, newIndex), newIndex
 }

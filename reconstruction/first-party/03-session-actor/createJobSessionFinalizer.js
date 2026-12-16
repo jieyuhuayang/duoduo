@@ -1,10 +1,11 @@
 // duoduo reconstruction — subsystem: 03-session-actor
-// symbol: createJobSessionFinalizer  (minified: vCe, daemon.pretty.js:82785)
+// symbol: createJobSessionFinalizer  (minified: EPe, daemon.pretty.js:81632)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
-// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.8.7 (maps/history_daemon.json)
-// locals: 82 renamed — 30 from the code at the binding (rule), 52 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
+// since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.1, v0.8.7, v0.9.1 (maps/history_daemon.json)
+// locals: 85 renamed — 31 from the code at the binding (rule), 54 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
 // changelog v0.8.0 (medium): Job results went nowhere when the job had no explicit audience; the owner is now the default, and a job can no longer disappear without a trace.
 // changelog v0.8.7 (high): A job outcome whose owner cannot take it goes to main, marked as a stand-in delivery.
+// changelog v0.9.1 (medium): A repeated trigger after a successful job run could rewrite the job's last result as failed.
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
@@ -43,12 +44,12 @@ function createJobSessionFinalizer(deps) {
                 consumeRunAt,
                 expectedClaimCursor
             });
-            return result === mW ? (logInfoMessage(`[session-manager] job gone at finalize (${label}) — state frozen`, {
+            return result === m6 ? (logInfoMessage(`[session-manager] job gone at finalize (${label}) — state frozen`, {
                 jobId,
                 sessionKey
             }), {
                 kind: "gone"
-            }) : result === hW ? (logWarnMessage(`[session-manager] stale finalize (${label}) — a fresh claim owns the sidecar; nothing written`, {
+            }) : result === h6 ? (logWarnMessage(`[session-manager] stale finalize (${label}) — a fresh claim owns the sidecar; nothing written`, {
                 jobId,
                 sessionKey,
                 claimCursor: expectedClaimCursor
@@ -155,6 +156,16 @@ function createJobSessionFinalizer(deps) {
                     break
                 }
                 case "ZERO_FED": {
+                    let state = (await jobManager.getJob(jobId))?.state,
+                        lastRunStartedMs = Date.parse(state?.last_run_started_at ?? ""),
+                        claimCursorMs = Date.parse(claimCursor ?? "");
+                    if (state?.last_scheduled_at === claimCursor && Number.isFinite(lastRunStartedMs) && Number.isFinite(claimCursorMs) && lastRunStartedMs >= claimCursorMs) {
+                        logInfoMessage("[session-manager] zero-fed re-drive of a claim that already ran — finalize skipped", {
+                            jobId,
+                            sessionKey
+                        });
+                        break
+                    }
                     await finalizeJobStateSafely(jobId, sessionKey, {
                         last_result: "failure",
                         last_error: "zero-fed run — no items merged"

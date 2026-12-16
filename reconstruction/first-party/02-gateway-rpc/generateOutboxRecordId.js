@@ -1,10 +1,10 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: generateOutboxRecordId  (minified: pst, daemon.pretty.js:37399)
+// symbol: generateOutboxRecordId  (minified: Iot, daemon.pretty.js:37344)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.2.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // NOTE: readable extract from daemon.recon.js; references other top-level
 // symbols. The runnable artifact is recon/daemon.recon.js (provably equivalent).
 
 function generateOutboxRecordId() {
-    return `obx_${dst.randomUUID()}`
+    return `obx_${Eot.randomUUID()}`
 }

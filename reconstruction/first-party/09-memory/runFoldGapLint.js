@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: runFoldGapLint  (minified: R0e, daemon.pretty.js:70694)
+// symbol: runFoldGapLint  (minified: d0e, daemon.pretty.js:70525)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 3 renamed — 1 from the code at the binding (rule), 2 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -17,8 +17,8 @@ function runFoldGapLint(memoryDir, referenceMs) {
         newestFragmentMs: newestFragmentMtimeMs,
         referenceMs,
         selected: [{
-            kind: nr.FOLD_GAP,
-            partition: x0e,
+            kind: Vn.FOLD_GAP,
+            partition: l0e,
             pendingFilename: "fold-gap.md.pending",
             pendingBody: renderFoldGapBody()
         }]

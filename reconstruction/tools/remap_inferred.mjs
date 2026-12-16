@@ -57,20 +57,36 @@ const pairing = PAIRING ? JSON.parse(fs.readFileSync(PAIRING, "utf8")).pairs : n
 const align = ALIGN ? JSON.parse(fs.readFileSync(ALIGN, "utf8")).pairs : null;
 const anchoredPair = (o) => (align?.[o]?.anchored ? align[o].new : null);
 
-// two old names carried onto one new declaration would silently drop one of them
-const out = new Proxy({}, { set(o, k, v) { if (Object.hasOwn(o, k) && o[k] !== v) throw new Error(`${k} would carry both ${o[k]} and ${v}`); o[k] = v; return true; } });
-const carried = [], renamed = [], needsAnchor = [], ambiguous = [], aligned = [], conflicts = [];
+// Two old names can claim one new declaration: identical twin bodies in OLD of
+// which upstream deleted one (v0.9.0 -> v0.9.1: normalizeIncludePathKey and
+// normalizeDirPathForCompare, the second's only caller removed with
+// additionalDirectories). Carrying both would silently drop one of them, so
+// every claim is collected first: a contested declaration goes to the one
+// claimant the statement alignment pairs, anchored, with it; the others are not
+// carried and stay RE-ANCHOR (COLLISION below). Without such a claimant, or
+// with more than one, none is carried.
+const out = {};
+const claims = new Map();
+const claim = (n, o, real, rec) => { if (!claims.has(n)) claims.set(n, []); claims.get(n).push({ o, real, rec }); };
+const carried = [], renamed = [], needsAnchor = [], ambiguous = [], aligned = [], conflicts = [], collisions = [];
 for (const [oldMangled, real] of Object.entries(inferred)) {
   const m = fp.matched[oldMangled];
   const al = anchoredPair(oldMangled);
   if (!m) { needsAnchor.push([oldMangled, real]); continue; }
   if (!m.unique) {
-    if (al && m.new.includes(al)) { out[al] = real; aligned.push([oldMangled, al, real, m.new]); continue; }
+    if (al && m.new.includes(al)) { claim(al, oldMangled, real, () => aligned.push([oldMangled, al, real, m.new])); continue; }
     ambiguous.push([oldMangled, real, m.new]); continue;
   }
   if (al && al !== m.new) { conflicts.push([oldMangled, real, m.new, al]); continue; }
-  out[m.new] = real;
-  (m.new === oldMangled ? carried : renamed).push([oldMangled, m.new, real]);
+  claim(m.new, oldMangled, real, () => (m.new === oldMangled ? carried : renamed).push([oldMangled, m.new, real]));
+}
+for (const [n, cs] of claims) {
+  const reals = new Set(cs.map((c) => c.real));
+  if (reals.size === 1) { out[n] = cs[0].real; for (const c of cs) c.rec(); continue; }
+  const win = cs.filter((c) => anchoredPair(c.o) === n);
+  const winner = win.length === 1 ? win[0] : null;
+  if (winner) { out[n] = winner.real; winner.rec(); }
+  for (const c of cs) if (c !== winner) { collisions.push([c.o, c.real, n, winner ? winner.real : null]); needsAnchor.push([c.o, c.real]); }
 }
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 
@@ -78,6 +94,7 @@ for (const [o, n, r] of renamed) console.error(`  remap    ${o} -> ${n}  (${r})`
 for (const [o, n, r, c] of aligned) console.error(`  aligned  ${o} -> ${n}  (${r}; twin body, candidates ${JSON.stringify(c)}, picked by statement alignment)`);
 for (const [o, r, f, a] of conflicts) console.error(`  CONFLICT ${o} (${r}) -> fingerprint ${f}, statement alignment ${a} — not carried; read both bodies and pick one by hand`);
 for (const [o, , r] of carried) console.error(`  unchanged ${o}          (${r})`);
+for (const [o, r, n, w] of collisions) console.error(`  COLLISION ${o} (${r}) -> ${n}, which ${w ? `goes to ${w} (statement alignment)` : "no claimant is aligned with"} — not carried; RE-ANCHOR it or drop the name if its declaration is gone`);
 const proposed = {};
 const propose = (o, r) => {
   const p = pairing?.[o];
@@ -98,4 +115,4 @@ if (pairing) {
 }
 console.error(`remapped ${Object.keys(out).length}/${Object.keys(inferred).length}` +
   (aligned.length ? `  (${aligned.length} twin bodies by statement alignment)` : "") +
-  (needsAnchor.length || ambiguous.length || conflicts.length ? `  (${needsAnchor.length} need re-anchoring, ${ambiguous.length} ambiguous, ${conflicts.length} conflicts)` : ""));
+  (needsAnchor.length || ambiguous.length || conflicts.length ? `  (${needsAnchor.length} need re-anchoring${collisions.length ? `, ${collisions.length} of them collisions` : ""}, ${ambiguous.length} ambiguous, ${conflicts.length} conflicts)` : ""));

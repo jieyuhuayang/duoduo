@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 02-gateway-rpc
-// symbol: describeShareSpineCatProblem  (minified: PRe, daemon.pretty.js:92796)
+// symbol: describeShareSpineCatProblem  (minified: vRe, daemon.pretty.js:91183)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.10 — first release whose bundle holds this declaration; body changed in no later release (maps/history_daemon.json)
 // locals: 5 renamed — 0 from the code at the binding (rule), 5 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -9,11 +9,11 @@
 
 function describeShareSpineCatProblem(params) {
     if (isRecord(params) && Object.hasOwn(params, "show")) {
-        if (!vG(params.show) || !vG(params.date) || params.json !== !0) return `${IRe} Nothing was read.`;
-        let extraShowKey = Object.keys(params).find(showKey => !Svt.includes(showKey));
-        return extraShowKey === void 0 ? null : `${IRe} "${extraShowKey}" is not accepted beside "show". Nothing was read.`
+        if (!NJ(params.show) || !NJ(params.date) || params.json !== !0) return `${_Re} Nothing was read.`;
+        let extraShowKey = Object.keys(params).find(showKey => !Vbt.includes(showKey));
+        return extraShowKey === void 0 ? null : `${_Re} "${extraShowKey}" is not accepted beside "show". Nothing was read.`
     }
-    if (!isRecord(params) || !vG(params.session) || params.json !== !0) return `${RRe} Nothing was read.`;
-    let extraKey = Object.keys(params).find(paramKey => !TRe.includes(paramKey));
-    return extraKey === void 0 ? null : `${RRe} "${extraKey}" is not accepted here. Nothing was read.`
+    if (!isRecord(params) || !NJ(params.session) || params.json !== !0) return `${yRe} Nothing was read.`;
+    let extraKey = Object.keys(params).find(paramKey => !bRe.includes(paramKey));
+    return extraKey === void 0 ? null : `${yRe} "${extraKey}" is not accepted here. Nothing was read.`
 }

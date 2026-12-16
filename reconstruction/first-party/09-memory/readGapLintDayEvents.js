@@ -1,5 +1,5 @@
 // duoduo reconstruction — subsystem: 09-memory
-// symbol: readGapLintDayEvents  (minified: o0e, daemon.pretty.js:70112)
+// symbol: readGapLintDayEvents  (minified: VEe, daemon.pretty.js:69943)
 // name: INFERRED — hand-derived from the body, not upstream's name (maps/inferred_daemon.json)
 // since: v0.8.0 — first release whose bundle holds this declaration; body changed in v0.8.4 (maps/history_daemon.json)
 // locals: 8 renamed — 1 from the code at the binding (rule), 7 proposed by an LLM reading the body; descriptive, not evidence (maps/locals_daemon.json)
@@ -11,7 +11,7 @@ function readGapLintDayEvents(filePath) {
     let events = [],
         content;
     try {
-        content = Eu.readFileSync(filePath, "utf8")
+        content = lu.readFileSync(filePath, "utf8")
     } catch (err) {
         return {
             events,
@@ -28,12 +28,12 @@ function readGapLintDayEvents(filePath) {
             continue
         }
         if (typeof event.ts != "string") continue;
-        let msOfDay = aN(event.ts);
+        let msOfDay = BO(event.ts);
         if (msOfDay === null) continue;
         let sourceKind = event.source?.kind;
-        typeof sourceKind != "string" || sourceKind === "" || Vy.has(sourceKind) || events.push({
+        typeof sourceKind != "string" || sourceKind === "" || vy.has(sourceKind) || events.push({
             msOfDay,
-            interaction: S_t.has(event.type ?? "")
+            interaction: Lyt.has(event.type ?? "")
         })
     }
     return {
