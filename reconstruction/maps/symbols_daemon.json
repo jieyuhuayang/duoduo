@@ -6205,7 +6205,7 @@
       "bytes": 403,
       "signature": "4dfcc4b626e7c0bf5def"
     },
-    "collectGrokToolCallNames": {
+    "resolveGrokToolCallName": {
       "mangled": "xmt",
       "line": 64854,
       "endLine": 64857,

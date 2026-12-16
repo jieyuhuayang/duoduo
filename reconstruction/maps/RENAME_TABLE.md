@@ -980,7 +980,7 @@
 | `pSe` | `grokClientHooks` | __export | 64820 | v0.9.0 |
 | `Smt` | `decideGrokToolGate` | inferred | 64829 | v0.9.0 |
 | `AS` | `grokAcpExtMethod` | __export | 64849 | v0.7.1 |
-| `xmt` | `collectGrokToolCallNames` | inferred | 64854 | v0.7.1 |
+| `xmt` | `resolveGrokToolCallName` | inferred | 64854 | v0.7.1 |
 | `gSe` | `canonicalGrokToolName` | __export | 64859 | v0.9.0 |
 | `Emt` | `mapGrokUsageToDrainUsage` | inferred | 64866 | v0.7.1 |
 | `NS` | `createGrokAcpAdapter` | __export | 64925 | v0.7.1 |

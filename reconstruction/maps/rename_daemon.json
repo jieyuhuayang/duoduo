@@ -774,7 +774,7 @@
   "TCe": "READ_ONLY_METHOD_ERROR",
   "xxt": "renderRuntimeUnavailableGuidance",
   "ES": "parseScheduleDurationMs",
-  "xmt": "collectGrokToolCallNames",
+  "xmt": "resolveGrokToolCallName",
   "Zmt": "listSelectableJobRuntimes",
   "iW": "initViewSessionsToolModule",
   "pW": "initRemindDuoduoToolModule",

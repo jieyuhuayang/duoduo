@@ -2862,7 +2862,7 @@
    "innerAnonymous": 0,
    "refs": [
     "coerceToPlainObject",
-    "collectGrokToolCallNames"
+    "resolveGrokToolCallName"
    ],
    "refsUnnamed": [
     "D6"
@@ -3840,13 +3840,13 @@
    "refsUnnamed": [],
    "refBy": [
     "canonicalGrokToolName",
-    "collectGrokToolCallNames",
     "createAgyAcpAdapter",
     "createGrokAcpAdapter",
     "decideGrokToolGate",
     "mapAgyUsageToDrainUsage",
     "mapGrokUsageToDrainUsage",
     "parseAgyConfigOptions",
+    "resolveGrokToolCallName",
     "unwrapAgyCallMcpTool"
    ],
    "refByUnnamed": [
@@ -3935,30 +3935,6 @@
     ".md"
    ],
    "strings": []
-  },
-  "collectGrokToolCallNames": {
-   "mangled": "xmt",
-   "line": 64854,
-   "kind": "function",
-   "inner": [],
-   "innerAnonymous": 1,
-   "refs": [
-    "coerceToPlainObject"
-   ],
-   "refsUnnamed": [],
-   "refBy": [
-    "canonicalGrokToolName"
-   ],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [
-    "x.ai/tool"
-   ],
-   "strings": [
-    "string"
-   ]
   },
   "collectInstructionsInputs": {
    "mangled": "tCe",
@@ -25672,6 +25648,30 @@
     "inaccessible"
    ]
   },
+  "resolveGrokToolCallName": {
+   "mangled": "xmt",
+   "line": 64854,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "coerceToPlainObject"
+   ],
+   "refsUnnamed": [],
+   "refBy": [
+    "canonicalGrokToolName"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [
+    "x.ai/tool"
+   ],
+   "strings": [
+    "string"
+   ]
+  },
   "resolveIngressWorkspace": {
    "mangled": "PCe",
    "line": 94074,
@@ -31557,7 +31557,7 @@
    "createGrokAcpAdapter"
   ],
   "x.ai/tool": [
-   "collectGrokToolCallNames"
+   "resolveGrokToolCallName"
   ],
   "~/": [
    "isBoardIncludePathCandidate",
@@ -41254,7 +41254,7 @@
    "createGrokAcpAdapter"
   ],
   "x.ai/tool": [
-   "collectGrokToolCallNames"
+   "resolveGrokToolCallName"
   ],
   "xhigh": [
    "initProtocolEffortModule"

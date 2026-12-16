@@ -2935,26 +2935,6 @@
       "src": "llm"
     }
   ],
-  "collectGrokToolCallNames": [
-    {
-      "ctx": "863388477d1da9e9",
-      "occ": 0,
-      "name": "toolCall",
-      "src": "llm"
-    },
-    {
-      "ctx": "4921a85f84d58cc2",
-      "occ": 0,
-      "name": "meta",
-      "src": "llm"
-    },
-    {
-      "ctx": "1212a56f6c70c075",
-      "occ": 0,
-      "name": "candidate",
-      "src": "llm"
-    }
-  ],
   "collectInstructionsInputs": [
     {
       "ctx": "da2c2d5769f5f62d",
@@ -28212,6 +28192,26 @@
       "ctx": "6faf78e79ca3cb82",
       "occ": 0,
       "name": "stats",
+      "src": "llm"
+    }
+  ],
+  "resolveGrokToolCallName": [
+    {
+      "ctx": "863388477d1da9e9",
+      "occ": 0,
+      "name": "toolCall",
+      "src": "llm"
+    },
+    {
+      "ctx": "4921a85f84d58cc2",
+      "occ": 0,
+      "name": "meta",
+      "src": "llm"
+    },
+    {
+      "ctx": "1212a56f6c70c075",
+      "occ": 0,
+      "name": "candidate",
       "src": "llm"
     }
   ],

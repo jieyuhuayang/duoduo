@@ -9986,23 +9986,6 @@
         "length"
       ]
     },
-    "collectGrokToolCallNames": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "string",
-        "x.ai/tool"
-      ],
-      "props": [
-        "_meta",
-        "find",
-        "kind",
-        "length",
-        "name",
-        "title",
-        "toolName"
-      ]
-    },
     "listSelectableJobRuntimes": {
       "kind": "function",
       "params": 0,
@@ -13860,6 +13843,23 @@
         "sessionKey"
       ],
       "values": []
+    },
+    "resolveGrokToolCallName": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "string",
+        "x.ai/tool"
+      ],
+      "props": [
+        "_meta",
+        "find",
+        "kind",
+        "length",
+        "name",
+        "title",
+        "toolName"
+      ]
     }
   }
 }

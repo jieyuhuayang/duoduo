@@ -1111,16 +1111,6 @@
    "firstSeen": "0.5.5",
    "changedIn": []
   },
-  "collectGrokToolCallNames": {
-   "mangled": "xmt",
-   "firstSeen": "0.7.1",
-   "changedIn": [
-    "0.9.0"
-   ],
-   "similarSteps": [
-    "0.9.0:0.826"
-   ]
-  },
   "collectInstructionsInputs": {
    "mangled": "tCe",
    "firstSeen": "0.5.1",
@@ -5618,6 +5608,16 @@
    "mangled": "Tp",
    "firstSeen": "0.2.0",
    "changedIn": []
+  },
+  "resolveGrokToolCallName": {
+   "mangled": "xmt",
+   "firstSeen": "0.7.1",
+   "changedIn": [
+    "0.9.0"
+   ],
+   "similarSteps": [
+    "0.9.0:0.826"
+   ]
   },
   "resolveIngressWorkspace": {
    "mangled": "PCe",
