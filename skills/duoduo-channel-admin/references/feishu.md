@@ -12,6 +12,7 @@ card behavior, owner DM, `/setup` routing, 200340 errors, reset, or any
 - v0.5 `/setup` routing matrix (owner DM / secondary DM / group)
 - Owner DM contract (auto-spawn, automatic `main` claim)
 - A second app, forwarding chats, `send` (separate references)
+- A message sent while a turn runs
 - `FEISHU_BOT_OWNER` + security hygiene
 - 200340 error triage
 - Reset a bound channel (when descriptor or session is stale)
@@ -68,9 +69,9 @@ operator identity). Read the matrix top-to-bottom; the first match wins.
 | chatType | configured? | descriptor        | operator           | behavior                                                        |
 | -------- | ----------- | ----------------- | ------------------ | --------------------------------------------------------------- |
 | group    | no          | —                 | any allowlisted    | full setup card; ⌂ workspace-root option shown AND pre-selected as the default project |
-| group    | yes         | bound_by present  | bound_by           | compact rebind card (mention toggle only)                       |
+| group    | yes         | bound_by present  | bound_by           | full card, current values preselected (before 0.10.0: mention toggle only) |
 | group    | yes         | bound_by present  | other              | plain-text refusal                                              |
-| group    | yes         | no bound_by       | allowlisted        | compact rebind card                                             |
+| group    | yes         | no bound_by       | allowlisted        | the same card                                                   |
 | group    | yes         | no bound_by       | not allowlisted    | plain-text refusal                                              |
 | p2p      | no          | —                 | owner (zero-config: any sender, only under DM policy `open\|pairing`) | auto-spawn to defaultWorkDir (owner DM; see below)           |
 | p2p      | no          | —                 | non-owner          | setup card (no ⌂)                                              |
@@ -107,9 +108,8 @@ The bot owner's DM is the **zero-prerequisite control surface**:
 - Changing an existing chat's runtime through the setup card is refused
   while that chat's session is bound to another runtime; the refusal lists
   the sessions. `/clear` first, then re-run the setup card.
-- **Pi is always listed, and "available" is not "ready".** Pi is
-  embedded, so it never fails a probe — but it has no default model, and
-  a pi session refuses every message until one is set. The bind
+- **Pi appears when the daemon can run `pi --version` at startup.**
+  A Pi session also needs a model and provider access. The bind
   confirmation carries the next step (`/model <provider>/<modelId>`);
   see [pi-runtime.md](../../duoduo-runtime-admin/references/pi-runtime.md).
 - The owner is the open_id the plugin reads at startup:
@@ -346,18 +346,37 @@ not hidden.
 There is no scroll or max-height option on Feishu's collapsible panel; a long
 turn expands to its full step list. This is deliberate.
 
-## Stale first-time card defense (v0.5)
+## A message sent while a turn runs
 
-The plugin re-calls `describeChannel` before every `channel.spawn`.
-If the channel is now `configured: true` AND the card click carries
-project or runtime fields (which the compact rebind card never
-exposes), the click is refused with "already configured; send /setup
-to re-bind". This prevents a stale first-time card (issued before
-binding) from bypassing the compact-rebind rules.
+From 0.10 (daemon and Feishu channel both), a person's message sent while the
+chat's session is working joins that turn, whether a person or a system event
+started it. The session need not finish first to answer. For a question it can
+answer now, it sends the answer at once and goes on with the work:
 
-When a user reports a "Setup failed: channel already configured"
-toast, the fix is simple: have them send `/setup` to get the current
-card, then click Start again.
+```bash
+duoduo channel feishu send [--instance <name>] --chat <chat_id> --reply-to <om_…> --text '<answer>'
+```
+
+- The channel supplies this command, with the ids filled in, on the line before
+  the message. Use it as given. `--instance` appears for a named instance.
+- The sent answer is already in the chat: leave it out of the final message.
+  The result of the work still goes in the final message as usual. If nothing
+  else is owed, end with Skip.
+- A message that stops or changes the work is followed from the next step on;
+  no separate confirmation is sent.
+- Commands, reactions and messages from other bots get no such line.
+- A codex session needs `ALADUO_CODEX_SANDBOX=danger-full-access` in
+  `~/.config/duoduo/.env`, then a daemon restart: the default
+  `workspace-write` sandbox does not let `send` or `ask` reach the channel. The
+  setting removes the sandbox for every codex session on the host, so ask the
+  owner before changing it.
+
+## Stale card defense
+
+The plugin reads the channel again before every write. If the group was bound
+after the card was sent, the click is checked against the same rule as `/setup`
+(the matrix above), and anyone else is refused with "not authorized to rebind
+this channel". Someone with the right sends `/setup` to get the current card.
 
 ## Group messages without `@bot` require an extra Feishu scope
 
@@ -388,7 +407,7 @@ Operator checklist when configuring `require_mention=false`:
 4. Restart the channel: `duoduo channel feishu stop && start`
 5. Re-test with a non-@ message in the group
 
-The setup card and rebind card render this hint inline below the
+The setup card renders this hint inline below the
 require_mention checker, and `duoduo channel feishu doctor`
 includes it in the manual checklist. If a user toggles the box but
 group messages still need @, this scope gap is the most likely cause.

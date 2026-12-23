@@ -51,16 +51,12 @@ binary or env from your shell.
 ## Common Keys
 
 - `ALADUO_LOG_LEVEL`
-- `ALADUO_LOG_RUNNER_THOUGHT_CHUNKS`
-- `ALADUO_LOG_SESSION_LIFECYCLE`
 - `ALADUO_TELEMETRY_ENABLED`
-- `ALADUO_LOG_RUNNER_TOOL_EVENTS`: off by default. When off, the daemon log does
-  not carry a line per `tool_use` / `tool_result`. **This is not a loss of the
-  record** — the Spine already stores both as `agent.tool_use` /
-  `agent.tool_result` with more detail than the log line had (the tool input and
-  the result summary). Read them with `duoduo spine cat` / `duoduo spine show`,
-  which also folds each call and its result into one entry. Turn the flag on only
-  to see `ephemeral` tool calls, which are the one shape the Spine skips.
+- `ALADUO_LOG_RUNNER_TOOL_EVENTS`, `ALADUO_LOG_RUNNER_THOUGHT_CHUNKS` and
+  `ALADUO_LOG_SESSION_LIFECYCLE`: removed in 0.10, a leftover value has no
+  effect there. For tool calls and results, read the Spine with
+  `duoduo spine cat` / `duoduo spine show`, which folds each call and its
+  result into one entry.
 - Per-drain timings are persisted in the usage ledger and read with the
   `usage.get` RPC (`perf` block). The `ALADUO_LOG_LATENCY_STAGES` stage log
   lines were removed in 0.9.1; a leftover value has no effect.
@@ -82,22 +78,46 @@ binary or env from your shell.
   for actors without a more-specific runtime declaration. Absent or empty
   means `claude`. Any other value, `void` included, stops the daemon at boot
   with a sentence naming it (before v0.8.4 it fell back to `claude` silently). Use a channel kind
-  descriptor when only one surface should change. `codex`, `grok` or `agy`
+  descriptor when only one surface should change. `codex`, `grok`, `agy` or `pi`
   here is a hard failure (the turn is refused) if the CLI is missing or does
   not answer `--version` — none falls back to Claude; a CLI that is not signed
   in fails its first turn with its own authentication error. Changing this key does not move
   existing sessions: a session bound to another runtime refuses its next turn
   until it is `/clear`ed or the key is reverted (see SKILL.md, "Switching a
   session's runtime").
-  `pi` never lacks an install (it ships inside duoduo), but a pi session with
-  no model pointer is the same hard-failure posture: an actionable error,
-  never a silent Claude run. See [pi-runtime.md](pi-runtime.md).
+  Pi requires the user's `pi` on the daemon's PATH and an explicit
+  model pointer. See [pi-runtime.md](pi-runtime.md).
 - `ALADUO_CODEX_SANDBOX` (codex is auto-detected from v0.5; there is
   no enable flag. See [codex-runtime.md](codex-runtime.md).)
-- `CLAUDE_CODE_EXECUTABLE`: explicit Claude Code runtime override for
-  the daemon. Use this when the SDK optional native binary did not install
-  but a compatible local `claude` executable is available. Prefer an absolute
-  path. After editing it, restart the daemon.
+- `CLAUDE_CODE_EXECUTABLE` selects the Claude Code executable. Prefer an
+  absolute path. Restart the daemon after editing this value. A broken
+  override stops selection, even when another copy is installed.
+
+### Claude Code on native daemon builds
+
+The local sign-in check and new Claude processes use the Claude Code
+binary supplied by the native kernel's optional platform dependency.
+A global installation or a copy in `~/.local/bin` does not change this
+selection. A compatible patch update can change the packaged binary.
+
+To use another installation, set `CLAUDE_CODE_EXECUTABLE`. A bare
+command name uses the service's PATH. If the override is invalid,
+correct it or remove it to restore the packaged default.
+
+The daemon can have a different PATH from an interactive shell. Choosing
+a program does not verify its login or CLI compatibility. An authentication
+error does not trigger a second attempt with another executable. Let the
+owner sign in through Claude Code or use their configured API provider.
+Never ask for a token in chat.
+
+Interactive setup warns when it cannot find the program, even with an API
+endpoint already configured. You can finish setup. A Claude session still
+needs the executable. Changing credentials cannot repair a missing program.
+
+If no program resolves, repair the selection or restore the optional
+dependency and resend the refused message. The daemon keeps the conversation
+and does not execute the refused message later. Project MCP servers in
+`.mcp.json` follow Claude Code's own settings and trust rules.
 
 ### Transport keys (v0.7.0 and later)
 
@@ -111,22 +131,20 @@ default.
 - `ALADUO_DAEMON_SOCKET`: absolute path override for the socket. Rarely
   needed. Note the OS caps a socket path at ~100 characters, and the
   daemon refuses to start rather than truncate.
-- `ALADUO_DAEMON_HOST` + `ALADUO_REMOTE_PORT` + `ALADUO_DAEMON_TOKEN`:
-  the **opt-in remote listener**, which carries the full interface and
-  requires the token on every request. All three must be present or it
-  does not start; the remote port must differ from the read-only port.
-  Generate the token with `duoduo daemon token new` — it prints once to
-  stdout and is stored with owner-only permissions. To rotate it, run
-  `duoduo daemon token new --force`, then `duoduo daemon restart -r
-  "<why>"`; from v0.8.10 the restart always takes the `.env` value, and
-  the old token stops working. **Before v0.7.0
-  `ALADUO_DAEMON_HOST` chose where the main port bound, and a
-  non-loopback value published an unauthenticated interface. That
-  configuration now fails closed.**
-- Remote *clients* set `ALADUO_DAEMON_URL` to the remote listener's
-  address plus their own `ALADUO_DAEMON_TOKEN`.
+- Native daemon builds (0.10 onward) accept management calls on the
+  local socket only. They ignore `ALADUO_DAEMON_HOST` and `ALADUO_REMOTE_PORT`
+  and warn once at startup if either has a value. Remove obsolete server
+  settings from the host configuration to silence the warning. The CLI
+  no longer offers `duoduo daemon token new`.
+- A client connecting to a pre-0.10 remote daemon can still use
+  `ALADUO_DAEMON_URL` and `ALADUO_DAEMON_TOKEN`. The CLI also recognizes
+  `ALADUO_WS_URL`. Keep those client settings if still in use.
+- On v0.7 through v0.9 only, the optional management listener required
+  a host, a distinct remote port and a token. Use the matching older CLI
+  for token management on those hosts.
 
-All of these need a daemon restart to take effect.
+Restart the daemon for changes to the active server settings. Dashboard
+sharing has its own controls and remains available.
 
 ## Experimental Flags (default OFF — opt in per host)
 
