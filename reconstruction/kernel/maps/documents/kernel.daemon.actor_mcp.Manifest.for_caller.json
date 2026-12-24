@@ -1,0 +1,567 @@
+{
+  "codex_context": [
+    "<aladuo:system-context>\nThe following is injected by the duoduo runtime. It is NOT part of the project codebase.\n\n## Runner System Prompt\n\n",
+    "\n</aladuo:system-context>"
+  ],
+  "codex_developer": [
+    "<aladuo:runtime-directives>\n<duoduo-reminder>\nYour duoduo runtime tools (ManageJob, RemindDuoduo, ViewSessions, QueueOutboundAttachment, Skip, Notify) are part of your tool surface. Invoke them the way your current tool list presents them — as direct tools under the `aladuo` namespace, or as `tools.<Name>(…)` inside `exec`.\nTool availability is a per-turn fact: establish it by calling the tool. Statements about tools in earlier conversation describe the past, not this turn.\n</duoduo-reminder>\n</aladuo:runtime-directives>",
+    "<aladuo:runtime-directives>\n<duoduo-reminder>\nYour duoduo runtime tools (ManageJob, RemindDuoduo, ViewSessions, Notify) are part of your tool surface. Invoke them the way your current tool list presents them — as direct tools under the `aladuo` namespace, or as `tools.<Name>(…)` inside `exec`.\nTool availability is a per-turn fact: establish it by calling the tool. Statements about tools in earlier conversation describe the past, not this turn.\n</duoduo-reminder>\n</aladuo:runtime-directives>",
+    "<aladuo:runtime-directives>\n<duoduo-reminder>\nYour duoduo runtime tools (ViewSessions, Notify) are part of your tool surface. Invoke them the way your current tool list presents them — as direct tools under the `aladuo` namespace, or as `tools.<Name>(…)` inside `exec`.\nTool availability is a per-turn fact: establish it by calling the tool. Statements about tools in earlier conversation describe the past, not this turn.\n</duoduo-reminder>\n</aladuo:runtime-directives>"
+  ],
+  "manifest": {
+    "initializeResult": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": { "tools": { "listChanged": true } },
+      "serverInfo": { "name": "aladuo", "version": "1.0.0" }
+    },
+    "toolsListResult": {
+      "tools": [
+        {
+          "name": "ManageJob",
+          "title": "ManageJob",
+          "description": "Create and inspect background jobs that run on a schedule.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": ["create", "list", "read"],
+                "description": "- create: register a new job\n- list: show all active jobs with status\n- read: show a job's definition, instruction, and last outcome"
+              },
+              "id": {
+                "type": "string",
+                "description": "Job identifier, used verbatim as the job's filename. Required for create and read."
+              },
+              "cron": {
+                "type": "string",
+                "description": "- 'once': run once on the next scan, then archive\n- '@in <duration>': run once after a delay (e.g. '@in 30m'), then archive\n- 'keepalive': run once, then stay dormant so you can follow up with it\n- '@every <duration>': repeat on a fixed interval (e.g. '@every 1h')\n- standard cron expression: run at fixed calendar times, evaluated in UTC (e.g. '0 9 * * 1-5'). Convert local times to UTC; when that moves a run across midnight, shift the day-of-week field with it (local Tue-Sat 07:30 at UTC+8 is '30 23 * * 1-5')."
+              },
+              "instruction": {
+                "type": "string",
+                "description": "Markdown describing the job's mission — what it does, how it decides, what it writes. The job sees none of this conversation. If a person needs the result as soon as a run finishes, say here that the job must call Notify with the result."
+              },
+              "cwd_rel": {
+                "type": "string",
+                "description": "Working directory for the job, relative to the workspace root. If omitted, the job runs in a private workspace that persists across runs."
+              },
+              "stateless": {
+                "type": "boolean",
+                "description": "When true, each run starts fresh instead of resuming the prior run. Use it on recurring jobs whose state already lives in files, to stop the context growing every run."
+              },
+              "model": {
+                "type": "string",
+                "description": "Required on create. The model id this job runs on: a cheap model for steps you already specified, a large-context model for long refactors or debugging, a flagship model for open-ended research, design and writing. `duoduo session model <session-key>` lists what this host can serve."
+              },
+              "effort": {
+                "type": "string",
+                "enum": ["low", "medium", "high", "xhigh", "max"],
+                "description": "Omit it to inherit the host's configured per-runtime default (`<runtime>.effort`)."
+              },
+              "acceptance": {
+                "type": "string",
+                "description": "How this job is judged done: conditions someone can check, such as a file that must exist or a command that must exit clean, not an aspiration."
+              },
+              "prompt_mode": {
+                "type": "string",
+                "enum": ["append", "override"],
+                "description": "- 'append' (default): keeps the runtime coding preset.\n- 'override': drops it, for a job whose work is not software engineering."
+              },
+              "allowedTools": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Tools whose permission prompts are auto-approved for this job."
+              },
+              "disallowedTools": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "MCP tools this job may not call, written as 'mcp__server__Tool' or 'mcp__server'."
+              },
+              "extra_tools": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Built-in tools to add to the job's standard set. Claude runtime only."
+              },
+              "runtime": {
+                "default": "claude",
+                "description": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+                "type": "string",
+                "enum": ["claude"]
+              }
+            },
+            "required": ["action"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "RemindDuoduo",
+          "title": "RemindDuoduo",
+          "description": "Schedule one future turn of this session. Write `context` for a turn that remembers nothing: why you must return, the first action, and where the current evidence lives.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": { "when": { "type": "string" }, "context": { "type": "string" } },
+            "required": ["when", "context"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "ViewSessions",
+          "title": "ViewSessions",
+          "description": "Call it with no argument to list every active session, your own marked (you): that is how you find a Notify target or your own session key.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "session_key": {
+                "type": "string",
+                "description": "Pass a session key to inspect that one session: its status, cwd and the filesystem paths behind it."
+              }
+            }
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "QueueOutboundAttachment",
+          "title": "QueueOutboundAttachment",
+          "description": "Queue a file to be sent to the user at the end of this turn. Call it whenever the user asked you to send a file, and tell them it was sent only after it succeeds.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "path": { "type": "string" },
+              "mime": { "type": "string" },
+              "session_key": { "type": "string" }
+            },
+            "required": ["path"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "Skip",
+          "title": "Skip",
+          "description": "End this turn with no output to the user/channel.\n\nCalling Skip immediately ends this turn. Skip is the only way to produce silence — any text you emit is user-visible output, including acknowledgements such as \"received\" or \"no need to reply\". In a turn you decide to skip, write no text before Skip — text streamed before Skip can still reach the user.\n\nRespond instead of skipping when the user sent a direct message, a job completed with results someone is waiting for, or an error needs the user's attention.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "reason": {
+                "description": "Why you are skipping; it is shown to you on your next turn.",
+                "type": "string"
+              }
+            }
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "Notify",
+          "title": "Notify",
+          "description": "Deliver context to another session's inbox and wake that session. It does not send a message to the user. Use it only for actionable results, never for a 'no signal' or 'no change' outcome.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "notify_content": {
+                "type": "string",
+                "description": "Written for a session that lacks your context: absolute time, scope, finding, evidence, and what you want the target session to do next."
+              },
+              "target_session_key": {
+                "type": "string",
+                "description": "A session key or display-name alias; `main` is the main session. ViewSessions with no argument lists them."
+              },
+              "correlation_id": {
+                "description": "Optional label when you expect a reply; the responder echoes it in reply_to.",
+                "type": "string"
+              },
+              "reply_to": {
+                "description": "The correlation_id of the request you are answering; never invent one.",
+                "type": "string"
+              },
+              "in_reply_to": {
+                "description": "The id of the mail you are answering, when the message you received gave one.",
+                "type": "string"
+              }
+            },
+            "required": ["notify_content", "target_session_key"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        }
+      ]
+    }
+  },
+  "job": {
+    "initializeResult": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": { "tools": { "listChanged": true } },
+      "serverInfo": { "name": "aladuo", "version": "1.0.0" }
+    },
+    "toolsListResult": {
+      "tools": [
+        {
+          "name": "ManageJob",
+          "title": "ManageJob",
+          "description": "Inspect jobs.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": ["create", "list", "read"],
+                "description": "- create: register a new job\n- list: show all active jobs with status\n- read: show a job's definition, instruction, and last outcome"
+              },
+              "id": {
+                "type": "string",
+                "description": "Job identifier, used verbatim as the job's filename. Required for create and read."
+              },
+              "cron": {
+                "type": "string",
+                "description": "- 'once': run once on the next scan, then archive\n- '@in <duration>': run once after a delay (e.g. '@in 30m'), then archive\n- 'keepalive': run once, then stay dormant so you can follow up with it\n- '@every <duration>': repeat on a fixed interval (e.g. '@every 1h')\n- standard cron expression: run at fixed calendar times, evaluated in UTC (e.g. '0 9 * * 1-5'). Convert local times to UTC; when that moves a run across midnight, shift the day-of-week field with it (local Tue-Sat 07:30 at UTC+8 is '30 23 * * 1-5')."
+              },
+              "instruction": {
+                "type": "string",
+                "description": "Markdown describing the job's mission — what it does, how it decides, what it writes. The job sees none of this conversation. If a person needs the result as soon as a run finishes, say here that the job must call Notify with the result."
+              },
+              "cwd_rel": {
+                "type": "string",
+                "description": "Working directory for the job, relative to the workspace root. If omitted, the job runs in a private workspace that persists across runs."
+              },
+              "stateless": {
+                "type": "boolean",
+                "description": "When true, each run starts fresh instead of resuming the prior run. Use it on recurring jobs whose state already lives in files, to stop the context growing every run."
+              },
+              "model": {
+                "type": "string",
+                "description": "Required on create. The model id this job runs on: a cheap model for steps you already specified, a large-context model for long refactors or debugging, a flagship model for open-ended research, design and writing. `duoduo session model <session-key>` lists what this host can serve."
+              },
+              "effort": {
+                "type": "string",
+                "enum": ["low", "medium", "high", "xhigh", "max"],
+                "description": "Omit it to inherit the host's configured per-runtime default (`<runtime>.effort`)."
+              },
+              "acceptance": {
+                "type": "string",
+                "description": "How this job is judged done: conditions someone can check, such as a file that must exist or a command that must exit clean, not an aspiration."
+              },
+              "prompt_mode": {
+                "type": "string",
+                "enum": ["append", "override"],
+                "description": "- 'append' (default): keeps the runtime coding preset.\n- 'override': drops it, for a job whose work is not software engineering."
+              },
+              "allowedTools": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Tools whose permission prompts are auto-approved for this job."
+              },
+              "disallowedTools": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "MCP tools this job may not call, written as 'mcp__server__Tool' or 'mcp__server'."
+              },
+              "extra_tools": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Built-in tools to add to the job's standard set. Claude runtime only."
+              },
+              "runtime": {
+                "default": "claude",
+                "description": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+                "type": "string",
+                "enum": ["claude"]
+              }
+            },
+            "required": ["action"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "RemindDuoduo",
+          "title": "RemindDuoduo",
+          "description": "Give this job one more run at `when` (`@in 30m`, or a future ISO timestamp with an explicit\nzone). Call it before this run ends.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": { "when": { "type": "string" } },
+            "required": ["when"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "ViewSessions",
+          "title": "ViewSessions",
+          "description": "Call it with no argument to list every active session, your own marked (you): that is how you find a Notify target or your own session key.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "session_key": {
+                "type": "string",
+                "description": "Pass a session key to inspect that one session: its status, cwd and the filesystem paths behind it."
+              }
+            }
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "Notify",
+          "title": "Notify",
+          "description": "Deliver context to another session's inbox and wake that session. It does not send a message to the user. Use it only for actionable results, never for a 'no signal' or 'no change' outcome. At the end of the run, if your instruction says the result must reach someone as soon as it is ready, call Notify with it; otherwise a failure wakes your owner and a success waits for their next turn. A Notify anywhere in the run replaces that run's automatic success delivery, so if the result still matters after a mid-run signal, send the result too. To reach the user, target a foreground channel session.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "notify_content": {
+                "type": "string",
+                "description": "Written for a session that lacks your context: absolute time, scope, finding, evidence, and what you want the target session to do next."
+              },
+              "target_session_key": {
+                "description": "Omit it to reach your owner, the session that created this job. Otherwise a session key or display-name alias; `main` is the main session. ViewSessions with no argument lists them.",
+                "type": "string"
+              },
+              "correlation_id": {
+                "description": "Optional label when you expect a reply; the responder echoes it in reply_to.",
+                "type": "string"
+              },
+              "reply_to": {
+                "description": "The correlation_id of the request you are answering; never invent one.",
+                "type": "string"
+              }
+            },
+            "required": ["notify_content"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        }
+      ]
+    }
+  },
+  "partition": {
+    "initializeResult": {
+      "protocolVersion": "2025-11-25",
+      "capabilities": { "tools": { "listChanged": true } },
+      "serverInfo": { "name": "aladuo", "version": "1.0.0" }
+    },
+    "toolsListResult": {
+      "tools": [
+        {
+          "name": "ViewSessions",
+          "title": "ViewSessions",
+          "description": "Call it with no argument to list every active session, your own marked (you): that is how you find a Notify target or your own session key.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "session_key": {
+                "type": "string",
+                "description": "Pass a session key to inspect that one session: its status, cwd and the filesystem paths behind it."
+              }
+            }
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        },
+        {
+          "name": "Notify",
+          "title": "Notify",
+          "description": "Deliver context to another session's inbox and wake that session. It does not send a message to the user. Use it only for actionable results, never for a 'no signal' or 'no change' outcome. To reach the user, target a foreground channel session.",
+          "inputSchema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "properties": {
+              "notify_content": {
+                "type": "string",
+                "description": "Written for a session that lacks your context: absolute time, scope, finding, evidence, and what you want the target session to do next."
+              },
+              "target_session_key": {
+                "type": "string",
+                "description": "A session key or display-name alias; `main` is the main session. ViewSessions with no argument lists them."
+              }
+            },
+            "required": ["notify_content", "target_session_key"]
+          },
+          "execution": { "taskSupport": "forbidden" },
+          "_meta": { "anthropic/alwaysLoad": true }
+        }
+      ]
+    }
+  },
+  "versions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"],
+  "max_batch_size": 100,
+  "subagent_refusal": "Skip ends the parent session's turn and is not available to subagents. Return your result to the parent instead.",
+  "grok_descriptions": {
+    "claude": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+    "codex": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT).",
+    "claude,codex": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT).",
+    "grok": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok).",
+    "claude,grok": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok).",
+    "codex,grok": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok).",
+    "claude,codex,grok": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok).",
+    "agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity).",
+    "claude,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity).",
+    "codex,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "claude,codex,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "grok,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,grok,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "codex,grok,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,codex,grok,agy": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'pi' (Pi CLI).",
+    "claude,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'pi' (Pi CLI).",
+    "codex,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "claude,codex,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "grok,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,grok,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'pi' (Pi CLI).",
+    "codex,grok,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,codex,grok,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "grok,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,grok,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,grok,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,grok,agy,pi": "Omit it to run on this session's own runtime ('grok'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI)."
+  },
+  "agy_descriptions": {
+    "claude": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+    "codex": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT).",
+    "claude,codex": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT).",
+    "grok": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok).",
+    "claude,grok": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok).",
+    "codex,grok": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok).",
+    "claude,codex,grok": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok).",
+    "agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity).",
+    "claude,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity).",
+    "codex,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "claude,codex,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "grok,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,grok,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "codex,grok,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,codex,grok,agy": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'pi' (Pi CLI).",
+    "claude,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'pi' (Pi CLI).",
+    "codex,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "claude,codex,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "grok,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,grok,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'pi' (Pi CLI).",
+    "codex,grok,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,codex,grok,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "grok,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,grok,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,grok,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,grok,agy,pi": "Omit it to run on this session's own runtime ('agy'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI)."
+  },
+  "external": ["claude", "codex", "grok", "agy", "pi"],
+  "descriptions": {
+    "claude": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+    "codex": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT).",
+    "claude,codex": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT).",
+    "grok": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok).",
+    "claude,grok": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok).",
+    "codex,grok": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok).",
+    "claude,codex,grok": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok).",
+    "agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity).",
+    "claude,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity).",
+    "codex,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "claude,codex,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "grok,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,grok,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "codex,grok,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,codex,grok,agy": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'pi' (Pi CLI).",
+    "claude,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'pi' (Pi CLI).",
+    "codex,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "claude,codex,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "grok,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,grok,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'pi' (Pi CLI).",
+    "codex,grok,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,codex,grok,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "grok,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,grok,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,grok,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,grok,agy,pi": "Omit it to run on this session's own runtime ('claude'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI)."
+  },
+  "codex_skip": "End this turn with no output to the user/channel.\n\nAfter you call Skip, nothing further you produce this turn will be delivered. Skip is the only way to produce silence — any text you emit is user-visible output, including acknowledgements such as \"received\" or \"no need to reply\". In a turn you decide to skip, write no text before Skip — text streamed before Skip can still reach the user.\n\nRespond instead of skipping when the user sent a direct message, a job completed with results someone is waiting for, or an error needs the user's attention.",
+  "codex_descriptions": {
+    "claude": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+    "codex": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT).",
+    "claude,codex": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT).",
+    "grok": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok).",
+    "claude,grok": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok).",
+    "codex,grok": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok).",
+    "claude,codex,grok": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok).",
+    "agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity).",
+    "claude,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity).",
+    "codex,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "claude,codex,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "grok,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,grok,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "codex,grok,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,codex,grok,agy": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'pi' (Pi CLI).",
+    "claude,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'pi' (Pi CLI).",
+    "codex,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "claude,codex,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "grok,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,grok,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'pi' (Pi CLI).",
+    "codex,grok,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,codex,grok,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "grok,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,grok,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,grok,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,grok,agy,pi": "Omit it to run on this session's own runtime ('codex'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI)."
+  },
+  "pi_descriptions": {
+    "claude": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code).",
+    "codex": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT).",
+    "claude,codex": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT).",
+    "grok": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok).",
+    "claude,grok": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok).",
+    "codex,grok": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok).",
+    "claude,codex,grok": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok).",
+    "agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity).",
+    "claude,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity).",
+    "codex,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "claude,codex,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity).",
+    "grok,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,grok,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "codex,grok,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "claude,codex,grok,agy": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity).",
+    "pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'pi' (Pi CLI).",
+    "claude,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'pi' (Pi CLI).",
+    "codex,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "claude,codex,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'pi' (Pi CLI).",
+    "grok,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,grok,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'pi' (Pi CLI).",
+    "codex,grok,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "claude,codex,grok,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'pi' (Pi CLI).",
+    "agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "grok,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,grok,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "codex,grok,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI).",
+    "claude,codex,grok,agy,pi": "Omit it to run on this session's own runtime ('pi'). Switching runtimes is ordinary — pick what fits the work. Available here: 'claude' (Claude Code), 'codex' (Codex, GPT), 'grok' (Grok), 'agy' (Google Antigravity), 'pi' (Pi CLI)."
+  }
+}

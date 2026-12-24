@@ -34,12 +34,24 @@
 # (locate_by_anchor.mjs -> maps/inferred_*.json).
 #
 # Usage:
-#   PKG=/path/to/@openduo/duoduo/dist/release bash rebuild.sh   # the full proof
+#   PKG_DAEMON=<v0.9.1 dist/release> PKG_CLI=<newer dist/release> bash rebuild.sh   # the full proof
+#   PKG=/path/to/@openduo/duoduo/dist/release bash rebuild.sh   # the same, both bundles of one release
 #   BEAUTIFIED=/path/with/*.pretty.js         bash rebuild.sh   # skips beautify AND the
 #                                                               # beautify-fidelity proof
+#
+# Each bundle has a release of its own (releases.mjs). PKG is the dist/release
+# directory every bundle is read from; PKG_DAEMON and PKG_CLI override it for
+# one bundle (BEAUTIFIED_DAEMON and BEAUTIFIED_CLI do the same for BEAUTIFIED).
+# The version stamp is read per bundle from that install's package.json, names
+# the directory its beautified file goes to ($OUT/beautified/<version>/), and is
+# stamped into every artifact of that bundle and of that bundle only. Since
+# v0.10.0 dist/release/daemon.js is a launcher of the native kernel, so the
+# daemon reconstruction is frozen at v0.9.1: an input that is not a daemon
+# bundle is refused before anything runs, naming PKG_DAEMON.
+#
 #   JOBS=1 ...          # bundles one at a time, and the mutation test's checker
 #                       # runs one at a time too -- for bisecting a failure
-#   PROMOTE=1 PKG=...   # write the results into recon/, maps/, first-party/
+#   PROMOTE=1 ...       # write the results into recon/, maps/, first-party/
 #   MAPS=<dir> ...      # read the hand-made maps (inferred/subsys/modules/shape,
 #                       # the anchor baseline) from a copy instead of ../maps, to
 #                       # try a naming (name_symbol.mjs --maps <dir>) end to end
@@ -49,18 +61,20 @@
 #
 # Without PROMOTE the run writes only under $OUT and compares its results with
 # the committed copies: a difference FAILS the build when the committed report
-# claims the same package version (the committed files are stale or were
-# edited by hand), and is reported as a pending retarget otherwise.
+# claims the same version for the bundle it belongs to (the committed files are
+# stale or were edited by hand), and is reported as a pending retarget
+# otherwise. promote.mjs decides that per bundle, so a retarget of the cli does
+# not excuse a stale daemon artifact.
 #
 # PROMOTE=1 is refused before anything is written -- $OUT included -- unless
-#   - PKG is set inside an installed @openduo/duoduo, so the version stamp is
-#     read from its package.json and the beautify-fidelity proof runs. The v0.8.3
+#   - every bundle's PKG is set inside an installed @openduo/duoduo, so its
+#     version stamp is read from that package.json and the beautify-fidelity proof runs. The v0.8.3
 #     promote was a BEAUTIFIED-only run: maps/pipeline_report.json recorded
 #     beautifyEquivalent=skipped, and a promote without a hand-typed PKG_VERSION
 #     would have stamped "unrecorded" -- the version CI then tries to install;
-#   - docs/.pretty-anchor-target already names that version, i.e. the docs have
-#     been retargeted to the release being promoted;
-#   - BEAUTIFIED is not set, so step 0 beautifies PKG with the pinned
+#   - docs/.pretty-anchor-target already names that version for every bundle,
+#     i.e. the docs have been retargeted to the releases being promoted;
+#   - BEAUTIFIED is not set, so step 0 beautifies every PKG with the pinned
 #     js-beautify. The beautify-fidelity proof shows that *.pretty.js has the
 #     shipped AST, not that its LAYOUT came from the pinned formatter, and the
 #     layout is what every line number promoted into maps/ and first-party/ is
@@ -85,6 +99,15 @@ DOCS="$ROOT/../docs"
 JOBS="${JOBS:-2}"
 PROMOTE="${PROMOTE:-0}"
 NAMES=(daemon cli)
+RELEASES="$HERE/releases.mjs"
+
+# of <VAR> <bundle>: the bundle's own <VAR>_<BUNDLE>, else <VAR>, else empty.
+# An indirect expansion, because macOS ships bash 3.2 without `declare -A`.
+of() {
+  local v; v="$1_$(printf '%s' "$2" | tr '[:lower:]' '[:upper:]')"
+  local own="${!v:-}" all="${!1:-}"
+  printf '%s' "${own:-$all}"
+}
 
 # The toolchain is pinned to one Node major: the repo-root .nvmrc, which CI's
 # setup-node reads too. Another major is only warned about, not refused -- but
@@ -98,41 +121,64 @@ if [ -n "$WANT_NODE" ] && [ "$HAVE_NODE" != "$WANT_NODE" ]; then
 fi
 
 # The version stamp goes into every generated artifact, so take it from the
-# package when there is one, and refuse a hand-typed value that contradicts it.
-SHIPPED=""
-if [ -n "${PKG:-}" ] && [ -f "$PKG/../../package.json" ]; then
-  SHIPPED="v$(node -p 'require(require("path").resolve(process.argv[1])).version' "$PKG/../../package.json")"
-  if [ -z "${PKG_VERSION:-}" ]; then PKG_VERSION="$SHIPPED"
-  elif [ "$PKG_VERSION" != "$SHIPPED" ]; then
-    echo "PKG_VERSION=$PKG_VERSION, but $PKG is $SHIPPED"; exit 1
+# package a bundle was read from when there is one, and refuse a hand-typed
+# value that contradicts it. VERSION_<bundle> is the stamp, SHIPPED_<bundle> the
+# package.json it came from (empty when there is none).
+for name in "${NAMES[@]}"; do
+  p="$(of PKG "$name")" shipped=""
+  if [ -n "$p" ]; then
+    shipped="$(node "$RELEASES" pkg "$p")"
+    if [ -n "$shipped" ] && [ -n "${PKG_VERSION:-}" ] && [ "$PKG_VERSION" != "$shipped" ]; then
+      echo "PKG_VERSION=$PKG_VERSION, but the $name bundle's $p is $shipped"; exit 1
+    fi
   fi
-fi
-export PKG_VERSION="${PKG_VERSION:-unrecorded}"
+  printf -v "PKG_DIR_$name" '%s' "$p"
+  printf -v "SHIPPED_$name" '%s' "$shipped"
+  printf -v "VERSION_$name" '%s' "${shipped:-${PKG_VERSION:-unrecorded}}"
+done
+# var <prefix> <bundle>: PKG_DIR_, SHIPPED_, VERSION_, PRETTY_, COMMITTED_, TARGET_<bundle>
+var() { local v="$1_$2"; printf '%s' "${!v:-}"; }
 
-# The two version records a run is checked against: what maps/ was generated
-# from, and what the docs' line numbers were retargeted to (retarget_docs.mjs
-# --stamp writes it; CLAUDE.md's upstream check reads it as "the version this
-# repo last reconstructed to").
+# The daemon input must be a daemon bundle. Checked here, before $OUT is
+# touched: the launcher parses, beautifies and renames without an error, and
+# would only fail much later, as a module gate or an inferred name.
+if [ -n "$PKG_DIR_daemon" ]; then DAEMON_INPUT="$PKG_DIR_daemon/daemon.js"
+else DAEMON_INPUT="$(of BEAUTIFIED daemon)"; DAEMON_INPUT="${DAEMON_INPUT:+$DAEMON_INPUT/daemon.pretty.js}"; fi
+if [ -n "$DAEMON_INPUT" ] && ! node "$RELEASES" require-daemon "$DAEMON_INPUT"; then
+  echo "refused: no daemon bundle to reconstruct (see above); nothing was written."
+  exit 1
+fi
+
+# The two version records a run is checked against, per bundle: what maps/ was
+# generated from, and what the docs' citations were retargeted to
+# (retarget_docs.mjs --stamp writes it; CLAUDE.md's upstream check reads it as
+# "the version this repo last reconstructed to").
 # (the committed record, also under a MAPS override: a copy need not carry one)
-COMMITTED_VERSION="$(node -p 'try { require(require("path").resolve(process.argv[1])).package } catch { "" }' "$REPO_MAPS/pipeline_report.json")"
-DOCS_TARGET=""
-if [ -f "$DOCS/.pretty-anchor-target" ]; then DOCS_TARGET="$(tr -d '[:space:]' < "$DOCS/.pretty-anchor-target")"; fi
+for name in "${NAMES[@]}"; do
+  printf -v "COMMITTED_$name" '%s' "$(node "$RELEASES" report "$REPO_MAPS/pipeline_report.json" "$name")"
+  printf -v "TARGET_$name" '%s' "$(node "$RELEASES" target "$DOCS/.pretty-anchor-target" "$name")"
+done
+# one line for messages: "daemon vX, cli vY"
+versions() { local out="" n; for n in "${NAMES[@]}"; do out="${out:+$out, }$n $(var "$1" "$n")"; done; printf '%s' "$out"; }
 
 # PROMOTE preflight. Every refusal happens here, before $OUT or the repository
 # is touched; the gates that need a full run are enforced after it (step 12).
 if [ "$PROMOTE" = "1" ]; then
   refuse() { echo "PROMOTE=1 refused: $1"; echo "  nothing was written."; exit 1; }
   [ "$MAPS_OVERRIDE" = "0" ] || refuse "MAPS=$MAPS is not the repository's maps/. A promote writes recon/, maps/ and first-party/ generated from the maps it read, and the hand-made maps they come from would stay behind in the copy; copy the reviewed maps into $REPO_MAPS first."
-  [ -n "${PKG:-}" ] || refuse "PKG is not set. Without the shipped bundle the beautify-fidelity proof is skipped and nothing ties *.pretty.js to a release; set PKG=<...>/@openduo/duoduo/dist/release and unset BEAUTIFIED."
-  [ -z "${BEAUTIFIED:-}" ] || refuse "BEAUTIFIED is set. A promote writes line numbers into maps/ and first-party/, and those come from the formatter's layout, which the fidelity proof does not check; unset BEAUTIFIED so step 0 beautifies \$PKG with the pinned js-beautify."
-  [ -n "$SHIPPED" ] || refuse "$PKG/../../package.json does not exist, so the version stamp would be hand-typed or \"unrecorded\". Point PKG at dist/release inside an installed @openduo/duoduo."
   # A release is plain semver, vX.Y.Z: a glob (v[0-9]*.[0-9]*.[0-9]*) would also
   # let v0.9.0-rc.1 and v1.2.3.4 through. The regex lives in a variable because
   # since bash 3.2 a quoted pattern after =~ matches as a literal string.
   RELEASE_RE='^v[0-9]+\.[0-9]+\.[0-9]+$'
-  [[ "$PKG_VERSION" =~ $RELEASE_RE ]] || refuse "\"$PKG_VERSION\" is not a release version (vX.Y.Z)."
-  for name in "${NAMES[@]}"; do [ -f "$PKG/$name.js" ] || refuse "$PKG/$name.js does not exist."; done
-  [ "$DOCS_TARGET" = "$PKG_VERSION" ] || refuse "docs/.pretty-anchor-target says \"${DOCS_TARGET:-<missing>}\", this run is $PKG_VERSION. Promoting would leave maps/ and docs/ describing different releases: retarget the docs first (retarget_docs.mjs apply --stamp $PKG_VERSION writes the target), against this run's \$OUT artifacts."
+  for name in "${NAMES[@]}"; do
+    p="$(var PKG_DIR "$name")" v="$(var VERSION "$name")" t="$(var TARGET "$name")"
+    [ -n "$p" ] || refuse "the $name bundle has no PKG. Without the shipped bundle the beautify-fidelity proof is skipped and nothing ties *.pretty.js to a release; set PKG_DAEMON and PKG_CLI (or PKG for both) to <...>/@openduo/duoduo/dist/release and unset BEAUTIFIED."
+    [ -z "$(of BEAUTIFIED "$name")" ] || refuse "BEAUTIFIED is set. A promote writes line numbers into maps/ and first-party/, and those come from the formatter's layout, which the fidelity proof does not check; unset it so step 0 beautifies the shipped $name.js with the pinned js-beautify."
+    [ -n "$(var SHIPPED "$name")" ] || refuse "$p/../../package.json does not exist, so the $name version stamp would be hand-typed or \"unrecorded\". Point it at dist/release inside an installed @openduo/duoduo."
+    [[ "$v" =~ $RELEASE_RE ]] || refuse "$name: \"$v\" is not a release version (vX.Y.Z)."
+    [ -f "$p/$name.js" ] || refuse "$p/$name.js does not exist."
+    [ "$t" = "$v" ] || refuse "docs/.pretty-anchor-target says \"${t:-<missing>}\" for the $name bundle, this run is $v. Promoting would leave maps/ and docs/ describing different releases: retarget the docs first (retarget_docs.mjs apply --stamp $name=$v writes the target), against this run's \$OUT artifacts."
+  done
 fi
 
 mkdir -p "$OUT"
@@ -141,7 +187,7 @@ rm -f "$OUT/verdicts.txt"
 verdict() { echo "$1=$2" >> "$OUT/verdicts.txt"; }
 MODE_NOTE=""; [ "$PROMOTE" = "1" ] && MODE_NOTE=", PROMOTE"
 [ "$MAPS_OVERRIDE" = "1" ] && MODE_NOTE="$MODE_NOTE, MAPS=$MAPS"
-echo "==== package $PKG_VERSION, node $(node --version)$MODE_NOTE ===="
+echo "==== $(versions VERSION), node $(node --version)$MODE_NOTE ===="
 
 # ---- 0. beautify -----------------------------------------------------------
 # Line numbers are an output of the formatter, and every doc anchor is built on
@@ -154,28 +200,42 @@ echo "==== package $PKG_VERSION, node $(node --version)$MODE_NOTE ===="
 # there was once read as current by the checkers (bundle_guard.mjs exists
 # because of it). A version's own directory is rewritten whole, and flat
 # leftovers of the old layout are removed so nothing can point at them.
-if [ -n "${BEAUTIFIED:-}" ]; then
-  echo "==== beautify: skipped (BEAUTIFIED=$BEAUTIFIED) ===="
-else
-  PKG="${PKG:?set PKG=dir with the shipped dist/release/*.js, or BEAUTIFIED=dir with *.pretty.js}"
-  [ "$PKG_VERSION" != "unrecorded" ] || {
-    echo "cannot name the beautified directory: $PKG/../../package.json is missing -- set PKG_VERSION"; exit 1; }
-  BEAUTIFIED="$OUT/beautified/$PKG_VERSION"
-  rm -f "$OUT"/beautified/*.pretty.js
-  rm -rf "$BEAUTIFIED"
-  mkdir -p "$BEAUTIFIED"
+# Bundles of two releases sit in two directories, each holding only the bundles
+# that release was read for.
+todo=()
+for name in "${NAMES[@]}"; do
+  given="$(of BEAUTIFIED "$name")" p="$(var PKG_DIR "$name")" v="$(var VERSION "$name")"
+  if [ -n "$given" ]; then
+    printf -v "PRETTY_$name" '%s' "$given/$name.pretty.js"
+    echo "==== beautify $name: skipped (BEAUTIFIED=$given) ===="
+    continue
+  fi
+  [ -n "$p" ] || { echo "no input for the $name bundle: set PKG (or PKG_$(printf '%s' "$name" | tr '[:lower:]' '[:upper:]')) to the shipped dist/release directory, or BEAUTIFIED to a directory with *.pretty.js"; exit 1; }
+  [ "$v" != "unrecorded" ] || {
+    echo "cannot name the beautified directory: $p/../../package.json is missing -- set PKG_VERSION"; exit 1; }
+  [ -f "$p/$name.js" ] || { echo "$p/$name.js does not exist"; exit 1; }
+  printf -v "PRETTY_$name" '%s' "$OUT/beautified/$v/$name.pretty.js"
+  todo+=("$name")
+done
+if [ "${#todo[@]}" -gt 0 ]; then
   BEAUTIFY="$HERE/node_modules/.bin/js-beautify"
   [ -x "$BEAUTIFY" ] || { echo "js-beautify missing -- run: (cd $HERE && npm ci)"; exit 1; }
-  echo "==== beautify (js-beautify $(node -p "require('$HERE/node_modules/js-beautify/package.json').version")) -> $BEAUTIFIED ===="
-  for name in "${NAMES[@]}"; do
-    node --max-old-space-size=8192 "$BEAUTIFY" "$PKG/$name.js" > "$BEAUTIFIED/$name.pretty.js"
-    echo "  $name.pretty.js: $(wc -l < "$BEAUTIFIED/$name.pretty.js" | tr -d ' ') lines"
+  rm -f "$OUT"/beautified/*.pretty.js
+  for name in "${todo[@]}"; do rm -rf "$OUT/beautified/$(var VERSION "$name")"; done
+  echo "==== beautify (js-beautify $(node -p "require('$HERE/node_modules/js-beautify/package.json').version")) -> $OUT/beautified ===="
+  for name in "${todo[@]}"; do
+    f="$(var PRETTY "$name")"
+    mkdir -p "$(dirname "$f")"
+    node --max-old-space-size=8192 "$BEAUTIFY" "$(var PKG_DIR "$name")/$name.js" > "$f"
+    echo "  $(var VERSION "$name")/$name.pretty.js: $(wc -l < "$f" | tr -d ' ') lines"
   done
 fi
+for name in "${NAMES[@]}"; do [ -f "$(var PRETTY "$name")" ] || { echo "$(var PRETTY "$name") does not exist"; exit 1; }; done
 
 run_bundle() {
   local name="$1"
-  local PRETTY="$BEAUTIFIED/$name.pretty.js"
+  local PRETTY SHIPPED_DIR VERSION
+  PRETTY="$(var PRETTY "$name")" SHIPPED_DIR="$(var PKG_DIR "$name")" VERSION="$(var VERSION "$name")"
 
   # 1. lossless de-bundle. Nothing downstream consumes the split modules --
   #    rename.mjs reads the beautified bundle directly -- so this is a
@@ -195,12 +255,12 @@ run_bundle() {
   # 1b. the beautifier must not have changed the program. Every later proof
   #     starts from *.pretty.js, so without this the chain never reaches the
   #     file that actually ships. Needs the shipped bundle, i.e. PKG.
-  if [ -n "${PKG:-}" ]; then
+  if [ -n "$SHIPPED_DIR" ]; then
     echo "  beautify fidelity (shipped $name.js vs $name.pretty.js):"
-    node --max-old-space-size=8192 "$HERE/ast_equiv.mjs" "$PKG/$name.js" "$PRETTY" | sed 's/^/    /'
+    node --max-old-space-size=8192 "$HERE/ast_equiv.mjs" "$SHIPPED_DIR/$name.js" "$PRETTY" | sed 's/^/    /'
     verdict "$name.beautifyEquivalent" pass
   else
-    echo "  beautify fidelity: skipped (no PKG, so no shipped bundle to compare with)"
+    echo "  beautify fidelity: skipped (no PKG for $name, so no shipped bundle to compare with)"
     verdict "$name.beautifyEquivalent" skipped
   fi
 
@@ -283,12 +343,12 @@ run_bundle() {
 
   # 5. binding: where each symbol is, and a version-stable hash of its body.
   node --max-old-space-size=8192 "$HERE/symbol_index.mjs" "$PRETTY" \
-       "$OUT/rename_$name.json" "$OUT/symbols_$name.json" --version "$PKG_VERSION"
+       "$OUT/rename_$name.json" "$OUT/symbols_$name.json" --version "$VERSION"
   # 5b. the reverse questions: who refers to whom, which literals (env vars,
   #     log prefixes, RPC methods, paths) each symbol carries. symbol_card.mjs
   #     and doc_coverage.mjs read it so nobody greps the bundle for them.
   node --max-old-space-size=8192 "$HERE/xref.mjs" "$PRETTY" \
-       "$OUT/rename_$name.json" "$OUT/xref_$name.json" --version "$PKG_VERSION"
+       "$OUT/rename_$name.json" "$OUT/xref_$name.json" --version "$VERSION"
 
   # 6. the other generated artifacts, so they can be compared with (or promoted
   #    into) the committed copies instead of being maintained by hand
@@ -297,7 +357,7 @@ run_bundle() {
   [ -f "$inf" ] || inf=-
   [ -f "$sub" ] || sub=-
   [ "$name" = daemon ] && table=RENAME_TABLE.md
-  node "$HERE/gen_rename_table.mjs" "$PRETTY" "$OUT/rename_$name.json" "$inf" "$sub" "$OUT/$table"
+  PKG_VERSION="$VERSION" node "$HERE/gen_rename_table.mjs" "$PRETTY" "$OUT/rename_$name.json" "$inf" "$sub" "$OUT/$table"
   if [ "$name" = daemon ]; then
     rm -rf "$OUT/first-party"
     node "$HERE/extract_functions.mjs" "$OUT/daemon.recon.js" "$OUT/rename_daemon.json" \
@@ -337,11 +397,17 @@ if [ "$rc" -ne 0 ]; then
   exit 1
 fi
 
-# The report records the sha256 of every shipped bundle ($PKG) and pretty
-# bundle this run read, so a record is tied to bytes, not just a version string.
+# The report records the release, and the sha256 of the shipped and the pretty
+# file, of every bundle this run read, so a record is tied to bytes, not just a
+# version string.
+report_args=()
+for name in "${NAMES[@]}"; do
+  report_args+=(--package "$name=$(var VERSION "$name")" --pretty "$name=$(var PRETTY "$name")")
+  [ -z "$(var PKG_DIR "$name")" ] || report_args+=(--shipped "$name=$(var PKG_DIR "$name")")
+done
 report() {
-  node "$HERE/pipeline_report.mjs" ${PKG:+--shipped "$PKG"} \
-       "$OUT" "$OUT/pipeline_report.json" "$BEAUTIFIED" "$OUT/first-party" "${NAMES[@]}"
+  node "$HERE/pipeline_report.mjs" "${report_args[@]}" \
+       "$OUT" "$OUT/pipeline_report.json" "$OUT/first-party" "${NAMES[@]}"
 }
 
 # 7. fresh vs committed. Everything above proved things about $OUT; this is the
@@ -351,60 +417,70 @@ report() {
 if [ "$PROMOTE" != "1" ]; then
   echo "==== committed artifacts ===="
   report > /dev/null 2>&1
+  sync_rc=0
+  node "$HERE/promote.mjs" check "$OUT" "$ROOT" "${NAMES[@]}" || sync_rc=$?
   if [ "$MAPS_OVERRIDE" = "1" ]; then
     # The run was generated from other hand-made maps than the committed
     # artifacts were, so a difference says nothing about either; it is listed
     # (the names the copy adds show up here), not judged.
-    node "$HERE/promote.mjs" check "$OUT" "$ROOT" "${NAMES[@]}" || true
     echo "  unverified: MAPS=$MAPS is not the repository's maps/, so this run cannot say whether"
     echo "  the committed artifacts are in sync. Run without MAPS for a verdict."
     verdict committedInSync unverified
-  elif node "$HERE/promote.mjs" check "$OUT" "$ROOT" "${NAMES[@]}"; then
+  elif [ "$sync_rc" = "0" ]; then
     verdict committedInSync pass
-  elif [ "$PKG_VERSION" = "unrecorded" ]; then
-    # Every generated artifact carries the version stamp, so an unrecorded run
-    # always differs from a committed one. That difference says nothing either
-    # way; calling it a pending retarget (as this step used to) implied it did.
-    echo "  unverified: this run has no package version (no PKG), so a stale commit cannot be"
-    echo "  told from a pending retarget. Re-run with PKG for a verdict."
+  elif [ "$sync_rc" = "4" ]; then
+    # Every generated artifact carries its bundle's version stamp, so a bundle
+    # without one always differs from the committed one. That difference says
+    # nothing either way; calling it a pending retarget (as this step used to)
+    # implied it did.
+    echo "  unverified: a bundle of this run has no package version (no PKG for it), so a stale commit"
+    echo "  cannot be told from a pending retarget. Re-run with PKG_DAEMON and PKG_CLI for a verdict."
     verdict committedInSync unverified
-  elif [ "$COMMITTED_VERSION" = "$PKG_VERSION" ]; then
-    echo "  FAIL: the committed artifacts claim $PKG_VERSION but differ from what $PKG_VERSION produces"
-    echo "        (stale, or edited by hand). Inspect, then re-run with PROMOTE=1."
-    verdict committedInSync fail; rc=1
-  else
-    echo "  pending retarget: committed artifacts are $COMMITTED_VERSION, this run is $PKG_VERSION."
+  elif [ "$sync_rc" = "3" ]; then
+    echo "  pending retarget: committed artifacts are $(versions COMMITTED); this run is $(versions VERSION)."
     echo "  Re-run with PROMOTE=1 once the inferred map has been reviewed (see bump.sh)."
     verdict committedInSync "retarget-pending"
+  else
+    echo "  FAIL: committed artifacts differ from what the release they claim ($(versions COMMITTED)) produces"
+    echo "        (stale, edited by hand, or written by an older version of this pipeline)."
+    echo "        Inspect, then re-run with PROMOTE=1."
+    verdict committedInSync fail; rc=1
   fi
 fi
 
 if [ -d "$DOCS" ]; then
-  # 7b. the docs and maps/ must describe the same release. maps/pipeline_report.json
-  #     "package" is what CI installs and proves; docs/.pretty-anchor-target is
-  #     what the docs' line numbers were retargeted to and what CLAUDE.md's
-  #     upstream check reads. Nothing compared the two, so they could name
-  #     different releases with every gate green. They may differ only while a
-  #     retarget is in flight: docs moved to this run's release ahead of the
-  #     promote. The PROMOTE preflight already demanded that the docs name it.
+  # 7b. the docs and maps/ must describe the same release, bundle by bundle.
+  #     maps/pipeline_report.json "packages" is what CI installs and proves;
+  #     docs/.pretty-anchor-target is what the docs' citations were retargeted
+  #     to and what CLAUDE.md's upstream check reads. Nothing compared the two,
+  #     so they could name different releases with every gate green. They may
+  #     differ only while a retarget is in flight: the docs of that bundle moved
+  #     to this run's release ahead of the promote. The PROMOTE preflight
+  #     already demanded that the docs name every bundle's release.
   echo "==== docs target vs committed record ===="
   if [ "$PROMOTE" = "1" ]; then
-    echo "  docs/.pretty-anchor-target = $DOCS_TARGET = this run (checked before the run)"
+    echo "  docs/.pretty-anchor-target = $(versions TARGET) = this run (checked before the run)"
     verdict anchorTargetMatches pass
-  elif [ -z "$DOCS_TARGET" ]; then
-    echo "  FAIL: docs/.pretty-anchor-target is missing or empty"
-    verdict anchorTargetMatches fail; rc=1
-  elif [ "$DOCS_TARGET" = "$COMMITTED_VERSION" ]; then
-    echo "  docs/.pretty-anchor-target = maps/pipeline_report.json package = $COMMITTED_VERSION"
-    verdict anchorTargetMatches pass
-  elif [ "$PKG_VERSION" != "unrecorded" ] && [ "$PKG_VERSION" != "$COMMITTED_VERSION" ] \
-       && [ "$DOCS_TARGET" = "$PKG_VERSION" ]; then
-    echo "  retarget in flight: docs target $DOCS_TARGET (this run), maps/ still $COMMITTED_VERSION"
-    verdict anchorTargetMatches retarget-pending
   else
-    echo "  FAIL: docs/.pretty-anchor-target says $DOCS_TARGET, maps/pipeline_report.json says"
-    echo "        ${COMMITTED_VERSION:-<no committed report>} (this run: $PKG_VERSION)"
-    verdict anchorTargetMatches fail; rc=1
+    target_verdict=pass
+    for name in "${NAMES[@]}"; do
+      t="$(var TARGET "$name")" c="$(var COMMITTED "$name")" v="$(var VERSION "$name")"
+      if [ -z "$t" ]; then
+        echo "  FAIL: docs/.pretty-anchor-target names no release for the $name bundle (missing, or malformed: see above)"
+        target_verdict=fail
+      elif [ "$t" = "$c" ]; then
+        echo "  $name: docs/.pretty-anchor-target = maps/pipeline_report.json = $c"
+      elif [ "$v" != "unrecorded" ] && [ "$v" != "$c" ] && [ "$t" = "$v" ]; then
+        echo "  $name: retarget in flight: docs target $t (this run), maps/ still ${c:-<no committed report>}"
+        [ "$target_verdict" = "fail" ] || target_verdict=retarget-pending
+      else
+        echo "  FAIL: $name: docs/.pretty-anchor-target says $t, maps/pipeline_report.json says"
+        echo "        ${c:-<no committed report>} (this run: $v)"
+        target_verdict=fail
+      fi
+    done
+    verdict anchorTargetMatches "$target_verdict"
+    [ "$target_verdict" != "fail" ] || rc=1
   fi
 fi
 
@@ -422,7 +498,7 @@ fi
 if [ -d "$FP" ] && [ -f "$FP_RECON" ]; then
   echo "==== first-party tree ($FP_WHAT) ===="
   if node "$HERE/verify_first_party.mjs" "$FP" "$FP_RECON" "$FP_RENAME" \
-       "$BEAUTIFIED/daemon.pretty.js" "$MAPS/inferred_daemon.json" \
+       "$PRETTY_daemon" "$MAPS/inferred_daemon.json" \
        "$MAPS/subsys_daemon.json"; then
     verdict firstPartyTree pass
   else verdict firstPartyTree fail; rc=1; fi
@@ -439,7 +515,7 @@ if [ -d "$DOCS" ]; then
   echo "==== citations (by symbol identity) ===="
   IDX="$OUT/symbols_daemon.json"; [ -f "$OUT/symbols_cli.json" ] && IDX="$IDX,$OUT/symbols_cli.json"
   if node "$HERE/verify_citations.mjs" "$IDX" \
-       --bundle "daemon=$BEAUTIFIED/daemon.pretty.js" --bundle "cli=$BEAUTIFIED/cli.pretty.js" \
+       --bundle "daemon=$PRETTY_daemon" --bundle "cli=$PRETTY_cli" \
        "$DOCS"/*.md "$ROOT"/*.md "$ROOT/../CLAUDE.md"; then
     verdict citations pass
   else verdict citations fail; rc=1; fi
@@ -455,11 +531,11 @@ if [ -d "$DOCS" ]; then
   #    qualified `cli.pretty.js:N` was skipped, and the ones that carry no real
   #    name (so verify_citations never sees them) were checked by nothing.
   echo "==== line anchors (short names, snippets, unbound) ===="
-  if node "$HERE/check_doc_anchors.mjs" --resolve --index "$IDX" --bundle "cli=$BEAUTIFIED/cli.pretty.js" \
-       "$BEAUTIFIED/daemon.pretty.js" "$DOCS"/*.md \
-     && node "$HERE/check_bare_anchors.mjs" --index "$IDX" --bundle "cli=$BEAUTIFIED/cli.pretty.js" \
+  if node "$HERE/check_doc_anchors.mjs" --resolve --index "$IDX" --bundle "cli=$PRETTY_cli" \
+       "$PRETTY_daemon" "$DOCS"/*.md \
+     && node "$HERE/check_bare_anchors.mjs" --index "$IDX" --bundle "cli=$PRETTY_cli" \
        --baseline "$MAPS/bare_anchor_baseline.json" \
-       "$BEAUTIFIED/daemon.pretty.js" "$OUT/blocks_daemon.json" "$MAPS/modules_daemon.json" "$DOCS"/*.md; then
+       "$PRETTY_daemon" "$OUT/blocks_daemon.json" "$MAPS/modules_daemon.json" "$DOCS"/*.md; then
     verdict lineAnchors pass
   else verdict lineAnchors fail; rc=1; fi
 
@@ -474,7 +550,7 @@ if [ -d "$DOCS" ]; then
   #      removed, an allowlist name swapped) and requires each to fail.
   echo "==== appendix sets (event types, RPC methods, read-only allowlist) ===="
   if [ -f "$DOCS/AGENT_INTERNALS_ANALYSIS.md" ] && node "$HERE/check_appendix_sets.mjs" --index "$OUT/symbols_daemon.json" \
-       --xref "$OUT/xref_daemon.json" --bundle "$BEAUTIFIED/daemon.pretty.js" --mutate "$DOCS/AGENT_INTERNALS_ANALYSIS.md"; then
+       --xref "$OUT/xref_daemon.json" --bundle "$PRETTY_daemon" --mutate "$DOCS/AGENT_INTERNALS_ANALYSIS.md"; then
     verdict appendixSets pass
   else verdict appendixSets fail; rc=1; fi
 
@@ -484,7 +560,7 @@ if [ -d "$DOCS" ]; then
   if [ ! -f "$OUT/symbols_cli.json" ]; then
     echo "  skipped: needs the cli bundle's symbol index"
     verdict anchorCheckers skipped
-  elif node "$HERE/mutate_anchor_checks.mjs" "$BEAUTIFIED/daemon.pretty.js" "$BEAUTIFIED/cli.pretty.js" "$OUT" "$MAPS/modules_daemon.json"; then
+  elif node "$HERE/mutate_anchor_checks.mjs" "$PRETTY_daemon" "$PRETTY_cli" "$OUT" "$MAPS/modules_daemon.json"; then
     verdict anchorCheckers pass
   else verdict anchorCheckers fail; rc=1; fi
 fi

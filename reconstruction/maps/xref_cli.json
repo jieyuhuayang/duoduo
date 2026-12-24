@@ -1,65 +1,27 @@
 {
  "bundle": "cli",
- "version": "v0.9.1",
- "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.9.1/cli.pretty.js",
- "symbolCount": 89,
+ "version": "v0.10.0",
+ "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.10.0/cli.pretty.js",
+ "symbolCount": 112,
  "counts": {
   "env": 3,
   "logPrefixes": 0,
-  "dotted": 22,
-  "paths": 12,
-  "strings": 586,
-  "unnamedUsed": 127
+  "dotted": 25,
+  "paths": 17,
+  "strings": 726,
+  "unnamedUsed": 158
  },
  "symbols": {
-  "MCP_BRIDGE_SOCKET_ENV": {
-   "mangled": "Zb",
-   "line": 71537,
+  "NO_QUOTA_REPORTS": {
+   "mangled": "ope",
+   "line": 66655,
    "kind": "var (uninitialised)",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [],
    "refBy": [
-    "runMcpBridgeCommand",
-    "sessionMcpBridgeEntry"
-   ],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": []
-  },
-  "MCP_BRIDGE_SUBCOMMAND": {
-   "mangled": "K5",
-   "line": 71537,
-   "kind": "var (uninitialised)",
-   "inner": [],
-   "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [],
-   "refBy": [
-    "resolveMcpBridgeCommand"
-   ],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": []
-  },
-  "MCP_BRIDGE_TOKEN_ENV": {
-   "mangled": "eQ",
-   "line": 71537,
-   "kind": "var (uninitialised)",
-   "inner": [],
-   "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [],
-   "refBy": [
-    "runMcpBridgeCommand",
-    "sessionMcpBridgeEntry"
+    "formatQuotaReply"
    ],
    "refByUnnamed": [],
    "env": [],
@@ -69,8 +31,8 @@
    "strings": []
   },
   "PLIST_LABEL": {
-   "mangled": "$B",
-   "line": 24706,
+   "mangled": "MN",
+   "line": 22415,
    "kind": "var (uninitialised)",
    "inner": [],
    "innerAnonymous": 0,
@@ -81,7 +43,7 @@
     "plistPath"
    ],
    "refByUnnamed": [
-    "o1"
+    "KS"
    ],
    "env": [],
    "logPrefixes": [],
@@ -90,8 +52,8 @@
    "strings": []
   },
   "SpineCommandError": {
-   "mangled": "BT",
-   "line": 72244,
+   "mangled": "yT",
+   "line": 71930,
    "kind": "var (uninitialised)",
    "inner": [],
    "innerAnonymous": 0,
@@ -101,7 +63,7 @@
     "runSpineCommand"
    ],
    "refByUnnamed": [
-    "Ar"
+    "Er"
    ],
    "env": [],
    "logPrefixes": [],
@@ -109,9 +71,37 @@
    "paths": [],
    "strings": []
   },
+  "assertAbsoluteExecutableFile": {
+   "mangled": "Mc",
+   "line": 22443,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "resolveDaemonLaunchCommand",
+    "resolveInstalledKernelPath",
+    "resolveLaunchdProgramConfig",
+    "resolvePlistReloadForRestart",
+    "restartDaemonWithReason",
+    "startDaemonIfNotHealthy"
+   ],
+   "refByUnnamed": [
+    "GF"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    " requires an absolute executable file: ",
+    "ALADUO_RUST_DAEMON"
+   ]
+  },
   "channelVerbInSession": {
-   "mangled": "jot",
-   "line": 79711,
+   "mangled": "rat",
+   "line": 79544,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -119,7 +109,7 @@
     "defaultCallerVerdict"
    ],
    "refsUnnamed": [
-    "MCe"
+    "PCe"
    ],
    "refBy": [
     "runChannelCommand"
@@ -135,8 +125,8 @@
    ]
   },
   "clearOwnRestartReasonFile": {
-   "mangled": "Z3",
-   "line": 2715,
+   "mangled": "$4",
+   "line": 408,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
@@ -156,190 +146,195 @@
     "utf8"
    ]
   },
-  "createDaemonToken": {
-   "mangled": "see",
-   "line": 25167,
-   "kind": "async function",
+  "collectLaunchdEnvironment": {
+   "mangled": "KGe",
+   "line": 22707,
+   "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
-   "refs": [
-    "generateDaemonTokenHex",
-    "readDaemonTokenFromEnvFile",
-    "writeDaemonTokenToEnvFile"
+   "refs": [],
+   "refsUnnamed": [
+    "B4"
    ],
-   "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "Wot"
+    "VGe"
    ],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
    "paths": [],
    "strings": [
-    "a daemon token already exists; rotating it will break every connected remote gateway (they keep presenting the old token). Re-run with --force to rotate."
+    "ALADUO_",
+    "ALADUO_RUST_DAEMON",
+    "ALADUO_RUST_KERNEL",
+    "ANTHROPIC_",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH"
    ]
   },
   "createStdioDaemonClient": {
-   "mangled": "u0",
-   "line": 77139,
+   "mangled": "XR",
+   "line": 76925,
    "kind": "async function",
    "inner": [
     {
      "name": "n",
-     "line": 77140,
-     "endLine": 77148
+     "line": 76926,
+     "endLine": 76934
     },
     {
      "name": "createConnection",
-     "line": 77141,
-     "endLine": 77143
-    },
-    {
-     "name": "we",
-     "line": 77172,
-     "endLine": 77177
+     "line": 76927,
+     "endLine": 76929
     },
     {
      "name": "Qe",
-     "line": 77178,
-     "endLine": 77186
+     "line": 76958,
+     "endLine": 76963
     },
     {
-     "name": "De",
-     "line": 77187,
-     "endLine": 77195
+     "name": "Oe",
+     "line": 76964,
+     "endLine": 76972
     },
     {
-     "name": "ve",
-     "line": 77196,
-     "endLine": 77205
+     "name": "ye",
+     "line": 76973,
+     "endLine": 76981
     },
     {
-     "name": "ct",
-     "line": 77206,
-     "endLine": 77209
+     "name": "we",
+     "line": 76982,
+     "endLine": 76991
+    },
+    {
+     "name": "ft",
+     "line": 76992,
+     "endLine": 76995
     },
     {
      "name": "Pe",
-     "line": 77210,
-     "endLine": 77220
-    },
-    {
-     "name": "Ct",
-     "line": 77221,
-     "endLine": 77227
-    },
-    {
-     "name": "Te",
-     "line": 77228,
-     "endLine": 77234
-    },
-    {
-     "name": "et",
-     "line": 77235,
-     "endLine": 77253
-    },
-    {
-     "name": "tt",
-     "line": 77254,
-     "endLine": 77257
-    },
-    {
-     "name": "Ft",
-     "line": 77258,
-     "endLine": 77325
-    },
-    {
-     "name": "Qt",
-     "line": 77326,
-     "endLine": 77343
-    },
-    {
-     "name": "Vt",
-     "line": 77343,
-     "endLine": 77362
-    },
-    {
-     "name": "re",
-     "line": 77362,
-     "endLine": 77379
-    },
-    {
-     "name": "Ye",
-     "line": 77379,
-     "endLine": 77391
-    },
-    {
-     "name": "ut",
-     "line": 77391,
-     "endLine": 77405
-    },
-    {
-     "name": "Wt",
-     "line": 77405,
-     "endLine": 77412
-    },
-    {
-     "name": "Ut",
-     "line": 77414,
-     "endLine": 77442
-    },
-    {
-     "name": "on",
-     "line": 77422,
-     "endLine": 77424
-    },
-    {
-     "name": "Ir",
-     "line": 77425,
-     "endLine": 77427
-    },
-    {
-     "name": "Kn",
-     "line": 77428,
-     "endLine": 77430
-    },
-    {
-     "name": "st",
-     "line": 77431,
-     "endLine": 77433
-    },
-    {
-     "name": "ke",
-     "line": 77442,
-     "endLine": 77450
+     "line": 76996,
+     "endLine": 77006
     },
     {
      "name": "It",
-     "line": 77450,
-     "endLine": 77450
+     "line": 77007,
+     "endLine": 77013
     },
     {
-     "name": "dt",
-     "line": 77450,
-     "endLine": 77456
+     "name": "Re",
+     "line": 77014,
+     "endLine": 77020
+    },
+    {
+     "name": "et",
+     "line": 77021,
+     "endLine": 77039
+    },
+    {
+     "name": "nt",
+     "line": 77040,
+     "endLine": 77043
+    },
+    {
+     "name": "Yt",
+     "line": 77044,
+     "endLine": 77111
+    },
+    {
+     "name": "Qt",
+     "line": 77112,
+     "endLine": 77129
+    },
+    {
+     "name": "Vt",
+     "line": 77129,
+     "endLine": 77148
+    },
+    {
+     "name": "ie",
+     "line": 77148,
+     "endLine": 77165
+    },
+    {
+     "name": "Ye",
+     "line": 77165,
+     "endLine": 77177
+    },
+    {
+     "name": "ct",
+     "line": 77177,
+     "endLine": 77191
+    },
+    {
+     "name": "Wt",
+     "line": 77191,
+     "endLine": 77198
+    },
+    {
+     "name": "Ft",
+     "line": 77200,
+     "endLine": 77228
+    },
+    {
+     "name": "on",
+     "line": 77208,
+     "endLine": 77210
+    },
+    {
+     "name": "Cr",
+     "line": 77211,
+     "endLine": 77213
+    },
+    {
+     "name": "Kn",
+     "line": 77214,
+     "endLine": 77216
+    },
+    {
+     "name": "st",
+     "line": 77217,
+     "endLine": 77219
+    },
+    {
+     "name": "ke",
+     "line": 77228,
+     "endLine": 77236
+    },
+    {
+     "name": "_t",
+     "line": 77236,
+     "endLine": 77236
+    },
+    {
+     "name": "ut",
+     "line": 77236,
+     "endLine": 77242
     },
     {
      "name": "runtimeInfo",
-     "line": 77464,
-     "endLine": 77470
+     "line": 77250,
+     "endLine": 77256
     }
    ],
    "innerAnonymous": 15,
    "refs": [],
    "refsUnnamed": [
-    "Ap",
-    "Foe",
-    "Poe",
-    "Uoe",
-    "_7e",
-    "qO"
+    "$f",
+    "Gre",
+    "MF",
+    "Pre",
+    "Ure",
+    "mVe"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "J9",
-    "z9"
+    "B9",
+    "wfe"
    ],
    "env": [
     "ALADUO_CLI_INITIAL_RECONNECT_DELAY_MS",
@@ -400,15 +395,15 @@
    ]
   },
   "dashboardHelp": {
-   "mangled": "t5",
-   "line": 68593,
+   "mangled": "b9",
+   "line": 66297,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "U_e",
-    "e5"
+    "Kfe",
+    "zet"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -441,23 +436,23 @@
    ]
   },
   "defaultCallerVerdict": {
-   "mangled": "sR",
-   "line": 25668,
+   "mangled": "qN",
+   "line": 23392,
    "kind": "async function",
    "inner": [
     {
      "name": "resolveDaemonPid",
-     "line": 25671,
-     "endLine": 25671
+     "line": 23395,
+     "endLine": 23395
     }
    ],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Aa",
-    "Jf",
-    "qd",
-    "uee"
+    "kd",
+    "oj",
+    "vo",
+    "xf"
    ],
    "refBy": [
     "channelVerbInSession",
@@ -471,8 +466,8 @@
    "strings": []
   },
   "defaultExistingDaemonChoice": {
-   "mangled": "QCe",
-   "line": 78888,
+   "mangled": "MCe",
+   "line": 78725,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -482,7 +477,7 @@
     "parseExistingDaemonChoice"
    ],
    "refByUnnamed": [
-    "kot"
+    "Yot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -494,15 +489,15 @@
    ]
   },
   "executeSpine": {
-   "mangled": "pCe",
-   "line": 71748,
+   "mangled": "hCe",
+   "line": 71456,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Tot",
-    "hot"
+    "Rot",
+    "Tot"
    ],
    "refBy": [
     "runSpineCommand"
@@ -516,16 +511,26 @@
     "cat"
    ]
   },
-  "generateDaemonTokenHex": {
-   "mangled": "gYe",
-   "line": 25164,
+  "formatQuotaReply": {
+   "mangled": "Ape",
+   "line": 66580,
    "kind": "function",
    "inner": [],
-   "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [],
+   "innerAnonymous": 11,
+   "refs": [
+    "NO_QUOTA_REPORTS"
+   ],
+   "refsUnnamed": [
+    "cT",
+    "ett",
+    "ntt",
+    "pb",
+    "rpe",
+    "spe",
+    "ttt"
+   ],
    "refBy": [
-    "createDaemonToken"
+    "runUsageSubcommand"
    ],
    "refByUnnamed": [],
    "env": [],
@@ -533,12 +538,23 @@
    "dotted": [],
    "paths": [],
    "strings": [
-    "hex"
+    "  ",
+    "    ",
+    "  sessions:",
+    " min)",
+    ", ",
+    "anomalies ",
+    "consumed ",
+    "latest ",
+    "quota",
+    "resets ",
+    "string",
+    "used "
    ]
   },
   "generatePlist": {
-   "mangled": "zZ",
-   "line": 24570,
+   "mangled": "W$",
+   "line": 22279,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
@@ -547,8 +563,8 @@
     "plistProgramArgumentsFor"
    ],
    "refsUnnamed": [
-    "JZ",
-    "eh"
+    "M_",
+    "q$"
    ],
    "refBy": [
     "installAndLoad"
@@ -574,8 +590,8 @@
    ]
   },
   "getLaunchdPid": {
-   "mangled": "Wf",
-   "line": 24644,
+   "mangled": "Lf",
+   "line": 22353,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -583,17 +599,17 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "Og",
-    "o1"
+    "KS",
+    "yE"
    ],
    "refBy": [
-    "restartDaemonWithReason"
+    "restartDaemonWithReason",
+    "startDaemonIfNotHealthy",
+    "startDaemonViaLaunchd"
    ],
    "refByUnnamed": [
-    "Jf",
-    "nR",
-    "nee",
-    "rYe"
+    "X$",
+    "xf"
    ],
    "env": [],
    "logPrefixes": [],
@@ -605,14 +621,14 @@
    ]
   },
   "getUid": {
-   "mangled": "th",
-   "line": 24535,
+   "mangled": "x_",
+   "line": 22244,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Og"
+    "yE"
    ],
    "refBy": [
     "getLaunchdPid",
@@ -631,9 +647,40 @@
     "id"
    ]
   },
+  "handOffUpgradeToDetachedWorker": {
+   "mangled": "jot",
+   "line": 78997,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "spawnDetachedCliWorker"
+   ],
+   "refsUnnamed": [
+    "Fa",
+    "kCe"
+   ],
+   "refBy": [
+    "runUpgradeCommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [
+    "upgrade.log"
+   ],
+   "paths": [],
+   "strings": [
+    "\n  The daemon will restart shortly; this turn may be cut off before it completes.",
+    ").\n  This command runs inside a session, and the daemon restart it performs would\n  kill this process before it could restart the channel gateways — leaving them\n  stopped. The detached process surviv…",
+    "unknown",
+    "upgrade",
+    "upgrade handed off to a detached process (pid="
+   ]
+  },
   "inferOnboardConfigFromProbe": {
-   "mangled": "Mot",
-   "line": 78897,
+   "mangled": "Got",
+   "line": 78734,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -641,7 +688,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "RCe"
+    "wCe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -652,19 +699,20 @@
    ]
   },
   "initCliHostEnvKeysModule": {
-   "mangled": "Jm",
-   "line": 2675,
+   "mangled": "Rm",
+   "line": 284,
    "kind": "var",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "ft"
+    "ht"
    ],
-   "refBy": [],
+   "refBy": [
+    "initDaemonSupervisorModule"
+   ],
    "refByUnnamed": [
-    "AU",
-    "sU"
+    "xF"
    ],
    "env": [],
    "logPrefixes": [],
@@ -683,9 +731,71 @@
     "CLAUDE_CODE_EXECUTABLE"
    ]
   },
+  "initDaemonSupervisorModule": {
+   "mangled": "yF",
+   "line": 23069,
+   "kind": "var",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "initCliHostEnvKeysModule",
+    "initKernelPackageModule"
+   ],
+   "refsUnnamed": [
+    "L_",
+    "Lc",
+    "SO",
+    "Sl",
+    "Z4",
+    "aO",
+    "gF",
+    "ht",
+    "j4"
+   ],
+   "refBy": [],
+   "refByUnnamed": [
+    "xF"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "--host",
+    "--init",
+    "--package-root",
+    "..",
+    "daemon",
+    "idle_ms",
+    "interval_ms",
+    "max_duration_ms"
+   ]
+  },
+  "initKernelPackageModule": {
+   "mangled": "PN",
+   "line": 22476,
+   "kind": "var",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [],
+   "refsUnnamed": [
+    "ht"
+   ],
+   "refBy": [
+    "initDaemonSupervisorModule"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [
+    "@openduo/duoduo-kernel-"
+   ],
+   "strings": []
+  },
   "installAndLoad": {
-   "mangled": "KF",
-   "line": 24659,
+   "mangled": "cF",
+   "line": 22368,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -694,10 +804,10 @@
     "loadPlist"
    ],
    "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [
-    "rYe"
+   "refBy": [
+    "startDaemonViaLaunchd"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -705,8 +815,8 @@
    "strings": []
   },
   "installedPlist": {
-   "mangled": "WF",
-   "line": 24629,
+   "mangled": "lF",
+   "line": 22338,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -714,10 +824,10 @@
     "plistPath"
    ],
    "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [
-    "eee"
+   "refBy": [
+    "resolvePlistReloadForRestart"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -726,20 +836,87 @@
     "utf8"
    ]
   },
+  "isCliChannelSendCommand": {
+   "mangled": "Ufe",
+   "line": 78590,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "main"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "cli",
+    "send"
+   ]
+  },
+  "isDaemonLockOwnerDead": {
+   "mangled": "XTe",
+   "line": 335,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "removeDeadDaemonLockAndSocket"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "ESRCH",
+    "locked_directory"
+   ]
+  },
+  "isDescendantOfPid": {
+   "mangled": "ZS",
+   "line": 23124,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "ij"
+   ],
+   "refBy": [
+    "runDaemonCommand",
+    "runUpgradeCommand"
+   ],
+   "refByUnnamed": [
+    "sj"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "descendant"
+   ]
+  },
   "isDetachedRestartWorker": {
-   "mangled": "Vot",
-   "line": 79131,
+   "mangled": "$ot",
+   "line": 78968,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "wCe"
+    "FCe"
    ],
-   "refBy": [],
-   "refByUnnamed": [
-    "Wot"
+   "refBy": [
+    "runDaemonCommand"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -747,14 +924,14 @@
    "strings": []
   },
   "isDetachedUpgradeWorker": {
-   "mangled": "Yot",
-   "line": 79127,
+   "mangled": "zot",
+   "line": 78964,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "OCe"
+    "kCe"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -767,8 +944,8 @@
    "strings": []
   },
   "isInstallTargetFilePath": {
-   "mangled": "Oot",
-   "line": 78830,
+   "mangled": "Fot",
+   "line": 78664,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -786,9 +963,32 @@
    ],
    "strings": []
   },
+  "isPlistReloadNeededForRestart": {
+   "mangled": "j$",
+   "line": 22699,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "isServiceLoaded",
+    "resolvePlistReloadForRestart"
+   ],
+   "refsUnnamed": [
+    "wl"
+   ],
+   "refBy": [
+    "runDaemonCommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
+  },
   "isServiceLoaded": {
-   "mangled": "Mu",
-   "line": 24636,
+   "mangled": "vu",
+   "line": 22345,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -796,18 +996,18 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "Og",
-    "o1"
+    "KS",
+    "yE"
    ],
    "refBy": [
+    "isPlistReloadNeededForRestart",
     "loadPlist",
-    "restartDaemonWithReason"
+    "restartDaemonWithReason",
+    "stopRunningDaemon"
    ],
    "refByUnnamed": [
-    "Jf",
-    "nee",
-    "rR",
-    "tee"
+    "X$",
+    "xf"
    ],
    "env": [],
    "logPrefixes": [],
@@ -818,9 +1018,31 @@
     "print"
    ]
   },
+  "isUnixSocketConnectionRefused": {
+   "mangled": "ZTe",
+   "line": 350,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 3,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "removeDeadDaemonLockAndSocket"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "ECONNREFUSED",
+    "connect",
+    "error"
+   ]
+  },
   "jobHelp": {
-   "mangled": "X9",
-   "line": 68345,
+   "mangled": "R9",
+   "line": 66061,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -853,8 +1075,8 @@
    ]
   },
   "kickstart": {
-   "mangled": "JF",
-   "line": 24691,
+   "mangled": "uF",
+   "line": 22400,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -862,8 +1084,8 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "Og",
-    "o1"
+    "KS",
+    "yE"
    ],
    "refBy": [
     "restartDaemonWithReason"
@@ -880,22 +1102,24 @@
    ]
   },
   "loadPlist": {
-   "mangled": "eR",
-   "line": 24662,
+   "mangled": "UN",
+   "line": 22371,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [
     "getUid",
     "isServiceLoaded",
-    "plistPath"
+    "plistPath",
+    "removeDeadDaemonLockAndSocket"
    ],
    "refsUnnamed": [
-    "Hd",
-    "Og",
-    "o1",
-    "z8e",
-    "zB"
+    "KS",
+    "LN",
+    "QGe",
+    "TO",
+    "oi",
+    "yE"
    ],
    "refBy": [
     "installAndLoad",
@@ -914,38 +1138,64 @@
     "nobody is logged in to this Mac's desktop; log in once, then retry. (launchd has no "
    ]
   },
+  "lookupSessionAliases": {
+   "mangled": "lpe",
+   "line": 66615,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "spe"
+   ],
+   "refBy": [
+    "runUsageSubcommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "string"
+   ]
+  },
   "main": {
-   "mangled": "Zot",
-   "line": 79728,
+   "mangled": "sat",
+   "line": 79561,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 7,
    "refs": [
+    "isCliChannelSendCommand",
     "parseRootCli",
     "printHelp",
     "readCliPackageVersion",
+    "renderCliChannelVerbError",
     "runChannelCommand",
+    "runDaemonCommand",
+    "runKernelTerminalCommand",
     "runUpgradeCommand"
    ],
    "refsUnnamed": [
-    "AU",
-    "Aa",
-    "DCe",
-    "Fee",
-    "Fot",
-    "J_e",
-    "Jhe",
-    "Khe",
-    "NCe",
-    "RCe",
-    "Wot",
-    "Z9",
-    "k_e",
-    "nCe",
-    "nhe",
-    "rhe",
-    "tCe",
-    "z_e"
+    "Cpe",
+    "Ipe",
+    "Pfe",
+    "QCe",
+    "Vot",
+    "Wfe",
+    "cpe",
+    "fb",
+    "iCe",
+    "kj",
+    "npe",
+    "rCe",
+    "tpe",
+    "upe",
+    "vCe",
+    "vo",
+    "wCe",
+    "xF"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -954,33 +1204,37 @@
    "dotted": [],
    "paths": [],
    "strings": [
+    "--help",
     "auto",
     "channel",
     "chat",
+    "cli",
+    "console",
     "daemon",
     "dashboard",
     "help",
     "job",
-    "mcp-bridge",
     "memory",
     "onboard",
     "prompts",
+    "send",
     "session",
     "spine",
     "upgrade",
+    "usage",
     "version"
    ]
   },
   "notifyRestartWakeTargets": {
-   "mangled": "oee",
-   "line": 25224,
+   "mangled": "tj",
+   "line": 22977,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "Mo",
-    "s6"
+    "Us",
+    "X4"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -1001,15 +1255,15 @@
    ]
   },
   "parseAliasArgs": {
-   "mangled": "Mee",
-   "line": 25873,
+   "mangled": "Lj",
+   "line": 23597,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "jE",
-    "zf"
+    "U_",
+    "kf"
    ],
    "refBy": [
     "runSessionAliasCommand"
@@ -1028,8 +1282,8 @@
    ]
   },
   "parseDashboardCli": {
-   "mangled": "G_e",
-   "line": 68598,
+   "mangled": "Jfe",
+   "line": 66302,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1074,8 +1328,8 @@
    ]
   },
   "parseExistingDaemonChoice": {
-   "mangled": "Lot",
-   "line": 78892,
+   "mangled": "Pot",
+   "line": 78729,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1085,7 +1339,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "kot"
+    "Yot"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1099,8 +1353,8 @@
    ]
   },
   "parseJobCli": {
-   "mangled": "w_e",
-   "line": 68350,
+   "mangled": "Hfe",
+   "line": 66066,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1145,8 +1399,8 @@
    ]
   },
   "parseLogsArgs": {
-   "mangled": "Pot",
-   "line": 79089,
+   "mangled": "Wot",
+   "line": 78926,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1154,10 +1408,10 @@
     "readOption"
    ],
    "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [
-    "Wot"
+   "refBy": [
+    "runDaemonCommand"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -1168,23 +1422,23 @@
    ]
   },
   "parseRestartArgs": {
-   "mangled": "Uot",
-   "line": 79057,
+   "mangled": "qot",
+   "line": 78894,
    "kind": "function",
    "inner": [
     {
      "name": "i",
-     "line": 79063,
-     "endLine": 79069
+     "line": 78900,
+     "endLine": 78906
     }
    ],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [
-    "Wot"
+   "refBy": [
+    "runDaemonCommand"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -1202,8 +1456,8 @@
    ]
   },
   "parseRootCli": {
-   "mangled": "wot",
-   "line": 78834,
+   "mangled": "Uot",
+   "line": 78668,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1225,33 +1479,34 @@
     "auto",
     "channel",
     "chat",
+    "console",
     "daemon",
     "dashboard",
     "help",
     "job",
-    "mcp-bridge",
     "memory",
     "onboard",
     "prompts",
     "session",
     "spine",
     "upgrade",
+    "usage",
     "version"
    ]
   },
   "parseSpineArgs": {
-   "mangled": "fCe",
-   "line": 71739,
+   "mangled": "_Ce",
+   "line": 71447,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Ar",
-    "Sot",
-    "Ur",
-    "lot",
-    "mCe"
+    "CCe",
+    "Eot",
+    "Er",
+    "Not",
+    "ti"
    ],
    "refBy": [
     "runSpineCommand"
@@ -1268,14 +1523,14 @@
    ]
   },
   "parseUpgradeArgs": {
-   "mangled": "Kot",
-   "line": 79352,
+   "mangled": "Zot",
+   "line": 79171,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Vee"
+    "Yj"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -1296,9 +1551,36 @@
     "latest"
    ]
   },
+  "parseUsageCli": {
+   "mangled": "ipe",
+   "line": 66491,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "runUsageSubcommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "--help",
+    "--json",
+    "-h",
+    "error: duoduo usage requires a subcommand",
+    "error: unknown duoduo usage quota argument: ",
+    "error: unknown duoduo usage subcommand: ",
+    "help",
+    "quota"
+   ]
+  },
   "plistPath": {
-   "mangled": "jB",
-   "line": 24532,
+   "mangled": "xN",
+   "line": 22241,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1324,20 +1606,20 @@
    ]
   },
   "plistProgramArguments": {
-   "mangled": "VF",
-   "line": 24621,
+   "mangled": "aF",
+   "line": 22330,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "W8e",
-    "YF"
+    "NGe",
+    "oF"
    ],
-   "refBy": [],
-   "refByUnnamed": [
-    "eee"
+   "refBy": [
+    "resolvePlistReloadForRestart"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -1345,8 +1627,8 @@
    "strings": []
   },
   "plistProgramArgumentsFor": {
-   "mangled": "XB",
-   "line": 24554,
+   "mangled": "kN",
+   "line": 22263,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1356,7 +1638,7 @@
     "generatePlist"
    ],
    "refByUnnamed": [
-    "sYe"
+    "qGe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1365,8 +1647,8 @@
    "strings": []
   },
   "printHelp": {
-   "mangled": "vCe",
-   "line": 78940,
+   "mangled": "xCe",
+   "line": 78777,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1376,7 +1658,7 @@
     "main"
    ],
    "refByUnnamed": [
-    "RCe"
+    "wCe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1392,8 +1674,8 @@
     "  duoduo channel install <package-name>",
     "  duoduo channel list",
     "  duoduo chat [chat options]",
+    "  duoduo console [-n <name>]  Terminal console for every session of this host",
     "  duoduo daemon <start|stop|restart|status|config|logs>",
-    "  duoduo daemon token new     Generate a remote-access bearer token",
     "  duoduo dashboard share [--ttl <minutes>|--status|--stop]  Temporary remote dashboard link",
     "  duoduo job list|read|archive|interrupt|reschedule ...",
     "  duoduo onboard              Run onboarding wizard and exit (no chat, no daemon)",
@@ -1401,14 +1683,50 @@
     "  duoduo session list|alias|notify|compact|archive ...",
     "  duoduo spine cat|show ...  Read the event log (transcript, or one event)",
     "  duoduo upgrade [version] [--wake <session-or-alias>]",
+    "  duoduo usage quota [--json]  Subscription quota use and shares",
     "Chat options:",
     "Usage:",
     "duoduo CLI"
    ]
   },
+  "probeClaudeAuthStatus": {
+   "mangled": "YF",
+   "line": 72685,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "resolveClaudeExecutablePath"
+   ],
+   "refsUnnamed": [
+    "c4e",
+    "qj",
+    "u4e"
+   ],
+   "refBy": [],
+   "refByUnnamed": [
+    "h4e"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "--json",
+    "ENOENT",
+    "auth",
+    "command_failed",
+    "invalid_output",
+    "not_installed",
+    "not_logged_in",
+    "status",
+    "string",
+    "utf8"
+   ]
+  },
   "readCliPackageVersion": {
-   "mangled": "xot",
-   "line": 78936,
+   "mangled": "Hot",
+   "line": 78773,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1428,35 +1746,9 @@
     "unknown"
    ]
   },
-  "readDaemonTokenFromEnvFile": {
-   "mangled": "x3",
-   "line": 2639,
-   "kind": "async function",
-   "inner": [],
-   "innerAnonymous": 0,
-   "refs": [
-    "resolveHostEnvFilePath"
-   ],
-   "refsUnnamed": [
-    "RD",
-    "kI"
-   ],
-   "refBy": [
-    "createDaemonToken"
-   ],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": [
-    "ENOENT",
-    "utf8"
-   ]
-  },
   "readOption": {
-   "mangled": "tC",
-   "line": 78905,
+   "mangled": "Xh",
+   "line": 78742,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1464,11 +1756,11 @@
    "refsUnnamed": [],
    "refBy": [
     "parseLogsArgs",
-    "runChannelCommand"
+    "runChannelCommand",
+    "runDaemonCommand"
    ],
    "refByUnnamed": [
-    "RCe",
-    "Wot"
+    "wCe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1477,17 +1769,17 @@
    "strings": []
   },
   "reasonlessRestartRefusal": {
-   "mangled": "Got",
-   "line": 79103,
+   "mangled": "Kot",
+   "line": 78940,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [
-    "Wot"
+   "refBy": [
+    "runDaemonCommand"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -1496,9 +1788,37 @@
     "error: refusing to restart the daemon without --reason. The reason reaches every session woken after the restart, and a session whose turn this kills has no other way to learn why — absent one, its li…"
    ]
   },
+  "removeDeadDaemonLockAndSocket": {
+   "mangled": "pD",
+   "line": 318,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 2,
+   "refs": [
+    "isDaemonLockOwnerDead",
+    "isUnixSocketConnectionRefused"
+   ],
+   "refsUnnamed": [],
+   "refBy": [
+    "loadPlist",
+    "startDaemonAsDetachedProcess"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [
+    "daemon.sock"
+   ],
+   "paths": [
+    "daemon-writer.json"
+   ],
+   "strings": [
+    "utf8"
+   ]
+  },
   "renderChannelNotInstalled": {
-   "mangled": "Xot",
-   "line": 79715,
+   "mangled": "iat",
+   "line": 79548,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1519,21 +1839,43 @@
     "The "
    ]
   },
+  "renderCliChannelVerbError": {
+   "mangled": "Gfe",
+   "line": 78598,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "main"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    ". Nothing was done. It is built in, with one verb: send, which shows the operator a message, or a question when it has options. See duoduo channel cli send --help.",
+    "The cli channel has no verb ",
+    "The cli channel needs a verb"
+   ]
+  },
   "renderCompactResult": {
-   "mangled": "xee",
-   "line": 26255,
+   "mangled": "Mj",
+   "line": 23972,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "$Ye",
-    "cr",
-    "ih"
+    "Ar",
+    "VHe",
+    "V_"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "zYe"
+    "YHe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1566,24 +1908,24 @@
    ]
   },
   "renderConfigResult": {
-   "mangled": "kee",
-   "line": 26627,
+   "mangled": "xj",
+   "line": 24339,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 6,
    "refs": [],
    "refsUnnamed": [
-    "cr",
-    "i3e",
-    "ih",
-    "n3e",
-    "r3e",
-    "s3e",
-    "t3e"
+    "$He",
+    "Ar",
+    "V_",
+    "XHe",
+    "ZHe",
+    "jHe",
+    "zHe"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "e3e"
+    "JHe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1630,8 +1972,8 @@
    ]
   },
   "renderInterruptReceipt": {
-   "mangled": "x_e",
-   "line": 68476,
+   "mangled": "qfe",
+   "line": 66192,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1662,14 +2004,14 @@
    ]
   },
   "renderJobList": {
-   "mangled": "L_e",
-   "line": 68447,
+   "mangled": "Yfe",
+   "line": 66163,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "Krt"
+    "Wet"
    ],
    "refBy": [
     "runJobSubcommand"
@@ -1691,14 +2033,14 @@
    ]
   },
   "renderJobRead": {
-   "mangled": "M_e",
-   "line": 68456,
+   "mangled": "Vfe",
+   "line": 66172,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Jrt"
+    "Ket"
    ],
    "refBy": [
     "runJobSubcommand"
@@ -1730,19 +2072,46 @@
     "wake"
    ]
   },
-  "renderRpcError": {
-   "mangled": "Rb",
-   "line": 68487,
+  "renderMissingKernelMessage": {
+   "mangled": "Ffe",
+   "line": 78602,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [],
    "refBy": [
-    "renderShareRpcError"
+    "runKernelTerminalCommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    " Reinstall @openduo/duoduo with its kernel package for this platform, then run the same command again.",
+    " cannot run. ",
+    ", so ",
+    "Nothing was done.",
+    "Nothing was sent.",
+    "This installation has no duoduo kernel executable",
+    "duoduo channel cli send"
+   ]
+  },
+  "renderRpcError": {
+   "mangled": "Uh",
+   "line": 66203,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "renderShareRpcError",
+    "runUsageSubcommand"
    ],
    "refByUnnamed": [
-    "IT"
+    "lT"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1754,8 +2123,8 @@
    ]
   },
   "renderSessionList": {
-   "mangled": "Lee",
-   "line": 25779,
+   "mangled": "wj",
+   "line": 23503,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 4,
@@ -1763,13 +2132,13 @@
     "renderSessionMainColumn"
    ],
    "refsUnnamed": [
-    "cr",
-    "ih",
-    "jE"
+    "Ar",
+    "U_",
+    "V_"
    ],
    "refBy": [],
    "refByUnnamed": [
-    "xYe"
+    "QHe"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1789,8 +2158,8 @@
    ]
   },
   "renderSessionMainColumn": {
-   "mangled": "wYe",
-   "line": 25775,
+   "mangled": "NHe",
+   "line": 23499,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1812,15 +2181,15 @@
    ]
   },
   "renderShare": {
-   "mangled": "H_e",
-   "line": 68691,
+   "mangled": "zfe",
+   "line": 66395,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "$rt",
-    "Zh"
+    "$et",
+    "Ph"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -1847,8 +2216,8 @@
    ]
   },
   "renderShareRpcError": {
-   "mangled": "W_e",
-   "line": 68720,
+   "mangled": "Zfe",
+   "line": 66424,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -1871,15 +2240,15 @@
    ]
   },
   "renderStatus": {
-   "mangled": "q_e",
-   "line": 68703,
+   "mangled": "Xfe",
+   "line": 66407,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "V_e",
-    "Zh"
+    "Ph",
+    "jfe"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -1907,14 +2276,14 @@
    ]
   },
   "renderStop": {
-   "mangled": "K_e",
-   "line": 68724,
+   "mangled": "epe",
+   "line": 66428,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "V_e"
+    "jfe"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -1929,25 +2298,114 @@
     "No dashboard share was running.\n"
    ]
   },
+  "resolveClaudeExecutablePath": {
+   "mangled": "HF",
+   "line": 72675,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "resolvePackagedClaudeExecutable"
+   ],
+   "refsUnnamed": [
+    "GF"
+   ],
+   "refBy": [
+    "probeClaudeAuthStatus"
+   ],
+   "refByUnnamed": [
+    "h4e"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [
+    "../../"
+   ],
+   "strings": []
+  },
+  "resolveDaemonLaunchCommand": {
+   "mangled": "CF",
+   "line": 22599,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "assertAbsoluteExecutableFile"
+   ],
+   "refsUnnamed": [
+    "HGe",
+    "mF"
+   ],
+   "refBy": [
+    "resolveLaunchdProgramConfig",
+    "restartDaemonWithReason",
+    "startDaemonAsDetachedProcess"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "Cannot find the duoduo kernel. In a source checkout, build it with: pnpm run build:kernel",
+    "duoduo-kernel",
+    "release",
+    "rust",
+    "target"
+   ]
+  },
+  "resolveDaemonTransport": {
+   "mangled": "es",
+   "line": 22038,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "CGe",
+    "gD",
+    "oi"
+   ],
+   "refBy": [
+    "runChannelCommand",
+    "runDaemonCommand",
+    "runDashboardSubcommand",
+    "runUpgradeCommand",
+    "runUsageSubcommand"
+   ],
+   "refByUnnamed": [
+    "B9",
+    "NE",
+    "qet",
+    "wCe",
+    "wfe"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "socket",
+    "tcp"
+   ]
+  },
   "resolveHostEnvFilePath": {
-   "mangled": "Cu",
-   "line": 2533,
+   "mangled": "Ug",
+   "line": 160,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [],
-   "refBy": [
-    "readDaemonTokenFromEnvFile",
-    "writeDaemonTokenToEnvFile"
-   ],
+   "refBy": [],
    "refByUnnamed": [
-    "Aa",
-    "L3",
-    "M3",
-    "bD",
-    "ew",
-    "gBe"
+    "HTe",
+    "Q4",
+    "cO",
+    "dO",
+    "v4",
+    "vo"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1960,21 +2418,112 @@
     "duoduo"
    ]
   },
+  "resolveInstalledKernelPath": {
+   "mangled": "DE",
+   "line": 22453,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "assertAbsoluteExecutableFile",
+    "resolveKernelPlatformTag"
+   ],
+   "refsUnnamed": [
+    "fF"
+   ],
+   "refBy": [
+    "resolvePackagedClaudeExecutable",
+    "resolvePlistReloadForRestart",
+    "runKernelTerminalCommand"
+   ],
+   "refByUnnamed": [
+    "HGe"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [
+    "package.json"
+   ],
+   "paths": [
+    "/package.json",
+    "dist/release/cli.js"
+   ],
+   "strings": [
+    "Expected kernel package: ",
+    "Missing kernel package: ",
+    "Unsupported kernel platform: ",
+    "duoduo-kernel",
+    "utf8"
+   ]
+  },
+  "resolveKernelPlatformTag": {
+   "mangled": "pF",
+   "line": 22436,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "resolveInstalledKernelPath",
+    "resolvePackagedClaudeExecutable"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "-gnu",
+    "-musl",
+    "linux"
+   ]
+  },
+  "resolveLaunchdProgramConfig": {
+   "mangled": "IF",
+   "line": 22666,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "assertAbsoluteExecutableFile",
+    "resolveDaemonLaunchCommand",
+    "resolveLauncherBundle"
+   ],
+   "refsUnnamed": [
+    "$S"
+   ],
+   "refBy": [
+    "restartDaemonWithReason"
+   ],
+   "refByUnnamed": [
+    "VGe",
+    "qGe"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "Native launcher"
+   ]
+  },
   "resolveLauncherBundle": {
-   "mangled": "ZB",
-   "line": 24600,
+   "mangled": "FN",
+   "line": 22309,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "J8e",
-    "K8e"
+    "RGe",
+    "bGe"
    ],
-   "refBy": [],
+   "refBy": [
+    "resolveLaunchdProgramConfig"
+   ],
    "refByUnnamed": [
-    "ZZ",
-    "nee"
+    "X$"
    ],
    "env": [],
    "logPrefixes": [],
@@ -1987,41 +2536,77 @@
     "duoduo-launcher"
    ]
   },
-  "resolveMcpBridgeCommand": {
-   "mangled": "Zhe",
-   "line": 71408,
+  "resolvePackagedClaudeExecutable": {
+   "mangled": "E4e",
+   "line": 72650,
    "kind": "function",
    "inner": [],
-   "innerAnonymous": 0,
+   "innerAnonymous": 1,
    "refs": [
-    "MCP_BRIDGE_SUBCOMMAND"
+    "resolveInstalledKernelPath",
+    "resolveKernelPlatformTag"
    ],
    "refsUnnamed": [
-    "ZF"
+    "FF",
+    "GF",
+    "UF",
+    "d4e"
    ],
    "refBy": [
-    "sessionMcpBridgeEntry"
+    "resolveClaudeExecutablePath"
    ],
    "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [
-    "cli.js",
-    "main.ts"
+    "package.json"
    ],
    "paths": [
-    ".bin"
+    "@anthropic-ai/claude-agent-sdk",
+    "@openduo/duoduo",
+    "@openduo/duoduo-kernel-"
    ],
    "strings": [
-    "..",
-    "cli",
-    "node_modules",
-    "tsx"
+    "claude",
+    "string"
+   ]
+  },
+  "resolvePlistReloadForRestart": {
+   "mangled": "$$",
+   "line": 22679,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 2,
+   "refs": [
+    "assertAbsoluteExecutableFile",
+    "installedPlist",
+    "plistProgramArguments",
+    "resolveInstalledKernelPath",
+    "withProgramArguments"
+   ],
+   "refsUnnamed": [
+    "$S",
+    "mF",
+    "qGe"
+   ],
+   "refBy": [
+    "isPlistReloadNeededForRestart",
+    "restartDaemonWithReason"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "Cannot select a native daemon without installed launchd ProgramArguments",
+    "Native launchd job is unloaded. Set ALADUO_RUST_DAEMON to restart it or use daemon start with the current package.",
+    "Native launcher"
    ]
   },
   "resolveRestartReasonFilePath": {
-   "mangled": "j3",
-   "line": 2709,
+   "mangled": "J4",
+   "line": 402,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2041,40 +2626,43 @@
    "strings": []
   },
   "restartDaemonWithReason": {
-   "mangled": "rU",
-   "line": 25178,
+   "mangled": "SF",
+   "line": 22928,
    "kind": "async function",
    "inner": [
     {
-     "name": "f",
-     "line": 25194,
-     "endLine": 25196
+     "name": "I",
+     "line": 22948,
+     "endLine": 22950
     }
    ],
    "innerAnonymous": 3,
    "refs": [
+    "assertAbsoluteExecutableFile",
     "clearOwnRestartReasonFile",
     "getLaunchdPid",
     "isServiceLoaded",
     "kickstart",
     "loadPlist",
+    "resolveDaemonLaunchCommand",
+    "resolveLaunchdProgramConfig",
+    "resolvePlistReloadForRestart",
+    "startDaemonIfNotHealthy",
+    "stopRunningDaemon",
     "writeRestartReasonFile"
    ],
    "refsUnnamed": [
-    "Ua",
-    "eee",
-    "nR",
-    "rR",
-    "rh",
-    "uA",
-    "xu"
+    "$S",
+    "F_",
+    "ka",
+    "wl",
+    "xa"
    ],
    "refBy": [
+    "runDaemonCommand",
     "runUpgradeCommand"
    ],
-   "refByUnnamed": [
-    "Wot"
-   ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -2084,17 +2672,17 @@
    ]
   },
   "restartWakeReport": {
-   "mangled": "Hot",
-   "line": 79109,
+   "mangled": "Jot",
+   "line": 78946,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 2,
    "refs": [],
    "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [
-    "Wot"
+   "refBy": [
+    "runDaemonCommand"
    ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -2112,8 +2700,8 @@
    ]
   },
   "runChannelCommand": {
-   "mangled": "$ot",
-   "line": 79570,
+   "mangled": "nat",
+   "line": 79403,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 3,
@@ -2121,15 +2709,15 @@
     "channelVerbInSession",
     "isInstallTargetFilePath",
     "readOption",
+    "resolveDaemonTransport",
     "runDeclaredChannelVerb"
    ],
    "refsUnnamed": [
-    "Aa",
-    "Cc",
-    "MCe",
-    "Ns",
-    "_c",
-    "lU"
+    "PCe",
+    "hc",
+    "kF",
+    "mc",
+    "vo"
    ],
    "refBy": [
     "main"
@@ -2184,9 +2772,149 @@
     "stopped "
    ]
   },
+  "runDaemonCommand": {
+   "mangled": "Xot",
+   "line": 79011,
+   "kind": "async function",
+   "inner": [
+    {
+     "name": "I",
+     "line": 79148,
+     "endLine": 79151
+    }
+   ],
+   "innerAnonymous": 7,
+   "refs": [
+    "isDescendantOfPid",
+    "isDetachedRestartWorker",
+    "isPlistReloadNeededForRestart",
+    "parseLogsArgs",
+    "parseRestartArgs",
+    "readOption",
+    "reasonlessRestartRefusal",
+    "resolveDaemonTransport",
+    "restartDaemonWithReason",
+    "restartWakeReport",
+    "spawnDetachedCliWorker",
+    "startDaemonIfNotHealthy",
+    "stopRunningDaemon"
+   ],
+   "refsUnnamed": [
+    "BT",
+    "FCe",
+    "F_",
+    "Fa",
+    "TF",
+    "X$",
+    "ej",
+    "nj",
+    "oi",
+    "rj",
+    "vo",
+    "x5",
+    "xa",
+    "xf"
+   ],
+   "refBy": [
+    "main"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [
+    "restart.log"
+   ],
+   "paths": [
+    "n/a"
+   ],
+   "strings": [
+    "\n  The daemon will restart shortly; this turn may be cut off before it completes.",
+    "       duoduo daemon uninstall",
+    "  contract: ",
+    " (posting governed by partition contracts below)",
+    " (started ",
+    " [disabled]",
+    " but has no tracked PID. Run \"",
+    " but is still responding. Wait a moment and retry.",
+    " but rejected remote shutdown. Stop it from the original supervisor or upgrade that daemon first.",
+    " forget=",
+    " partitions done",
+    " session(s)",
+    " sessions are aliased main",
+    " tool call(s)",
+    " — last took output ",
+    "\" to shut it down first.",
+    "(consumes nothing)",
+    "(no daemon logs)",
+    ").\n  The daemon's launch arguments changed (new launcher or node), so this restart\n  reloads the launchd service in a detached process; the reason and --wake\n  targets go with it. The result is in ",
+    ", ",
+    ", every ",
+    "--daemon-url",
+    "--help",
+    "-h",
+    "The launchd service is installed; the daemon will start on login.",
+    "Unknown daemon command: ",
+    "Usage: duoduo daemon <start|stop|restart|status|config|logs> [--daemon-url <url>]",
+    "cadence: last_tick ",
+    "config",
+    "daemon",
+    "daemon accepted shutdown at ",
+    "daemon already running pid=",
+    "daemon is responding at ",
+    "daemon launchd service uninstalled",
+    "daemon not running",
+    "daemon restart",
+    "daemon restarted pid=",
+    "daemon started pid=",
+    "daemon started via launchd pid=",
+    "daemon stop signal sent",
+    "darwin",
+    "duoduo daemon stop",
+    "duoduo daemon stop --daemon-url ",
+    "health-timeout",
+    "healthy: ",
+    "help",
+    "in_flight: ",
+    "launcher: ",
+    "launcher: none (launchd starts the kernel directly)",
+    "log file: ",
+    "logs",
+    "main: ambiguous — ",
+    "memory_check: check=",
+    "min)",
+    "never",
+    "no",
+    "no_live_subscriber: ",
+    "not-restarted",
+    "off",
+    "on",
+    "pid: ",
+    "pid_alive: ",
+    "restart",
+    "restart handed off to a detached process (pid=",
+    "restarted",
+    "rpc_shutdown_failed",
+    "rpc_shutdown_timeout",
+    "runtime_dir: ",
+    "runtime_id: ",
+    "runtime_mode: ",
+    "start",
+    "status",
+    "stop",
+    "string",
+    "subconscious: ",
+    "tcp",
+    "uninstall",
+    "unknown",
+    "valid",
+    "version: ",
+    "work_dir: ",
+    "yes"
+   ]
+  },
   "runDashboardSubcommand": {
-   "mangled": "Zrt",
-   "line": 68730,
+   "mangled": "Zet",
+   "line": 66434,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2197,11 +2925,11 @@
     "renderShareRpcError",
     "renderStatus",
     "renderStop",
+    "resolveDaemonTransport",
     "viewerLimitWarning"
    ],
    "refsUnnamed": [
-    "Mo",
-    "Ns"
+    "Us"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2229,8 +2957,8 @@
    ]
   },
   "runDeclaredChannelVerb": {
-   "mangled": "bCe",
-   "line": 79718,
+   "mangled": "LCe",
+   "line": 79551,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2249,8 +2977,8 @@
    "strings": []
   },
   "runJobSubcommand": {
-   "mangled": "zrt",
-   "line": 68499,
+   "mangled": "Jet",
+   "line": 66215,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2262,8 +2990,8 @@
     "renderJobRead"
    ],
    "refsUnnamed": [
-    "CT",
-    "IT"
+    "AT",
+    "lT"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2295,37 +3023,32 @@
     "unknown"
    ]
   },
-  "runMcpBridge": {
-   "mangled": "eCe",
-   "line": 71478,
+  "runKernelTerminalCommand": {
+   "mangled": "N9",
+   "line": 78605,
    "kind": "async function",
    "inner": [
     {
-     "name": "t",
-     "line": 71480,
-     "endLine": 71483
+     "name": "f",
+     "line": 78629,
+     "endLine": 78632
     },
     {
-     "name": "n",
-     "line": 71484,
-     "endLine": 71494
-    },
-    {
-     "name": "r",
-     "line": 71495,
-     "endLine": 71517
+     "name": "I",
+     "line": 78634,
+     "endLine": 78636
     }
    ],
    "innerAnonymous": 3,
-   "refs": [],
+   "refs": [
+    "renderMissingKernelMessage",
+    "resolveInstalledKernelPath"
+   ],
    "refsUnnamed": [
-    "$he",
-    "Jst",
-    "W5",
-    "zst"
+    "Fa"
    ],
    "refBy": [
-    "runMcpBridgeCommand"
+    "main"
    ],
    "refByUnnamed": [],
    "env": [],
@@ -2333,49 +3056,33 @@
    "dotted": [],
    "paths": [],
    "strings": [
-    "2.0",
-    "duoduo session MCP answered HTTP ",
-    "duoduo session MCP answered a body that is not JSON",
-    "duoduo session MCP request failed: ",
-    "error"
-   ]
-  },
-  "runMcpBridgeCommand": {
-   "mangled": "$st",
-   "line": 71526,
-   "kind": "async function",
-   "inner": [],
-   "innerAnonymous": 0,
-   "refs": [
-    "MCP_BRIDGE_SOCKET_ENV",
-    "MCP_BRIDGE_TOKEN_ENV",
-    "runMcpBridge"
-   ],
-   "refsUnnamed": [],
-   "refBy": [],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": [
-    " and ",
-    "; it is spawned by the daemon's ACP runtimes, not run by hand",
-    "duoduo mcp-bridge needs "
+    "..",
+    "SIGHUP",
+    "SIGINT",
+    "SIGQUIT",
+    "SIGTERM",
+    "SIGUSR1",
+    "SIGUSR2",
+    "channel",
+    "duoduo channel cli send",
+    "duoduo console",
+    "error",
+    "exit",
+    "inherit"
    ]
   },
   "runMemoryCommand": {
-   "mangled": "Pst",
-   "line": 70903,
+   "mangled": "Zst",
+   "line": 70816,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Gst",
-    "Hst",
-    "Whe",
-    "x5"
+    "_5",
+    "eot",
+    "nCe",
+    "tot"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2399,17 +3106,17 @@
    ]
   },
   "runPromptsSubcommand": {
-   "mangled": "tit",
-   "line": 68913,
+   "mangled": "stt",
+   "line": 66705,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "X_e",
-    "Z_e",
-    "ehe",
-    "nit"
+    "_pe",
+    "mpe",
+    "ott",
+    "ppe"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2432,8 +3139,8 @@
    ]
   },
   "runSessionAliasCommand": {
-   "mangled": "FYe",
-   "line": 25901,
+   "mangled": "OHe",
+   "line": 23625,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 1,
@@ -2441,15 +3148,15 @@
     "parseAliasArgs"
    ],
    "refsUnnamed": [
-    "Bee",
-    "Fu",
-    "Mo",
-    "cr",
-    "kYe",
-    "ku",
-    "qd",
-    "wee",
-    "wg"
+    "Ar",
+    "Bj",
+    "NE",
+    "Oj",
+    "Ou",
+    "Us",
+    "kd",
+    "vHe",
+    "wu"
    ],
    "refBy": [
     "runSessionSubcommand"
@@ -2477,20 +3184,20 @@
    ]
   },
   "runSessionNotifyCommand": {
-   "mangled": "PYe",
-   "line": 26016,
+   "mangled": "LHe",
+   "line": 23740,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Fu",
-    "LYe",
-    "Mo",
-    "UYe",
-    "ku",
-    "qd",
-    "wg"
+    "NE",
+    "Ou",
+    "RHe",
+    "Us",
+    "kd",
+    "wHe",
+    "wu"
    ],
    "refBy": [
     "runSessionSubcommand"
@@ -2511,8 +3218,8 @@
    ]
   },
   "runSessionSubcommand": {
-   "mangled": "QYe",
-   "line": 25674,
+   "mangled": "yHe",
+   "line": 23398,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2523,12 +3230,12 @@
     "sessionHelpText"
    ],
    "refsUnnamed": [
-    "YYe",
-    "bee",
-    "e3e",
-    "o3e",
-    "xYe",
-    "zYe"
+    "JHe",
+    "QHe",
+    "Rj",
+    "YHe",
+    "e4e",
+    "kHe"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2553,8 +3260,8 @@
    ]
   },
   "runSpineCommand": {
-   "mangled": "oot",
-   "line": 71710,
+   "mangled": "uot",
+   "line": 71418,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2564,9 +3271,9 @@
     "parseSpineArgs"
    ],
    "refsUnnamed": [
-    "aot",
-    "mCe",
-    "xi"
+    "CCe",
+    "dot",
+    "oi"
    ],
    "refBy": [],
    "refByUnnamed": [],
@@ -2581,25 +3288,25 @@
    ]
   },
   "runUpgradeChannelPhase": {
-   "mangled": "Jot",
-   "line": 79378,
+   "mangled": "eat",
+   "line": 79197,
    "kind": "async function",
    "inner": [
     {
      "name": "n",
-     "line": 79379,
-     "endLine": 79379
+     "line": 79198,
+     "endLine": 79198
     },
     {
      "name": "o",
-     "line": 79427,
-     "endLine": 79427
+     "line": 79246,
+     "endLine": 79246
     }
    ],
    "innerAnonymous": 2,
    "refs": [],
    "refsUnnamed": [
-    "qee"
+    "Vj"
    ],
    "refBy": [
     "runUpgradeCommand"
@@ -2640,76 +3347,76 @@
    ]
   },
   "runUpgradeCommand": {
-   "mangled": "zot",
-   "line": 79461,
+   "mangled": "tat",
+   "line": 79280,
    "kind": "async function",
    "inner": [
     {
-     "name": "h",
-     "line": 79505,
-     "endLine": 79533
+     "name": "B",
+     "line": 79333,
+     "endLine": 79359
     },
     {
      "name": "listInstalled",
-     "line": 79539,
-     "endLine": 79542
+     "line": 79365,
+     "endLine": 79368
     },
     {
      "name": "fetchLatestVersion",
-     "line": 79543,
-     "endLine": 79550
+     "line": 79369,
+     "endLine": 79376
     },
     {
      "name": "stopChannel",
-     "line": 79551,
-     "endLine": 79553
+     "line": 79377,
+     "endLine": 79379
     },
     {
      "name": "installChannel",
-     "line": 79554,
-     "endLine": 79556
+     "line": 79380,
+     "endLine": 79382
     },
     {
      "name": "startChannel",
-     "line": 79557,
-     "endLine": 79561
+     "line": 79383,
+     "endLine": 79387
     },
     {
      "name": "log",
-     "line": 79562,
-     "endLine": 79562
+     "line": 79388,
+     "endLine": 79388
     },
     {
      "name": "warn",
-     "line": 79563,
-     "endLine": 79563
+     "line": 79389,
+     "endLine": 79389
     }
    ],
    "innerAnonymous": 2,
    "refs": [
+    "handOffUpgradeToDetachedWorker",
+    "isDescendantOfPid",
     "isDetachedUpgradeWorker",
     "notifyRestartWakeTargets",
     "parseUpgradeArgs",
+    "resolveDaemonTransport",
     "restartDaemonWithReason",
     "runUpgradeChannelPhase"
    ],
    "refsUnnamed": [
-    "$F",
-    "Aa",
-    "Cc",
-    "EA",
-    "Jf",
-    "Ns",
-    "Yee",
-    "_c",
-    "bT",
-    "c1",
-    "jF",
-    "lU",
-    "qot",
-    "rh",
-    "uA",
-    "xi"
+    "BT",
+    "EF",
+    "F_",
+    "Fa",
+    "Hj",
+    "gF",
+    "hc",
+    "kF",
+    "ka",
+    "mc",
+    "oi",
+    "vo",
+    "xf"
    ],
    "refBy": [
     "main"
@@ -2725,6 +3432,7 @@
    "strings": [
     " (npm default prefix)...",
     " and the restart was issued, but the daemon had not answered a health check yet. On a slow-booting host this is expected — confirm with: duoduo daemon status",
+    " but could not confirm daemon health. Check duoduo daemon status and duoduo daemon logs before retrying.",
     " but the daemon restart failed (",
     " failed:\n",
     "). Restart it manually: duoduo daemon restart -r \"upgraded @openduo/duoduo to ",
@@ -2735,6 +3443,7 @@
     "...",
     "daemon restarted pid=",
     "darwin",
+    "error: installed @openduo/duoduo@",
     "failed to wake ",
     "install",
     "installed @openduo/duoduo@",
@@ -2756,9 +3465,41 @@
     "woke "
    ]
   },
+  "runUsageSubcommand": {
+   "mangled": "rtt",
+   "line": 66632,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "formatQuotaReply",
+    "lookupSessionAliases",
+    "parseUsageCli",
+    "renderRpcError",
+    "resolveDaemonTransport",
+    "usageHelp"
+   ],
+   "refsUnnamed": [
+    "Us"
+   ],
+   "refBy": [],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [
+    "session.list",
+    "usage.get"
+   ],
+   "paths": [],
+   "strings": [
+    "error",
+    "help",
+    "quota"
+   ]
+  },
   "sessionHelpText": {
-   "mangled": "Nee",
-   "line": 25721,
+   "mangled": "Dj",
+   "line": 23445,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2793,19 +3534,20 @@
     "                          Show, set, or clear a session alias. `main` marks the",
     "                          Show, set, or reset a session's model override.",
     "                          Show, set, or reset reasoning effort.",
+    "                          and a session that is busy or has unread input.",
     "                          auto-compact knobs). Default scope = the current",
     "                          context window (tokens) per EXACT model id.",
     "                          for the trade-off table and lifecycle rules.",
     "                          gets. Cancel before it fires with `duoduo job archive",
     "                          instance; --kind edits the kind file. `config --help`",
-    "                          is live; cancel it first.",
     "                          is read from stdin and is the only input that turn",
     "                          main session; --move takes it from the current holder.",
     "                          sends as that session and --source is unused.",
+    "                          the next message there starts a new session.",
     "                          turn. Fire-and-forget — returns no token delta.",
-    "                          var/<kind>-archive/. Refuses when an actor",
+    "                          var/<kind>-archive/. Refuses the main session,",
     "  alias <session_key> [<name>|--clear|main --move] [--json|--plain]",
-    "  archive <session_key>   Archive all artifacts of a session.",
+    "  archive <session_key>   Archive a session. Its chat keeps its settings, and",
     "  compact <target> [--source <label>] [--json|--plain]",
     "  config <target> get|set k=v...|unset k... [--kind <kind>] [--json|--plain]",
     "  config <target|--kind <kind>|--global> profile get|set <model> <tokens>|unset <model>",
@@ -2816,80 +3558,175 @@
     "  wake <session-key> --in <duration> | --at <iso> [--json|--plain]",
     "Subcommands:",
     "To permanently delete: remove the archived directory by hand once",
-    "To recover an archived session: `mv` the archived directory back.",
+    "To recover an archived session: `mv` the archived directory back. If the",
     "Usage: duoduo session <subcommand> [args]",
+    "session has started over since, move its new directory aside first.",
     "you're sure you won't need it."
    ]
   },
-  "sessionMcpBridgeEntry": {
-   "mangled": "Kst",
-   "line": 71420,
-   "kind": "function",
+  "spawnDetachedCliWorker": {
+   "mangled": "UCe",
+   "line": 78971,
+   "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
-   "refs": [
-    "MCP_BRIDGE_SOCKET_ENV",
-    "MCP_BRIDGE_TOKEN_ENV",
-    "resolveMcpBridgeCommand"
-   ],
-   "refsUnnamed": [
-    "jhe"
-   ],
-   "refBy": [],
-   "refByUnnamed": [],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": []
-  },
-  "spineParamsToArgs": {
-   "mangled": "Aot",
-   "line": 71756,
-   "kind": "function",
-   "inner": [
-    {
-     "name": "n",
-     "line": 71758,
-     "endLine": 71760
-    },
-    {
-     "name": "r",
-     "line": 71761,
-     "endLine": 71763
-    }
-   ],
-   "innerAnonymous": 0,
    "refs": [],
-   "refsUnnamed": [],
-   "refBy": [],
+   "refsUnnamed": [
+    "oi"
+   ],
+   "refBy": [
+    "handOffUpgradeToDetachedWorker",
+    "runDaemonCommand"
+   ],
    "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
    "paths": [],
    "strings": [
-    "--after",
-    "--count-only",
-    "--date",
-    "--from",
-    "--interval",
-    "--json",
-    "--kind",
-    "--session",
-    "--sessions",
-    "--to",
-    "--tool-gist",
-    "--tool-input",
-    "--type",
-    "--unfiltered",
-    "cat",
-    "show"
+    " cannot be handed off to a detached process. Run `duoduo ",
+    "` from a terminal instead.",
+    "error: cannot determine this CLI's entry path, so the ",
+    "ignore",
+    "node:child_process",
+    "node:fs"
+   ]
+  },
+  "startDaemonAsDetachedProcess": {
+   "mangled": "JGe",
+   "line": 22715,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "removeDeadDaemonLockAndSocket",
+    "resolveDaemonLaunchCommand"
+   ],
+   "refsUnnamed": [
+    "$S",
+    "GGe",
+    "Il",
+    "k_",
+    "ka",
+    "oi",
+    "xa",
+    "z$"
+   ],
+   "refBy": [
+    "startDaemonIfNotHealthy"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "SIGTERM",
+    "daemon start failed: missing child pid",
+    "daemon start timed out waiting for health checks at ",
+    "ignore",
+    "spawn"
+   ]
+  },
+  "startDaemonIfNotHealthy": {
+   "mangled": "GN",
+   "line": 22608,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "assertAbsoluteExecutableFile",
+    "getLaunchdPid",
+    "startDaemonAsDetachedProcess",
+    "startDaemonViaLaunchd"
+   ],
+   "refsUnnamed": [
+    "Mf",
+    "XS",
+    "ka",
+    "wl"
+   ],
+   "refBy": [
+    "restartDaemonWithReason",
+    "runDaemonCommand"
+   ],
+   "refByUnnamed": [
+    "OCe"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
+  },
+  "startDaemonViaLaunchd": {
+   "mangled": "YGe",
+   "line": 22642,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [
+    "getLaunchdPid",
+    "installAndLoad",
+    "unload"
+   ],
+   "refsUnnamed": [
+    "VGe",
+    "WGe",
+    "ka",
+    "xa"
+   ],
+   "refBy": [
+    "startDaemonIfNotHealthy"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "daemon start timed out waiting for health checks at "
+   ]
+  },
+  "stopRunningDaemon": {
+   "mangled": "HN",
+   "line": 22745,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "isServiceLoaded",
+    "unload"
+   ],
+   "refsUnnamed": [
+    "Mf",
+    "PGe",
+    "XS",
+    "_F",
+    "k_",
+    "ka",
+    "wl",
+    "zGe"
+   ],
+   "refBy": [
+    "restartDaemonWithReason",
+    "runDaemonCommand"
+   ],
+   "refByUnnamed": [
+    "WGe"
+   ],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "SIGTERM",
+    "not_running"
    ]
   },
   "uninstall": {
-   "mangled": "zF",
-   "line": 24701,
+   "mangled": "dF",
+   "line": 22410,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2900,7 +3737,7 @@
    "refsUnnamed": [],
    "refBy": [],
    "refByUnnamed": [
-    "aee"
+    "nj"
    ],
    "env": [],
    "logPrefixes": [],
@@ -2909,8 +3746,8 @@
    "strings": []
   },
   "unload": {
-   "mangled": "a1",
-   "line": 24695,
+   "mangled": "JS",
+   "line": 22404,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -2918,16 +3755,15 @@
     "getUid"
    ],
    "refsUnnamed": [
-    "Og",
-    "o1"
+    "KS",
+    "yE"
    ],
    "refBy": [
+    "startDaemonViaLaunchd",
+    "stopRunningDaemon",
     "uninstall"
    ],
-   "refByUnnamed": [
-    "rR",
-    "rYe"
-   ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -2937,22 +3773,47 @@
     "launchctl"
    ]
   },
+  "usageHelp": {
+   "mangled": "Q9",
+   "line": 66486,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "runUsageSubcommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "                          consumption, and for Claude each session's share.",
+    "                          each window's current use, reset time and",
+    "                          weekly windows, one block per weekly reset time:",
+    "  quota [--json]          Subscription quota per harness in the current",
+    "Subcommands:",
+    "Usage: duoduo usage <subcommand> [args]"
+   ]
+  },
   "viewerLimitWarning": {
-   "mangled": "Y_e",
-   "line": 68696,
+   "mangled": "$fe",
+   "line": 66400,
    "kind": "function",
    "inner": [
     {
      "name": "i",
-     "line": 68698,
-     "endLine": 68698
+     "line": 66402,
+     "endLine": 66402
     }
    ],
    "innerAnonymous": 0,
    "refs": [],
    "refsUnnamed": [
-    "Xrt",
-    "jrt"
+    "Xet",
+    "jet"
    ],
    "refBy": [
     "runDashboardSubcommand"
@@ -2973,55 +3834,29 @@
    ]
   },
   "withProgramArguments": {
-   "mangled": "qF",
-   "line": 24626,
+   "mangled": "AF",
+   "line": 22335,
    "kind": "function",
    "inner": [],
    "innerAnonymous": 1,
    "refs": [],
    "refsUnnamed": [
-    "JZ",
-    "YF"
-   ],
-   "refBy": [],
-   "refByUnnamed": [
-    "eee"
-   ],
-   "env": [],
-   "logPrefixes": [],
-   "dotted": [],
-   "paths": [],
-   "strings": []
-  },
-  "writeDaemonTokenToEnvFile": {
-   "mangled": "k3",
-   "line": 2651,
-   "kind": "async function",
-   "inner": [],
-   "innerAnonymous": 0,
-   "refs": [
-    "resolveHostEnvFilePath"
-   ],
-   "refsUnnamed": [
-    "bD",
-    "kI",
-    "w3"
+    "oF",
+    "q$"
    ],
    "refBy": [
-    "createDaemonToken"
+    "resolvePlistReloadForRestart"
    ],
    "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
    "paths": [],
-   "strings": [
-    "utf8"
-   ]
+   "strings": []
   },
   "writeRestartReasonFile": {
-   "mangled": "X3",
-   "line": 2712,
+   "mangled": "z4",
+   "line": 405,
    "kind": "async function",
    "inner": [],
    "innerAnonymous": 0,
@@ -3029,7 +3864,7 @@
     "resolveRestartReasonFilePath"
    ],
    "refsUnnamed": [
-    "yD"
+    "W4"
    ],
    "refBy": [
     "restartDaemonWithReason"
@@ -3067,8 +3902,8 @@
   "channel.pull": [
    "createStdioDaemonClient"
   ],
-  "cli.js": [
-   "resolveMcpBridgeCommand"
+  "daemon.sock": [
+   "removeDeadDaemonLockAndSocket"
   ],
   "dashboard.share": [
    "runDashboardSubcommand"
@@ -3098,14 +3933,19 @@
   "job.reschedule": [
    "runJobSubcommand"
   ],
-  "main.ts": [
-   "resolveMcpBridgeCommand"
+  "package.json": [
+   "resolveInstalledKernelPath",
+   "resolvePackagedClaudeExecutable"
+  ],
+  "restart.log": [
+   "runDaemonCommand"
   ],
   "session.execution": [
    "createStdioDaemonClient"
   ],
   "session.list": [
-   "runSessionAliasCommand"
+   "runSessionAliasCommand",
+   "runUsageSubcommand"
   ],
   "session.notify": [
    "notifyRestartWakeTargets",
@@ -3122,14 +3962,20 @@
   ],
   "system.runtime.info": [
    "createStdioDaemonClient"
+  ],
+  "upgrade.log": [
+   "handOffUpgradeToDetachedWorker"
+  ],
+  "usage.get": [
+   "runUsageSubcommand"
   ]
  },
  "byPath": {
+  "../../": [
+   "resolveClaudeExecutablePath"
+  ],
   "../../package.json": [
    "readCliPackageVersion"
-  ],
-  ".bin": [
-   "resolveMcpBridgeCommand"
   ],
   ".config": [
    "resolveHostEnvFilePath"
@@ -3143,11 +3989,22 @@
   ".tgz": [
    "isInstallTargetFilePath"
   ],
+  "/package.json": [
+   "resolveInstalledKernelPath"
+  ],
   "</string>": [
    "generatePlist"
   ],
+  "@anthropic-ai/claude-agent-sdk": [
+   "resolvePackagedClaudeExecutable"
+  ],
   "@openduo/duoduo": [
+   "resolvePackagedClaudeExecutable",
    "runUpgradeCommand"
+  ],
+  "@openduo/duoduo-kernel-": [
+   "initKernelPackageModule",
+   "resolvePackagedClaudeExecutable"
   ],
   "@openduo/duoduo@": [
    "runUpgradeCommand"
@@ -3155,7 +4012,14 @@
   "daemon-restart-reason.json": [
    "resolveRestartReasonFilePath"
   ],
+  "daemon-writer.json": [
+   "removeDeadDaemonLockAndSocket"
+  ],
+  "dist/release/cli.js": [
+   "resolveInstalledKernelPath"
+  ],
   "n/a": [
+   "runDaemonCommand",
    "runChannelCommand"
   ],
   "ws://localhost/ws": [
@@ -3168,6 +4032,10 @@
   ],
   "\n    <key>LimitLoadToSessionType</key>\n    <string>Aqua</string>\n    <key>KeepAlive</key>\n    <true/>\n    <key>StandardOutPath</key>\n    <string>": [
    "generatePlist"
+  ],
+  "\n  The daemon will restart shortly; this turn may be cut off before it completes.": [
+   "handOffUpgradeToDetachedWorker",
+   "runDaemonCommand"
   ],
   "\n</dict>\n</plist>\n": [
    "generatePlist"
@@ -3204,6 +4072,9 @@
   ],
   "\nconfig: session is being archived, retry later.\n": [
    "renderConfigResult"
+  ],
+  "    ": [
+   "formatQuotaReply"
   ],
   "                           (replaces a running owner share; default lifetime ": [
    "dashboardHelp"
@@ -3292,11 +4163,20 @@
   "                          Show, set, or reset reasoning effort.": [
    "sessionHelpText"
   ],
+  "                          and a session that is busy or has unread input.": [
+   "sessionHelpText"
+  ],
   "                          auto-compact knobs). Default scope = the current": [
    "sessionHelpText"
   ],
+  "                          consumption, and for Claude each session's share.": [
+   "usageHelp"
+  ],
   "                          context window (tokens) per EXACT model id.": [
    "sessionHelpText"
+  ],
+  "                          each window's current use, reset time and": [
+   "usageHelp"
   ],
   "                          for the trade-off table and lifecycle rules.": [
    "sessionHelpText"
@@ -3305,9 +4185,6 @@
    "sessionHelpText"
   ],
   "                          instance; --kind edits the kind file. `config --help`": [
-   "sessionHelpText"
-  ],
-  "                          is live; cancel it first.": [
    "sessionHelpText"
   ],
   "                          is read from stdin and is the only input that turn": [
@@ -3331,11 +4208,20 @@
   "                          session is told on its next run.": [
    "jobHelp"
   ],
+  "                          the next message there starts a new session.": [
+   "sessionHelpText"
+  ],
   "                          turn. Fire-and-forget — returns no token delta.": [
    "sessionHelpText"
   ],
-  "                          var/<kind>-archive/. Refuses when an actor": [
+  "                          var/<kind>-archive/. Refuses the main session,": [
    "sessionHelpText"
+  ],
+  "                          weekly windows, one block per weekly reset time:": [
+   "usageHelp"
+  ],
+  "       duoduo daemon uninstall": [
+   "runDaemonCommand"
   ],
   "       duoduo dashboard share --status | --stop [--owner | --public]": [
    "dashboardHelp"
@@ -3364,7 +4250,7 @@
   "  archive <id> [--json]   Stop future scheduling. A run already in progress": [
    "jobHelp"
   ],
-  "  archive <session_key>   Archive all artifacts of a session.": [
+  "  archive <session_key>   Archive a session. Its chat keeps its settings, and": [
    "sessionHelpText"
   ],
   "  browser: ": [
@@ -3378,6 +4264,9 @@
   ],
   "  config <target|--kind <kind>|--global> profile get|set <model> <tokens>|unset <model>": [
    "sessionHelpText"
+  ],
+  "  contract: ": [
+   "runDaemonCommand"
   ],
   "  duoduo --version           Print the installed duoduo version": [
    "printHelp"
@@ -3405,10 +4294,10 @@
   "  duoduo chat [chat options]": [
    "printHelp"
   ],
-  "  duoduo daemon <start|stop|restart|status|config|logs>": [
+  "  duoduo console [-n <name>]  Terminal console for every session of this host": [
    "printHelp"
   ],
-  "  duoduo daemon token new     Generate a remote-access bearer token": [
+  "  duoduo daemon <start|stop|restart|status|config|logs>": [
    "printHelp"
   ],
   "  duoduo dashboard share [--ttl <minutes>|--status|--stop]  Temporary remote dashboard link": [
@@ -3430,6 +4319,9 @@
    "printHelp"
   ],
   "  duoduo upgrade [version] [--wake <session-or-alias>]": [
+   "printHelp"
+  ],
+  "  duoduo usage quota [--json]  Subscription quota use and shares": [
    "printHelp"
   ],
   "  effort <target> [<level>|reset] [--json|--plain]": [
@@ -3456,11 +4348,17 @@
   "  notify <target> -m <message> [--source <label>] [--force] [--json|--plain]": [
    "sessionHelpText"
   ],
+  "  quota [--json]          Subscription quota per harness in the current": [
+   "usageHelp"
+  ],
   "  read <id> [--json]      Show one job's definition, instruction and last run.": [
    "jobHelp"
   ],
   "  reschedule <id> <when> [--json]": [
    "jobHelp"
+  ],
+  "  sessions:": [
+   "formatQuotaReply"
   ],
   "  share --public [--ttl <minutes>]": [
    "dashboardHelp"
@@ -3489,6 +4387,12 @@
   " (peak ": [
    "renderStatus"
   ],
+  " (posting governed by partition contracts below)": [
+   "runDaemonCommand"
+  ],
+  " (started ": [
+   "runDaemonCommand"
+  ],
   " --instance ": [
    "runUpgradeChannelPhase",
    "runChannelCommand"
@@ -3502,11 +4406,14 @@
   " -r \"<reason>\"`.\n": [
    "runJobSubcommand"
   ],
+  " Reinstall @openduo/duoduo with its kernel package for this platform, then run the same command again.": [
+   "renderMissingKernelMessage"
+  ],
+  " [disabled]": [
+   "runDaemonCommand"
+  ],
   " already running pid=": [
    "runChannelCommand"
-  ],
-  " and ": [
-   "runMcpBridgeCommand"
   ],
   " and the restart was issued, but the daemon had not answered a health check yet. On a slow-booting host this is expected — confirm with: duoduo daemon status": [
    "runUpgradeCommand"
@@ -3520,8 +4427,26 @@
   " attempts": [
    "createStdioDaemonClient"
   ],
+  " but could not confirm daemon health. Check duoduo daemon status and duoduo daemon logs before retrying.": [
+   "runUpgradeCommand"
+  ],
+  " but has no tracked PID. Run \"": [
+   "runDaemonCommand"
+  ],
+  " but is still responding. Wait a moment and retry.": [
+   "runDaemonCommand"
+  ],
+  " but rejected remote shutdown. Stop it from the original supervisor or upgrade that daemon first.": [
+   "runDaemonCommand"
+  ],
   " but the daemon restart failed (": [
    "runUpgradeCommand"
+  ],
+  " cannot be handed off to a detached process. Run `duoduo ": [
+   "spawnDetachedCliWorker"
+  ],
+  " cannot run. ": [
+   "renderMissingKernelMessage"
   ],
   " cannot run. Nothing was done. Install it: duoduo channel install @openduo/channel-": [
    "renderChannelNotInstalled"
@@ -3547,6 +4472,9 @@
   " for an": [
    "dashboardHelp"
   ],
+  " forget=": [
+   "runDaemonCommand"
+  ],
   " has no published version — skipping": [
    "runUpgradeChannelPhase"
   ],
@@ -3558,6 +4486,9 @@
   ],
   " link may take ": [
    "viewerLimitWarning"
+  ],
+  " min)": [
+   "formatQuotaReply"
   ],
   " minutes).": [
    "dashboardHelp"
@@ -3574,6 +4505,9 @@
   " of the daemon's event loop (measured on a busy host); the share starts anyway.\n": [
    "viewerLimitWarning"
   ],
+  " partitions done": [
+   "runDaemonCommand"
+  ],
   " pid=": [
    "runChannelCommand"
   ],
@@ -3583,11 +4517,20 @@
   " requires a value": [
    "parseJobCli"
   ],
+  " requires an absolute executable file: ": [
+   "assertAbsoluteExecutableFile"
+  ],
   " response\n": [
    "runDashboardSubcommand"
   ],
   " session (per-run query, no resident process to compact).\n": [
    "renderCompactResult"
+  ],
+  " session(s)": [
+   "runDaemonCommand"
+  ],
+  " sessions are aliased main": [
+   "runDaemonCommand"
   ],
   " sessions are aliased main, so none is used as main. Pick one: duoduo session alias <session_key> ": [
    "renderSessionList"
@@ -3616,6 +4559,9 @@
   " takes no -r/--reason": [
    "parseJobCli"
   ],
+  " tool call(s)": [
+   "runDaemonCommand"
+  ],
   " viewers of ": [
    "viewerLimitWarning"
   ],
@@ -3631,8 +4577,14 @@
   " — delivered by the daemon once it is up": [
    "restartWakeReport"
   ],
+  " — last took output ": [
+   "runDaemonCommand"
+  ],
   " — skipping": [
    "runUpgradeChannelPhase"
+  ],
+  "\" to shut it down first.": [
+   "runDaemonCommand"
   ],
   "\" — expected a version or a dist-tag (e.g. 0.6.2, latest).\n  Installing from a path, URL or git remote is not supported here.": [
    "parseUpgradeArgs"
@@ -3653,11 +4605,17 @@
   "': no run in progress (": [
    "renderInterruptReceipt"
   ],
+  "(consumes nothing)": [
+   "runDaemonCommand"
+  ],
   "(default)": [
    "renderJobRead"
   ],
   "(no channel plugins installed)": [
    "runChannelCommand"
+  ],
+  "(no daemon logs)": [
+   "runDaemonCommand"
   ],
   "(no logs for ": [
    "runChannelCommand"
@@ -3671,6 +4629,12 @@
   ") — skipping channel upgrades": [
    "runUpgradeChannelPhase"
   ],
+  ").\n  The daemon's launch arguments changed (new launcher or node), so this restart\n  reloads the launchd service in a detached process; the reason and --wake\n  targets go with it. The result is in ": [
+   "runDaemonCommand"
+  ],
+  ").\n  This command runs inside a session, and the daemon restart it performs would\n  kill this process before it could restart the channel gateways — leaving them\n  stopped. The detached process surviv…": [
+   "handOffUpgradeToDetachedWorker"
+  ],
   "). Nothing was interrupted and no reason was left for its next run. `duoduo job archive ": [
    "renderInterruptReceipt"
   ],
@@ -3683,8 +4647,14 @@
   "); the spent run_at is consumed when that run finalizes.\n": [
    "runJobSubcommand"
   ],
+  ", every ": [
+   "runDaemonCommand"
+  ],
   ", first at ": [
    "renderStatus"
+  ],
+  ", so ": [
+   "renderMissingKernelMessage"
   ],
   ", then duoduo channel ": [
    "runUpgradeChannelPhase"
@@ -3695,26 +4665,15 @@
   "--- instruction ---": [
    "renderJobRead"
   ],
-  "--after": [
-   "spineParamsToArgs"
-  ],
   "--clear": [
    "parseAliasArgs"
   ],
-  "--count-only": [
-   "spineParamsToArgs"
-  ],
   "--daemon-url": [
+   "runDaemonCommand",
    "runChannelCommand"
-  ],
-  "--date": [
-   "spineParamsToArgs"
   ],
   "--depth=0": [
    "runUpgradeCommand"
-  ],
-  "--from": [
-   "spineParamsToArgs"
   ],
   "--from-path": [
    "runChannelCommand"
@@ -3726,11 +4685,20 @@
    "runSessionSubcommand",
    "parseJobCli",
    "parseDashboardCli",
+   "parseUsageCli",
    "runPromptsSubcommand",
    "runMemoryCommand",
    "runSpineCommand",
    "parseRootCli",
-   "runChannelCommand"
+   "runDaemonCommand",
+   "runChannelCommand",
+   "main"
+  ],
+  "--host": [
+   "initDaemonSupervisorModule"
+  ],
+  "--init": [
+   "initDaemonSupervisorModule"
   ],
   "--instance": [
    "runChannelCommand"
@@ -3738,16 +4706,11 @@
   "--instance needs a name: --instance <name>": [
    "runChannelCommand"
   ],
-  "--interval": [
-   "spineParamsToArgs"
-  ],
   "--json": [
    "parseJobCli",
-   "spineParamsToArgs",
+   "parseUsageCli",
+   "probeClaudeAuthStatus",
    "runUpgradeCommand"
-  ],
-  "--kind": [
-   "spineParamsToArgs"
   ],
   "--lines": [
    "parseLogsArgs"
@@ -3779,6 +4742,9 @@
   "--owner only selects which share --stop ends": [
    "parseDashboardCli"
   ],
+  "--package-root": [
+   "initDaemonSupervisorModule"
+  ],
   "--prefix": [
    "runUpgradeCommand"
   ],
@@ -3793,12 +4759,6 @@
    "parseJobCli",
    "parseRestartArgs"
   ],
-  "--session": [
-   "spineParamsToArgs"
-  ],
-  "--sessions": [
-   "spineParamsToArgs"
-  ],
   "--status": [
    "parseDashboardCli"
   ],
@@ -3807,15 +4767,6 @@
   ],
   "--stop": [
    "parseDashboardCli"
-  ],
-  "--to": [
-   "spineParamsToArgs"
-  ],
-  "--tool-gist": [
-   "spineParamsToArgs"
-  ],
-  "--tool-input": [
-   "spineParamsToArgs"
   ],
   "--ttl": [
    "parseDashboardCli"
@@ -3832,12 +4783,6 @@
   "--ttl=": [
    "parseDashboardCli"
   ],
-  "--type": [
-   "spineParamsToArgs"
-  ],
-  "--unfiltered": [
-   "spineParamsToArgs"
-  ],
   "--version": [
    "parseRootCli"
   ],
@@ -3849,11 +4794,20 @@
    "parseRestartArgs",
    "parseUpgradeArgs"
   ],
+  "-gnu": [
+   "resolveKernelPlatformTag"
+  ],
+  "-musl": [
+   "resolveKernelPlatformTag"
+  ],
   ".\nIt runs on that session's next turn; the context shrinks from then on.\nThis call does not wait for completion and returns no token delta.\n": [
    "renderCompactResult"
   ],
   ".\nViewers: ": [
    "renderStatus"
+  ],
+  ". Nothing was done. It is built in, with one verb: send, which shows the operator a message, or a question when it has options. See duoduo channel cli send --help.": [
+   "renderCliChannelVerbError"
   ],
   ". Schedule class unchanged (cron: ": [
    "runJobSubcommand"
@@ -3864,11 +4818,11 @@
   "...": [
    "runUpgradeCommand"
   ],
+  "../../": [
+   "resolveClaudeExecutablePath"
+  ],
   "../../package.json": [
    "readCliPackageVersion"
-  ],
-  ".bin": [
-   "resolveMcpBridgeCommand"
   ],
   ".config": [
    "resolveHostEnvFilePath"
@@ -3882,8 +4836,10 @@
   ".tgz": [
    "isInstallTargetFilePath"
   ],
+  "/package.json": [
+   "resolveInstalledKernelPath"
+  ],
   "2.0": [
-   "runMcpBridge",
    "createStdioDaemonClient"
   ],
   ": cannot compare installed ": [
@@ -3913,9 +4869,6 @@
   ": upgraded ": [
    "runUpgradeChannelPhase"
   ],
-  "; it is spawned by the daemon's ACP runtimes, not run by hand": [
-   "runMcpBridgeCommand"
-  ],
   "; last request at ": [
    "renderStatus"
   ],
@@ -3937,8 +4890,16 @@
   "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n    <key>Label</key>\n    <str…": [
    "generatePlist"
   ],
+  "@anthropic-ai/claude-agent-sdk": [
+   "resolvePackagedClaudeExecutable"
+  ],
   "@openduo/duoduo": [
+   "resolvePackagedClaudeExecutable",
    "runUpgradeCommand"
+  ],
+  "@openduo/duoduo-kernel-": [
+   "initKernelPackageModule",
+   "resolvePackagedClaudeExecutable"
   ],
   "@openduo/duoduo@": [
    "runUpgradeCommand"
@@ -3946,8 +4907,18 @@
   "A run that finished in the instant before the request landed settles as the success it": [
    "renderInterruptReceipt"
   ],
+  "ALADUO_": [
+   "collectLaunchdEnvironment"
+  ],
   "ALADUO_DAEMON_TOKEN": [
    "initCliHostEnvKeysModule"
+  ],
+  "ALADUO_RUST_DAEMON": [
+   "assertAbsoluteExecutableFile",
+   "collectLaunchdEnvironment"
+  ],
+  "ALADUO_RUST_KERNEL": [
+   "collectLaunchdEnvironment"
   ],
   "ALIAS": [
    "renderSessionList",
@@ -3957,6 +4928,9 @@
   "AMBIGUOUS_TARGET": [
    "renderCompactResult",
    "renderConfigResult"
+  ],
+  "ANTHROPIC_": [
+   "collectLaunchdEnvironment"
   ],
   "ANTHROPIC_API_KEY": [
    "initCliHostEnvKeysModule"
@@ -3994,6 +4968,12 @@
   "CRON": [
    "renderJobList"
   ],
+  "Cannot find the duoduo kernel. In a source checkout, build it with: pnpm run build:kernel": [
+   "resolveDaemonLaunchCommand"
+  ],
+  "Cannot select a native daemon without installed launchd ProgramArguments": [
+   "resolvePlistReloadForRestart"
+  ],
   "Chat options:": [
    "printHelp"
   ],
@@ -4015,18 +4995,30 @@
   "DuoDuo.app": [
    "resolveLauncherBundle"
   ],
+  "ECONNREFUSED": [
+   "isUnixSocketConnectionRefused"
+  ],
   "ENOENT": [
-   "readDaemonTokenFromEnvFile"
+   "probeClaudeAuthStatus"
   ],
   "ERROR": [
    "renderCompactResult",
    "renderConfigResult"
+  ],
+  "ESRCH": [
+   "isDaemonLockOwnerDead"
+  ],
+  "Expected kernel package: ": [
+   "resolveInstalledKernelPath"
   ],
   "Failed to establish initial connection": [
    "createStdioDaemonClient"
   ],
   "Failed to reconnect after ": [
    "createStdioDaemonClient"
+  ],
+  "HOME": [
+   "collectLaunchdEnvironment"
   ],
   "How far this reaches: the runtime is asked to stop. A tool that ignores its abort": [
    "renderInterruptReceipt"
@@ -4046,6 +5038,9 @@
    "renderCompactResult",
    "renderConfigResult"
   ],
+  "LANG": [
+   "collectLaunchdEnvironment"
+  ],
   "LAST_EVENT": [
    "renderSessionList"
   ],
@@ -4054,6 +5049,9 @@
   ],
   "LAST_RUN": [
    "renderJobList"
+  ],
+  "LC_ALL": [
+   "collectLaunchdEnvironment"
   ],
   "LaunchAgents": [
    "plistPath"
@@ -4070,8 +5068,18 @@
   "Missing action for channel '": [
    "runChannelCommand"
   ],
+  "Missing kernel package: ": [
+   "resolveInstalledKernelPath"
+  ],
   "Named prompts (fetch one with `duoduo prompts <name>`):": [
    "runPromptsSubcommand"
+  ],
+  "Native launchd job is unloaded. Set ALADUO_RUST_DAEMON to restart it or use daemon start with the current package.": [
+   "resolvePlistReloadForRestart"
+  ],
+  "Native launcher": [
+   "resolveLaunchdProgramConfig",
+   "resolvePlistReloadForRestart"
   ],
   "No active jobs.\n": [
    "renderJobList"
@@ -4091,11 +5099,20 @@
   "Nothing is deleted: an archived job's files move to var/jobs/archive/.": [
    "jobHelp"
   ],
+  "Nothing was done.": [
+   "renderMissingKernelMessage"
+  ],
+  "Nothing was sent.": [
+   "renderMissingKernelMessage"
+  ],
   "Output wait aborted for event_id=": [
    "createStdioDaemonClient"
   ],
   "Owner link: it shows everything the local dashboard shows, message text included.": [
    "renderShare"
+  ],
+  "PATH": [
+   "collectLaunchdEnvironment"
   ],
   "PIN (send it separately from the link, in another message; the page asks for it):": [
    "renderShare"
@@ -4124,6 +5141,26 @@
    "renderCompactResult",
    "renderConfigResult"
   ],
+  "SIGHUP": [
+   "runKernelTerminalCommand"
+  ],
+  "SIGINT": [
+   "runKernelTerminalCommand"
+  ],
+  "SIGQUIT": [
+   "runKernelTerminalCommand"
+  ],
+  "SIGTERM": [
+   "startDaemonAsDetachedProcess",
+   "stopRunningDaemon",
+   "runKernelTerminalCommand"
+  ],
+  "SIGUSR1": [
+   "runKernelTerminalCommand"
+  ],
+  "SIGUSR2": [
+   "runKernelTerminalCommand"
+  ],
   "SOURCE": [
    "renderConfigResult"
   ],
@@ -4146,7 +5183,8 @@
   ],
   "Subcommands:": [
    "sessionHelpText",
-   "jobHelp"
+   "jobHelp",
+   "usageHelp"
   ],
   "TARGET": [
    "renderCompactResult",
@@ -4158,11 +5196,23 @@
   "The ": [
    "renderChannelNotInstalled"
   ],
+  "The cli channel has no verb ": [
+   "renderCliChannelVerbError"
+  ],
+  "The cli channel needs a verb": [
+   "renderCliChannelVerbError"
+  ],
+  "The launchd service is installed; the daemon will start on login.": [
+   "runDaemonCommand"
+  ],
   "The owner link carries its own key: send it only to the owner's direct messages.": [
    "dashboardHelp"
   ],
   "The run settles on its own: a one-shot that was never re-armed is archived and its": [
    "renderInterruptReceipt"
+  ],
+  "This installation has no duoduo kernel executable": [
+   "renderMissingKernelMessage"
   ],
   "Timed out waiting for output event_id=": [
    "createStdioDaemonClient"
@@ -4170,7 +5220,7 @@
   "To permanently delete: remove the archived directory by hand once": [
    "sessionHelpText"
   ],
-  "To recover an archived session: `mv` the archived directory back.": [
+  "To recover an archived session: `mv` the archived directory back. If the": [
    "sessionHelpText"
   ],
   "Unexpected extra arguments after prompt name: ": [
@@ -4178,6 +5228,9 @@
   ],
   "Unknown channel action: ": [
    "runChannelCommand"
+  ],
+  "Unknown daemon command: ": [
+   "runDaemonCommand"
   ],
   "Unknown memory subcommand: ": [
    "runMemoryCommand"
@@ -4191,9 +5244,15 @@
   "Unknown spine subcommand: ": [
    "parseSpineArgs"
   ],
+  "Unsupported kernel platform: ": [
+   "resolveInstalledKernelPath"
+  ],
   "Usage:": [
    "printHelp",
    "runChannelCommand"
+  ],
+  "Usage: duoduo daemon <start|stop|restart|status|config|logs> [--daemon-url <url>]": [
+   "runDaemonCommand"
   ],
   "Usage: duoduo dashboard share [--public] [--ttl <minutes>] [--max-viewers <n>]": [
    "dashboardHelp"
@@ -4203,6 +5262,9 @@
   ],
   "Usage: duoduo session <subcommand> [args]": [
    "sessionHelpText"
+  ],
+  "Usage: duoduo usage <subcommand> [args]": [
+   "usageHelp"
   ],
   "VALUE": [
    "renderConfigResult"
@@ -4219,11 +5281,11 @@
   "WebSocket closed": [
    "createStdioDaemonClient"
   ],
+  "` from a terminal instead.": [
+   "spawnDetachedCliWorker"
+  ],
   "` stops future runs.\n": [
    "renderInterruptReceipt"
-  ],
-  "a daemon token already exists; rotating it will break every connected remote gateway (they keep presenting the old token). Re-run with --force to rotate.": [
-   "createDaemonToken"
   ],
   "a public": [
    "viewerLimitWarning"
@@ -4244,6 +5306,9 @@
   "an owner": [
    "viewerLimitWarning"
   ],
+  "anomalies ": [
+   "formatQuotaReply"
+  ],
   "archive": [
    "runSessionSubcommand",
    "parseJobCli",
@@ -4252,6 +5317,9 @@
   "archiving": [
    "renderCompactResult",
    "renderConfigResult"
+  ],
+  "auth": [
+   "probeClaudeAuthStatus"
   ],
   "auto": [
    "parseRootCli",
@@ -4270,16 +5338,19 @@
   "bootstrap": [
    "loadPlist"
   ],
+  "cadence: last_tick ": [
+   "runDaemonCommand"
+  ],
   "candidate": [
    "renderSessionMainColumn",
    "renderSessionList"
   ],
   "cat": [
    "parseSpineArgs",
-   "executeSpine",
-   "spineParamsToArgs"
+   "executeSpine"
   ],
   "channel": [
+   "runKernelTerminalCommand",
    "parseRootCli",
    "main"
   ],
@@ -4305,14 +5376,18 @@
   "check": [
    "runMemoryCommand"
   ],
-  "cli": [
-   "resolveMcpBridgeCommand"
+  "claude": [
+   "resolvePackagedClaudeExecutable"
   ],
-  "cli.js": [
-   "resolveMcpBridgeCommand"
+  "cli": [
+   "isCliChannelSendCommand",
+   "main"
   ],
   "close": [
    "createStdioDaemonClient"
+  ],
+  "command_failed": [
+   "probeClaudeAuthStatus"
   ],
   "compact": [
    "runSessionSubcommand"
@@ -4321,10 +5396,14 @@
    "renderCompactResult"
   ],
   "config": [
-   "runSessionSubcommand"
+   "runSessionSubcommand",
+   "runDaemonCommand"
   ],
   "config for ": [
    "renderConfigResult"
+  ],
+  "connect": [
+   "isUnixSocketConnectionRefused"
   ],
   "connected": [
    "createStdioDaemonClient"
@@ -4332,18 +5411,62 @@
   "connection": [
    "createStdioDaemonClient"
   ],
+  "console": [
+   "parseRootCli",
+   "main"
+  ],
+  "consumed ": [
+   "formatQuotaReply"
+  ],
   "cron: ": [
    "renderJobRead"
   ],
   "daemon": [
+   "initDaemonSupervisorModule",
    "parseRootCli",
+   "runDaemonCommand",
    "main"
+  ],
+  "daemon accepted shutdown at ": [
+   "runDaemonCommand"
+  ],
+  "daemon already running pid=": [
+   "runDaemonCommand"
+  ],
+  "daemon is responding at ": [
+   "runDaemonCommand"
+  ],
+  "daemon launchd service uninstalled": [
+   "runDaemonCommand"
+  ],
+  "daemon not running": [
+   "runDaemonCommand"
+  ],
+  "daemon restart": [
+   "runDaemonCommand"
   ],
   "daemon restart timed out waiting for health checks at ": [
    "restartDaemonWithReason"
   ],
   "daemon restarted pid=": [
+   "runDaemonCommand",
    "runUpgradeCommand"
+  ],
+  "daemon start failed: missing child pid": [
+   "startDaemonAsDetachedProcess"
+  ],
+  "daemon start timed out waiting for health checks at ": [
+   "startDaemonViaLaunchd",
+   "startDaemonAsDetachedProcess"
+  ],
+  "daemon started pid=": [
+   "runDaemonCommand"
+  ],
+  "daemon started via launchd pid=": [
+   "runDaemonCommand"
+  ],
+  "daemon stop signal sent": [
+   "runDaemonCommand"
   ],
   "daemon-restart": [
    "notifyRestartWakeTargets"
@@ -4351,7 +5474,14 @@
   "daemon-restart-reason.json": [
    "resolveRestartReasonFilePath"
   ],
+  "daemon-writer.json": [
+   "removeDeadDaemonLockAndSocket"
+  ],
+  "daemon.sock": [
+   "removeDeadDaemonLockAndSocket"
+  ],
   "darwin": [
+   "runDaemonCommand",
    "runUpgradeCommand"
   ],
   "dashboard": [
@@ -4374,8 +5504,14 @@
   "delivery_failed": [
    "renderCompactResult"
   ],
+  "descendant": [
+   "isDescendantOfPid"
+  ],
   "disconnected": [
    "createStdioDaemonClient"
+  ],
+  "dist/release/cli.js": [
+   "resolveInstalledKernelPath"
   ],
   "doctor": [
    "runChannelCommand"
@@ -4386,20 +5522,25 @@
   "duoduo CLI": [
    "printHelp"
   ],
-  "duoduo mcp-bridge needs ": [
-   "runMcpBridgeCommand"
+  "duoduo channel cli send": [
+   "renderMissingKernelMessage",
+   "runKernelTerminalCommand"
   ],
-  "duoduo session MCP answered HTTP ": [
-   "runMcpBridge"
+  "duoduo console": [
+   "runKernelTerminalCommand"
   ],
-  "duoduo session MCP answered a body that is not JSON": [
-   "runMcpBridge"
+  "duoduo daemon stop": [
+   "runDaemonCommand"
   ],
-  "duoduo session MCP request failed: ": [
-   "runMcpBridge"
+  "duoduo daemon stop --daemon-url ": [
+   "runDaemonCommand"
   ],
   "duoduo session notify ": [
    "restartWakeReport"
+  ],
+  "duoduo-kernel": [
+   "resolveInstalledKernelPath",
+   "resolveDaemonLaunchCommand"
   ],
   "duoduo-launcher": [
    "resolveLauncherBundle"
@@ -4417,12 +5558,14 @@
    "runMemoryCommand"
   ],
   "error": [
+   "isUnixSocketConnectionRefused",
    "runSessionAliasCommand",
    "runSessionNotifyCommand",
    "runJobSubcommand",
    "runDashboardSubcommand",
-   "runMcpBridge",
-   "createStdioDaemonClient"
+   "runUsageSubcommand",
+   "createStdioDaemonClient",
+   "runKernelTerminalCommand"
   ],
   "error: ": [
    "parseJobCli",
@@ -4437,6 +5580,9 @@
   ],
   "error: --wake needs a session key or alias\n  try: duoduo upgrade --wake my_journal": [
    "parseUpgradeArgs"
+  ],
+  "error: cannot determine this CLI's entry path, so the ": [
+   "spawnDetachedCliWorker"
   ],
   "error: daemon rejected ": [
    "renderRpcError"
@@ -4471,6 +5617,12 @@
   ],
   "error: duoduo job reschedule requires a job id": [
    "parseJobCli"
+  ],
+  "error: duoduo usage requires a subcommand": [
+   "parseUsageCli"
+  ],
+  "error: installed @openduo/duoduo@": [
+   "runUpgradeCommand"
   ],
   "error: provide either an alias name or --clear, not both": [
    "parseAliasArgs"
@@ -4508,6 +5660,12 @@
   "error: unknown duoduo job subcommand: ": [
    "parseJobCli"
   ],
+  "error: unknown duoduo usage quota argument: ": [
+   "parseUsageCli"
+  ],
+  "error: unknown duoduo usage subcommand: ": [
+   "parseUsageCli"
+  ],
   "error: unknown upgrade argument: ": [
    "parseUpgradeArgs"
   ],
@@ -4521,6 +5679,7 @@
    "renderJobRead"
   ],
   "exit": [
+   "runKernelTerminalCommand",
    "parseExistingDaemonChoice"
   ],
   "external-reply": [
@@ -4545,6 +5704,12 @@
   "global (kernel/config/runtime.md)": [
    "renderConfigResult"
   ],
+  "health-timeout": [
+   "runDaemonCommand"
+  ],
+  "healthy: ": [
+   "runDaemonCommand"
+  ],
   "held": [
    "renderSessionMainColumn"
   ],
@@ -4554,18 +5719,31 @@
    "runJobSubcommand",
    "parseDashboardCli",
    "runDashboardSubcommand",
+   "parseUsageCli",
+   "runUsageSubcommand",
    "runPromptsSubcommand",
    "runMemoryCommand",
    "runSpineCommand",
    "parseRootCli",
+   "runDaemonCommand",
    "runChannelCommand",
    "main"
   ],
-  "hex": [
-   "generateDaemonTokenHex"
-  ],
   "id: ": [
    "renderJobRead"
+  ],
+  "idle_ms": [
+   "initDaemonSupervisorModule"
+  ],
+  "ignore": [
+   "startDaemonAsDetachedProcess",
+   "spawnDetachedCliWorker"
+  ],
+  "in_flight: ": [
+   "runDaemonCommand"
+  ],
+  "inherit": [
+   "runKernelTerminalCommand"
   ],
   "install": [
    "runUpgradeCommand",
@@ -4590,8 +5768,14 @@
    "parseJobCli",
    "runJobSubcommand"
   ],
+  "interval_ms": [
+   "initDaemonSupervisorModule"
+  ],
   "invalid": [
    "renderConfigResult"
+  ],
+  "invalid_output": [
+   "probeClaudeAuthStatus"
   ],
   "issued-request": [
    "createStdioDaemonClient"
@@ -4649,12 +5833,24 @@
   "latest": [
    "parseUpgradeArgs"
   ],
+  "latest ": [
+   "formatQuotaReply"
+  ],
   "launchctl": [
    "isServiceLoaded",
    "getLaunchdPid",
    "loadPlist",
    "kickstart",
    "unload"
+  ],
+  "launcher: ": [
+   "runDaemonCommand"
+  ],
+  "launcher: none (launchd starts the kernel directly)": [
+   "runDaemonCommand"
+  ],
+  "linux": [
+   "resolveKernelPlatformTag"
   ],
   "list": [
    "runSessionSubcommand",
@@ -4666,31 +5862,43 @@
   "local": [
    "inferOnboardConfigFromProbe"
   ],
+  "locked_directory": [
+   "isDaemonLockOwnerDead"
+  ],
+  "log file: ": [
+   "runDaemonCommand"
+  ],
   "logs": [
+   "runDaemonCommand",
    "runChannelCommand"
   ],
   "main since ": [
    "renderSessionMainColumn"
   ],
-  "main.ts": [
-   "resolveMcpBridgeCommand"
+  "main: ambiguous — ": [
+   "runDaemonCommand"
   ],
   "main? (ambiguous)": [
    "renderSessionMainColumn"
   ],
-  "mcp-bridge": [
-   "parseRootCli",
-   "main"
+  "max_duration_ms": [
+   "initDaemonSupervisorModule"
   ],
   "memory": [
    "parseRootCli",
    "main"
+  ],
+  "memory_check: check=": [
+   "runDaemonCommand"
   ],
   "message": [
    "createStdioDaemonClient"
   ],
   "method": [
    "createStdioDaemonClient"
+  ],
+  "min)": [
+   "runDaemonCommand"
   ],
   "model": [
    "runSessionSubcommand"
@@ -4699,13 +5907,20 @@
    "renderJobRead"
   ],
   "n/a": [
+   "runDaemonCommand",
    "runChannelCommand"
+  ],
+  "never": [
+   "runDaemonCommand"
   ],
   "never passed": [
    "renderStatus"
   ],
   "no-reply": [
    "createStdioDaemonClient"
+  ],
+  "no_live_subscriber: ": [
+   "runDaemonCommand"
   ],
   "nobody is logged in to this Mac's desktop; log in once, then retry. (launchd has no ": [
    "loadPlist"
@@ -4717,21 +5932,32 @@
    "runMemoryCommand"
   ],
   "node:child_process": [
+   "spawnDetachedCliWorker",
    "runUpgradeCommand"
+  ],
+  "node:fs": [
+   "spawnDetachedCliWorker"
   ],
   "node:util": [
    "runUpgradeCommand"
   ],
-  "node_modules": [
-   "resolveMcpBridgeCommand"
-  ],
   "not-restarted": [
-   "restartWakeReport"
+   "restartWakeReport",
+   "runDaemonCommand"
   ],
   "not_found": [
    "runSessionAliasCommand",
    "renderCompactResult",
    "renderConfigResult"
+  ],
+  "not_installed": [
+   "probeClaudeAuthStatus"
+  ],
+  "not_logged_in": [
+   "probeClaudeAuthStatus"
+  ],
+  "not_running": [
+   "stopRunningDaemon"
   ],
   "note: agent skills are published from the GitHub repo, not this package. If you use them, refresh them too:\n  npx -y skills add https://github.com/openduo/duoduo --global --all": [
    "runUpgradeCommand"
@@ -4762,6 +5988,9 @@
    "runDashboardSubcommand",
    "createStdioDaemonClient"
   ],
+  "off": [
+   "runDaemonCommand"
+  ],
   "onboard": [
    "parseRootCli",
    "main"
@@ -4791,6 +6020,10 @@
   "owner receives job.fail; any other job stays scheduled and receives no receipt; a run": [
    "renderInterruptReceipt"
   ],
+  "package.json": [
+   "resolveInstalledKernelPath",
+   "resolvePackagedClaudeExecutable"
+  ],
   "package: ": [
    "runChannelCommand"
   ],
@@ -4798,7 +6031,11 @@
    "renderStatus"
   ],
   "pid: ": [
+   "runDaemonCommand",
    "runChannelCommand"
+  ],
+  "pid_alive: ": [
+   "runDaemonCommand"
   ],
   "print": [
    "isServiceLoaded",
@@ -4817,6 +6054,11 @@
    "viewerLimitWarning",
    "runDashboardSubcommand"
   ],
+  "quota": [
+   "parseUsageCli",
+   "formatQuotaReply",
+   "runUsageSubcommand"
+  ],
   "read": [
    "parseJobCli",
    "runJobSubcommand"
@@ -4827,14 +6069,36 @@
   "reconnecting": [
    "createStdioDaemonClient"
   ],
+  "release": [
+   "resolveDaemonLaunchCommand"
+  ],
   "reschedule": [
    "parseJobCli"
   ],
+  "resets ": [
+   "formatQuotaReply"
+  ],
+  "restart": [
+   "runDaemonCommand"
+  ],
+  "restart handed off to a detached process (pid=": [
+   "runDaemonCommand"
+  ],
+  "restart.log": [
+   "runDaemonCommand"
+  ],
   "restarted": [
-   "restartWakeReport"
+   "restartWakeReport",
+   "runDaemonCommand"
   ],
   "restarting daemon...": [
    "runUpgradeCommand"
+  ],
+  "rpc_shutdown_failed": [
+   "runDaemonCommand"
+  ],
+  "rpc_shutdown_timeout": [
+   "runDaemonCommand"
   ],
   "run_at: ": [
    "renderJobRead"
@@ -4848,9 +6112,25 @@
   "runtime: ": [
    "renderJobRead"
   ],
+  "runtime_dir: ": [
+   "runDaemonCommand"
+  ],
+  "runtime_id: ": [
+   "runDaemonCommand"
+  ],
+  "runtime_mode: ": [
+   "runDaemonCommand"
+  ],
+  "rust": [
+   "resolveDaemonLaunchCommand"
+  ],
   "save": [
    "defaultExistingDaemonChoice",
    "parseExistingDaemonChoice"
+  ],
+  "send": [
+   "isCliChannelSendCommand",
+   "main"
   ],
   "session": [
    "parseRootCli",
@@ -4859,11 +6139,15 @@
   "session ": [
    "renderConfigResult"
   ],
+  "session has started over since, move its new directory aside first.": [
+   "sessionHelpText"
+  ],
   "session.execution": [
    "createStdioDaemonClient"
   ],
   "session.list": [
-   "runSessionAliasCommand"
+   "runSessionAliasCommand",
+   "runUsageSubcommand"
   ],
   "session.notify": [
    "notifyRestartWakeTargets",
@@ -4886,20 +6170,24 @@
    "runDashboardSubcommand"
   ],
   "show": [
-   "parseSpineArgs",
-   "spineParamsToArgs"
+   "parseSpineArgs"
   ],
   "signal is not killed, and work the run detached from the runtime is not reached.": [
    "renderInterruptReceipt"
   ],
   "socket": [
+   "resolveDaemonTransport",
    "createStdioDaemonClient"
+  ],
+  "spawn": [
+   "startDaemonAsDetachedProcess"
   ],
   "spine": [
    "parseRootCli",
    "main"
   ],
   "start": [
+   "runDaemonCommand",
    "runChannelCommand"
   ],
   "started ": [
@@ -4908,6 +6196,8 @@
   "status": [
    "parseDashboardCli",
    "runDashboardSubcommand",
+   "probeClaudeAuthStatus",
+   "runDaemonCommand",
    "runChannelCommand"
   ],
   "stdio:": [
@@ -4916,6 +6206,7 @@
   "stop": [
    "parseDashboardCli",
    "runDashboardSubcommand",
+   "runDaemonCommand",
    "runChannelCommand"
   ],
   "stopped": [
@@ -4931,10 +6222,25 @@
    "renderJobRead",
    "renderRpcError",
    "runJobSubcommand",
-   "createStdioDaemonClient"
+   "formatQuotaReply",
+   "lookupSessionAliases",
+   "resolvePackagedClaudeExecutable",
+   "probeClaudeAuthStatus",
+   "createStdioDaemonClient",
+   "runDaemonCommand"
+  ],
+  "subconscious: ": [
+   "runDaemonCommand"
   ],
   "system.runtime.info": [
    "createStdioDaemonClient"
+  ],
+  "target": [
+   "resolveDaemonLaunchCommand"
+  ],
+  "tcp": [
+   "resolveDaemonTransport",
+   "runDaemonCommand"
   ],
   "that had not yet acknowledged its turn is preserved as if it never started.": [
    "renderInterruptReceipt"
@@ -4948,11 +6254,11 @@
   "tool": [
    "createStdioDaemonClient"
   ],
-  "tsx": [
-   "resolveMcpBridgeCommand"
-  ],
   "undecidable": [
    "runSessionAliasCommand"
+  ],
+  "uninstall": [
+   "runDaemonCommand"
   ],
   "unknown": [
    "renderCompactResult",
@@ -4961,6 +6267,8 @@
    "renderInterruptReceipt",
    "runJobSubcommand",
    "readCliPackageVersion",
+   "handOffUpgradeToDetachedWorker",
+   "runDaemonCommand",
    "runUpgradeCommand"
   ],
   "unknown argument: ": [
@@ -4974,7 +6282,14 @@
   ],
   "upgrade": [
    "parseRootCli",
+   "handOffUpgradeToDetachedWorker",
    "main"
+  ],
+  "upgrade handed off to a detached process (pid=": [
+   "handOffUpgradeToDetachedWorker"
+  ],
+  "upgrade.log": [
+   "handOffUpgradeToDetachedWorker"
   ],
   "upgraded @openduo/duoduo to ": [
    "runUpgradeCommand"
@@ -4982,16 +6297,33 @@
   "upgrading to ": [
    "runUpgradeCommand"
   ],
+  "usage": [
+   "parseRootCli",
+   "main"
+  ],
+  "usage.get": [
+   "runUsageSubcommand"
+  ],
+  "used ": [
+   "formatQuotaReply"
+  ],
   "utf8": [
-   "readDaemonTokenFromEnvFile",
-   "writeDaemonTokenToEnvFile",
+   "removeDeadDaemonLockAndSocket",
    "clearOwnRestartReasonFile",
-   "installedPlist"
+   "installedPlist",
+   "resolveInstalledKernelPath",
+   "probeClaudeAuthStatus"
+  ],
+  "valid": [
+   "runDaemonCommand"
   ],
   "version": [
    "parseRootCli",
    "runUpgradeCommand",
    "main"
+  ],
+  "version: ": [
+   "runDaemonCommand"
   ],
   "view": [
    "runUpgradeCommand"
@@ -5033,19 +6365,50 @@
   "woke ": [
    "runUpgradeCommand"
   ],
+  "work_dir: ": [
+   "runDaemonCommand"
+  ],
   "write_failed": [
    "renderConfigResult"
   ],
   "ws://localhost/ws": [
    "createStdioDaemonClient"
   ],
+  "yes": [
+   "runDaemonCommand"
+  ],
   "you're sure you won't need it.": [
    "sessionHelpText"
   ]
  },
  "unnamed": {
-  "Og": {
-   "line": 24706,
+  "oi": {
+   "line": 73,
+   "kind": "function",
+   "usedBy": [
+    "loadPlist",
+    "resolveDaemonTransport",
+    "runDaemonCommand",
+    "runSpineCommand",
+    "runUpgradeCommand",
+    "spawnDetachedCliWorker",
+    "startDaemonAsDetachedProcess"
+   ]
+  },
+  "ka": {
+   "line": 22558,
+   "kind": "async function",
+   "usedBy": [
+    "restartDaemonWithReason",
+    "runUpgradeCommand",
+    "startDaemonAsDetachedProcess",
+    "startDaemonIfNotHealthy",
+    "startDaemonViaLaunchd",
+    "stopRunningDaemon"
+   ]
+  },
+  "yE": {
+   "line": 22415,
    "kind": "var (uninitialised)",
    "usedBy": [
     "getLaunchdPid",
@@ -5056,8 +6419,8 @@
     "unload"
    ]
   },
-  "o1": {
-   "line": 24546,
+  "KS": {
+   "line": 22255,
    "kind": "function",
    "usedBy": [
     "getLaunchdPid",
@@ -5067,18 +6430,40 @@
     "unload"
    ]
   },
-  "Aa": {
-   "line": 2662,
+  "Us": {
+   "line": 22158,
+   "kind": "async function",
+   "usedBy": [
+    "notifyRestartWakeTargets",
+    "runDashboardSubcommand",
+    "runSessionAliasCommand",
+    "runSessionNotifyCommand",
+    "runUsageSubcommand"
+   ]
+  },
+  "vo": {
+   "line": 271,
    "kind": "async function",
    "usedBy": [
     "defaultCallerVerdict",
     "main",
     "runChannelCommand",
+    "runDaemonCommand",
     "runUpgradeCommand"
    ]
   },
-  "cr": {
-   "line": 25768,
+  "$S": {
+   "line": 23069,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "resolveLaunchdProgramConfig",
+    "resolvePlistReloadForRestart",
+    "restartDaemonWithReason",
+    "startDaemonAsDetachedProcess"
+   ]
+  },
+  "Ar": {
+   "line": 23492,
    "kind": "function",
    "usedBy": [
     "renderCompactResult",
@@ -5087,18 +6472,65 @@
     "runSessionAliasCommand"
    ]
   },
-  "Mo": {
-   "line": 24449,
-   "kind": "async function",
+  "Fa": {
+   "line": 76812,
+   "kind": "function",
    "usedBy": [
-    "notifyRestartWakeTargets",
-    "runDashboardSubcommand",
+    "handOffUpgradeToDetachedWorker",
+    "runDaemonCommand",
+    "runKernelTerminalCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "wl": {
+   "line": 22495,
+   "kind": "function",
+   "usedBy": [
+    "isPlistReloadNeededForRestart",
+    "restartDaemonWithReason",
+    "startDaemonIfNotHealthy",
+    "stopRunningDaemon"
+   ]
+  },
+  "xa": {
+   "line": 22095,
+   "kind": "function",
+   "usedBy": [
+    "restartDaemonWithReason",
+    "runDaemonCommand",
+    "startDaemonAsDetachedProcess",
+    "startDaemonViaLaunchd"
+   ]
+  },
+  "F_": {
+   "line": 23069,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "restartDaemonWithReason",
+    "runDaemonCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "ht": {
+   "line": 17,
+   "kind": "function-expr",
+   "usedBy": [
+    "initCliHostEnvKeysModule",
+    "initDaemonSupervisorModule",
+    "initKernelPackageModule"
+   ]
+  },
+  "kd": {
+   "line": 63,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "defaultCallerVerdict",
     "runSessionAliasCommand",
     "runSessionNotifyCommand"
    ]
   },
-  "ih": {
-   "line": 25753,
+  "V_": {
+   "line": 23477,
    "kind": "function",
    "usedBy": [
     "renderCompactResult",
@@ -5106,873 +6538,1030 @@
     "renderSessionList"
    ]
   },
-  "Ns": {
-   "line": 24329,
-   "kind": "function",
-   "usedBy": [
-    "runChannelCommand",
-    "runDashboardSubcommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "qd": {
-   "line": 2420,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "defaultCallerVerdict",
-    "runSessionAliasCommand",
-    "runSessionNotifyCommand"
-   ]
-  },
-  "_c": {
-   "line": 72500,
-   "kind": "function",
-   "usedBy": [
-    "runChannelCommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "Cc": {
-   "line": 2695,
-   "kind": "function",
-   "usedBy": [
-    "runChannelCommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "Fu": {
-   "line": 25742,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand",
-    "runSessionNotifyCommand"
-   ]
-  },
-  "jE": {
-   "line": 2135,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "parseAliasArgs",
-    "renderSessionList"
-   ]
-  },
-  "Jf": {
-   "line": 24786,
+  "xf": {
+   "line": 22536,
    "kind": "async function",
    "usedBy": [
     "defaultCallerVerdict",
+    "runDaemonCommand",
     "runUpgradeCommand"
    ]
   },
-  "JZ": {
-   "line": 24558,
-   "kind": "function",
+  "BT": {
+   "line": 78659,
+   "kind": "async function",
    "usedBy": [
-    "generatePlist",
-    "withProgramArguments"
-   ]
-  },
-  "kI": {
-   "line": 2675,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "readDaemonTokenFromEnvFile",
-    "writeDaemonTokenToEnvFile"
-   ]
-  },
-  "ku": {
-   "line": 25738,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand",
-    "runSessionNotifyCommand"
-   ]
-  },
-  "lU": {
-   "line": 72805,
-   "kind": "function",
-   "usedBy": [
-    "runChannelCommand",
+    "runDaemonCommand",
     "runUpgradeCommand"
    ]
   },
-  "mCe": {
-   "line": 71769,
+  "CCe": {
+   "line": 71464,
    "kind": "function",
    "usedBy": [
     "parseSpineArgs",
     "runSpineCommand"
    ]
   },
-  "MCe": {
-   "line": 79706,
-   "kind": "async function",
+  "FCe": {
+   "line": 78962,
+   "kind": "var",
    "usedBy": [
-    "channelVerbInSession",
-    "runChannelCommand"
+    "isDetachedRestartWorker",
+    "runDaemonCommand"
    ]
   },
-  "rh": {
-   "line": 25316,
-   "kind": "var (uninitialised)",
+  "gF": {
+   "line": 22415,
+   "kind": "var",
    "usedBy": [
-    "restartDaemonWithReason",
+    "initDaemonSupervisorModule",
     "runUpgradeCommand"
    ]
   },
-  "uA": {
-   "line": 24808,
-   "kind": "async function",
+  "GF": {
+   "line": 72605,
+   "kind": "function",
    "usedBy": [
-    "restartDaemonWithReason",
+    "resolveClaudeExecutablePath",
+    "resolvePackagedClaudeExecutable"
+   ]
+  },
+  "hc": {
+   "line": 304,
+   "kind": "function",
+   "usedBy": [
+    "runChannelCommand",
     "runUpgradeCommand"
    ]
   },
-  "V_e": {
-   "line": 68750,
+  "jfe": {
+   "line": 66454,
    "kind": "var (uninitialised)",
    "usedBy": [
     "renderStatus",
     "renderStop"
    ]
   },
-  "wg": {
-   "line": 25665,
+  "k_": {
+   "line": 22553,
+   "kind": "async function",
+   "usedBy": [
+    "startDaemonAsDetachedProcess",
+    "stopRunningDaemon"
+   ]
+  },
+  "kCe": {
+   "line": 78961,
+   "kind": "var",
+   "usedBy": [
+    "handOffUpgradeToDetachedWorker",
+    "isDetachedUpgradeWorker"
+   ]
+  },
+  "kF": {
+   "line": 72495,
+   "kind": "function",
+   "usedBy": [
+    "runChannelCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "mc": {
+   "line": 72190,
+   "kind": "function",
+   "usedBy": [
+    "runChannelCommand",
+    "runUpgradeCommand"
+   ]
+  },
+  "mF": {
+   "line": 23069,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "resolveDaemonLaunchCommand",
+    "resolvePlistReloadForRestart"
+   ]
+  },
+  "Mf": {
+   "line": 22511,
+   "kind": "function",
+   "usedBy": [
+    "startDaemonIfNotHealthy",
+    "stopRunningDaemon"
+   ]
+  },
+  "NE": {
+   "line": 23389,
    "kind": "async function",
    "usedBy": [
     "runSessionAliasCommand",
     "runSessionNotifyCommand"
    ]
   },
-  "xi": {
-   "line": 2430,
-   "kind": "function",
-   "usedBy": [
-    "runSpineCommand",
-    "runUpgradeCommand"
-   ]
-  },
-  "YF": {
-   "line": 24706,
+  "oF": {
+   "line": 22415,
    "kind": "var (uninitialised)",
    "usedBy": [
     "plistProgramArguments",
     "withProgramArguments"
    ]
   },
-  "Zh": {
-   "line": 68682,
+  "Ou": {
+   "line": 23462,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand",
+    "runSessionNotifyCommand"
+   ]
+  },
+  "PCe": {
+   "line": 79539,
+   "kind": "async function",
+   "usedBy": [
+    "channelVerbInSession",
+    "runChannelCommand"
+   ]
+  },
+  "Ph": {
+   "line": 66386,
    "kind": "function",
    "usedBy": [
     "renderShare",
     "renderStatus"
    ]
   },
-  "_7e": {
-   "line": 77109,
+  "q$": {
+   "line": 22267,
    "kind": "function",
    "usedBy": [
-    "createStdioDaemonClient"
+    "generatePlist",
+    "withProgramArguments"
    ]
   },
-  "$F": {
-   "line": 24497,
-   "kind": "var",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "$he": {
-   "line": 71326,
+  "spe": {
+   "line": 66518,
    "kind": "function",
    "usedBy": [
-    "runMcpBridge"
+    "formatQuotaReply",
+    "lookupSessionAliases"
    ]
   },
-  "$rt": {
-   "line": 68750,
+  "U_": {
+   "line": 23157,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "parseAliasArgs",
+    "renderSessionList"
+   ]
+  },
+  "wu": {
+   "line": 23466,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand",
+    "runSessionNotifyCommand"
+   ]
+  },
+  "XS": {
+   "line": 22527,
+   "kind": "async function",
+   "usedBy": [
+    "startDaemonIfNotHealthy",
+    "stopRunningDaemon"
+   ]
+  },
+  "_5": {
+   "line": 71120,
+   "kind": "function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "_F": {
+   "line": 22769,
+   "kind": "async function",
+   "usedBy": [
+    "stopRunningDaemon"
+   ]
+  },
+  "_pe": {
+   "line": 66685,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "$et": {
+   "line": 66454,
    "kind": "var (uninitialised)",
    "usedBy": [
     "renderShare"
    ]
   },
-  "$Ye": {
-   "line": 26277,
-   "kind": "function",
+  "$f": {
+   "line": 43450,
+   "kind": "var (uninitialised)",
    "usedBy": [
-    "renderCompactResult"
+    "createStdioDaemonClient"
    ]
   },
-  "aot": {
-   "line": 71729,
+  "$He": {
+   "line": 24306,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "aO": {
+   "line": 60,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "AT": {
+   "line": 66198,
+   "kind": "function",
+   "usedBy": [
+    "runJobSubcommand"
+   ]
+  },
+  "B4": {
+   "line": 284,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "collectLaunchdEnvironment"
+   ]
+  },
+  "bGe": {
+   "line": 22320,
+   "kind": "function",
+   "usedBy": [
+    "resolveLauncherBundle"
+   ]
+  },
+  "Bj": {
+   "line": 23515,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand"
+   ]
+  },
+  "c4e": {
+   "line": 72593,
+   "kind": "var",
+   "usedBy": [
+    "probeClaudeAuthStatus"
+   ]
+  },
+  "CGe": {
+   "line": 22057,
+   "kind": "function",
+   "usedBy": [
+    "resolveDaemonTransport"
+   ]
+  },
+  "cpe": {
+   "line": 66476,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Cpe": {
+   "line": 66701,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "cT": {
+   "line": 66522,
+   "kind": "function",
+   "usedBy": [
+    "formatQuotaReply"
+   ]
+  },
+  "d4e": {
+   "line": 72641,
+   "kind": "function",
+   "usedBy": [
+    "resolvePackagedClaudeExecutable"
+   ]
+  },
+  "dot": {
+   "line": 71437,
    "kind": "function",
    "usedBy": [
     "runSpineCommand"
    ]
   },
-  "Ap": {
-   "line": 45738,
-   "kind": "var (uninitialised)",
+  "e4e": {
+   "line": 24397,
+   "kind": "async function",
    "usedBy": [
-    "createStdioDaemonClient"
+    "runSessionSubcommand"
    ]
   },
-  "Ar": {
-   "line": 71735,
+  "EF": {
+   "line": 22206,
+   "kind": "var",
+   "usedBy": [
+    "runUpgradeCommand"
+   ]
+  },
+  "ej": {
+   "line": 22867,
+   "kind": "async function",
+   "usedBy": [
+    "runDaemonCommand"
+   ]
+  },
+  "eot": {
+   "line": 70916,
+   "kind": "async function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "Eot": {
+   "line": 71497,
    "kind": "function",
    "usedBy": [
     "parseSpineArgs"
    ]
   },
-  "AU": {
-   "line": 26708,
+  "Er": {
+   "line": 71443,
+   "kind": "function",
+   "usedBy": [
+    "parseSpineArgs"
+   ]
+  },
+  "ett": {
+   "line": 66540,
+   "kind": "function",
+   "usedBy": [
+    "formatQuotaReply"
+   ]
+  },
+  "fb": {
+   "line": 66280,
    "kind": "var",
    "usedBy": [
     "main"
    ]
   },
-  "bD": {
-   "line": 2572,
-   "kind": "async function",
-   "usedBy": [
-    "writeDaemonTokenToEnvFile"
-   ]
-  },
-  "bee": {
-   "line": 26173,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "Bee": {
-   "line": 25791,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand"
-   ]
-  },
-  "bT": {
-   "line": 78825,
-   "kind": "async function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "c1": {
-   "line": 25369,
-   "kind": "async function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "CT": {
-   "line": 68482,
-   "kind": "function",
-   "usedBy": [
-    "runJobSubcommand"
-   ]
-  },
-  "DCe": {
-   "line": 71700,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "e3e": {
-   "line": 26548,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "e5": {
-   "line": 68572,
+  "fF": {
+   "line": 22476,
    "kind": "var (uninitialised)",
    "usedBy": [
-    "dashboardHelp"
+    "resolveInstalledKernelPath"
    ]
   },
-  "EA": {
-   "line": 77025,
+  "FF": {
+   "line": 72614,
    "kind": "function",
    "usedBy": [
-    "runUpgradeCommand"
+    "resolvePackagedClaudeExecutable"
    ]
   },
-  "eee": {
-   "line": 24930,
+  "gD": {
+   "line": 291,
+   "kind": "function",
+   "usedBy": [
+    "resolveDaemonTransport"
+   ]
+  },
+  "GGe": {
+   "line": 22545,
    "kind": "async function",
    "usedBy": [
-    "restartDaemonWithReason"
+    "startDaemonAsDetachedProcess"
    ]
   },
-  "eh": {
-   "line": 24550,
-   "kind": "function",
-   "usedBy": [
-    "generatePlist"
-   ]
-  },
-  "ehe": {
-   "line": 68891,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "Fee": {
-   "line": 25656,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "Foe": {
-   "line": 77077,
+  "Gre": {
+   "line": 76921,
    "kind": "function",
    "usedBy": [
     "createStdioDaemonClient"
    ]
   },
-  "Fot": {
-   "line": 78985,
-   "kind": "async function",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "ft": {
-   "line": 18,
-   "kind": "function-expr",
-   "usedBy": [
-    "initCliHostEnvKeysModule"
-   ]
-  },
-  "Gst": {
-   "line": 71003,
-   "kind": "async function",
-   "usedBy": [
-    "runMemoryCommand"
-   ]
-  },
-  "Hd": {
-   "line": 2098,
-   "kind": "async function",
-   "usedBy": [
-    "loadPlist"
-   ]
-  },
-  "hot": {
-   "line": 72123,
-   "kind": "async function",
-   "usedBy": [
-    "executeSpine"
-   ]
-  },
-  "Hst": {
-   "line": 71140,
+  "HGe": {
+   "line": 22595,
    "kind": "function",
    "usedBy": [
-    "runMemoryCommand"
+    "resolveDaemonLaunchCommand"
    ]
   },
-  "i3e": {
-   "line": 26603,
+  "Hj": {
+   "line": 72484,
    "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "IT": {
-   "line": 68494,
-   "kind": "async function",
-   "usedBy": [
-    "runJobSubcommand"
-   ]
-  },
-  "J_e": {
-   "line": 68581,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "J8e": {
-   "line": 24611,
-   "kind": "function",
-   "usedBy": [
-    "resolveLauncherBundle"
-   ]
-  },
-  "jF": {
-   "line": 24706,
-   "kind": "var",
    "usedBy": [
     "runUpgradeCommand"
    ]
   },
-  "jhe": {
-   "line": 71380,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "sessionMcpBridgeEntry"
-   ]
-  },
-  "Jhe": {
-   "line": 71275,
+  "iCe": {
+   "line": 71188,
    "kind": "var",
    "usedBy": [
     "main"
    ]
   },
-  "jrt": {
-   "line": 68750,
+  "ij": {
+   "line": 23104,
+   "kind": "async function",
+   "usedBy": [
+    "isDescendantOfPid"
+   ]
+  },
+  "Il": {
+   "line": 55,
+   "kind": "async function",
+   "usedBy": [
+    "startDaemonAsDetachedProcess"
+   ]
+  },
+  "Ipe": {
+   "line": 66743,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "j4": {
+   "line": 420,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "jet": {
+   "line": 66454,
    "kind": "var (uninitialised)",
    "usedBy": [
     "viewerLimitWarning"
    ]
   },
-  "Jrt": {
-   "line": 68468,
+  "jHe": {
+   "line": 24420,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "JHe": {
+   "line": 24256,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "Ket": {
+   "line": 66184,
    "kind": "function",
    "usedBy": [
     "renderJobRead"
    ]
   },
-  "Jst": {
-   "line": 71439,
-   "kind": "function",
-   "usedBy": [
-    "runMcpBridge"
-   ]
-  },
-  "k_e": {
-   "line": 68331,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "K8e": {
-   "line": 24706,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "resolveLauncherBundle"
-   ]
-  },
-  "Khe": {
-   "line": 70899,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "Krt": {
-   "line": 68438,
-   "kind": "function",
-   "usedBy": [
-    "renderJobList"
-   ]
-  },
-  "kYe": {
-   "line": 25898,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand"
-   ]
-  },
-  "lot": {
-   "line": 71802,
-   "kind": "function",
-   "usedBy": [
-    "parseSpineArgs"
-   ]
-  },
-  "LYe": {
-   "line": 25796,
-   "kind": "function",
-   "usedBy": [
-    "runSessionNotifyCommand"
-   ]
-  },
-  "n3e": {
-   "line": 26594,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "nCe": {
-   "line": 71537,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "NCe": {
-   "line": 72244,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "nhe": {
-   "line": 68909,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "nit": {
-   "line": 68947,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "nR": {
-   "line": 24859,
-   "kind": "async function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "o3e": {
-   "line": 26685,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "OCe": {
-   "line": 79124,
-   "kind": "var",
-   "usedBy": [
-    "isDetachedUpgradeWorker"
-   ]
-  },
-  "Poe": {
-   "line": 77135,
-   "kind": "function",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "qee": {
-   "line": 72852,
-   "kind": "function",
-   "usedBy": [
-    "runUpgradeChannelPhase"
-   ]
-  },
-  "qO": {
-   "line": 2173,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "qot": {
-   "line": 79160,
-   "kind": "async function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "r3e": {
-   "line": 26708,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "RCe": {
-   "line": 79006,
-   "kind": "async function",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "RD": {
-   "line": 2518,
-   "kind": "function",
-   "usedBy": [
-    "readDaemonTokenFromEnvFile"
-   ]
-  },
-  "rhe": {
-   "line": 68951,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "rR": {
-   "line": 24980,
-   "kind": "async function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "s3e": {
-   "line": 26681,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "s6": {
-   "line": 2755,
-   "kind": "function",
-   "usedBy": [
-    "notifyRestartWakeTargets"
-   ]
-  },
-  "Sot": {
-   "line": 72198,
-   "kind": "function",
-   "usedBy": [
-    "parseSpineArgs"
-   ]
-  },
-  "t3e": {
-   "line": 26574,
-   "kind": "function",
-   "usedBy": [
-    "renderConfigResult"
-   ]
-  },
-  "tCe": {
-   "line": 71384,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "Tot": {
-   "line": 72219,
-   "kind": "async function",
-   "usedBy": [
-    "executeSpine"
-   ]
-  },
-  "U_e": {
-   "line": 68572,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "dashboardHelp"
-   ]
-  },
-  "Ua": {
-   "line": 24386,
-   "kind": "function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "uee": {
-   "line": 25376,
-   "kind": "async function",
-   "usedBy": [
-    "defaultCallerVerdict"
-   ]
-  },
-  "Uoe": {
-   "line": 77121,
-   "kind": "function",
-   "usedBy": [
-    "createStdioDaemonClient"
-   ]
-  },
-  "Ur": {
-   "line": 72244,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "parseSpineArgs"
-   ]
-  },
-  "UYe": {
-   "line": 25964,
-   "kind": "function",
-   "usedBy": [
-    "runSessionNotifyCommand"
-   ]
-  },
-  "Vee": {
-   "line": 72832,
-   "kind": "function",
-   "usedBy": [
-    "parseUpgradeArgs"
-   ]
-  },
-  "w3": {
-   "line": 2560,
-   "kind": "function",
-   "usedBy": [
-    "writeDaemonTokenToEnvFile"
-   ]
-  },
-  "W5": {
-   "line": 71537,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "runMcpBridge"
-   ]
-  },
-  "W8e": {
-   "line": 24566,
-   "kind": "function",
-   "usedBy": [
-    "plistProgramArguments"
-   ]
-  },
-  "wCe": {
-   "line": 79125,
-   "kind": "var",
-   "usedBy": [
-    "isDetachedRestartWorker"
-   ]
-  },
-  "wee": {
-   "line": 25747,
-   "kind": "function",
-   "usedBy": [
-    "runSessionAliasCommand"
-   ]
-  },
-  "Whe": {
-   "line": 70932,
-   "kind": "function",
-   "usedBy": [
-    "runMemoryCommand"
-   ]
-  },
-  "Wot": {
-   "line": 79174,
-   "kind": "async function",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "X_e": {
-   "line": 68883,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "x5": {
-   "line": 71207,
-   "kind": "function",
-   "usedBy": [
-    "runMemoryCommand"
-   ]
-  },
-  "Xrt": {
-   "line": 68750,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "viewerLimitWarning"
-   ]
-  },
-  "xu": {
-   "line": 24745,
-   "kind": "function",
-   "usedBy": [
-    "restartDaemonWithReason"
-   ]
-  },
-  "xYe": {
-   "line": 25855,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "yD": {
-   "line": 2114,
-   "kind": "async function",
-   "usedBy": [
-    "writeRestartReasonFile"
-   ]
-  },
-  "Yee": {
-   "line": 72794,
-   "kind": "function",
-   "usedBy": [
-    "runUpgradeCommand"
-   ]
-  },
-  "YYe": {
-   "line": 26079,
-   "kind": "async function",
-   "usedBy": [
-    "runSessionSubcommand"
-   ]
-  },
-  "z_e": {
-   "line": 68750,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "Z_e": {
-   "line": 68887,
-   "kind": "function",
-   "usedBy": [
-    "runPromptsSubcommand"
-   ]
-  },
-  "z8e": {
-   "line": 24684,
-   "kind": "async function",
-   "usedBy": [
-    "loadPlist"
-   ]
-  },
-  "Z9": {
-   "line": 68564,
-   "kind": "var",
-   "usedBy": [
-    "main"
-   ]
-  },
-  "zB": {
-   "line": 24542,
-   "kind": "function",
-   "usedBy": [
-    "loadPlist"
-   ]
-  },
-  "zf": {
-   "line": 25726,
+  "kf": {
+   "line": 23450,
    "kind": "function",
    "usedBy": [
     "parseAliasArgs"
    ]
   },
-  "ZF": {
-   "line": 24727,
+  "Kfe": {
+   "line": 66454,
    "kind": "var (uninitialised)",
    "usedBy": [
-    "resolveMcpBridgeCommand"
+    "dashboardHelp"
    ]
   },
-  "zst": {
-   "line": 71463,
-   "kind": "function",
-   "usedBy": [
-    "runMcpBridge"
-   ]
-  },
-  "zYe": {
-   "line": 26234,
+  "kHe": {
+   "line": 23803,
    "kind": "async function",
    "usedBy": [
     "runSessionSubcommand"
+   ]
+  },
+  "kj": {
+   "line": 23380,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "L_": {
+   "line": 22202,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "Lc": {
+   "line": 22143,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "LN": {
+   "line": 22251,
+   "kind": "function",
+   "usedBy": [
+    "loadPlist"
+   ]
+  },
+  "lT": {
+   "line": 66210,
+   "kind": "async function",
+   "usedBy": [
+    "runJobSubcommand"
+   ]
+  },
+  "M_": {
+   "line": 22259,
+   "kind": "function",
+   "usedBy": [
+    "generatePlist"
+   ]
+  },
+  "MF": {
+   "line": 23204,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "mpe": {
+   "line": 66681,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "mVe": {
+   "line": 76895,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "nCe": {
+   "line": 70845,
+   "kind": "function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "NGe": {
+   "line": 22275,
+   "kind": "function",
+   "usedBy": [
+    "plistProgramArguments"
+   ]
+  },
+  "nj": {
+   "line": 23020,
+   "kind": "async function",
+   "usedBy": [
+    "runDaemonCommand"
+   ]
+  },
+  "Not": {
+   "line": 71885,
+   "kind": "function",
+   "usedBy": [
+    "parseSpineArgs"
+   ]
+  },
+  "npe": {
+   "line": 66454,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "ntt": {
+   "line": 66550,
+   "kind": "function",
+   "usedBy": [
+    "formatQuotaReply"
+   ]
+  },
+  "oj": {
+   "line": 23131,
+   "kind": "async function",
+   "usedBy": [
+    "defaultCallerVerdict"
+   ]
+  },
+  "Oj": {
+   "line": 23471,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand"
+   ]
+  },
+  "ott": {
+   "line": 66739,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "pb": {
+   "line": 66568,
+   "kind": "function",
+   "usedBy": [
+    "formatQuotaReply"
+   ]
+  },
+  "Pfe": {
+   "line": 78594,
+   "kind": "function",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "PGe": {
+   "line": 22519,
+   "kind": "async function",
+   "usedBy": [
+    "stopRunningDaemon"
+   ]
+  },
+  "ppe": {
+   "line": 66677,
+   "kind": "function",
+   "usedBy": [
+    "runPromptsSubcommand"
+   ]
+  },
+  "Pre": {
+   "line": 76907,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "QCe": {
+   "line": 71409,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "qGe": {
+   "line": 22676,
+   "kind": "function",
+   "usedBy": [
+    "resolvePlistReloadForRestart"
+   ]
+  },
+  "QGe": {
+   "line": 22393,
+   "kind": "async function",
+   "usedBy": [
+    "loadPlist"
+   ]
+  },
+  "QHe": {
+   "line": 23579,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "qj": {
+   "line": 72587,
+   "kind": "var",
+   "usedBy": [
+    "probeClaudeAuthStatus"
+   ]
+  },
+  "rCe": {
+   "line": 70812,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "RGe": {
+   "line": 22415,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "resolveLauncherBundle"
+   ]
+  },
+  "RHe": {
+   "line": 23520,
+   "kind": "function",
+   "usedBy": [
+    "runSessionNotifyCommand"
+   ]
+  },
+  "rj": {
+   "line": 23030,
+   "kind": "async function",
+   "usedBy": [
+    "runDaemonCommand"
+   ]
+  },
+  "Rj": {
+   "line": 23896,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "Rot": {
+   "line": 71906,
+   "kind": "async function",
+   "usedBy": [
+    "executeSpine"
+   ]
+  },
+  "rpe": {
+   "line": 66572,
+   "kind": "function",
+   "usedBy": [
+    "formatQuotaReply"
+   ]
+  },
+  "Sl": {
+   "line": 135,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "SO": {
+   "line": 358,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "TF": {
+   "line": 23027,
+   "kind": "function",
+   "usedBy": [
+    "runDaemonCommand"
+   ]
+  },
+  "ti": {
+   "line": 71930,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "parseSpineArgs"
+   ]
+  },
+  "TO": {
+   "line": 371,
+   "kind": "async function",
+   "usedBy": [
+    "loadPlist"
+   ]
+  },
+  "tot": {
+   "line": 71053,
+   "kind": "function",
+   "usedBy": [
+    "runMemoryCommand"
+   ]
+  },
+  "Tot": {
+   "line": 71812,
+   "kind": "async function",
+   "usedBy": [
+    "executeSpine"
+   ]
+  },
+  "tpe": {
+   "line": 66285,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "ttt": {
+   "line": 66545,
+   "kind": "function",
+   "usedBy": [
+    "formatQuotaReply"
+   ]
+  },
+  "u4e": {
+   "line": 72595,
+   "kind": "function",
+   "usedBy": [
+    "probeClaudeAuthStatus"
+   ]
+  },
+  "UF": {
+   "line": 72621,
+   "kind": "function",
+   "usedBy": [
+    "resolvePackagedClaudeExecutable"
+   ]
+  },
+  "upe": {
+   "line": 66655,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Ure": {
+   "line": 76864,
+   "kind": "function",
+   "usedBy": [
+    "createStdioDaemonClient"
+   ]
+  },
+  "vCe": {
+   "line": 71930,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "VGe": {
+   "line": 22656,
+   "kind": "async function",
+   "usedBy": [
+    "startDaemonViaLaunchd"
+   ]
+  },
+  "vHe": {
+   "line": 23622,
+   "kind": "function",
+   "usedBy": [
+    "runSessionAliasCommand"
+   ]
+  },
+  "VHe": {
+   "line": 23994,
+   "kind": "function",
+   "usedBy": [
+    "renderCompactResult"
+   ]
+  },
+  "Vj": {
+   "line": 72542,
+   "kind": "function",
+   "usedBy": [
+    "runUpgradeChannelPhase"
+   ]
+  },
+  "Vot": {
+   "line": 78822,
+   "kind": "async function",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "W4": {
+   "line": 388,
+   "kind": "async function",
+   "usedBy": [
+    "writeRestartReasonFile"
+   ]
+  },
+  "wCe": {
+   "line": 78843,
+   "kind": "async function",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "Wet": {
+   "line": 66154,
+   "kind": "function",
+   "usedBy": [
+    "renderJobList"
+   ]
+  },
+  "Wfe": {
+   "line": 66047,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "WGe": {
+   "line": 22702,
+   "kind": "async function",
+   "usedBy": [
+    "startDaemonViaLaunchd"
+   ]
+  },
+  "wHe": {
+   "line": 23688,
+   "kind": "function",
+   "usedBy": [
+    "runSessionNotifyCommand"
+   ]
+  },
+  "X$": {
+   "line": 22827,
+   "kind": "async function",
+   "usedBy": [
+    "runDaemonCommand"
+   ]
+  },
+  "X4": {
+   "line": 425,
+   "kind": "function",
+   "usedBy": [
+    "notifyRestartWakeTargets"
+   ]
+  },
+  "x5": {
+   "line": 78763,
+   "kind": "function",
+   "usedBy": [
+    "runDaemonCommand"
+   ]
+  },
+  "Xet": {
+   "line": 66454,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "viewerLimitWarning"
+   ]
+  },
+  "xF": {
+   "line": 24420,
+   "kind": "var",
+   "usedBy": [
+    "main"
+   ]
+  },
+  "XHe": {
+   "line": 24315,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "YHe": {
+   "line": 23951,
+   "kind": "async function",
+   "usedBy": [
+    "runSessionSubcommand"
+   ]
+  },
+  "Yj": {
+   "line": 72522,
+   "kind": "function",
+   "usedBy": [
+    "parseUpgradeArgs"
+   ]
+  },
+  "z$": {
+   "line": 22503,
+   "kind": "function",
+   "usedBy": [
+    "startDaemonAsDetachedProcess"
+   ]
+  },
+  "Z4": {
+   "line": 428,
+   "kind": "var",
+   "usedBy": [
+    "initDaemonSupervisorModule"
+   ]
+  },
+  "zet": {
+   "line": 66454,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "dashboardHelp"
+   ]
+  },
+  "zGe": {
+   "line": 22795,
+   "kind": "async function",
+   "usedBy": [
+    "stopRunningDaemon"
+   ]
+  },
+  "zHe": {
+   "line": 24286,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
+   ]
+  },
+  "ZHe": {
+   "line": 24393,
+   "kind": "function",
+   "usedBy": [
+    "renderConfigResult"
    ]
   }
  }

@@ -1,27 +1,33 @@
 {
+  "assertAbsoluteExecutableFile": {
+    "id": "f_e739af56e3687c2f",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
   "clearOwnRestartReasonFile": {
     "id": "f_c97ebbbdc0bd379b",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
   },
-  "createDaemonToken": {
-    "id": "f_fb6d93d7506d53ac",
+  "collectLaunchdEnvironment": {
+    "id": "f_6736ab15d18c98b7",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.10.0"
   },
   "createStdioDaemonClient": {
-    "id": "f_4d5e3226ee00fa0e",
+    "id": "f_e241f55562e8b066",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.1"
+    "since": "v0.10.0"
   },
-  "generateDaemonTokenHex": {
-    "id": "f_c1a659e0171c66a8",
+  "handOffUpgradeToDetachedWorker": {
+    "id": "f_dd27d79938c7d091",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.10.0"
   },
   "initCliHostEnvKeysModule": {
     "id": "m_e06d6d3154de04b0",
@@ -29,17 +35,77 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "initDaemonSupervisorModule": {
+    "id": "m_eeb2aa7644a62fff",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "initKernelPackageModule": {
+    "id": "m_2ba64e1964ae3f7e",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "isCliChannelSendCommand": {
+    "id": "f_d4be20f9bcac5066",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "isDaemonLockOwnerDead": {
+    "id": "f_6ef08c0ae15b8eb0",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "isDescendantOfPid": {
+    "id": "f_a448c92f2dfbc327",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "isPlistReloadNeededForRestart": {
+    "id": "f_0ff49ffc245c7575",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "isUnixSocketConnectionRefused": {
+    "id": "f_d7fe52e06afa95f0",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
   "notifyRestartWakeTargets": {
     "id": "f_4dc35fb7aa42ace4",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
   },
-  "readDaemonTokenFromEnvFile": {
-    "id": "f_a8e9da322ff7a859",
+  "probeClaudeAuthStatus": {
+    "id": "f_6dbb57e704bff57a",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.10.0"
+  },
+  "removeDeadDaemonLockAndSocket": {
+    "id": "f_8efcfb8b9fa05777",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "renderCliChannelVerbError": {
+    "id": "f_2ac2409a9aa6993c",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "renderMissingKernelMessage": {
+    "id": "f_736e0b94abf6623f",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
   },
   "renderSessionMainColumn": {
     "id": "f_5354a2f222926f90",
@@ -47,11 +113,59 @@
     "disamb": null,
     "since": "v0.8.7"
   },
+  "resolveClaudeExecutablePath": {
+    "id": "f_d9c0803b3ed1e7ec",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolveDaemonLaunchCommand": {
+    "id": "f_b0cf30bd9734b715",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolveDaemonTransport": {
+    "id": "f_8f623e694a5b2ec9",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
   "resolveHostEnvFilePath": {
     "id": "f_7f5a783cf9b36aa0",
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "resolveInstalledKernelPath": {
+    "id": "f_61e43b98365eb93b",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolveKernelPlatformTag": {
+    "id": "f_ad9d7ed224c93ec7",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolveLaunchdProgramConfig": {
+    "id": "f_4ec8c7a7189a7694",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolvePackagedClaudeExecutable": {
+    "id": "f_2f22cc40b7b4866f",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolvePlistReloadForRestart": {
+    "id": "f_2c26d20ad7942ac0",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
   },
   "resolveRestartReasonFilePath": {
     "id": "f_75743d38543efb5e",
@@ -60,16 +174,28 @@
     "since": "v0.8.7"
   },
   "restartDaemonWithReason": {
-    "id": "f_810d0707b970bc59",
+    "id": "f_3b95d3a95cf879fa",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.9"
+    "since": "v0.10.0"
   },
   "runChannelCommand": {
     "id": "f_eca48e7e4e75fcde",
     "kind": "function",
     "disamb": null,
     "since": "v0.9.1"
+  },
+  "runDaemonCommand": {
+    "id": "f_96894dac2650ab18",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "runKernelTerminalCommand": {
+    "id": "f_6814f58859696948",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
   },
   "runSessionAliasCommand": {
     "id": "f_ed8d119a641f433d",
@@ -84,22 +210,46 @@
     "since": "v0.8.7"
   },
   "runUpgradeCommand": {
-    "id": "f_827defecba323135",
+    "id": "f_eca451dc3dcb1648",
     "kind": "function",
     "disamb": null,
-    "since": "v0.9.1"
+    "since": "v0.10.0"
   },
   "sessionHelpText": {
-    "id": "f_a80e0429f5d2c88b",
+    "id": "f_7ad6a444cd173397",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.10.0"
   },
-  "writeDaemonTokenToEnvFile": {
-    "id": "f_ca71b61e81556e81",
+  "spawnDetachedCliWorker": {
+    "id": "f_54ce1472902b147b",
     "kind": "function",
     "disamb": null,
-    "since": "v0.8.7"
+    "since": "v0.10.0"
+  },
+  "startDaemonAsDetachedProcess": {
+    "id": "f_944863972db392a7",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "startDaemonIfNotHealthy": {
+    "id": "f_24591406c1607bbe",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "startDaemonViaLaunchd": {
+    "id": "f_e8db2d207bc008ba",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "stopRunningDaemon": {
+    "id": "f_2dec84bbcf528208",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
   },
   "writeRestartReasonFile": {
     "id": "f_452476ce3d9a0239+c:f263e66f5495",

@@ -1,8 +1,10 @@
 # duoduo 源代码还原（Source Reconstruction）
 
-`@openduo/duoduo` 只以 esbuild 压缩后的 JavaScript 发布（作者的说法是：代码写给 agent 读，压缩是为了压缩，不是为了混淆）。上游许可证的 agent 附加条款（仓库根目录 `LICENSE.agents.yaml`）明确允许对每个已发布版本做反压缩、反编译和分析并分享补丁，只禁止竞争性商业使用；本目录的还原以此为许可依据。本目录把其中的 daemon 与 cli 两个 bundle 还原成可读的源代码，并让两件事可以被机器反复核对：还原产物与出厂产物是同一个程序；分析文档里每一处对代码的引用都指向它声称的代码。支撑这两件事的是四个事实：变换链的每一步都被证明不改程序；名字和归属来自 bundle 自身的结构，人工判断只存在于几份受检查的映射里；文档引用按符号身份核对；只有全部检查通过的结果才写进仓库，并且结果绑定到具体的出厂字节。
+> **范围**：本文讲 JavaScript 部分的还原。daemon 冻结在 **v0.9.1**，因为 v0.10.0 起上游的 daemon 是 Rust 可执行文件，包里的 `daemon.js` 只是启动程序；cli 对齐 **v0.10.0** 并继续随上游前进。Rust 内核用另一套方法分析，见 [`kernel/README.md`](./kernel/README.md)：那里只有从二进制提取的证据和运行场景，没有还原源码。
 
-对齐的版本、全部计数和每项检查的结论（`verdicts`）以 [`maps/pipeline_report.json`](./maps/pipeline_report.json) 为准，本文不复述数字。逐条证据见 [VERIFICATION.md](./VERIFICATION.md)。
+`@openduo/duoduo` 的 JavaScript 部分只以 esbuild 压缩后的形式发布（作者的说法是：代码写给 agent 读，压缩是为了压缩，不是为了混淆）。上游许可证的 agent 附加条款（仓库根目录 `LICENSE.agents.yaml`）明确允许对每个已发布版本做反压缩、反编译和分析并分享补丁，只禁止竞争性商业使用；本目录的还原以此为许可依据。本目录把其中的 daemon 与 cli 两个 bundle 还原成可读的源代码，并让两件事可以被机器反复核对：还原产物与出厂产物是同一个程序；分析文档里每一处对代码的引用都指向它声称的代码。支撑这两件事的是四个事实：变换链的每一步都被证明不改程序；名字和归属来自 bundle 自身的结构，人工判断只存在于几份受检查的映射里；文档引用按符号身份核对；只有全部检查通过的结果才写进仓库，并且结果绑定到具体的出厂字节。
+
+每个 bundle 对齐的版本（`packages`）、全部计数和每项检查的结论（`verdicts`）以 [`maps/pipeline_report.json`](./maps/pipeline_report.json) 为准，本文不复述数字；`package` 字段是其中较新的一个。逐条证据见 [VERIFICATION.md](./VERIFICATION.md)。
 
 ## 目录结构
 
@@ -12,7 +14,7 @@
 
 | 路径 | 内容 |
 |------|------|
-| `recon/daemon.recon.js` | 可运行的还原 daemon。与出厂 `daemon.js` 的 AST 在改名表之外全等，只把一等公民符号改回真名；排版与美化后的 bundle 相同，所以两者行号一致。只能在复制进出厂包的 `dist/release/` 后运行，因为它按 `import.meta.url` 解析 `../../package.json`、`../../bootstrap` 和同目录的 `pi-worker.js`。 |
+| `recon/daemon.recon.js` | 可运行的还原 daemon。与出厂 `daemon.js` 的 AST 在改名表之外全等，只把一等公民符号改回真名；排版与美化后的 bundle 相同，所以两者行号一致。只能在复制进 **v0.9.1** 出厂包的 `dist/release/` 后运行，因为它按 `import.meta.url` 解析 `../../package.json`、`../../bootstrap` 和同目录的 `pi-worker.js`。 |
 | `first-party/<NN-子系统>/<真名>.js` | daemon 自研符号的可读单文件，每个改名符号恰好一个文件，按 `maps/subsys_daemon.json` 分目录，`first-party/index.json` 是索引。文件头给出短名、声明所在的美化行号，以及 `// name:` 行：名字是上游的导出名，还是本仓库推断的名字。只供阅读，不能单独运行。 |
 | `maps/blocks_<bundle>.json` | 按源模块分组的 `__export` 导出名，外加 bundle 顶层 `export {}` 的入口导出。身份判定的输入。 |
 | `maps/rename_<bundle>.json` | 实际应用的改名表（短名 → 真名）。 |
@@ -112,14 +114,16 @@
 | `unverified` | 运行没有版本号（没给 `PKG`），或用了 `MAPS` 覆盖：差异说明不了已提交产物是否同步 |
 | `promoted` / `promote-refused` | `PROMOTE=1` 运行写入成功 / 被拒绝 |
 
-`docs/.pretty-anchor-target`（文档对齐的版本）与已提交报告的 `package` 另做比较（verdict `anchorTargetMatches`）：相同为 `pass`；文档已改指到本次运行的新版本、而 `maps/` 还没有 promote 时为 `retarget-pending`；其余为 `fail`。报告还记录本次读到的每个出厂 bundle 与美化 bundle 的 sha256，所以一份记录对应的是具体的字节，而不只是一个可以手填的版本字符串。
+版本按 bundle 比较，所以 cli 正在升级时，过期的 daemon 产物仍记为 `fail`。冻结的 bundle 出现比冻结版本更新的标记，也记为 `fail`。
+
+`docs/.pretty-anchor-target`（文档对齐的版本，每个 bundle 一行，例如 `daemon v0.9.1`）与已提交报告的 `packages` 另做比较（verdict `anchorTargetMatches`）：每个 bundle 都相同为 `pass`；某个 bundle 的文档已改指到本次运行的新版本、而 `maps/` 还没有 promote 时为 `retarget-pending`；其余为 `fail`。报告还记录本次读到的每个出厂 bundle 与美化 bundle 的 sha256，所以一份记录对应的是具体的字节，而不只是一个可以手填的版本字符串。
 
 `PROMOTE=1` 在创建 `$OUT` 之前先做预检，下列任一条件不满足就拒绝，什么都不写：
 
-- `PKG` 指向一个已安装的 `@openduo/duoduo` 的 `dist/release`，版本号从它的 `package.json` 读取，并且形如 `vX.Y.Z`；
+- 每个 bundle 的包目录（`PKG_DAEMON`、`PKG_CLI`，或两者共用的 `PKG`）都指向一个已安装的 `@openduo/duoduo` 的 `dist/release`，版本号从它的 `package.json` 读取，并且形如 `vX.Y.Z`；给 daemon 的那个必须真的含有 daemon bundle，v0.10.0 起的启动程序会被拒绝；
 - 没有设置 `BEAUTIFIED`：promote 写入的行号来自格式化器的排版，而美化等价证明只证明 AST 相同，不证明排版来自锁定版本的 js-beautify；
 - 没有设置 `MAPS` 覆盖；
-- `docs/.pretty-anchor-target` 已经是这个版本，即文档已经改指到要 promote 的版本。
+- `docs/.pretty-anchor-target` 里每个 bundle 的版本都已经是本次的版本，即文档已经改指到要 promote 的版本。
 
 预检通过后，第 8 到 11 步检查的是 `$OUT` 里的候选产物，不是已提交产物。`promote.mjs write` 只在下列条件全部成立时写入：报告里每个证明类 verdict 都恰好是 `pass`（各 bundle 的 `lossless`、`beautifyEquivalent`、`syntax`、`astEquivalent`，有推断名表的 bundle 的 `inferredNames`，有 ID 表的 bundle 的 `idsResolve`，有局部名字表的 bundle（daemon）的 `localNames`，以及 `firstPartyTree`、`citations`、`lineAnchors`、`anchorCheckers`、`anchorTargetMatches`、`appendixSets`）；版本号是正式版本；每个 bundle 的出厂与美化哈希都在。verdict 为 `skipped`、`warn`、`fail` 或从没运行过的检查，一律导致拒绝。check 模式的逐字比较不看 verdicts（报告的 `verdicts` 字段不参与比较），所以 `promote.mjs check` 另外对已提交的报告套用同一条规则：已提交报告不满足它时，即使每个产物都一致，`committedInSync` 也记为 `fail`（见上表）。
 
@@ -129,9 +133,13 @@
 # Node 主版本以仓库根目录的 .nvmrc 为准。CI 的 setup-node 读同一个文件；
 # rebuild.sh 遇到别的主版本只打印警告，但结果不保证与 CI 一致。
 cd reconstruction/tools && npm ci
-V=$(node -p 'require("../maps/pipeline_report.json").package.slice(1)')   # 报告记录的版本
-npm install --prefix /tmp/duoduo-pkg "@openduo/duoduo@$V" --ignore-scripts --no-audit --no-fund
-PKG=/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release bash rebuild.sh
+# 两个 bundle 的版本不同，各装一份；releases.mjs 从报告读出每个 bundle 的版本
+for b in daemon cli; do
+  V=$(node releases.mjs report ../maps/pipeline_report.json $b)
+  npm install --prefix "/tmp/duoduo-$V" "@openduo/duoduo@${V#v}" --ignore-scripts --no-audit --no-fund
+  export "PKG_$(echo $b | tr a-z A-Z)=/tmp/duoduo-$V/node_modules/@openduo/duoduo/dist/release"
+done
+bash rebuild.sh
 ```
 
 出厂包装到独立前缀，而不是升级全局安装，以免扰动本机正在运行的实例。一次运行按下表进行；第 1 到 6 步对 daemon 与 cli 并发执行。任何一项检查记为 `fail` 都让构建以 exit 1 结束；`warn` 与 `skipped` 不让构建失败，但 promote 会拒绝。
@@ -150,7 +158,7 @@ PKG=/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release bash rebuild.sh
 | 5、5b | 符号索引；交叉引用索引（`xref.mjs`） | — |
 | 6 | 改名表、导出视图；daemon 的 `first-party/` 树（有改名符号缺子系统时在此失败） | — |
 | 7 | 与已提交产物比较（PROMOTE 模式跳过，由第 12 步写入） | `committedInSync` |
-| 7b | `docs/.pretty-anchor-target` 与已提交报告的版本比较 | `anchorTargetMatches` |
+| 7b | `docs/.pretty-anchor-target` 与已提交报告按 bundle 比较版本 | `anchorTargetMatches` |
 | 8 | 可读树六项检查：check 模式查已提交的树，PROMOTE 或 `MAPS` 覆盖时查候选树 | `firstPartyTree` |
 | 9 | 引用身份 | `citations` |
 | 10 | 短名行号、片段、裸行号与上限 | `lineAnchors` |
@@ -162,15 +170,22 @@ PKG=/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release bash rebuild.sh
 
 | 变量 | 作用 |
 |------|------|
-| `PKG` | 出厂 `dist/release` 目录。完整证明需要它：版本号从包的 `package.json` 读取，美化等价证明要读出厂文件，报告要记录出厂哈希。 |
+| `PKG_DAEMON`、`PKG_CLI` | 各 bundle 的出厂 `dist/release` 目录；`PKG` 是两者共用的缺省值，只在两个 bundle 属于同一版本时才够用（v0.9.1 及以前）。完整证明需要它们：版本号从包的 `package.json` 读取，美化等价证明要读出厂文件，报告要记录出厂哈希。 |
 | `PKG_VERSION` | 通常不设。与包内版本不符时直接失败。 |
 | `OUT` | 输出目录，默认 `reconstruction/.build`。 |
 | `JOBS=1` | 两个 bundle 依次运行，变异测试的检查器也依次运行，用于定位失败；失败照样让构建失败。 |
-| `BEAUTIFIED=<目录>` | 跳过美化，直接用该目录里的 `*.pretty.js`。同时没给 `PKG` 时，美化等价证明记为 `skipped`，运行没有版本号，`committedInSync` 记为 `unverified`。`PROMOTE=1` 拒绝它。 |
+| `BEAUTIFIED=<目录>` | （`BEAUTIFIED_DAEMON`、`BEAUTIFIED_CLI` 可以分别指定）跳过美化，直接用该目录里的 `*.pretty.js`。同时没给 `PKG` 时，美化等价证明记为 `skipped`，运行没有版本号，`committedInSync` 记为 `unverified`。`PROMOTE=1` 拒绝它。 |
 | `MAPS=<目录>` | 从映射副本读取人工维护的映射（modules、inferred、shape、subsys、行号上限），用来在不改仓库的前提下端到端试一次命名（配合 `name_symbol.mjs --maps <目录>`）。`committedInSync` 记为 `unverified`，第 8 步检查候选树。`PROMOTE=1` 拒绝它。 |
 | `PROMOTE=1` | 预检通过、候选产物通过全部检查后，把结果写进 `recon/`、`maps/`、`first-party/`。 |
 
 ## 跟随上游升级
+
+上游发布新版本时，cli 与内核分两条线升级，daemon 不动：
+
+- **cli**：本节的 `bump.sh` 流程，把 cli 的还原和文档里的 `cli:` 引用移到新版本。`bump.sh` 默认只处理还会变的 bundle（`node tools/releases.mjs movable`，现在只有 cli），daemon 一侧原样使用 v0.9.1 的包。只涉及 daemon 的步骤（子系统归类、局部变量名、发行历史、CHANGELOG 配对、`first-party/`）不再需要，下文保留它们，因为回放旧版本和修正 v0.9.1 的名字仍会用到。
+- **内核**：`kernel/README.md` 的"升级到新的内核版本"一节，先读 `diff.mjs` 的报告，再更新索引、重跑场景、改 `docs/RUST_KERNEL_ANALYSIS.md`。
+
+先做 cli，再做内核，因为内核的启动方式和环境变量由 cli 决定。cli 在 v0.9.1→v0.10.0 的升级是这条流程第一次分开运行：18 个推断名承接了 14 个，4 个因为代码被删除而去掉，新登记了 29 个，daemon 的产物没有任何字节变化。
 
 升级的工作量应当跟上游实际改动的量成正比，而不是跟文档的篇幅成正比。`tools/bump.sh` 做到这一点靠三样产出：按结构指纹（而不是名字）承接推断名；把两个版本之间改了的声明整理成去掉局部变量改名噪声的可读 diff；列出文档里每一处引用了改动代码的地方，按需要重读的程度排序（`impact.md`）。v0.8.2→v0.8.3 回放的数据：参与比对的约 2530 个 daemon 顶层声明里 14 个有变化，可读 diff 一共 318 行、52 处；文档里 2746 处代码引用中有 664 处指向这些声明，其中 69 处需要重读、70 处需要核对，其余 525 处的代码没变或与改动无关，只需略读（VERIFICATION.md 第 5 节）。
 
@@ -179,40 +194,44 @@ PKG=/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release bash rebuild.sh
 1. 取新旧两个出厂包，运行 `bump.sh`：
 
    ```bash
-   npm install --prefix /tmp/duoduo-old "@openduo/duoduo@<旧版本>" --ignore-scripts
+   npm install --prefix /tmp/duoduo-old "@openduo/duoduo@<maps/ 记录的 cli 版本>" --ignore-scripts
    npm install --prefix /tmp/duoduo-new "@openduo/duoduo@<新版本>" --ignore-scripts
+   npm install --prefix /tmp/duoduo-091 "@openduo/duoduo@0.9.1" --ignore-scripts   # 冻结的 daemon
    PKG_OLD=/tmp/duoduo-old/node_modules/@openduo/duoduo/dist/release \
    PKG_NEW=/tmp/duoduo-new/node_modules/@openduo/duoduo/dist/release \
+   PKG_DAEMON=/tmp/duoduo-091/node_modules/@openduo/duoduo/dist/release \
      bash tools/bump.sh
    ```
 
    `bump.sh` 用锁定的 js-beautify 美化两侧（也可以直接给美化目录 `OLD=`、`NEW=`；同时给了 `NEW` 与 `PKG_NEW` 时，先证明两者 AST 相同），然后依次：用 `bundle_guard.mjs` 核对 OLD 就是 `maps/` 描述的版本，不是则拒绝；逐声明做结构指纹匹配（`fingerprint_match.mjs`）；有 `maps/ids_<bundle>.json` 时先按持久 ID 承接推断名（`symbol_ids.mjs resolve` 在 NEW 上解析每个 ID，解析到的名字直接进入承接表，并打印按 ID 承接的个数），只有解析不了的名字才按结构签名迁移（`remap_inferred.mjs`），两者都承接不了的报 `RE-ANCHOR`；在 NEW 上跑模块归属检查并生成 NEW 自己的改名表，列出需要补子系统的名字、`RE-ANCHOR` 待定的名字和上游已删除的名字；按顶层顺序配对变更与新增的声明（`pair_changes.mjs`），再做两个版本全部顶层声明的五层配对（`pair_releases.mjs`，见工具一览）；逐声明输出可读 diff、位置归一化形式与字面量增删（`diff_decls.mjs`，见下文"可读 diff"）；列出权威导出名的增删；取出厂包里 bundle 以外的文件（bootstrap 提示词与模板等）和上游仓库两个版本标签之间（CHANGELOG、skills/ 等）的明文变化（`plaintext_delta.mjs`）；最后把这些与 `docs/*.md`、`CLAUDE.md` 的引用对照，写出 `.build/bump/impact.md` 与 `impact.json`（`impact_report.mjs`，见下文"影响清单"）。它只处理 daemon 与 cli，只写 `.build/bump/`；模块归属检查在 NEW 上失败时照常产出其余结果，最后以 exit 1 结束。指纹匹配之后，`align_releases.mjs` 把两个版本的全部顶层语句按顺序对齐（标识符一律写成 `_`，成员名、字符串、数字与标点保留，用 patience diff 对齐，没有唯一语句的区段退回 LCS 表），`remap_inferred.mjs --align` 用它承接函数体有孪生的推断名：对齐结果是指纹候选之一、且落在含有两侧唯一语句的连续对齐段（至少 3 条）里，才算数；指纹唯一匹配与对齐结果矛盾的记为 `CONFLICT`，不承接。给了 `PKG_OLD` 与 `PKG_NEW` 时，它还用 `bundle_literals.mjs` 比较不在流水线里的四个 bundle（stdio、pi-worker、channel-acp、feishu-gateway）的字符串与成员名，写进 `.build/bump/literals/` 和 `impact.md`。
 2. 人工复核。先读 `.build/bump/impact.md`，再读 `.build/bump/reanchor_<bundle>.md`：`confirm_reanchor.mjs` 给每个 `RE-ANCHOR` 候选列出"证人"（只在旧函数体里出现的字符串字面量落在新版本哪里），标为 `confirmed` 的不必再手工定位；证人定不下的再用两种证据：旧字面量常量的字面量被新版本某一个常量完整保留、只多了条目（对象多了键、数组多了元素），标为 `confirmed (literal extended)`；已知对应关系的调用方（两侧真名相同、指纹相同或孪生体配对、或本次已核实或已 `--accept` 的名字）在新版本同一调用位置调用的声明，种类与参数个数都相同、打分器没有接受别的声明时，标为 `confirmed (call site)`，并逐轮传播（调用方在上一轮被核实，下一轮就能核实它的被调用方）。这两种和 `confirmed` 一样由 `--write` 直接写入；`verify_inferred.mjs` 仍会对扩充的常量报字面量变化，读过它的引用后 `record`。调用位置的已知限制见下文拆分规则：上游在原调用位置插入一个新包装时，调用位置指向包装，这时参数个数通常不同，打分器通常接受了原函数，两条防线都会拦下（v0.8.6→v0.8.7 的 `setSessionAliasAndReindex`）；没有证人的，文件里印着两侧函数体，读过后用 `confirm_reanchor.mjs --write <bump 的推断表> --accept <旧短名>` 和已核实的一起写入（命令由 `bump.sh` 打印）；报为挪进模块初始化器的常量不写入，引用改经那个初始化器。每个 `RE-ANCHOR` 名字在那里附有 `anchor_candidates.mjs` 排好序的候选声明和它的判定：调用方、被调用方（经唯一指纹匹配、锚定的语句对齐和改动声明的位置配对映射到新版本，已接受的名字再沿调用图传播）与字符串字面量三类特征按稀有度加权打分，标为 `accept (round N)` 的是首位分数达到绝对阈值、领先次优达到相对阈值且没有别的名字选中同一声明的候选，标为 `ABSTAIN` 的附弃权原因（没有候选、分数不足、次优太近、多对一），要读函数体判断；`impact.json` 的每个条目带 `status`、`reason`、`score`、`margin`、`round`；位置配对与语句对齐的候选也一并列出。`confirm_reanchor.mjs` 把 `accept` 的候选当作配对建议对待：证人照样核对，与证人矛盾的只报出不写入；证人没有确认它而 `remap_inferred.mjs` 的配对建议与它不同时，配对建议也经同一批证人核对，两个结论都列出，配对建议确认了就改以它为候选并写入，所以打分器选错不会让原本能自动确认的配对建议落空。上游把一个函数拆成两个以上时，配对建议和相似度分数都不可靠，判定后继要看调用方集合、签名和返回约定，不看函数体相似度。拆分后通常是一个承担大部分计算的新函数加一个保留原接口的薄包装，较大的新函数体与旧函数体最相似，所以配对建议和分数会指向它，而沿用原名的应当是薄包装。v0.8.8→v0.8.9 的 `isJobScheduleDue` 就是这种情况：旧版本里它自己计算下一次到期时间，新版本拆成到期时间计算（`computeScheduleNextDue (Opt)` 与 `computeJobNextDue (Cwe)`）和一个只返回布尔值的包装 `isJobScheduleDue (Owe)`。配对建议与相似度（0.864）指向 `computeScheduleNextDue (Opt)`，这是错的；正确的后继是包装函数，因为只有它与旧函数一致：唯一调用方同为 `scanAndSpawnDueJobs (AZ)`，签名同为 5 个参数、第三个默认 `new Date`，返回值同为"是否到期"的布尔值。拆出的计算函数作为新代码另行命名。用 `locate_by_anchor.mjs` 取该函数体内独有的字符串字面量，到新包里确认候选或重新定位；它打印每个命中的种类，名字只能记到同种类的声明上。上游把字面量提升为模块级常量后，命中的是 esbuild 模块初始化器而不是函数，这时改用 `pairs_*.json` 的配对或 block 提示。在 `maps/modules_<bundle>.json` 里判定新模块（模块归属检查失败时 `bump.sh` 以 exit 1 结束，判定后重跑它，才能拿到需要补子系统的名字清单；失败时它同时打印 `module_owner_hint.mjs` 收集的两类证据：哪个随版本安装的 npm 包导出了这个块的全部名字，以及块导出的声明是否按作用域引用了已知的自研绑定。证据只供判定，不代替判定），把新的自研名字归入子系统。以上都做完，最后把复核后的推断表写进 `maps/`：有 `maps/ids_<bundle>.json` 的 bundle 不复制，而是经 ID 写入（`bump.sh` 打印这三条命令）：`symbol_ids.mjs assign --rekey` 读复核后的升级推断表，给重定位过的名字换上新 ID、删掉复核时去掉的名字；`symbol_ids.mjs resolve` 用 ID 在 NEW 上重新生成 `maps/inferred_<bundle>.json`（`--order` 保持原顺序）；`symbol_ids.mjs check` 证明生成的表与复核后的升级推断表逐条相同。没有 ID 表的 bundle 才直接复制。写入之后 `maps/inferred_daemon.json` 已按新版本的短名作键，再跑 `bump.sh` 会从错误的基础再迁移一次；`bump.sh` 第 0 步用 `verify_inferred.mjs check` 对照 OLD 核对推断表，发现这种状态就拒绝运行，需要先从 `origin/main` 恢复推断表和形态基线。复制后、记录基线前，先用仓库里旧的形态基线对新 bundle 跑一次 `verify_inferred.mjs check`，逐条处理它报出的问题：下一步的 `record` 会覆盖基线，此后就查不出贴错的名字。
-3. 记录形态基线：`PKG_VERSION=v<新版本> node tools/verify_inferred.mjs record <NEW>/daemon.pretty.js maps/inferred_daemon.json maps/inferred_daemon.shape.json`。没有这一步，下一步的 `inferredNames` 是 `warn`。
-4. check 模式运行一次：`PKG=<新包 dist/release> bash tools/rebuild.sh`（输出在默认的 `reconstruction/.build`）。此时 `committedInSync` 为 `retarget-pending`，`citations` 与 `lineAnchors` 失败，`firstPartyTree` 也失败（check 模式用新 bundle 检查已提交的旧树），都在预期之内。`maps/locals_daemon.json` 里有条目落在改动代码上时，`daemon.localNames` 为 `warn`：这一步先不处理，留到第 6d 步：局部名按它周围的文本取哈希作键，顶层名字也在这段文本里，所以必须在本次升级的最后一个顶层名字登记之后再命名局部变量。v0.8.10 在命名顶层代码之前和之后各生成过一次局部名任务，又因为一次改名多跑了一轮 check 模式。这次运行产出下一步所需的符号索引、改名表和美化文件。
-5. 对这次运行的 `$OUT` 改指文档：对每个有变化的 bundle 运行 `retarget_docs.mjs collect` 与 `remap_doc_anchors.mjs`；再运行 `retarget_docs.mjs apply --stamp v<新版本>`，它只能运行一次，会写 `docs/.pretty-anchor-target`，必须在 `verify_citations.mjs --fix` 写入新行号之前；然后按 bundle 各运行一次 `retarget_symbols.mjs --bundle <daemon|cli> <旧 rename_<bundle>.json> <新 rename_<bundle>.json>`，处理它列出的单标识符 span，再运行 `retarget_snippets.mjs`（带 `--old <bundle>=<旧 pretty.js>,<旧 symbols.json>`：声明的归一化记号序列没变时，片段按旧声明里的位置逐个记号改写，不靠模式匹配），最后运行 `verify_citations.mjs --fix --bundle …`。`bump.sh` 最后会打印这一步的完整命令。`retarget_snippets.mjs` 的结果分三档：`rewritten` 已写入（逐记号改写、唯一的模式匹配、按序号，以及新声明在片段相邻两个记号之间最多插入了 `--gap` 个记号（默认 3）、插入记号数与片段记号数之比低于 `--auto`（默认 0.25）的唯一非连续匹配；非连续改写把插入的记号按新声明原文补进片段）；`PROPOSED` 只打印候选不写入（非连续匹配的比值在 `--auto` 与 `--propose`（默认 0.6）之间，读过候选再贴进文档或重新引用）；其余列在报告里，要重读。
+3. 记录形态基线：`PKG_VERSION=v<新版本> node tools/verify_inferred.mjs record <NEW>/cli.pretty.js maps/inferred_cli.json maps/inferred_cli.shape.json`。没有这一步，下一步的 `inferredNames` 是 `warn`。
+4. check 模式运行一次：`PKG_DAEMON=<v0.9.1 dist/release> PKG_CLI=<新包 dist/release> bash tools/rebuild.sh`（输出在默认的 `reconstruction/.build`）。此时 `committedInSync` 为 `retarget-pending`，引用了变化的 cli 代码的地方使 `citations` 与 `lineAnchors` 失败，都在预期之内。以下关于 `firstPartyTree` 和局部名的说明只适用于移动 daemon 的升级：`firstPartyTree` 失败（check 模式用新 bundle 检查已提交的旧树）也在预期之内。`maps/locals_daemon.json` 里有条目落在改动代码上时，`daemon.localNames` 为 `warn`：这一步先不处理，留到第 6d 步：局部名按它周围的文本取哈希作键，顶层名字也在这段文本里，所以必须在本次升级的最后一个顶层名字登记之后再命名局部变量。v0.8.10 在命名顶层代码之前和之后各生成过一次局部名任务，又因为一次改名多跑了一轮 check 模式。这次运行产出下一步所需的符号索引、改名表和美化文件。
+5. 对这次运行的 `$OUT` 改指文档：对每个有变化的 bundle 运行 `retarget_docs.mjs collect` 与 `remap_doc_anchors.mjs`；再运行 `retarget_docs.mjs apply --stamp cli=v<新版本>`（按 bundle 写版本，daemon 的一行保持不变），它只能运行一次，会写 `docs/.pretty-anchor-target`，必须在 `verify_citations.mjs --fix` 写入新行号之前；然后按 bundle 各运行一次 `retarget_symbols.mjs --bundle <daemon|cli> <旧 rename_<bundle>.json> <新 rename_<bundle>.json>`，处理它列出的单标识符 span，再运行 `retarget_snippets.mjs`（带 `--old <bundle>=<旧 pretty.js>,<旧 symbols.json>`：声明的归一化记号序列没变时，片段按旧声明里的位置逐个记号改写，不靠模式匹配），最后运行 `verify_citations.mjs --fix --bundle …`。`bump.sh` 最后会打印这一步的完整命令。`retarget_snippets.mjs` 的结果分三档：`rewritten` 已写入（逐记号改写、唯一的模式匹配、按序号，以及新声明在片段相邻两个记号之间最多插入了 `--gap` 个记号（默认 3）、插入记号数与片段记号数之比低于 `--auto`（默认 0.25）的唯一非连续匹配；非连续改写把插入的记号按新声明原文补进片段）；`PROPOSED` 只打印候选不写入（非连续匹配的比值在 `--auto` 与 `--propose`（默认 0.6）之间，读过候选再贴进文档或重新引用）；其余列在报告里，要重读。
 6. 更新文档的实质内容。第 5 步只让引用重新指对代码；代码改了行为，文档里的陈述也要跟着改，新行为也要补进去。用 `doc_sections.mjs split .build/bump/chunks docs/*.md CLAUDE.md` 把文档按 `## ` 节拆成单独的文件，再运行仓库里保存的 workflow `upgrade-docs`（`.claude/workflows/upgrade-docs.js`，参数由 `bump.sh` 打印）。它先由一个 agent 读明文变化和全部可读 diff，写出"改了什么、文档哪一节要跟着改"；再按 `impact.json` 的工作分组，每组一个 agent 只改自己那几节的文件，一个 agent 逐条引用核验（它先运行 `doc_acks.mjs briefs --impact <impact.json> --units <本组的节>`，得到每处引用所引声明的可读 diff、所在段落的确认状态与声明的稳定性判定，对每处引用只凭这份材料和新代码给出 holds / must change / cannot judge，不看整节正文；must change 转成修正任务，cannot judge 列入待决），有问题时再由一个 agent 修正；最后一个 agent 把各节拼回文档（`doc_sections.mjs join`），批量登记新名字，跑 check 模式的 `rebuild.sh` 并修掉失败，更新 `DUODUO_FRAMEWORK_GUIDE.md` 的正文和附录 D，最后用 `doc_acks.mjs record` 把文档现状记进 `maps/doc_acks.json`（`<OUT>/symbols_daemon.json,<OUT>/symbols_cli.json --bundle daemon=… --bundle cli=… --version v<新版本> docs/*.md CLAUDE.md`）。它不 promote、不提交。这一步给新版本的代码登记名字时，先登记上游自己的拼写：`bump.sh` 已经在 `PKG_NEW` 旁边找到 `@openduo/protocol` 的源码，用 `match_published_source.mjs` 匹配到 NEW 上，结果在 `.build/bump/published_daemon.txt`，其中 `unique`、`ordered` 与 `conflict` 的每一项用 `name_symbol.mjs --published .build/bump/published_daemon.json` 登记（`conflict` 会把本仓库起的名字改成上游的拼写）；先登记上游拼写，是因为名字登记之后再改，它周围局部变量的键都要变（v0.8.10 的 `isShareStopKindParams` 改为 `isDashboardShareStopParams` 就多花了一轮 check 模式）。`name_symbol.mjs` 要加 `--build reconstruction/.build`，并用第 4 步美化出的 `.build/beautified/v<新版本>/daemon.pretty.js`：promote 之前 `maps/symbols_daemon.json` 仍是旧版本，不加这个参数它会拒绝新版本的 bundle。无名新代码的命名任务由 `name_toplevel.mjs tasks --new <fp.json> --protocol <protocol 包的 src 目录> --precheck reconstruction/.build` 生成。`--precheck` 先用占位名对全部候选跑一次 `name_symbol.mjs --dry-run`：结构上无论起什么名字都会被拒的候选（没有字符串字面量、也不赋值字面量常量的模块初始化器；与别的顶层常量同值的常量；不是纯字面量的值）和有第三方证据的候选不放进任务，列在任务文件末尾；只能以 `--allow-unproven` 登记的候选（没有"引用了已证明的第一方代码"这类证据。被第一方代码引用不算证据，因为 duoduo 也调用它打包的库）照常列出，带一行 `gate:` 说明，提案里多一个 `"allowUnproven": false`，读过函数体、确认是 duoduo 自己的代码之后才改成 `true`。v0.8.10 没有这一步时，命名 agent 提出的 59 个名字被 dry-run 拒了 44 个，其中 26 个无论起什么名字都会被拒。任务里的候选叶子优先、按子系统分组（组间拓扑序），先命名的候选是后面候选的上下文，所以按文件顺序命名，不要跳着做，只有标了 `(below, group X)` 的被调用候选先去命名；提案写进 `toplevel.proposals.json`（一句描述加至多 3 个候选名），再用 `name_toplevel.mjs tsv` 生成 `--batch` 的 TSV。promote 之前，check 模式里 `committedInSync` 为 `retarget-pending`、`anchorTargetMatches` 为 `pass` 或 `retarget-pending`、`firstPartyTree` 为 `fail` 都是预期，其余 verdict 必须为 `pass`。
 6a. 不经 `doc_sections.mjs split` 而让几个 agent 并行直接编辑 `docs/*.md` 时（v0.9.0 的定时同步就是这样：三个 agent 按 `## ` 节分工，同时改 `AGENT_INTERNALS_ANALYSIS.md`），有两条规则要写进给每个 agent 的说明。第一，只用局部替换（Edit 工具一次改一段，改之前重读那一段，替换失败说明文件刚被别人改过，重读后再改），不许把整个文件读进来、改完再整体写回：两次整体写回之间别的 agent 的修改会被覆盖，而且没有任何检查能发现，因为被覆盖的段落只是回到了旧文本，旧文本的引用照样成立。v0.9.0 有一个 agent 用脚本整体重写了 INTERNALS 几次，事后逐条 grep 另外两个 agent 改过的约 75 处文本才确认没有丢失。第二，名字登记要串行，检查要等登记写完：`name_symbol.mjs` 对 `maps/inferred_daemon.json`、`subsys_daemon.json`、`ids_daemon.json`、形态基线以及 `--build` 下的 `rename_daemon.json`、`symbols_daemon.json` 都是整文件读改写，两个 agent 同时登记会丢掉其中一个名字；`check_docs.sh` 读的正是 `--build` 下那两个索引。v0.9.0 的做法是所有 agent 共用一个锁文件，登记用独占锁、检查用共享锁：`flock <锁文件> node tools/name_symbol.mjs --build … <pretty.js> <短名> <真名> <子系统>`，`flock -s <锁文件> bash tools/check_docs.sh <文档>`；锁文件放在本次会话的临时目录里，没有就由 `flock` 创建。每个 agent 看 `check_docs.sh` 的结果时只看落在自己那几节里的失败，别的节在别人改的过程中失败是正常的；全部 agent 结束后再对全部文档跑一次。
 6b. 本次升级最后一次 `name_symbol.mjs` 之后，用第 4 步那次运行的改名表延伸发行历史：`bash tools/history.sh --build reconstruction/.build --write`。这样第 7 步一次 promote 就把 `// since:` 写进可读树的文件头；不加 `--build` 时它要求 `maps/` 已经是新版本，v0.8.5 因此 promote 了两次。
 6c. 把新版本的 CHANGELOG 条目与它描述的符号配对，写进 `maps/changelog_daemon.json`。`changelog_tasks.mjs tasks maps/history_daemon.json .build/xref_daemon.json maps/subsys_daemon.json ../CHANGELOG.md <X.Y.Z> .build/bump/changelog` 读第 6b 步延伸过的发行历史，写出阅读任务：该版本的 CHANGELOG 原文，以及本版本新出现和有改动的每个符号（调用方、被调用方、字符串、环境变量、RPC 方法），另写一个 `changelog_merge.mjs` 格式的骨架文件，全部符号先列在 `unexplained`。阅读者把有条目描述的符号移到 `pairs`（新出现的）或 `changedExplained`（有改动的），写上引文、置信度与一句理由；`changelog_tasks.mjs check` 核对每个符号恰好出现一次，再用 `changelog_merge.mjs .build/bump/changelog .build/rename_daemon.json maps/changelog_daemon.json --keep maps/changelog_daemon.json` 合并。此前没有任何工具产出这个文件，`bump.sh` 也不打印这一步，v0.8.8、v0.8.9、v0.8.10 三次升级都没有配对。
 6d. 局部名放在所有顶层名字之后：再跑一次 check 模式，让 `.build/daemon.recon.top.js` 带上全部顶层名字，然后 `name_locals.mjs tasks .build/daemon.recon.top.js .build/rename_daemon.json maps/locals_daemon.json maps/subsys_daemon.json <任务目录>` 生成命名任务，命名后用 `record` 写入，再用 `prune` 删掉已定位不到的条目。任务按子系统分文件；v0.8.10 把 `02-gateway-rpc`（178 个局部变量）交给一个 agent、其余九个子系统（188 个）交给另一个，并行，各写一个答案文件，最后一次 `record`，合计约 4 分钟。命名用 sonnet 或更强的模型。
-6e. `check_docs.sh` 通过之后，用 `doc_acks.mjs record` 记录文档这次是对照哪个版本读的（命令见 `bump.sh` 的输出）。
-7. 以上都做完后运行 `PROMOTE=1 PKG=<新包 dist/release> bash tools/rebuild.sh`。
+6e. `check_docs.sh` 通过之后，用 `doc_acks.mjs record` 记录文档这次是对照哪个版本读的，版本按 bundle 给出，例如 `--version daemon=v0.9.1,cli=v<新版本>`（完整命令见 `bump.sh` 的输出）。
+7. 以上都做完后运行 `PROMOTE=1 PKG_DAEMON=<v0.9.1 dist/release> PKG_CLI=<新包 dist/release> bash tools/rebuild.sh`。
+8. 按 `kernel/README.md` 升级内核的索引与场景，再更新 `docs/RUST_KERNEL_ANALYSIS.md`。
 
 **回放。** 改动 `bump.sh` 或它调用的任何工具（`symbol_ids.mjs`、`fingerprint_match.mjs`、`align_releases.mjs`、`remap_inferred.mjs`、`pair_releases.mjs`、`anchor_candidates.mjs`、`confirm_reanchor.mjs`、`impact_report.mjs`；文档侧的 `doc_acks.mjs`、`retarget_snippets.mjs` 按 VERIFICATION.md 5.6 节的方法在 v0.8.6→v0.8.7 的文档上回放）之前先跑一遍 `bash tools/replay_bump.sh v0.8.3 v0.8.4`、`v0.8.4 v0.8.5`、`v0.8.5 v0.8.6`、`v0.8.6 v0.8.7`，改完再跑一遍，把每对的汇总行与 VERIFICATION.md 5.1 节的基线逐项比较：`carried-wrong` 必须仍为 0，`*-wrong` 与 `unresolved` 不能变多，`*-correct` 不能变少。它以 OLD 版本提交的 `maps/` 与 `docs/` 为输入运行 `bump.sh`，用 NEW 版本提交的推断表做真值，每对一到两分钟，只写 `.build/replay/runs/<vOLD>__<vNEW>/`；fixture 里缺少的发行版记录从 git 导出，缺少的出厂包用 npm 安装。NEW 的模块归属检查对 OLD 的 `modules_<bundle>.json` 失败时 `bump.sh` 以 exit 1 结束，承接与核实的产出照常存在，回放照常打分。
 
 **可读 diff。** 位置归一化形式（`.norm`）按标识符第一次出现的顺序编号，函数里多一个局部变量，后面的编号就全变；v0.8.2→v0.8.3 的 `drainSessionMailbox` 977 行里有 844 行显示为变化，两个 bundle 合计 4239 行，实际上读不了，它只用来判断声明有没有变。`.diff` 是给人读的：对齐时局部变量一律视为 `_`，顶层名字两侧统一写成真名，没有真名的写成新版本里同一声明的短名，所以只因 esbuild 换了局部变量名而不同的行算作未变；打印出来的是代码原文，`old:X` 表示旧版本里在新版本没有对应声明的短名。结构指纹覆盖不到的顶层名字（模块初始化器赋值的未初始化 `var`、import 别名）通过引用它们的未变声明对齐：结构相同的两个声明按相同顺序引用相同的顶层名字，逐个配对，双向一致才采用。代价是只改了"读哪个局部变量"的行会显示为未变；声明本身仍被列为有变化，`.delta.json` 的 `localOnly` 标出不剩任何行级变化的声明，`.old.js` 与 `.new.js` 保留两侧原文。
 
-**影响清单。** `impact.md` 把引用了改动声明的每一处文档位置分为三档，另有第 2c 档与第 4 档两份列表，分别说明如下。第 1 档重读：绑定真名的代码片段落在改动行上（或插入点上），或者新版本里找不到这个片段（全部或部分记号）；片段里没有可定位的记号时按引用整个声明处理。第 2 档核对：引用整个声明，所在段落与改动共有一个有辨识度的记号（字符串、属性名、改动行上的名字；在超过 2% 的段落（至少 15 段）里出现的词不算），或者声明不超过 150 行；片段在新版本里匹配到 3 处以上、其中一处在改动行上的也在这一档。第 3 档略读：片段落在没变的部分，或者长声明的段落与改动没有共同记号；片段引用的代码在新旧两版的声明里都在、只有其中 1–4 个字符的标识符写法不同的，也归这一档，并计为 `respelled`（它所在的行别处改了，或者它匹配多处），由 `retarget_snippets.mjs` 改写法。两条规则再往下调：引用整个声明（`真名 (短名)` 或裸真名）、本来在第 2 档的，如果该声明的改动是 body-only（`doc_acks.mjs` 的声明画像：签名、按真名列出的所引用顶层声明与无名顶层声明数、字符串与数字字面量集合三项都没变，只有函数体的记号序列变了），降到第 3 档并注明；片段引用不动（包括因为没有可定位记号而按整个声明分档的片段），第 1 档的片段引用的正是变了的代码。第 4 档的关键词命中，如果所在段落在 `maps/doc_acks.json` 里有记录、正文的哈希没变、并且它引用的每个声明的记号序列都与记录时相同，也降到第 3 档并注明（`--acks` 指定记录文件，默认 `<maps>/doc_acks.json`；段落改过、记录里没有、或引用的名字在新版本还没承接到，都不降）。两条规则在 v0.8.6→v0.8.7 回放上的数字见 VERIFICATION.md 5.6 节。引用归属哪个 bundle 按文档规则判定：不带前缀的真名，只要 daemon 在新旧任一版本里有这个名字，就指 daemon 的符号（不论它这次变没变），只有 `cli:` 前缀（`cli:main (Zot)`、（`cli:main`））才指 cli；只有 cli 有的名字照常落到 cli。原实现在 daemon 的同名声明没有改动时退到 cli，两个 bundle 都有的 `main` 因此被算到 cli 改动了的 `main` 上：v0.8.8→v0.8.9 回放里第 1 档 46 处有 29 处是 daemon `main` 的片段、全部报"snippet found in neither version"，第 2 档 135 处有 96 处是裸 `main`；改正后第 1 档 17、第 2 档 39，这些引用转到第 2c 档（daemon `main` 直接调用的 `createDaemon` 变了），v0.8.3 到 v0.8.7 的四对回放 `impact.md` 逐字节不变（VERIFICATION.md 5.7 节）。任何一处引用都不会被丢掉，分档只决定阅读顺序。前三档看不到两类情况：函数本身没变、但它直接调用的函数变了，由第 2c 档列出（它只看一层，所以论断要同时引用被调用方）；改动的代码没有任何引用，由第 4 档按关键词列出其中一部分。它还列出没有任何文档覆盖的新声明和新增字符串、属性名，`RE-ANCHOR` 名字的候选声明，每个明文变化文件在文档里被提到的位置，以及把受影响的节分成至多 4 个工作组的方案，每一节只属于一个组。第 4 档（`keyword`）补没有引用的情况：一处第一方代码的改动如果没有任何文档引用，就取它改动行与字面量增删里像代码的词（snake_case 或 camelCase、至少 5 个字符、不是 JS 或 Node 内置成员名、出现的段落不超过 2%）和像消息、键名或路径的字符串（至少 8 个字符且含空格或标点），列出含有它们的段落。"第一方"指有真名，或者旧版本的交叉引用里有命名声明引用它（不计模块初始化器），所以第三方库的更新不会把读者引到所有讲 session 的段落。v0.8.4→v0.8.5 的唯一第一方改动（job 工作目录解析，当时没有名字）在第 1 到 3 档和 2c 档都是 0 处，第 4 档列出讲 `cwd_rel` 的 8 个段落，也只有这 8 个。第 2c 档（`callee-changed`）列出被引用的声明没变、但它直接引用的声明改动或被删除的位置，调用关系取自旧版本的 `maps/xref_<bundle>.json`，模块初始化器不算被调用方。它在 `impact.md` 里按所经过的改动被调用方分组，一组只需读一次被调用方的 diff；`change_kind.mjs` 判定每个 diff 的改动种类，被调用方的改动只是增删"成员 = 字面量"赋值（如 `s.CLAUDE_CODE_FORK_SUBAGENT = "0"`）时，这组条目照常列出，但在工作分组里按第 3 档计重。这个判定只说 diff 里是什么，不说调用方观察不到它。
+**影响清单。** `impact.md` 把引用了改动声明的每一处文档位置分为三档，另有第 2c 档与第 4 档两份列表，分别说明如下。第 1 档重读：绑定真名的代码片段落在改动行上（或插入点上），或者新版本里找不到这个片段（全部或部分记号）；片段里没有可定位的记号时按引用整个声明处理。第 2 档核对：引用整个声明，所在段落与改动共有一个有辨识度的记号（字符串、属性名、改动行上的名字；在超过 2% 的段落（至少 15 段）里出现的词不算），或者声明不超过 150 行；片段在新版本里匹配到 3 处以上、其中一处在改动行上的也在这一档。第 3 档略读：片段落在没变的部分，或者长声明的段落与改动没有共同记号；片段引用的代码在新旧两版的声明里都在、只有其中 1–4 个字符的标识符写法不同的，也归这一档，并计为 `respelled`（它所在的行别处改了，或者它匹配多处），由 `retarget_snippets.mjs` 改写法。两条规则再往下调：引用整个声明（`真名 (短名)` 或裸真名）、本来在第 2 档的，如果该声明的改动是 body-only（`doc_acks.mjs` 的声明画像：签名、按真名列出的所引用顶层声明与无名顶层声明数、字符串与数字字面量集合三项都没变，只有函数体的记号序列变了），降到第 3 档并注明；片段引用不动（包括因为没有可定位记号而按整个声明分档的片段），第 1 档的片段引用的正是变了的代码。第 4 档的关键词命中，如果所在段落在 `maps/doc_acks.json` 里有记录、正文的哈希没变、并且它引用的每个声明的记号序列都与记录时相同，也降到第 3 档并注明（`--acks` 指定记录文件，默认 `<maps>/doc_acks.json`；段落改过、记录里没有、或引用的名字在新版本还没承接到，都不降）。两条规则在 v0.8.6→v0.8.7 回放上的数字见 VERIFICATION.md 5.6 节。引用归属哪个 bundle 按文档规则判定：不带前缀的真名，只要 daemon 在新旧任一版本里有这个名字，就指 daemon 的符号（不论它这次变没变），只有 `cli:` 前缀（`cli:main (sat)`、（`cli:main`））才指 cli；只有 cli 有的名字照常落到 cli。原实现在 daemon 的同名声明没有改动时退到 cli，两个 bundle 都有的 `main` 因此被算到 cli 改动了的 `main` 上：v0.8.8→v0.8.9 回放里第 1 档 46 处有 29 处是 daemon `main` 的片段、全部报"snippet found in neither version"，第 2 档 135 处有 96 处是裸 `main`；改正后第 1 档 17、第 2 档 39，这些引用转到第 2c 档（daemon `main` 直接调用的 `createDaemon` 变了），v0.8.3 到 v0.8.7 的四对回放 `impact.md` 逐字节不变（VERIFICATION.md 5.7 节）。任何一处引用都不会被丢掉，分档只决定阅读顺序。前三档看不到两类情况：函数本身没变、但它直接调用的函数变了，由第 2c 档列出（它只看一层，所以论断要同时引用被调用方）；改动的代码没有任何引用，由第 4 档按关键词列出其中一部分。它还列出没有任何文档覆盖的新声明和新增字符串、属性名，`RE-ANCHOR` 名字的候选声明，每个明文变化文件在文档里被提到的位置，以及把受影响的节分成至多 4 个工作组的方案，每一节只属于一个组。第 4 档（`keyword`）补没有引用的情况：一处第一方代码的改动如果没有任何文档引用，就取它改动行与字面量增删里像代码的词（snake_case 或 camelCase、至少 5 个字符、不是 JS 或 Node 内置成员名、出现的段落不超过 2%）和像消息、键名或路径的字符串（至少 8 个字符且含空格或标点），列出含有它们的段落。"第一方"指有真名，或者旧版本的交叉引用里有命名声明引用它（不计模块初始化器），所以第三方库的更新不会把读者引到所有讲 session 的段落。v0.8.4→v0.8.5 的唯一第一方改动（job 工作目录解析，当时没有名字）在第 1 到 3 档和 2c 档都是 0 处，第 4 档列出讲 `cwd_rel` 的 8 个段落，也只有这 8 个。第 2c 档（`callee-changed`）列出被引用的声明没变、但它直接引用的声明改动或被删除的位置，调用关系取自旧版本的 `maps/xref_<bundle>.json`，模块初始化器不算被调用方。它在 `impact.md` 里按所经过的改动被调用方分组，一组只需读一次被调用方的 diff；`change_kind.mjs` 判定每个 diff 的改动种类，被调用方的改动只是增删"成员 = 字面量"赋值（如 `s.CLAUDE_CODE_FORK_SUBAGENT = "0"`）时，这组条目照常列出，但在工作分组里按第 3 档计重。这个判定只说 diff 里是什么，不说调用方观察不到它。
 
-按名字写的引用在升级时基本不需要迁移。`真名 (短名)` 与 `真名/短名` 只有短名会变，由 `retarget_symbols.mjs` 按一个 bundle 两个版本的改名表改写。它改写两种位置：恰好是 `真名 (短名)`（不带 bundle 前缀）的代码 span、任何位置的斜杠对（包括围栏里的）；两种配对都只在旧改名表恰好把这个真名与这个短名配成一对时才改写。所以用 daemon 的改名表运行时，cli 的配对原样保留，即使它的短名碰巧同时也是某个 daemon 符号的短名（两个 bundle 各自独立压缩，这种重合很常见），再用 cli 的改名表加 `--bundle cli` 运行一次改写 cli 的配对；带 bundle 前缀的配对（`cli:main (Zot)`）只在 `--bundle` 与前缀一致的那次运行里改写。恰好是一个标识符的代码 span 没有真名可以核对，默认不改写，只把改名表会移动的那些连同文件和行号列出来，由人判断它是引用（改写成 `真名 (短名)`）还是普通单词；`--bare` 恢复旧的改写行为。v0.8.4 升级时这类 span 还会被改写，被改的 8 处里有 5 处不是引用（spine 子命令 `cat`、命令 `ps`、CLAUDE.md 里的一个历史例子），而所有检查都通过了。引号里的代码表达式不动。`代码片段`（`真名`）在该真名当前的声明范围内核对，片段在函数体内挪了位置照样成立。需要人看的只剩"符号消失""短名对不上""片段不在函数里了"，这些正是上游真实的机制变更。只写裸短名不可取：同一个短名可以既是过期名，又是新版本里另一个函数的正确名，任何"旧名换新名"的整体替换都会把本来正确的引用改错。没有真名的代码先用 `name_symbol.mjs` 命名，再引用（cli 的加 `--bundle cli`）。
+按名字写的引用在升级时基本不需要迁移。`真名 (短名)` 与 `真名/短名` 只有短名会变，由 `retarget_symbols.mjs` 按一个 bundle 两个版本的改名表改写。它改写两种位置：恰好是 `真名 (短名)`（不带 bundle 前缀）的代码 span、任何位置的斜杠对（包括围栏里的）；两种配对都只在旧改名表恰好把这个真名与这个短名配成一对时才改写。所以用 daemon 的改名表运行时，cli 的配对原样保留，即使它的短名碰巧同时也是某个 daemon 符号的短名（两个 bundle 各自独立压缩，这种重合很常见），再用 cli 的改名表加 `--bundle cli` 运行一次改写 cli 的配对；带 bundle 前缀的配对（`cli:main (sat)`）只在 `--bundle` 与前缀一致的那次运行里改写。恰好是一个标识符的代码 span 没有真名可以核对，默认不改写，只把改名表会移动的那些连同文件和行号列出来，由人判断它是引用（改写成 `真名 (短名)`）还是普通单词；`--bare` 恢复旧的改写行为。v0.8.4 升级时这类 span 还会被改写，被改的 8 处里有 5 处不是引用（spine 子命令 `cat`、命令 `ps`、CLAUDE.md 里的一个历史例子），而所有检查都通过了。引号里的代码表达式不动。`代码片段`（`真名`）在该真名当前的声明范围内核对，片段在函数体内挪了位置照样成立。需要人看的只剩"符号消失""短名对不上""片段不在函数里了"，这些正是上游真实的机制变更。只写裸短名不可取：同一个短名可以既是过期名，又是新版本里另一个函数的正确名，任何"旧名换新名"的整体替换都会把本来正确的引用改错。没有真名的代码先用 `name_symbol.mjs` 命名，再引用（cli 的加 `--bundle cli`）。
 
 ## 工具一览
 
 | 工具 | 作用 |
 |------|------|
 | `rebuild.sh` | 整条流水线，见"如何复现"。 |
-| `bump.sh` | 升级流程的第 1 步，见"跟随上游升级"。 |
+| `bump.sh` | 升级流程的第 1 步，见"跟随上游升级"；`BUNDLES="cli"` 指定要移动的 bundle，缺省是没有冻结的那些。 |
+| `releases.mjs` | 每个 bundle 对齐的版本与冻结规则的唯一读写处：`report <pipeline_report.json> <bundle>`、`target <.pretty-anchor-target> <bundle>`、`stamp <.pretty-anchor-target> <bundle>=<v>…`、`movable`、`frozen <bundle>`、`require-daemon <daemon.js>`。 |
 | `check_docs.sh` | 只跑 `rebuild.sh` 的文档引用、行号与附录 B 名单检查，用上一次运行的 `$OUT`，改文档时用；几秒出结果，不写任何东西。 |
 | `replay_bump.sh`、`replay_score.mjs` | 升级回放：`replay_bump.sh <vOLD> <vNEW> [--out <目录>] [--fixture <目录>]` 以 OLD 版本提交的 `maps/` 与 `docs/` 为输入对两个出厂包运行 `bump.sh`（缺少的提交记录从 git 导出、缺少的出厂包用 npm 装进 fixture），再跑不写入的 `confirm_reanchor.mjs --json`；`replay_score.mjs --old-maps <目录> --new-maps <目录> --bump <bump 输出目录> [--json <o.json>] [--md <o.md>]` 把产出与 NEW 版本提交的推断表按真名逐个比较，每个名字一个判定（`carried-`、`confirmed-`、`proposed-` 各分对/错，`unresolved`，`gone`），另统计候选排序里真值排第一、前三的个数与平均分差。基线与退步的定义在 VERIFICATION.md 5.1 节。 |
 | `split.mjs`、`reassemble.mjs` | 按字节偏移拆包；按 manifest 拼回。 |
@@ -269,7 +288,7 @@ PKG=/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release bash rebuild.sh
 
 ## 覆盖范围与边界
 
-**只还原 daemon 与 cli。** 出厂包里另外四个 bundle 几乎恢复不出自研真名：`stdio` 只有顶层入口导出；`pi-worker` 与 `channel-acp` 是入口 bundle，自身模块被内联，导出表里只有内联的 zod；`feishu-gateway` 只恢复出一个名字。对一张空改名表做 AST 全等证明不构成证据，所以这四个 bundle 不进入流水线，也就没有任何检查，包括美化等价与无损拆包。`duoduo` 命令实际执行的 cli、daemon、pi-worker 三个 bundle 里，pi-worker（嵌入式 pi 运行时）没有还原，文档里关于 pi 运行时的论断没有可以自动核对的代码证据。
+**只还原 daemon 与 cli，daemon 到 v0.9.1 为止。** v0.10.0 起的 daemon 是 Rust 可执行文件，不在本流水线内，见 `kernel/README.md`。v0.9.0 及以前的包里另外四个 bundle 几乎恢复不出自研真名：`stdio` 只有顶层入口导出；`pi-worker` 与 `channel-acp` 是入口 bundle，自身模块被内联，导出表里只有内联的 zod；`feishu-gateway` 只恢复出一个名字。对一张空改名表做 AST 全等证明不构成证据，所以这四个 bundle 不进入流水线，也就没有任何检查，包括美化等价与无损拆包。`duoduo` 命令实际执行的 cli、daemon、pi-worker 三个 bundle 里，pi-worker（嵌入式 pi 运行时）没有还原，文档里关于 pi 运行时的论断没有可以自动核对的代码证据。
 
 **第三方依赖只识别，不还原。** daemon 的大多数模块是内联的 npm 包（zod、fastify、ws 等），它们有公开源码；本目录只在 `maps/modules_daemon.json` 里逐模块标注，不改写。
 

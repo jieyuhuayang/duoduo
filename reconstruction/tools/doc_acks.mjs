@@ -42,6 +42,14 @@
 // seen. The docs carry no line numbers any more, so numbers are not
 // neutralised.
 //
+// The record carries the release each bundle was read at (`versions`, taken
+// from the indexes themselves, since the daemon and the cli move separately
+// from v0.10.0 on; releases.mjs). `--version` is a check on them, not their
+// source: `v<X.Y.Z>` for both, or `daemon=v<A>,cli=v<B>`; a value an index
+// contradicts is refused. A record of the older form has one `version`, which
+// means both. The version reported with an ack is that of the bundles the
+// paragraph cites.
+//
 // What is reported (`check`, against a new bundle): for every current
 // paragraph with citations, one verdict:
 //   unchanged     every cited declaration's token hash and set of top-level
@@ -71,7 +79,7 @@
 //
 // Usage:
 //   node doc_acks.mjs record <symbols.json[,...]> --bundle daemon=<pretty.js> [--bundle cli=<pretty.js>]
-//        --version v<X.Y.Z> [--out maps/doc_acks.json] <doc.md...>
+//        [--version v<X.Y.Z>|daemon=v<A>,cli=v<B>] [--out maps/doc_acks.json] <doc.md...>
 //   node doc_acks.mjs check <symbols.json[,...]> --bundle daemon=<pretty.js> [--bundle cli=<pretty.js>]
 //        [--rename <bundle>=<rename.json>]... [--acks maps/doc_acks.json] [--json <o.json>] <doc.md...>
 //   node doc_acks.mjs briefs --impact <impact.json> [--units docs/X.md#N,...] [--diff-lines N] [--json <o.json>]
@@ -90,6 +98,7 @@ import { nameBound, namePair, codeSpans, fencedRanges, looksRealName, isShortNam
 import { tokenize } from "./retarget_snippets.mjs";
 import { canonicalLiteral } from "./verify_inferred.mjs";
 import { assertBundleMatchesIndex } from "./bundle_guard.mjs";
+import { BUNDLES as ALL_BUNDLES, isRelease, parseStamp } from "./releases.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
@@ -228,7 +237,8 @@ export function declProfile(span, topLevel) {
   // (names the span binds excluded), else from the token stream, where only
   // a called name is safe to read as a reference
   if (topLevel) {
-    const names = ast ? [...referencedNames(ast)].filter((n) => !boundNames(ast).has(n))
+    const bound = ast ? boundNames(ast) : null; // once: it walks the whole tree
+    const names = ast ? [...referencedNames(ast)].filter((n) => !bound.has(n))
       : toks.filter((t, i) => t.name && toks[i + 1]?.text === "(" && toks[i - 1]?.text !== "." && toks[i - 1]?.text !== "?.").map((t) => t.text);
     for (const n of names) if (topLevel.has(n)) { const r = topLevel.get(n); if (r) refs.add(r); else unnamed.add(n); }
   }
@@ -351,6 +361,18 @@ export function loadAcks(p) {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
+// the releases a record was read at, {daemon, cli}, and their spelling for a
+// set of cited symbols ("v0.9.1", or "daemon v0.9.1, cli v0.10.0" when the
+// cited bundles differ); without cites, for the whole record
+export const ackVersions = (acks) => acks?.versions ?? Object.fromEntries(ALL_BUNDLES.map((b) => [b, acks?.version ?? null]));
+export function ackVersion(acks, cites = null) {
+  if (!acks) return null;
+  const v = ackVersions(acks);
+  const bundles = cites ? [...new Set(cites.map((c) => c.split(":")[0]))] : Object.keys(v);
+  const distinct = new Set(bundles.map((b) => v[b]));
+  return distinct.size === 1 ? [...distinct][0] : bundles.map((b) => `${b} ${v[b]}`).join(", ");
+}
+
 // Which recorded paragraph a current one is: first the one in the same doc
 // and section with the same hash (the text is unchanged, so the ack applies
 // whatever the cited set now resolves to); else, in order of appearance, one
@@ -395,11 +417,11 @@ export function checkDocs(acks, docs, known, profileOf) {
       const rec = (byHash.get([doc, p.section, hash].join("\0")) || []).find((r) => !used.has(r)) || null;
       if (!rec) {
         const alt = (byCites.get([doc, p.section, cites.join(",")].join("\0")) || []).find((r) => !used.has(r)) || null;
-        if (alt) { used.add(alt); entry.verdict = "edited"; entry.ackVersion = acks.version; out.push(entry); continue; }
+        if (alt) { used.add(alt); entry.verdict = "edited"; entry.ackVersion = ackVersion(acks, cites); out.push(entry); continue; }
         entry.verdict = "no-ack"; out.push(entry); continue;
       }
       used.add(rec);
-      entry.ackVersion = acks.version;
+      entry.ackVersion = ackVersion(acks, cites);
       let worst = "unchanged";
       const rank = { unchanged: 0, "body-only": 1, changed: 2, missing: 3 };
       for (const c of cites) {
@@ -457,7 +479,7 @@ export function profiler(B) {
 
 // one paragraph and one symbol per line, so a diff of the record reads
 function serialiseRecord(out) {
-  const L = ["{", ` "generatedBy": ${JSON.stringify(out.generatedBy)},`, ` "version": ${JSON.stringify(out.version)},`, ` "names": {`];
+  const L = ["{", ` "generatedBy": ${JSON.stringify(out.generatedBy)},`, ` "versions": ${JSON.stringify(out.versions)},`, ` "names": {`];
   const bundles = Object.keys(out.names);
   bundles.forEach((b, i) => L.push(`  ${JSON.stringify(b)}: ${JSON.stringify(out.names[b])}${i < bundles.length - 1 ? "," : ""}`));
   L.push(" },", ` "docs": {`);
@@ -535,17 +557,23 @@ function main() {
   const JSON_OUT = multi("--json")[0];
   const INDEX = argv.shift() || "";
   const DOCS = argv;
-  const usage = () => { console.error("usage: node doc_acks.mjs record <symbols.json[,...]> --bundle daemon=<pretty.js> [--bundle cli=<pretty.js>] --version v<X.Y.Z> [--out <doc_acks.json>] <doc.md...>\n" +
+  const usage = () => { console.error("usage: node doc_acks.mjs record <symbols.json[,...]> --bundle daemon=<pretty.js> [--bundle cli=<pretty.js>] [--version v<X.Y.Z>|daemon=v<A>,cli=v<B>] [--out <doc_acks.json>] <doc.md...>\n" +
     "       node doc_acks.mjs check  <symbols.json[,...]> --bundle daemon=<pretty.js> [--bundle cli=<pretty.js>] [--rename <bundle>=<rename.json>] [--acks <doc_acks.json>] [--json <o.json>] <doc.md...>\n" +
     "       node doc_acks.mjs briefs --impact <impact.json> [--units docs/X.md#N,...] [--diff-lines N] [--json <o.json>]"); process.exit(2); };
-  if (!["record", "check"].includes(mode) || !BUNDLES.daemon || !DOCS.length || (mode === "record" && !VERSION)) usage();
+  if (!["record", "check"].includes(mode) || !BUNDLES.daemon || !DOCS.length) usage();
   for (const d of DOCS) if (!fs.existsSync(d)) { console.error(`no such doc: ${d}`); process.exit(2); }
   const B = loadBundles(INDEX === "-" ? "" : INDEX, BUNDLES, RENAMES);
   if (!B.daemon) { console.error("no daemon index or rename map"); process.exit(2); }
   const known = knownNames(B), profileOf = profiler(B);
 
   if (mode === "record") {
-    const out = { generatedBy: "tools/doc_acks.mjs", version: VERSION,
+    const versions = Object.fromEntries(ALL_BUNDLES.filter((b) => B[b]).map((b) => [b, B[b].version]));
+    for (const [b, v] of Object.entries(versions)) if (!isRelease(v)) { console.error(`the ${b} index records no release version ("${v}"): record against a rebuild.sh run made with a PKG`); process.exit(2); }
+    if (VERSION) {
+      let said; try { said = parseStamp(VERSION); } catch (e) { console.error(`--version: ${e.message}`); process.exit(2); }
+      for (const [b, v] of Object.entries(said)) if (versions[b] !== v) { console.error(`--version says ${b} ${v}, its index is ${versions[b] ?? "not given"}`); process.exit(2); }
+    }
+    const out = { generatedBy: "tools/doc_acks.mjs", versions,
                   names: Object.fromEntries(Object.entries(known).map(([b, set]) => [b, [...set].sort()])), docs: {}, symbols: {} };
     let paragraphs = 0;
     for (const docPath of DOCS) {
@@ -563,7 +591,7 @@ function main() {
     }
     out.symbols = Object.fromEntries(Object.entries(out.symbols).sort(([a], [b]) => (a < b ? -1 : 1)));
     fs.writeFileSync(OUTP, serialiseRecord(out));
-    console.error(`doc_acks: recorded ${paragraphs} paragraphs with citations in ${DOCS.length} docs, ${Object.keys(out.symbols).length} symbols, at ${VERSION} -> ${OUTP}`);
+    console.error(`doc_acks: recorded ${paragraphs} paragraphs with citations in ${DOCS.length} docs, ${Object.keys(out.symbols).length} symbols, at ${ackVersion(out)} -> ${OUTP}`);
     return;
   }
   const acks = loadAcks(ACKS);
@@ -573,10 +601,10 @@ function main() {
   for (const r of results) tally.set(r.verdict, (tally.get(r.verdict) || 0) + 1);
   const changedSymbols = new Map();
   for (const r of results) for (const [c, k] of Object.entries(r.symbols)) if (k !== "unchanged") changedSymbols.set(c, k);
-  if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify({ acks: acks.version, paragraphs: results, symbols: Object.fromEntries(changedSymbols) }, null, 1) + "\n");
+  if (JSON_OUT) fs.writeFileSync(JSON_OUT, JSON.stringify({ acks: ackVersion(acks), paragraphs: results, symbols: Object.fromEntries(changedSymbols) }, null, 1) + "\n");
   for (const r of results) if (r.verdict !== "unchanged" && r.verdict !== "no-ack")
     console.log(`  ${r.verdict.padEnd(10)} ${r.doc}:${r.line} [${r.section}] ${Object.entries(r.symbols).filter(([, k]) => k !== "unchanged").map(([c, k]) => `${c} (${k})`).join(", ")}`);
-  console.error(`doc_acks: ${results.length} paragraphs with citations against the ${acks.version} record: ` +
+  console.error(`doc_acks: ${results.length} paragraphs with citations against the ${ackVersion(acks)} record: ` +
     ["unchanged", "body-only", "changed", "edited", "missing", "no-ack"].map((k) => `${tally.get(k) || 0} ${k}`).join(", ") +
     `; ${changedSymbols.size} cited symbols changed (${[...changedSymbols.values()].filter((k) => k === "body-only").length} body-only)` + (JSON_OUT ? ` -> ${JSON_OUT}` : ""));
 }

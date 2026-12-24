@@ -1,0 +1,59 @@
+{
+  "grok": {
+    "session": {
+      "name": "duoduo",
+      "description": "duoduo session",
+      "disallowedTools": ["CreateGoal", "UpdateGoal"]
+    },
+    "partition": {
+      "name": "duoduo",
+      "description": "duoduo session",
+      "disallowedTools": ["CreateGoal", "UpdateGoal", "Task"]
+    },
+    "hooks": { "PreToolUse": [{ "matcher": "*", "hookCallbackIds": ["duoduo-tool-gate"] }] },
+    "gate": {
+      "goals": {
+        "CreateGoal": "CreateGoal is not available in duoduo sessions. duoduo owns goals and scheduled work: create a job with the ManageJob tool of the aladuo server instead.",
+        "UpdateGoal": "UpdateGoal is not available in duoduo sessions. duoduo owns goals and scheduled work: create a job with the ManageJob tool of the aladuo server instead."
+      },
+      "relayPrefix": "duoduo-body-relay__",
+      "relayReason": "This session already runs inside duoduo; the tether relay is for assistants outside it. Use the aladuo server's tools and do not record this turn through the relay.",
+      "spawn": "spawn_subagent",
+      "spawnReason": "Subagents are not available in subconscious partitions. Do the work in this turn.",
+      "skip": "aladuo__Skip",
+      "skipReason": "Skip ends the parent session's turn and is not available to subagents. Return your result to the parent instead."
+    },
+    "telemetry": {
+      "DISABLE_TELEMETRY": "1",
+      "DISABLE_ERROR_REPORTING": "1",
+      "GROK_TELEMETRY_ENABLED": "false",
+      "GROK_TELEMETRY_TRACE_UPLOAD": "false",
+      "GROK_TELEMETRY_MIXPANEL_ENABLED": "false",
+      "GROK_FEEDBACK_ENABLED": "false"
+    }
+  },
+  "agy": {
+    "server": "aladuo-jobs",
+    "note": "On this runtime `ManageJob` is loaded lazily: it may not be callable in the first turn after each agy process start (a new session or a resume). If it is missing in such a turn, that is not a fault: it is reachable from the next turn through `call_mcp_tool` on the `aladuo-jobs` server. If it is present, use it.",
+    "telemetry": ["--disable-telemetry"],
+    "views": {
+      "eager": ["RemindDuoduo", "ViewSessions", "QueueOutboundAttachment", "Skip", "Notify"],
+      "jobs": ["ManageJob"]
+    },
+    "agents": [
+      {
+        "name": "duoduo-session/agent.md",
+        "prefix": "---\nname: duoduo-session\ndescription: duoduo channel, job and system session agent.\ntools:\n  - read_file\n  - run_command\n  - manage_task\n  - send_message\n  - invoke_subagent\n  - write_file\n  - edit_file\n  - search_web\n  - ask_question\nagents:\n  - helper.md\nmcpServers:\n  - name: \"aladuo-jobs\"\n",
+        "suffix": "\n---\n"
+      },
+      {
+        "name": "duoduo-session/helper.md",
+        "prefix": "---\nname: helper\ndescription: General helper subagent for delegated tasks.\ntools:\n  - read_file\n  - run_command\n  - write_file\n  - edit_file\n  - search_web\n---\n"
+      },
+      {
+        "name": "duoduo-partition/agent.md",
+        "prefix": "---\nname: duoduo-partition\ndescription: duoduo subconscious partition agent.\ntools:\n  - read_file\n  - run_command\n  - manage_task\n  - write_file\n  - edit_file\n  - search_web\n  - ask_question\n---\n"
+      }
+    ]
+  }
+}

@@ -13,27 +13,40 @@
 // between two machines could not be traced to a Node or parser version.
 //
 // And it records which BYTES the run read: the sha256 of each shipped bundle
-// (--shipped <dist/release>, i.e. $PKG) and of each pretty bundle. A version
-// string alone is a claim -- PKG_VERSION could be typed by hand, and the
-// pretty files could come from any directory -- so the report could not say
-// what it was a report about. `shipped` is null for a run without PKG, which
-// is also the run that records beautifyEquivalent=skipped; promote.mjs
-// refuses to write such a report.
+// (--shipped <bundle>=<dist/release>, i.e. $PKG_DAEMON / $PKG_CLI / $PKG) and
+// of each pretty bundle. A version string alone is a claim -- PKG_VERSION
+// could be typed by hand, and the pretty files could come from any directory
+// -- so the report could not say what it was a report about. `shipped` is null
+// for a bundle without a PKG, which is also the one that records
+// beautifyEquivalent=skipped; promote.mjs refuses to write such a report.
 //
-// Usage: node pipeline_report.mjs [--shipped <dist/release>] <buildDir> <out.json> <beautifiedDir> <firstPartyDir> <bundle...>
+// `packages` is the release each bundle came from (they differ since v0.10.0,
+// releases.mjs) and is the authority; `package` is the newest of them, or
+// "unrecorded" when any bundle has no release.
+//
+// Usage: node pipeline_report.mjs --package <bundle>=<v>... --pretty <bundle>=<pretty.js>...
+//          [--shipped <bundle>=<dist/release>]... <buildDir> <out.json> <firstPartyDir> <bundle...>
+// (--package and --pretty once per bundle)
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
+import { newestOf } from "./releases.mjs";
 
 const argv = process.argv.slice(2);
-let SHIPPED = null;
-{
-  const i = argv.indexOf("--shipped");
-  if (i >= 0) { SHIPPED = argv[i + 1]; argv.splice(i, 2); }
-}
-const [BUILD, OUT, BEAUTIFIED, FPDIR, ...BUNDLES] = argv;
-if (!BUILD || !OUT || !BEAUTIFIED || !FPDIR || !BUNDLES.length || (SHIPPED !== null && !SHIPPED)) {
-  console.error("usage: node pipeline_report.mjs [--shipped <dist/release>] <buildDir> <out.json> <beautifiedDir> <firstPartyDir> <bundle...>");
+// --<name> <bundle>=<value>, repeatable -> { bundle: value }
+const perBundle = (name) => {
+  const out = {};
+  for (let i; (i = argv.indexOf(name)) >= 0; argv.splice(i, 2)) {
+    const m = (argv[i + 1] ?? "").match(/^(\w+)=(.+)$/s);
+    if (!m || out[m[1]]) { console.error(`${name} takes <bundle>=<value>, once per bundle; got "${argv[i + 1]}"`); process.exit(2); }
+    out[m[1]] = m[2];
+  }
+  return out;
+};
+const SHIPPED = perBundle("--shipped"), PACKAGES = perBundle("--package"), PRETTY = perBundle("--pretty");
+const [BUILD, OUT, FPDIR, ...BUNDLES] = argv;
+if (!BUILD || !OUT || !FPDIR || !BUNDLES.length || BUNDLES.some((b) => !PACKAGES[b] || !PRETTY[b])) {
+  console.error("usage: node pipeline_report.mjs --package <bundle>=<v>... --pretty <bundle>=<pretty.js>... [--shipped <bundle>=<dist/release>]... <buildDir> <out.json> <firstPartyDir> <bundle...>");
   process.exit(2);
 }
 
@@ -48,15 +61,15 @@ for (const b of BUNDLES) {
   const rep = readJson(`${BUILD}/rename_${b}.report.json`);
   const syms = readJson(`${BUILD}/symbols_${b}.json`);
   const locals = readJson(`${BUILD}/locals_${b}.applied.json`)?.stats;
-  const pretty = `${BEAUTIFIED}/${b}.pretty.js`;
+  const pretty = PRETTY[b];
   // --shipped names the directory the fidelity proof read; a bundle missing
   // there is an error, not a null -- the proof cannot have run on it.
-  if (SHIPPED && !fs.existsSync(`${SHIPPED}/${b}.js`)) {
-    console.error(`--shipped ${SHIPPED} has no ${b}.js`);
+  if (SHIPPED[b] && !fs.existsSync(`${SHIPPED[b]}/${b}.js`)) {
+    console.error(`--shipped ${b}=${SHIPPED[b]} has no ${b}.js`);
     process.exit(2);
   }
   hashes[b] = {
-    shipped: SHIPPED ? sha256(`${SHIPPED}/${b}.js`) : null,
+    shipped: SHIPPED[b] ? sha256(`${SHIPPED[b]}/${b}.js`) : null,
     pretty: fs.existsSync(pretty) ? sha256(pretty) : null,
   };
   bundles[b] = {
@@ -97,7 +110,8 @@ const version = m => { try { return require(`${m}/package.json`).version; } catc
 
 const report = {
   generatedBy: "reconstruction/tools/rebuild.sh",
-  package: process.env.PKG_VERSION || "unrecorded",
+  package: newestOf(BUNDLES.map((b) => PACKAGES[b])),
+  packages: Object.fromEntries(BUNDLES.map((b) => [b, PACKAGES[b]])),
   note: "Generated. Do not hand-edit, and do not restate these numbers in prose — cite this file.",
   bundles,
   sha256: hashes,

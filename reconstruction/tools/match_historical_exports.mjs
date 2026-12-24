@@ -55,6 +55,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { reportPackages } from "./releases.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const argv = process.argv.slice(2);
@@ -68,7 +69,8 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, "utf8"));
 const versions = fs.readFileSync(path.join(HIST, "versions.txt"), "utf8").split("\n").filter(Boolean);
 const current = versions[versions.length - 1];
 const report = readJson(path.join(MAPS, "pipeline_report.json"));
-if (report.package !== `v${current}`) { console.error(`the newest release in ${HIST} is ${current}, maps/ describe ${report.package}`); process.exit(1); }
+const described = reportPackages(report).daemon; // the daemon's own release: the cli moves on without it
+if (described !== `v${current}`) { console.error(`the newest daemon release in ${HIST} is ${current}, maps/ describe daemon ${described}`); process.exit(1); }
 const rename = readJson(path.join(MAPS, "rename_daemon.json"));     // mangled -> real
 const inferred = readJson(path.join(MAPS, "inferred_daemon.json")); // mangled -> real
 const realNames = new Set(Object.values(rename));
@@ -152,7 +154,7 @@ for (const e of entries) if (e.current) byCur.set(e.current, [...(byCur.get(e.cu
 for (const list of byCur.values()) if (list.length > 1) for (const e of list) if (e.verdict === "unique") { e.verdict = "shared"; e.sharedWith = list.filter(x => x !== e).map(x => x.name); }
 entries.sort((a, b) => a.name.localeCompare(b.name));
 
-const out = { generatedBy: "tools/match_historical_exports.mjs", package: report.package, history: path.relative(process.cwd(), HIST), entries };
+const out = { generatedBy: "tools/match_historical_exports.mjs", package: described, history: path.relative(process.cwd(), HIST), entries };
 fs.writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
 for (const e of entries) {
   const now = e.current ? `${e.current} (${e.currentNameKind}${e.currentName ? ` ${e.currentName}` : ""})` : "-";

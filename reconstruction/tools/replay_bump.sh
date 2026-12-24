@@ -29,6 +29,11 @@
 #      depend on where bump.sh stopped.
 #   3. replay_score.mjs -> score.json (every per-name verdict) and score.md.
 #
+# Which bundles: those that moved with vNEW (releases.mjs bundles-at), i.e. both
+# up to v0.9.1 and the cli alone after it, where the daemon reconstruction is
+# frozen. A release's committed record is the commit that names it for every
+# bundle replayed from it; the single-version form of older commits names both.
+#
 # Usage:
 #   bash replay_bump.sh <vOLD> <vNEW> [--out <dir>] [--fixture <dir>]
 # Defaults: fixture reconstruction/.build/replay (maps under <vX>/reconstruction/maps
@@ -60,23 +65,29 @@ fi
 VOLD="${POS[0]}"; VNEW="${POS[1]}"
 VOLD="v${VOLD#v}"; VNEW="v${VNEW#v}"
 [ -n "$OUTDIR" ] || OUTDIR="$FIXTURE/runs/${VOLD}__${VNEW}"
+RELEASES="$HERE/releases.mjs"
+REPLAY="$(node "$RELEASES" bundles-at "$VNEW")" || exit 2
 OLD_MAPS="$FIXTURE/$VOLD/reconstruction/maps"
 NEW_MAPS="$FIXTURE/$VNEW/reconstruction/maps"
 OLD_DOCS="$FIXTURE/$VOLD/docs"
 
 # the committed record of a release: reconstruction/maps and docs as of the last
 # commit on origin/main (else HEAD) whose docs/.pretty-anchor-target and
-# maps/pipeline_report.json both name it. Exported with git archive when the
+# maps/pipeline_report.json both name it for every bundle replayed. Exported with git archive when the
 # fixture lacks it; for v0.8.3..v0.8.7 the export equals the fixture byte for byte.
 fixture_release() {
   local v="$1" dir="$FIXTURE/$1"
   [ -f "$dir/reconstruction/maps/pipeline_report.json" ] && return 0
   local ref="origin/main"
   git -C "$ROOT" rev-parse -q --verify "$ref" >/dev/null || ref=HEAD
-  local commit=""
+  local commit="" b ok
   while read -r h; do
-    [ "$(git -C "$ROOT" show "$h:docs/.pretty-anchor-target" 2>/dev/null)" = "$v" ] || continue
-    [ "$(git -C "$ROOT" show "$h:reconstruction/maps/pipeline_report.json" 2>/dev/null | node -p 'try { JSON.parse(require("fs").readFileSync(0, "utf8")).package } catch { "" }')" = "$v" ] || continue
+    ok=1
+    for b in $REPLAY; do
+      [ "$(git -C "$ROOT" show "$h:docs/.pretty-anchor-target" 2>/dev/null | node "$RELEASES" target - "$b" 2>/dev/null)" = "$v" ] || { ok=0; break; }
+      [ "$(git -C "$ROOT" show "$h:reconstruction/maps/pipeline_report.json" 2>/dev/null | node "$RELEASES" report - "$b")" = "$v" ] || { ok=0; break; }
+    done
+    [ "$ok" = 1 ] || continue
     commit="$h"; break
   done < <(git -C "$ROOT" log --format=%H "$ref" -- docs/.pretty-anchor-target reconstruction/maps/pipeline_report.json)
   [ -n "$commit" ] || { echo "no commit on $ref records $v (docs/.pretty-anchor-target and maps/pipeline_report.json)" >&2; return 1; }
@@ -112,7 +123,7 @@ echo "  out:    $OUTDIR"
 start=$(date +%s)
 env_docs=()
 [ -d "$OLD_DOCS" ] && env_docs=(DOCS="$OLD_DOCS")
-env MAPS="$OLD_MAPS" OUT="$BUMP" PKG_OLD="$PKG_OLD" PKG_NEW="$PKG_NEW" "${env_docs[@]}" \
+env BUNDLES="$REPLAY" MAPS="$OLD_MAPS" OUT="$BUMP" PKG_OLD="$PKG_OLD" PKG_NEW="$PKG_NEW" "${env_docs[@]}" \
   bash "$HERE/bump.sh" > "$OUTDIR/bump.log" 2>&1
 rc=$?
 echo "  bump.sh exit $rc in $(( $(date +%s) - start )) s (log: $OUTDIR/bump.log)"
@@ -133,7 +144,7 @@ if [ "$rc" -ne 0 ]; then
 fi
 
 # the confirmed set per bundle (witnesses, extended literals, call sites), without --write or --accept
-for name in daemon cli; do
+for name in $REPLAY; do
   [ -f "$BUMP/inferred_$name.json" ] || continue
   node --max-old-space-size=8192 "$HERE/confirm_reanchor.mjs" --impact "$BUMP/impact.json" --bundle "$name" \
     --proposed "$BUMP/inferred_$name.proposed.json" --json "$BUMP/reanchor_$name.json" \
@@ -143,5 +154,5 @@ for name in daemon cli; do
 done
 
 node "$HERE/replay_score.mjs" --old-maps "$OLD_MAPS" --new-maps "$NEW_MAPS" --bump "$BUMP" \
-  --old-label "$VOLD" --new-label "$VNEW" --json "$OUTDIR/score.json" --md "$OUTDIR/score.md"
+  --old-label "$VOLD" --new-label "$VNEW" --bundles "${REPLAY// /,}" --json "$OUTDIR/score.json" --md "$OUTDIR/score.md"
 echo "  score: $OUTDIR/score.json, $OUTDIR/score.md"

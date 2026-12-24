@@ -26,7 +26,7 @@
 #      every doc citation of changed code by priority, what no doc covers yet,
 #      the candidates for each RE-ANCHOR name, ranked by callers, callees and
 #      strings (impact_report.mjs, anchor_candidates.mjs), and the literal delta
-#      of the four bundles rebuild.sh does not reconstruct (bundle_literals.mjs)
+#      of the bundles rebuild.sh does not reconstruct (bundle_literals.mjs)
 #   6. hand off, printing the rest of the bump in the order the gates accept:
 #      record the inferred-name baseline, a check-mode rebuild.sh (with PKG, so
 #      the beautify-fidelity proof runs), retarget the docs against that run,
@@ -46,7 +46,7 @@
 # name of that kind.
 #
 # The hand-off order is not a preference. PROMOTE=1 is refused unless
-# docs/.pretty-anchor-target already names the new release (rebuild.sh
+# docs/.pretty-anchor-target already names the new release of the bundle (rebuild.sh
 # preflight) and every verdict is `pass` (promote.mjs), and an unrecorded
 # inferred-name baseline is `warn`. The hand-off used to print PROMOTE first,
 # the baseline after it and no doc step at all, so following it line by line
@@ -66,13 +66,24 @@
 #
 # Usage (each side: a dir of *.pretty.js, or the shipped dist/release dir):
 #   OLD=<dir> NEW=<dir> [PKG_NEW=<dist/release>] bash bump.sh
-#   PKG_OLD=<dist/release> PKG_NEW=<dist/release> bash bump.sh
+#   PKG_OLD=<dist/release> PKG_NEW=<dist/release> [BUNDLES="cli"] [PKG_DAEMON=<v0.9.1 dist/release>] bash bump.sh
 # PKG_* sides are beautified here with the pinned js-beautify. Given both NEW
 # and PKG_NEW, NEW is first proven to be PKG_NEW beautified (ast_equiv.mjs).
 # Without PKG_NEW nothing ties NEW to a release, and the printed hand-off needs
 # the release's dist/release dir filled in: `BEAUTIFIED=$NEW` alone skips the
 # beautify-fidelity proof and stamps the build "unrecorded".
-# Only daemon and cli are processed -- the same NAMES as rebuild.sh; the other
+# BUNDLES="cli" names the bundles to bump; default: those a new release can
+# still move (releases.mjs movable), i.e. the cli since the daemon was frozen at
+# v0.9.1 (from v0.10.0 on daemon.js is a launcher of the native kernel, which
+# this script refuses as a daemon side). A bump up to v0.9.1, such as a replay,
+# passes BUNDLES="daemon cli". The bundles left out are HELD: nothing is
+# computed for them, but the docs cite them too, so the citation tools of the
+# hand-off need the held bundle's pretty file and index, and the check-mode run
+# needs its dist/release. PKG_DAEMON (PKG_CLI for a held cli) names that
+# install; without it PKG_OLD serves when it is the release the held maps
+# describe, and otherwise the hand-off prints a placeholder and the impact
+# report leaves out the acks of paragraphs that cite the held bundle.
+# Only daemon and cli exist here -- the same NAMES as rebuild.sh; the other
 # bundles carry no first-party export table to retarget.
 # MAPS=<dir> reads the committed maps from elsewhere and DOCS=<dir> the docs the
 # impact report cites (replay_bump.sh: the record of the OLD release).
@@ -84,12 +95,34 @@ OUT="${OUT:-$HERE/../.build/bump}"
 MAPS="${MAPS:-$HERE/../maps}"
 # DOCS= points the impact report at another docs tree (replay_bump.sh: the docs of OLD)
 DOCS="${DOCS:-$(cd "$HERE/../.." && pwd)/docs}"
-NAMES=(daemon cli)
+RELEASES="$HERE/releases.mjs"
 mkdir -p "$OUT"
 BEAUTIFY="$HERE/node_modules/.bin/js-beautify"
 
-COMMITTED_VERSION="$(node -p 'try { require(require("path").resolve(process.argv[1])).package } catch { "" }' "$MAPS/pipeline_report.json")"
-pkg_version() { node -p 'require(require("path").resolve(process.argv[1])).version' "$1/../../package.json" 2>/dev/null || echo "?"; }
+read -r -a NAMES <<< "${BUNDLES:-$(node "$RELEASES" movable)}"
+read -r -a ALL <<< "$(node "$RELEASES" bundles)"
+HELD=()
+for name in "${NAMES[@]}"; do
+  case " ${ALL[*]} " in *" $name "*) ;; *) echo "BUNDLES: \"$name\" is not one of: ${ALL[*]}"; exit 2 ;; esac
+done
+for name in "${ALL[@]}"; do case " ${NAMES[*]} " in *" $name "*) ;; *) HELD+=("$name") ;; esac; done
+in_bump() { case " ${NAMES[*]} " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
+upper() { printf '%s' "$1" | tr '[:lower:]' '[:upper:]'; }
+
+committed() { node "$RELEASES" report "$MAPS/pipeline_report.json" "$1"; }
+COMMITTED_VERSION="$(committed "${NAMES[0]}")"
+for name in "${NAMES[@]}"; do
+  [ "$(committed "$name")" = "$COMMITTED_VERSION" ] || {
+    echo "maps/ describe ${NAMES[0]} $COMMITTED_VERSION but $name $(committed "$name"): one OLD cannot be both. Bump them one at a time (BUNDLES=$name)"; exit 2; }
+done
+pkg_version() { local v; v="$(node "$RELEASES" pkg "$1")"; echo "${v:+${v#v}}" | sed 's/^$/?/'; }
+echo "==== bump of ${NAMES[*]} from $COMMITTED_VERSION${HELD[0]+ (held: $(for h in "${HELD[@]}"; do printf '%s %s ' "$h" "$(committed "$h")"; done))} ===="
+# a daemon side that is not a daemon bundle is refused here, not later as every inferred name lost
+if in_bump daemon; then
+  for f in "${PKG_OLD:+$PKG_OLD/daemon.js}" "${PKG_NEW:+$PKG_NEW/daemon.js}" "${OLD:+$OLD/daemon.pretty.js}" "${NEW:+$NEW/daemon.pretty.js}"; do
+    [ -z "$f" ] || node "$RELEASES" require-daemon "$f" || { echo "bump the cli alone: BUNDLES=cli"; exit 1; }
+  done
+fi
 
 # beautify <dist/release dir> <outdir>: the same pinned formatter as rebuild.sh
 beautify() {
@@ -117,6 +150,32 @@ if [ -z "$NEW_GIVEN" ]; then
   NEW="$OUT/pretty_new"; beautify "$PKG_NEW" "$NEW"
 fi
 if [ -n "${PKG_NEW:-}" ]; then NEW_LABEL="v$(pkg_version "$PKG_NEW")"; else NEW_LABEL="new"; fi
+
+# the held bundles: HELD_PKG_<bundle> is the dist/release the hand-off prints,
+# HELD_PRETTY_<bundle> its beautified file (empty when no install is at hand).
+# Leftovers of an earlier run that did bump them must not be read as this run's.
+for name in ${HELD[@]+"${HELD[@]}"}; do
+  rm -rf "$OUT/diff/$name"
+  for f in fp pairs pairing align inferred ids unmatched reanchor blocks rename published docmap; do rm -f "$OUT/${f}_$name".*; done
+  rm -f "$OUT/doclines_$name.txt" "$OUT/$name.exports.new.json" "$OUT/pretty_old/$name.pretty.js" "$OUT/pretty_new/$name.pretty.js"
+  hv="$(committed "$name")" own="PKG_$(upper "$name")"
+  hp="${!own:-}"
+  if [ -n "$hp" ]; then
+    [ "$(node "$RELEASES" pkg "$hp")" = "$hv" ] || { echo "$own=$hp is v$(pkg_version "$hp"), but maps/ describe $name $hv, which this bump holds"; exit 2; }
+  elif [ -n "${PKG_OLD:-}" ] && [ "$(node "$RELEASES" pkg "$PKG_OLD")" = "$hv" ]; then hp="$PKG_OLD"; fi
+  pretty=""
+  if [ -n "$hp" ]; then
+    echo "==== beautify $name $hv (held) ===="
+    [ -x "$BEAUTIFY" ] || { echo "js-beautify missing -- run: (cd $HERE && npm ci)"; exit 1; }
+    mkdir -p "$OUT/pretty_held"
+    pretty="$OUT/pretty_held/$name.pretty.js"
+    node --max-old-space-size=8192 "$BEAUTIFY" "$hp/$name.js" > "$pretty"
+  else
+    echo "  $name $hv is held, but no install of it is at hand (set $own): its citations get no ack verdict"
+  fi
+  printf -v "HELD_PKG_$name" '%s' "${hp:-<dist/release of an installed @openduo/duoduo@${hv#v}>}"
+  printf -v "HELD_PRETTY_$name" '%s' "$pretty"
+done
 for name in "${NAMES[@]}"; do
   for side in "$OLD" "$NEW"; do
     [ -f "$side/$name.pretty.js" ] || { echo "missing $side/$name.pretty.js"; exit 2; }
@@ -130,15 +189,23 @@ if [ -n "$NEW_GIVEN" ] && [ -n "${PKG_NEW:-}" ]; then
 fi
 
 # 0. OLD must be the release the committed maps describe
-echo "==== OLD vs committed maps ($COMMITTED_VERSION) ===="
-for name in "${NAMES[@]}"; do
+# (matches <pretty.js> <symbols.json>: every indexed symbol is on its line)
+matches() {
   node --input-type=module -e '
     const [guard, pretty, index] = process.argv.slice(1);
     const { pathToFileURL } = await import("node:url");
     const fs = await import("node:fs");
     const { assertBundleMatchesIndex, loadIndex } = await import(pathToFileURL(guard).href);
     assertBundleMatchesIndex(fs.readFileSync(pretty, "utf8").split("\n"), loadIndex(index), pretty);
-  ' "$HERE/bundle_guard.mjs" "$OLD/$name.pretty.js" "$MAPS/symbols_$name.json" \
+  ' "$HERE/bundle_guard.mjs" "$1" "$2"
+}
+for name in ${HELD[@]+"${HELD[@]}"}; do
+  v="HELD_PRETTY_$name"
+  [ -z "${!v}" ] || matches "${!v}" "$MAPS/symbols_$name.json" || { echo "  $name: the held install is not the one maps/ was generated from"; exit 1; }
+done
+echo "==== OLD vs committed maps ($COMMITTED_VERSION) ===="
+for name in "${NAMES[@]}"; do
+  matches "$OLD/$name.pretty.js" "$MAPS/symbols_$name.json" \
     || { echo "  $name: OLD is not the release maps/ was generated from -- bump from $COMMITTED_VERSION"; exit 1; }
   echo "  $name: OLD matches maps/symbols_$name.json"
   # ...and so must the inferred-name map. bundle_guard reads only the generated
@@ -177,6 +244,7 @@ for name in "${NAMES[@]}"; do
   # a previous run into the same $OUT must not leave diffs or carried names
   # behind for impact_report.mjs to read as this run's
   rm -rf "$OUT/diff/$name" "$OUT/fp_$name.json" "$OUT/pairs_$name.json" "$OUT/align_$name.json" "$OUT/inferred_$name.json"
+  rm -f "$OUT/rename_$name.new.json" "$OUT/pairing_$name.json" "$OUT/reanchor_$name.json" "$OUT/reanchor_$name.md"
   if cmp -s "$OLD/$name.pretty.js" "$NEW/$name.pretty.js"; then
     echo "  unchanged between releases (byte-identical) — nothing to re-derive"
     continue
@@ -339,7 +407,7 @@ if git -C "$ROOT" rev-parse -q --verify "refs/tags/$COMMITTED_VERSION" >/dev/nul
 fi
 if [ "${#pt[@]}" -gt 0 ]; then node "$HERE/plaintext_delta.mjs" --out "$OUT/plaintext" "${pt[@]}"
 else echo "  skipped: needs PKG_OLD and PKG_NEW, or both release tags in this clone (git fetch upstream --tags)"; fi
-# the four bundles rebuild.sh does not reconstruct change too (v0.8.5: the
+# the bundles rebuild.sh does not reconstruct change too (v0.8.5: the
 # Feishu adapter's reactions and attachment zone); their literal delta is what
 # can be compared without names
 rm -rf "$OUT/literals"
@@ -359,7 +427,7 @@ if [ -n "${PKG_NEW:-}" ]; then
   done
 fi
 rm -f "$OUT/published_daemon.json"
-if [ -n "$PROTO" ] && [ -f "$OUT/rename_daemon.new.json" ]; then
+if in_bump daemon && [ -n "$PROTO" ] && [ -f "$OUT/rename_daemon.new.json" ]; then
   PROTO_VERSION="$(node -p 'require(process.argv[1]).version' "$PROTO/../package.json")"
   echo "==== upstream spelling (@openduo/protocol@$PROTO_VERSION source) ===="
   node --max-old-space-size=8192 "$HERE/match_published_source.mjs" --src "$PROTO" --package "@openduo/protocol@$PROTO_VERSION" \
@@ -367,17 +435,26 @@ if [ -n "$PROTO" ] && [ -f "$OUT/rename_daemon.new.json" ]; then
     "$NEW/daemon.pretty.js" > "$OUT/published_daemon.txt" 2>&1 || true
   tail -1 "$OUT/published_daemon.txt" | sed 's/^/  /'
   grep -E '^(conflict|unique|ordered) ' "$OUT/published_daemon.txt" | sed 's/^/  /' || true
+elif ! in_bump daemon; then
+  echo "==== upstream spelling: skipped (the matcher reads the daemon bundle, which this bump holds) ===="
 else
   echo "==== upstream spelling: skipped (needs PKG_NEW with @openduo/protocol installed beside it, and the module gate passing) ===="
 fi
 echo "==== impact on the docs ===="
-node "$HERE/impact_report.mjs" --bump "$OUT" --old "$OLD" --new "$NEW" --maps "$MAPS" \
+# a bundle that did not change is read like a held one: the committed names are
+# its names on both sides
+held_args=()
+for name in "${ALL[@]}"; do
+  if ! in_bump "$name"; then v="HELD_PRETTY_$name"; held_args+=(--held "$name${!v:+=${!v}}")
+  elif [ ! -f "$OUT/fp_$name.json" ]; then held_args+=(--held "$name=$NEW/$name.pretty.js"); fi
+done
+node "$HERE/impact_report.mjs" --bump "$OUT" --old "$OLD" --new "$NEW" --maps "$MAPS" ${held_args[@]+"${held_args[@]}"} \
   --old-label "$COMMITTED_VERSION" --new-label "$NEW_LABEL" "$DOCS"/*.md "$ROOT/CLAUDE.md"
 
 # witnesses for every RE-ANCHOR candidate (string literals only the old body had),
 # and the bodies of the ones nothing witnesses, for the review below
 echo "==== RE-ANCHOR confirmation ===="
-for name in daemon cli; do
+for name in "${NAMES[@]}"; do
   [ -f "$OUT/inferred_$name.json" ] || continue
   node --max-old-space-size=8192 "$HERE/confirm_reanchor.mjs" --impact "$OUT/impact.json" --bundle "$name" \
     --proposed "$OUT/inferred_$name.proposed.json" --md "$OUT/reanchor_$name.md" --json "$OUT/reanchor_$name.json" \
@@ -389,6 +466,19 @@ done
 if [ -n "${PKG_NEW:-}" ]; then P="$PKG_NEW" V="v$(pkg_version "$PKG_NEW")"
 else P="<the new release's dist/release dir>" V="<vX.Y.Z>"; fi
 R="$(cd "$HERE/.." && pwd)/.build"   # the check-mode run's OUT: the docs are retargeted against its artifacts
+# per bundle: the dist/release the run reads (P_), its release (V_) and the
+# pretty file that run writes (F_). PKGS is how rebuild.sh is called.
+PKGS="" VS="" IDXS="" PRETTIES=""
+for name in "${ALL[@]}"; do
+  if in_bump "$name"; then bp="$P" bv="$V"; else v="HELD_PKG_$name"; bp="${!v}" bv="$(committed "$name")"; fi
+  printf -v "F_$name" '%s' "$R/beautified/$bv/$name.pretty.js"
+  PKGS="${PKGS:+$PKGS }PKG_$(upper "$name")=$bp"
+  VS="${VS:+$VS,}$name=$bv"
+  IDXS="${IDXS:+$IDXS,}$R/symbols_$name.json"
+  PRETTIES="${PRETTIES:+$PRETTIES }--bundle $name=$R/beautified/$bv/$name.pretty.js"
+done
+[ "${#HELD[@]}" -gt 0 ] || PKGS="PKG=$P"
+STAMP=""; for name in "${NAMES[@]}"; do STAMP="${STAMP:+$STAMP,}$name=$V"; done
 echo
 echo "read $OUT/impact.md first: the plain-text delta, the changed declarations with their"
 echo "readable diffs, every doc citation of changed code by priority, and a suggested declaration"
@@ -397,14 +487,14 @@ echo "into maps/, file new first-party names under a subsystem, then, in this or
 echo "  0. RE-ANCHOR: $OUT/reanchor_<bundle>.md lists each candidate with its witnesses; read the"
 echo "     two bodies printed there for every one that is not 'confirmed', then write the confirmed"
 echo "     ones and those you accepted into the bump's map (a dropped or moved name: leave it out):"
-for name in daemon cli; do
+for name in "${NAMES[@]}"; do
   [ -f "$OUT/inferred_$name.json" ] && echo "     node $HERE/confirm_reanchor.mjs --impact $OUT/impact.json --bundle $name --proposed $OUT/inferred_$name.proposed.json --rename-old $MAPS/rename_$name.json --rename-new $OUT/rename_$name.new.json --blocks-new $OUT/blocks_$name.new.json --inferred-new $OUT/inferred_$name.json --pairing $OUT/pairing_$name.json --write $OUT/inferred_$name.json [--accept <oldShort>[=<newShort>]]... $OLD/$name.pretty.js $NEW/$name.pretty.js"
 done
 echo "  0b. where maps/ids_<bundle>.json exists, the ids map is the record and the short-keyed map is"
 echo "     regenerated from it: give the re-anchored names their new ids (assign --rekey reads the"
 echo "     reviewed bump map; a name you dropped is removed), write maps/inferred_<bundle>.json with"
 echo "     resolve, and check that it is the reviewed map (compare, never cp):"
-for name in daemon cli; do
+for name in "${NAMES[@]}"; do
   if [ -f "$MAPS/ids_$name.json" ] && [ -f "$OUT/inferred_$name.json" ]; then
     echo "     node $HERE/symbol_ids.mjs assign --rekey $NEW/$name.pretty.js $OUT/inferred_$name.json $MAPS/ids_$name.json --version $V --blocks $OUT/blocks_$name.new.json"
     echo "     node $HERE/symbol_ids.mjs resolve $NEW/$name.pretty.js $MAPS/ids_$name.json $MAPS/inferred_$name.json --order $OUT/inferred_$name.json --blocks $OUT/blocks_$name.new.json"
@@ -415,13 +505,16 @@ echo "     (a bundle without an ids map: cp the reviewed map into maps/ as the l
 echo "     names registered later with name_symbol.mjs get their id at registration)"
 echo "  1. record the reviewed inferred names as the shape baseline (an unrecorded one is"
 echo "     inferredNames=warn, which promote.mjs refuses):"
-echo "     PKG_VERSION=$V node $HERE/verify_inferred.mjs record $NEW/daemon.pretty.js $MAPS/inferred_daemon.json $MAPS/inferred_daemon.shape.json"
-[ -f "$MAPS/inferred_cli.json" ] && echo "     PKG_VERSION=$V node $HERE/verify_inferred.mjs record $NEW/cli.pretty.js $MAPS/inferred_cli.json $MAPS/inferred_cli.shape.json"
+for name in "${NAMES[@]}"; do
+  [ ! -f "$MAPS/inferred_$name.json" ] || echo "     PKG_VERSION=$V node $HERE/verify_inferred.mjs record $NEW/$name.pretty.js $MAPS/inferred_$name.json $MAPS/inferred_$name.shape.json"
+done
 echo "  2. a check-mode run; committedInSync=retarget-pending and failing citations/line anchors"
-echo "     are expected here -- it produces the index step 3 retargets the docs against. Leave a"
-echo "     daemon.localNames=warn for step 3e: local names are keyed by the text around them, top-level"
-echo "     names included, so they come after the last name_symbol.mjs:"
-echo "     OUT=$R PKG=$P bash $HERE/rebuild.sh"
+echo "     are expected here -- it produces the index step 3 retargets the docs against."
+if in_bump daemon; then
+  echo "     Leave a daemon.localNames=warn for step 3e: local names are keyed by the text around them,"
+  echo "     top-level names included, so they come after the last name_symbol.mjs:"
+fi
+echo "     OUT=$R $PKGS bash $HERE/rebuild.sh"
 [ -n "${PKG_NEW:-}" ] || echo "     (BEAUTIFIED=$NEW alone would skip the beautify-fidelity proof and stamp the build \"unrecorded\")"
 echo "  3. retarget the docs to $V against that run (retarget_docs apply is one-shot, so it comes"
 echo "     before verify_citations --fix writes new line numbers):"
@@ -432,14 +525,17 @@ if [ "${#changed[@]}" -gt 0 ]; then
     echo "     node $HERE/remap_doc_anchors.mjs $OLD/$name.pretty.js $NEW/$name.pretty.js $OUT/fp_$name.json $OUT/doclines_$name.txt $OUT/docmap_$name.json $OUT/pairs_$name.json"
     spec="${spec:+$spec,}$name=$OUT/docmap_$name.json"
   done
-  echo "     node $HERE/retarget_docs.mjs apply --stamp $V $spec $DOCS/*.md"
+  echo "     node $HERE/retarget_docs.mjs apply --stamp $STAMP $spec $DOCS/*.md"
 else
-  echo "     (no bundle changed, so no line moved) echo $V > $DOCS/.pretty-anchor-target"
+  echo "     (no bundle changed, so no line moved) node $RELEASES stamp $DOCS/.pretty-anchor-target ${STAMP//,/ }"
 fi
-echo "     node $HERE/retarget_symbols.mjs --bundle daemon $MAPS/rename_daemon.json $R/rename_daemon.json $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
-echo "     node $HERE/retarget_symbols.mjs --bundle cli $MAPS/rename_cli.json $R/rename_cli.json $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
-echo "     node $HERE/retarget_snippets.mjs --index $R/symbols_daemon.json,$R/symbols_cli.json --bundle daemon=$R/beautified/$V/daemon.pretty.js --bundle cli=$R/beautified/$V/cli.pretty.js --fp daemon=$OUT/fp_daemon.json --fp cli=$OUT/fp_cli.json --rename daemon=$MAPS/rename_daemon.json,$R/rename_daemon.json --rename cli=$MAPS/rename_cli.json,$R/rename_cli.json --old daemon=$OLD/daemon.pretty.js,$MAPS/symbols_daemon.json --old cli=$OLD/cli.pretty.js,$MAPS/symbols_cli.json --report $OUT/snippets.json --write $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
-echo "     node $HERE/verify_citations.mjs $R/symbols_daemon.json,$R/symbols_cli.json --bundle daemon=$R/beautified/$V/daemon.pretty.js --bundle cli=$R/beautified/$V/cli.pretty.js --fix $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
+MOVED=""
+for name in "${NAMES[@]}"; do
+  echo "     node $HERE/retarget_symbols.mjs --bundle $name $MAPS/rename_$name.json $R/rename_$name.json $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
+  MOVED="$MOVED --fp $name=$OUT/fp_$name.json --rename $name=$MAPS/rename_$name.json,$R/rename_$name.json --old $name=$OLD/$name.pretty.js,$MAPS/symbols_$name.json"
+done
+echo "     node $HERE/retarget_snippets.mjs --index $IDXS $PRETTIES$MOVED --report $OUT/snippets.json --write $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
+echo "     node $HERE/verify_citations.mjs $IDXS $PRETTIES --fix $DOCS/*.md $DOCS/../CLAUDE.md $HERE/../*.md"
 echo "     (each retarget_symbols run moves only the pairs its old map vouches for, and lists the"
 echo "     one-identifier spans it left for you to decide; retarget_snippets rewrites a snippet of an"
 echo "     unchanged declaration token for token from the old release (--old), re-derives the others"
@@ -450,19 +546,20 @@ echo "     priority, its plain-text delta and what no doc covers yet. Split the 
 echo "     per section, then run the upgrade-docs workflow (.claude/workflows/upgrade-docs.js), which"
 echo "     gives each agent its own sections and joins them back:"
 echo "     node $HERE/doc_sections.mjs split $OUT/chunks $DOCS/*.md $ROOT/CLAUDE.md"
-echo "     workflow args: {\"bump\": \"$OUT\", \"build\": \"$R\", \"pkg\": \"$P\", \"from\": \"$COMMITTED_VERSION\", \"to\": \"$V\"}"
+echo "     workflow args: {\"bump\": \"$OUT\", \"build\": \"$R\", \"pkg\": \"$P\", \"from\": \"$COMMITTED_VERSION\", \"to\": \"$V\", \"bundles\": \"${NAMES[*]}\", \"rebuild\": \"$PKGS\", \"pretty\": {\"daemon\": \"$F_daemon\", \"cli\": \"$F_cli\"}}"
+if in_bump daemon; then
 echo "     code this release added has no name yet. Name it in this order, because a name that changes"
 echo "     later moves the context of every local next to it (v0.8.10: one late rename, a third check run):"
 echo "     (i) upstream's spelling first: $OUT/published_daemon.txt (match_published_source.mjs, run above)"
 echo "     lists every 'unique', 'ordered' and 'conflict' match of @openduo/protocol's source; register each with"
-echo "     node $HERE/name_symbol.mjs --build $R --published $OUT/published_daemon.json [--dry-run] $R/beautified/$V/daemon.pretty.js <short> <upstream name> <NN-subsystem>"
+echo "     node $HERE/name_symbol.mjs --build $R --published $OUT/published_daemon.json [--dry-run] $F_daemon <short> <upstream name> <NN-subsystem>"
 if [ -n "$PROTO" ]; then PROTO_ARG=" --protocol $PROTO"; else PROTO_ARG=""; fi
 echo "     (ii) one naming pass over the rest; --precheck asks name_symbol.mjs first and leaves out what it refuses"
 echo "     whatever the name (module initialisers with no literal, constants sharing a value), and marks what it"
 echo "     accepts only allow-unproven (set \"allowUnproven\": true only after reading that body):"
-echo "     node $HERE/name_toplevel.mjs tasks $R/beautified/$V/daemon.pretty.js $R/xref_daemon.json $R/rename_daemon.json $MAPS/subsys_daemon.json $OUT/toplevel --new $OUT/fp_daemon.json --precheck $R --changelog $MAPS/changelog_daemon.json$PROTO_ARG"
+echo "     node $HERE/name_toplevel.mjs tasks $F_daemon $R/xref_daemon.json $R/rename_daemon.json $MAPS/subsys_daemon.json $OUT/toplevel --new $OUT/fp_daemon.json --precheck $R --changelog $MAPS/changelog_daemon.json$PROTO_ARG"
 echo "     node $HERE/name_toplevel.mjs tsv $OUT/toplevel/toplevel.proposals.json $OUT/toplevel/toplevel.tsv"
-echo "     node $HERE/name_symbol.mjs --build $R --dry-run $R/beautified/$V/daemon.pretty.js --batch $OUT/toplevel/toplevel.tsv   # then without --dry-run"
+echo "     node $HERE/name_symbol.mjs --build $R --dry-run $F_daemon --batch $OUT/toplevel/toplevel.tsv   # then without --dry-run"
 echo "  3c. after the last name_symbol.mjs of the bump, extend the release history from that run's"
 echo "     rename map, so the one PROMOTE below carries it into the first-party headers:"
 echo "     bash $HERE/history.sh --build $R --write"
@@ -473,15 +570,21 @@ echo "     node $HERE/changelog_tasks.mjs check $MAPS/history_daemon.json $OUT/c
 echo "     node $HERE/changelog_merge.mjs $OUT/changelog $R/rename_daemon.json $MAPS/changelog_daemon.json --keep $MAPS/changelog_daemon.json"
 echo "  3e. local names, last: a check-mode run applies every top-level name, then name the locals of"
 echo "     changed code (one agent per subsystem file works; sonnet or better), record, and drop what is stale:"
-echo "     OUT=$R PKG=$P bash $HERE/rebuild.sh"
+echo "     OUT=$R $PKGS bash $HERE/rebuild.sh"
 echo "     node $HERE/name_locals.mjs tasks $R/daemon.recon.top.js $R/rename_daemon.json $MAPS/locals_daemon.json $MAPS/subsys_daemon.json $OUT/locals --changelog $MAPS/changelog_daemon.json$PROTO_ARG"
 echo "     node $HERE/name_locals.mjs record $R/daemon.recon.top.js $R/rename_daemon.json $MAPS/locals_daemon.json <answers.json>..."
 echo "     node $HERE/name_locals.mjs prune $R/daemon.recon.top.js $R/rename_daemon.json $MAPS/locals_daemon.json"
+else
+  echo "     cli code this release added has no name yet; name what a doc will cite, after reading its body:"
+  echo "     node $HERE/name_symbol.mjs --bundle cli --build $R [--dry-run] $F_cli <short> <realName> -"
+  echo "  (3c-3e, the release history, the CHANGELOG pairing and the local names, are the daemon's maps only:"
+  echo "     nothing to do while it is held at $(committed daemon))"
+fi
 echo "  3f. once bash $HERE/check_docs.sh passes, record what the docs were read against:"
-echo "     node $HERE/doc_acks.mjs record $R/symbols_daemon.json,$R/symbols_cli.json --bundle daemon=$R/beautified/$V/daemon.pretty.js --bundle cli=$R/beautified/$V/cli.pretty.js --version $V $DOCS/*.md $ROOT/CLAUDE.md"
+echo "     node $HERE/doc_acks.mjs record $IDXS $PRETTIES --version $VS $DOCS/*.md $ROOT/CLAUDE.md"
 echo "  4. once the docs pass verify_citations and the line-anchor checks, promote. It runs every"
 echo "     gate against the candidate artifacts and writes nothing unless all of them pass:"
-echo "     PROMOTE=1 PKG=$P bash $HERE/rebuild.sh"
+echo "     PROMOTE=1 $PKGS bash $HERE/rebuild.sh"
 if [ "${#gate_failed[@]}" -gt 0 ]; then
   echo
   echo "MODULE GATE FAILED on NEW for: ${gate_failed[*]} -- rebuild.sh will stop at the same place until maps/modules_*.json decides those blocks"

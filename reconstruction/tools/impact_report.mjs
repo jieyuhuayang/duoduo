@@ -81,6 +81,7 @@
 //
 // Usage: node impact_report.mjs --bump <bump.sh OUT> [--old <dir>] [--new <dir>]
 //          [--maps <maps dir>] [--old-label <v>] [--new-label <v>] [--groups <K>]
+//          [--held <bundle>[=<pretty.js>]]...
 //          [--out <impact.json>] [--md <impact.md>] <doc.md...>
 // --old/--new: the dirs holding each release's {daemon,cli}.pretty.js (default
 // <bump>/pretty_old, <bump>/pretty_new, where bump.sh beautifies a PKG_*).
@@ -96,7 +97,7 @@ import { fileURLToPath } from "node:url";
 import { namePair, nameBound, codeSpans, fencedRanges, snippetTokens, identRe, looksMangled } from "./anchor_forms.mjs";
 import { rankAnchors, describeRanking } from "./anchor_candidates.mjs";
 import { skeletonIn } from "./retarget_snippets.mjs";
-import { declProfile, compareProfiles, declSpans, loadAcks, checkDocs, relDoc as ackDocKey } from "./doc_acks.mjs";
+import { declProfile, compareProfiles, declSpans, loadAcks, checkDocs, ackVersion, relDoc as ackDocKey } from "./doc_acks.mjs";
 import { classifyDiff, importAliases } from "./change_kind.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -114,9 +115,16 @@ const MD = opt("--md", BUMP && path.join(BUMP, "impact.md"));
 // the acknowledgement record (doc_acks.mjs): which paragraph was last read
 // against which version of its cited code. Absent: no paragraph is acked.
 const ACKS = opt("--acks", path.join(MAPS, "doc_acks.json"));
+// --held <bundle>[=<pretty.js>], repeatable: a bundle this bump did not run on
+// (bump.sh BUNDLES; the daemon, frozen since v0.10.0). It has no diffs, no
+// carried map and no tier entries. Without the pretty file its citations are
+// still told from the other bundle's, only their acks cannot be checked, and
+// they are reported without one.
+const HELD = {};
+for (let i; (i = argv.indexOf("--held")) >= 0; argv.splice(i, 2)) { const [b, p] = argv[i + 1].split(/=(.*)/s); HELD[b] = p || null; }
 const DOCS = argv;
 if (!BUMP || !DOCS.length) {
-  console.error("usage: node impact_report.mjs --bump <dir> [--old <dir>] [--new <dir>] [--maps <dir>] [--old-label <v>] [--new-label <v>] [--groups <K>] [--out <json>] [--md <md>] <doc.md...>");
+  console.error("usage: node impact_report.mjs --bump <dir> [--old <dir>] [--new <dir>] [--maps <dir>] [--old-label <v>] [--new-label <v>] [--held <bundle>[=<pretty.js>]]... [--groups <K>] [--out <json>] [--md <md>] <doc.md...>");
   process.exit(2);
 }
 // lines: how far from a changed line a snippet still counts as on it. 0: a
@@ -129,6 +137,9 @@ const PLACES = 3;   // a snippet whose best match is on more lines than this has
 const rel = (p) => { const r = path.relative(ROOT, path.resolve(p)); return r.startsWith("..") ? path.resolve(p) : r; };
 const clip = (s, n = 80) => { const one = s.replace(/\s+/g, " "); return one.length > n ? one.slice(0, n - 1) + "…" : one; };
 const readJSON = (p, d) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : d);
+// a bundle this bump leaves alone (--held): NEW is OLD, the committed maps are
+// its names on both sides, and one pretty file (when given) is both texts
+const newRename = (bundle, d) => readJSON(HELD[bundle] !== undefined ? path.join(MAPS, `rename_${bundle}.json`) : path.join(BUMP, `rename_${bundle}.new.json`), d);
 
 // --- the changed declarations -------------------------------------------------
 const changes = [];
@@ -156,7 +167,7 @@ for (const c of changes) {
 // (carried) rename maps, plus the names of this bump's changed declarations.
 const daemonNames = new Set([
   ...Object.values(readJSON(path.join(MAPS, "rename_daemon.json"), {})),
-  ...Object.values(readJSON(path.join(BUMP, "rename_daemon.new.json"), {})),
+  ...Object.values(newRename("daemon", {})),
   ...changes.filter((c) => c.bundle === "daemon").flatMap((c) => c.names),
 ]);
 const resolve = (qual, real) => byReal.get(`${qual || "daemon"}:${real}`) || (!qual && !daemonNames.has(real) && byReal.get(`cli:${real}`)) || null;
@@ -165,8 +176,8 @@ const bundleLines = new Map();
 const linesOf = (side, bundle) => {
   const k = side + ":" + bundle;
   if (!bundleLines.has(k)) {
-    const p = path.join(side === "old" ? OLDD : NEWD, `${bundle}.pretty.js`);
-    bundleLines.set(k, fs.existsSync(p) ? fs.readFileSync(p, "utf8").split("\n") : null);
+    const p = HELD[bundle] !== undefined ? HELD[bundle] : path.join(side === "old" ? OLDD : NEWD, `${bundle}.pretty.js`);
+    bundleLines.set(k, p && fs.existsSync(p) ? fs.readFileSync(p, "utf8").split("\n") : null);
   }
   return bundleLines.get(k);
 };
@@ -336,7 +347,7 @@ function topLevelOf(side, bundle) {
   const m = new Map();
   if (ls) {
     for (const [name] of declSpans(ls.join("\n"))) m.set(name, null);
-    const rename = readJSON(side === "old" ? path.join(MAPS, `rename_${bundle}.json`) : path.join(BUMP, `rename_${bundle}.new.json`), {});
+    const rename = side === "old" ? readJSON(path.join(MAPS, `rename_${bundle}.json`), {}) : newRename(bundle, {});
     for (const [short, real] of Object.entries(rename)) if (m.has(short)) m.set(short, real);
   }
   topLevels.set(k, m);
@@ -365,7 +376,7 @@ function stabilityOf(qualReal, change) {
 const shareds = new Map();
 function sharedNames(bundle) {
   if (!shareds.has(bundle)) {
-    const n = new Set(Object.values(readJSON(path.join(BUMP, `rename_${bundle}.new.json`), {})));
+    const n = new Set(Object.values(newRename(bundle, {})));
     shareds.set(bundle, new Set(Object.values(readJSON(path.join(MAPS, `rename_${bundle}.json`), {})).filter((r) => n.has(r))));
   }
   return shareds.get(bundle);
@@ -446,7 +457,7 @@ const ackOf = (() => {
   if (acks) {
     const known = {}, spans = {};
     for (const bundle of ["daemon", "cli"]) {
-      const rename = readJSON(path.join(BUMP, `rename_${bundle}.new.json`), null);
+      const rename = newRename(bundle, null);
       const ls = linesOf("new", bundle);
       if (!rename || !ls) continue;
       const all = declSpans(ls.join("\n"));
@@ -459,12 +470,16 @@ const ackOf = (() => {
       const e = spans[bundle]?.get(real);
       return e ? declProfile(linesOf("new", bundle).slice(e.line - 1, e.endLine).join("\n"), topLevelOf("new", bundle)) : null;
     };
+    const unread = ["daemon", "cli"].filter((b) => HELD[b] !== undefined && !known[b]);
+    if (unread.length) console.error(`acks: no pretty file for ${unread.join(", ")} (--held), so paragraphs citing it get no ack verdict`);
     for (const r of checkDocs(acks, DOCS, known, profileOf)) {
+      if (r.cites.some((c) => unread.includes(c.split(":")[0]))) continue;
       if (!perDoc.has(r.doc)) perDoc.set(r.doc, []);
       perDoc.get(r.doc).push(r);
     }
   }
-  return { version: acks?.version ?? null, at: (doc, line) => (perDoc.get(ackDocKey(doc)) || []).find((r) => r.line <= line && line <= r.endLine) ?? null };
+  // a citation's `doc` is spelled relative to ROOT (rel), whatever directory this runs in
+  return { version: ackVersion(acks), at: (doc, line) => (perDoc.get(ackDocKey(path.resolve(ROOT, doc))) || []).find((r) => r.line <= line && line <= r.endLine) ?? null };
 })();
 for (const ct of citations) { const a = ackOf.at(ct.doc, ct.line); ct.ack = a?.verdict ?? null; }
 
@@ -669,7 +684,7 @@ const report = {
   citations: [...citations, ...calleeCitations, ...keywordHits].map(({ d, hits, ...c }) => c),
   uncovered: { declarations: uncoveredDecls, literals: uncoveredLiterals },
   reanchor, plaintext,
-  otherBundles: otherBundles.map((r) => ({ bundle: r.bundle, stringsAdded: r.stringsAdded.length, stringsRemoved: r.stringsRemoved.length,
+  otherBundles: otherBundles.map((r) => ({ bundle: r.bundle, onlyIn: r.onlyIn ?? null, stringsAdded: r.stringsAdded.length, stringsRemoved: r.stringsRemoved.length,
     namesAdded: r.namesAdded.length, namesRemoved: r.namesRemoved.length,
     removedQuoted: [...r.stringsRemoved, ...r.namesRemoved].filter((e) => e.docs.length) })),
   units: unitList.map((u) => ({ ...u, changes: [...u.changes] })),
@@ -701,7 +716,7 @@ if (MD) {
       `Full lists: \`${rel(path.join(BUMP, "literals", "literals.md"))}\`.`, "");
     const show = (list) => list.slice(0, 12).map((e) => JSON.stringify(e.s.length > 60 ? e.s.slice(0, 59) + "…" : e.s)).join(", ").replace(/\|/g, "\\|") + (list.length > 12 ? ` (+${list.length - 12})` : "");
     for (const r of otherBundles) {
-      L.push(`- **${r.bundle}**: strings +${r.stringsAdded.length}/-${r.stringsRemoved.length}, names +${r.namesAdded.length}/-${r.namesRemoved.length}`);
+      L.push(`- **${r.bundle}**${r.onlyIn ? ` (only in the ${r.onlyIn} release)` : ""}: strings +${r.stringsAdded.length}/-${r.stringsRemoved.length}, names +${r.namesAdded.length}/-${r.namesRemoved.length}`);
       if (r.stringsRemoved.length) L.push(`  - strings removed: ${show(r.stringsRemoved)}`);
       if (r.namesRemoved.length) L.push(`  - names removed: ${show(r.namesRemoved)}`);
       if (r.stringsAdded.length) L.push(`  - strings added: ${show(r.stringsAdded)}`);

@@ -1,18 +1,28 @@
 # duoduo 源代码还原方法论
 
-> 配套产物在 [`../reconstruction/`](../reconstruction/)。本文回答两个问题：还原出的源码凭什么可以认为就是出厂的程序，分析文档里的代码引用凭什么可以复核。基于还原源码的分析见 [`DUODUO_FRAMEWORK_GUIDE.md`](./DUODUO_FRAMEWORK_GUIDE.md)（入门与设计思路）和 [`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)（逐机制证据）；每道检查的实测记录见 [`../reconstruction/VERIFICATION.md`](../reconstruction/VERIFICATION.md)。
+> 配套产物在 [`../reconstruction/`](../reconstruction/)。本文回答三个问题：还原出的源码凭什么可以认为就是出厂的程序；分析文档里的代码引用凭什么可以复核；v0.10.0 起 daemon 不再是 JavaScript，对它的分析能可信到什么程度。基于还原源码的分析见 [`DUODUO_FRAMEWORK_GUIDE.md`](./DUODUO_FRAMEWORK_GUIDE.md)（入门与设计思路）和 [`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)（v0.9.1 daemon 的逐机制证据）；Rust 内核的证据文档是 [`RUST_KERNEL_ANALYSIS.md`](./RUST_KERNEL_ANALYSIS.md)；每道检查的实测记录见 [`../reconstruction/VERIFICATION.md`](../reconstruction/VERIFICATION.md)。
 >
 > 本文不复述计数。导出块数、恢复的名字数、改名条目数、可读树的文件数与子系统数、每道检查的结论，都以 `rebuild.sh` 生成的 [`reconstruction/maps/pipeline_report.json`](../reconstruction/maps/pipeline_report.json) 为准。
 
 ## 结论
 
-**从出厂的 minified bundle 到 `reconstruction/` 下的可读源码，每一步都是不改变语义的机械变换，每一步都有一道会失败的机器检查；因此还原产物 `recon/daemon.recon.js` 可以被证明与出厂的 `daemon.js` 是同一个程序，分析文档里的每条代码引用也在每次构建时按符号名重新核对。**
+**从出厂的 minified bundle 到 `reconstruction/` 下的可读源码，每一步都是不改变语义的机械变换，每一步都有一道会失败的机器检查；因此还原产物 `recon/daemon.recon.js` 可以被证明与 v0.9.1 出厂的 `daemon.js` 是同一个程序，分析文档里的每条代码引用也在每次构建时按符号名重新核对。v0.10.0 起的 daemon 是 Rust 编译出的可执行文件，做不到这种证明，本仓库对它只提取可以核对的证据，不还原源码。**
 
-上游只以压缩后的 JavaScript 发布运行时，本仓库做还原的许可依据是上游的许可证。上游的许可证（FSL-1.1-Apache-2.0）及其 agent 附加条款（仓库根目录 `LICENSE.agents.yaml`）明确允许对已发布代码做反压缩、反编译、追踪和分析，并允许分享补丁与修改后的构建。这些许可覆盖 `@openduo/duoduo` 的每一个已发布版本，条款只禁止竞争性商业使用。
+本仓库因此同时维护三样东西，各有自己的版本，可信程度也不同：
 
-运行时只以压缩形式发布，还原仍然做得到：esbuild 的 `--minify` 重命名标识符、压缩语法和空白，却把还原需要的三样东西留在了产物里。第一是字符串字面量：事件名、RPC 方法名、日志文本原样保留，逆向时靠它们在 bundle 里定位代码。第二是模块边界：CommonJS 模块包在 `__commonJS` 助手的调用里，延迟初始化的 ESM 模块以一个 `__esm` 初始化器结束。第三是原始导出名：`__export(导出对象, { 原名: () => 短名 })` 调用逐字记录了源码里的导出名。模块边界让无损拆包和按模块判定归属成为可能，导出名让大部分 first-party（duoduo 自研）符号能改回上游自己起的名字。没有导出名的代码由本仓库推断命名；这部分名字不是从产物里读出来的，所以每一个都登记为可以被推翻的主张，在每次构建时核对。
+| 对象 | 对齐的版本 | 手段 | 能证明什么 |
+|---|---|---|---|
+| daemon 的 JavaScript | 冻结在 v0.9.1，这是最后一个 JavaScript 版 daemon | 还原源码，本文第 1 至 6 节 | 还原产物与出厂文件是同一个程序；它不会再变，所有检查仍在每次构建时重跑 |
+| cli 的 JavaScript | v0.10.0，随上游前进 | 同上 | 同上 |
+| Rust 内核 | v0.10.0，随上游前进 | 从二进制提取索引，加在真实内核上运行的场景，本文第 7 节 | 某个函数存在、持有某条字符串、调用某个函数；某个输入下写出哪些文件、返回什么。不能证明一段机制描述完整 |
 
-这个结论由下面五节分别证明，第 6 节说明建立在它们之上的分析索引与发行历史：
+每个 bundle 的版本记在 `reconstruction/maps/pipeline_report.json` 的 `packages` 字段，内核的版本与文件哈希记在 `reconstruction/kernel/maps/kernel_release.json`。
+
+上游不发布运行时源码，本仓库做还原的许可依据是上游的许可证。上游的许可证（FSL-1.1-Apache-2.0）及其 agent 附加条款（仓库根目录 `LICENSE.agents.yaml`）明确允许对已发布代码做反压缩、反编译、追踪和分析，并允许分享补丁与修改后的构建。这些许可覆盖 `@openduo/duoduo` 的每一个已发布版本，条款只禁止竞争性商业使用。
+
+JavaScript 部分只以压缩形式发布，还原仍然做得到：esbuild 的 `--minify` 重命名标识符、压缩语法和空白，却把还原需要的三样东西留在了产物里。第一是字符串字面量：事件名、RPC 方法名、日志文本原样保留，逆向时靠它们在 bundle 里定位代码。第二是模块边界：CommonJS 模块包在 `__commonJS` 助手的调用里，延迟初始化的 ESM 模块以一个 `__esm` 初始化器结束。第三是原始导出名：`__export(导出对象, { 原名: () => 短名 })` 调用逐字记录了源码里的导出名。模块边界让无损拆包和按模块判定归属成为可能，导出名让大部分 first-party（duoduo 自研）符号能改回上游自己起的名字。没有导出名的代码由本仓库推断命名；这部分名字不是从产物里读出来的，所以每一个都登记为可以被推翻的主张，在每次构建时核对。
+
+JavaScript 部分的结论由下面五节分别证明，第 6 节说明建立在它们之上的分析索引与发行历史，第 7 节说明 Rust 内核的取证方法和它的局限：
 
 | 节 | 手段 | 保证 |
 |------|------|------|
@@ -22,6 +32,7 @@
 | **4 跟随上游升级：推断名按结构签名迁移，不沿用旧的短名表** | 结构签名跨版本配对声明；推断名沿配对迁移；后续步骤按固定顺序执行 | 短名整体重排之后，推断名仍标在同一段代码上；无法迁移的名字被报出，不靠猜 |
 | **5 文档引用按符号名核对，不按行号** | 符号索引；两种不带行号的引用写法及其验证工具；遗留行号只减不增 | 符号消失或短名对不上会让构建失败；行号不再承载证据 |
 | **6 索引与历史让分析不必从 bundle 重读** | 交叉引用索引与符号卡片；插桩的还原 daemon 与运行场景；全部发行版的逐版本配对与 CHANGELOG 对读 | 反向问题从一份 JSON 回答；第 14 节的待实测项有可重复的实验；每个符号有首见版本与上游自己的说明 |
+| **7 Rust 内核：提取证据，不还原源码** | 从未剥离的符号表和机器码提取函数、调用与字符串；与 objdump 逐项对照；同一组步骤在两个版本上运行后比较 | 文档里的内核引用在二进制里成立；场景覆盖到的行为是实测的；没有触发的分支不在证明范围内 |
 
 ---
 
@@ -90,7 +101,7 @@ first-party 的判定依据一条不对称关系：vendored 库不会按名字�
 
 ### 只处理 daemon 与 cli
 
-**名字的来源决定了哪些 bundle 值得还原：只有 daemon 和 cli 带有 first-party 导出表。** 包里其余 bundle 的自研代码都在入口的顶层作用域里，没有经过 `__export`：stdio 没有任何 `__export` 块，只有入口自身的 `export {}` 语句带名字，内部函数全部无名；pi-worker 与 channel-acp 的导出块全部属于内联的 zod；feishu-gateway 几乎没有导出名。对这些 bundle 做一次几乎为空的改名、再证明它与原文件 AST 全等，不构成任何证据。要给它们命名，只能走推断名的路线（`locate_by_anchor.mjs` → `maps/inferred_<bundle>.json`）。`rebuild.sh` 与 `bump.sh` 因此只处理 daemon 和 cli。
+**名字的来源决定了哪些 bundle 值得还原：只有 daemon 和 cli 带有 first-party 导出表。** v0.9.0 及以前的包里，其余 bundle 的自研代码都在入口的顶层作用域里，没有经过 `__export`：stdio 没有任何 `__export` 块，只有入口自身的 `export {}` 语句带名字，内部函数全部无名；pi-worker 与 channel-acp 的导出块全部属于内联的 zod；feishu-gateway 几乎没有导出名。对这些 bundle 做一次几乎为空的改名、再证明它与原文件 AST 全等，不构成任何证据。要给它们命名，只能走推断名的路线（`locate_by_anchor.mjs` → `maps/inferred_<bundle>.json`）。`rebuild.sh` 与 `bump.sh` 因此只处理 daemon 和 cli。v0.10.0 的包里只剩 cli 是可还原的 bundle：`daemon.js` 是约 5 KB 的启动程序，`pi-extension.js` 很小、可以直接阅读。所以 daemon 的还原冻结在 v0.9.1，`bump.sh` 默认只处理 cli；`releases.mjs` 记录这条规则，把别的 `daemon.js` 交给流水线会被拒绝。
 
 ---
 
@@ -124,15 +135,15 @@ esbuild 把每个函数里的参数和局部变量都改成一两个字母，`re
 
 **上面的证明针对 `$OUT` 里新生成的产物；`promote.mjs` 把它们与仓库里提交的副本逐一比较，报告记录了这次运行读取的出厂字节，因此证明对应的是仓库文件和一个确定的发布版本。**
 
-`rebuild.sh` 默认只写 `$OUT`（默认 `reconstruction/.build/`）。检查模式下，`promote.mjs check` 比较新产物与提交副本：`recon/daemon.recon.js`、`maps/` 下的生成文件和整个 `first-party/` 树，按字节或按 JSON 比较（机器相关的路径字段除外）。提交的报告声称与本次同一版本却有差异，说明提交物已过期或被手改，构建失败（`committedInSync=fail`）；版本不同则记为等待重定向。报告记录每个 bundle 的出厂文件与美化文件的 sha256；版本号从 `PKG` 所在包的 `package.json` 读取，手写的 `PKG_VERSION` 与之矛盾时拒绝运行。`anchorTargetMatches` 核对 `docs/.pretty-anchor-target`（文档对准的版本）与报告的 `package` 一致。CI（`.github/workflows/verify.yml`）在每个 PR 和每次推送 `main` 时安装报告记录的那个版本，完整运行 `rebuild.sh`，Node 主版本由仓库根目录的 `.nvmrc` 固定。
+`rebuild.sh` 默认只写 `$OUT`（默认 `reconstruction/.build/`）。检查模式下，`promote.mjs check` 比较新产物与提交副本：`recon/daemon.recon.js`、`maps/` 下的生成文件和整个 `first-party/` 树，按字节或按 JSON 比较（机器相关的路径字段除外）。提交的报告声称与本次同一版本却有差异，说明提交物已过期或被手改，构建失败（`committedInSync=fail`）；版本不同则记为等待重定向。报告记录每个 bundle 的出厂文件与美化文件的 sha256；版本号按 bundle 分别从 `PKG_DAEMON` 与 `PKG_CLI` 所在包的 `package.json` 读取，手写的版本与之矛盾时拒绝运行。`anchorTargetMatches` 按 bundle 核对 `docs/.pretty-anchor-target`（每个 bundle 一行，写明文档对准的版本）与报告的 `packages` 一致。CI（`.github/workflows/verify.yml`）在每个 PR 和每次推送 `main` 时按报告为两个 bundle 各安装它记录的那个版本，完整运行 `rebuild.sh`，Node 主版本由仓库根目录的 `.nvmrc` 固定。
 
 `PROMOTE=1` 是生成产物进入仓库的唯一途径。它在写任何东西（包括 `$OUT`）之前拒绝以下情况：
 
-- 没有设置 `PKG`，或 `PKG` 不在一个已安装的 `@openduo/duoduo` 包里，读不到版本号；
+- 某个 bundle 没有给出 `PKG`（`PKG_DAEMON`、`PKG_CLI`，或两者共用的 `PKG`），或它不在一个已安装的 `@openduo/duoduo` 包里，读不到版本号；
 - 版本号不是正式发布版本，或 `PKG` 下缺少要处理的 bundle；
 - 设置了 `BEAUTIFIED`：提交的行号来自格式化器的排版，而美化等价证明不检查排版，所以提交的产物必须由锁定版本的 js-beautify 在本次运行中生成；
 - 设置了 `MAPS`（指向 `maps/` 的副本）：写入的产物由这份副本里的人工 maps 生成，而副本本身不会进入仓库；
-- `docs/.pretty-anchor-target` 不是本次的版本，即文档还没有重定向到这个版本。
+- `docs/.pretty-anchor-target` 里某个 bundle 的版本不是本次的版本，即文档还没有重定向到这个版本。
 
 通过之后，可读树、引用、行号锚点和检查器变异测试都对 `$OUT` 里的候选产物运行，全部通过才进入写入步骤。`promote.mjs write` 还要求报告里每一项证明结论都恰好是 `pass`（`skipped`、`warn`、从未运行都按失败处理），并且带有正式版本号和每个 bundle 的出厂 sha256。检查模式对已提交的报告套用同一规则，所以一份按这条规则不能被 promote 的已提交报告，即使产物全部一致，也会在比较中失败。
 
@@ -151,6 +162,8 @@ esbuild 把每个函数里的参数和局部变量都改成一两个字母，`re
 ---
 
 ## 4 跟随上游升级：推断名按结构签名迁移，不沿用旧的短名表
+
+**本节的流程现在只用于 cli，因为 daemon 不再有新的 JavaScript 版本；内核的升级见第 7 节。文中的数字来自 daemon 还在升级时的记录，可用 `replay_bump.sh` 重现。**
 
 **推断名表以短名为键，而 esbuild 每次构建都重新分配短名；`bump.sh` 按函数体的结构把每个推断名从旧版本迁移到新版本中的同一段代码上，迁移不了的显式报出，从不沿用旧表。**
 
@@ -186,12 +199,12 @@ esbuild 把每个函数里的参数和局部变量都改成一两个字母，`re
 
 `bump.sh` 只写 `$OUT`，最后按各道检查能接受的唯一顺序打印剩余步骤：
 
-1. 用 `confirm_reanchor.mjs --write` 把证人确认的和人读过后 `--accept` 的 RE-ANCHOR 名字写进升级的推断名表；复核整张表，给新名字归入子系统，最后把表复制进 `maps/`；然后用 `verify_inferred.mjs record` 把它记为新的 shape 基线（没有重新记录的基线会得到 warn，promote 拒绝）；
+1. 用 `confirm_reanchor.mjs --write` 把证人确认的和人读过后 `--accept` 的 RE-ANCHOR 名字写进升级的推断名表；复核整张表，再经持久 ID 写进 `maps/`；然后用 `verify_inferred.mjs record` 把它记为新的 shape 基线（没有重新记录的基线会得到 warn，promote 拒绝）；
 2. 带 `PKG` 的检查模式 `rebuild.sh`。此时 `committedInSync=retarget-pending`、可读树、引用和行号检查失败都是预期的；`maps/locals_daemon.json` 里有条目落在改动代码上时，`daemon.localNames` 为 `warn`，要用 `name_locals.mjs tasks` 与 `record` 重新命名这些声明的局部变量，或用 `prune` 删掉条目。这次运行产出文档重定向需要的新索引和新美化文件；
 3. 用这次运行的产物重定向文档（见第 5 节）；
 4. 按影响清单更新文档的实质内容：`doc_sections.mjs` 把文档按 `## ` 节拆成单独的文件，仓库里保存的 workflow `upgrade-docs` 按清单的工作分组给每组一个写作 agent、一个对照新代码反驳的核验 agent，最后拼回文档、登记新名字、重跑检查；
 5. 本次升级最后一次 `name_symbol.mjs` 之后，运行 `history.sh --build <第 2 步的 OUT> --write`，用那次运行的改名表延伸发行历史，这样一次 promote 就能把 `// since:` 写进可读树；
-6. `PROMOTE=1 PKG=… bash rebuild.sh`，全部检查对候选产物通过才写入。
+6. `PROMOTE=1 PKG_DAEMON=… PKG_CLI=… bash rebuild.sh`，全部检查对候选产物通过才写入。
 
 这个顺序由 PROMOTE 的前置条件决定：文档必须已经对准新版本，所有结论必须是 pass。
 
@@ -244,6 +257,22 @@ esbuild 把每个函数里的参数和局部变量都改成一两个字母，`re
 
 回溯之后，按每个发行版把该版 CHANGELOG 条目与那一版首见或改动的符号对读，条目写出了代码里的字面量、标志或命令时记 high，只有行为相符时记 medium，猜测不记；配对结果合并成 `maps/changelog_daemon.json`，`first-party/` 文件头据此多出 `// since:` 行和 `// changelog` 行，`RENAME_TABLE.md` 多出"首见版本"列。这类证据说明的是上游为什么写这个函数，与本仓库推断的名字相互独立。
 
+## 7 Rust 内核：提取证据，不还原源码
+
+**对 Rust 内核，本仓库能保证的是"文档引用的函数、字符串和数值确实在这份二进制里"和"场景里看到的行为确实发生过"，不能保证的是"这份描述没有遗漏"。** 编译已经丢掉局部变量、类型和被内联的函数，没有任何产物可以拿来做 AST 全等证明，所以不存在内核的 `recon/`，任何文档都不应把索引称为还原。工具、命令、每种字符串的长度依据和实测的错误率写在 [`../reconstruction/kernel/README.md`](../reconstruction/kernel/README.md)，这里只说明它为什么可信、边界在哪里。
+
+**可用的材料比通常的可执行文件多，因为上游没有剥离符号表。** v0 编码的符号保留完整路径，函数名、所属模块和 trait 都是上游原名，不需要推断；panic 位置给出源文件名；内嵌的 JSON 策略与提示词（RPC 方法的权限表、环境变量默认值、交给模型的说明文字）可以整份取出。`index.mjs` 从中生成函数、直接调用、字符串和数值的索引，只有指针和长度都来自二进制的字符串才算确定，其余单独标记，不能当作完整字符串引用。
+
+**索引由独立的程序核对。** `selftest.mjs` 把指令边界与符号名和 `objdump`、`nm` 比较，`crosscheck.mjs` 只读 `objdump` 与 `readelf` 的文本输出，对照全部已收录函数的调用与字符串；`indexInSync` 从二进制重新生成索引，要求与提交的逐字节相同，并核对文件哈希。`verify_citations.mjs` 核对文档里的内核引用，`mutate_citations.mjs` 注入错误确认它会失败。`kernel/check.sh` 依次运行这些检查和下面的场景，CI 的 `kernel` 任务在每个 PR 上运行它。
+
+**行为结论靠对照场景，不靠静态阅读。** `kernel/scenarios/` 用同样的步骤驱动 v0.10.0 与 v0.9.1，归一化时间与 id 之后逐行比较。这使"与 v0.9.1 相同"成为可以重跑的测量，也反过来测出了 INTERNALS 当时没有写到的 v0.9.1 行为。引擎由脚本程序代替，所以真实 Claude Code、Codex 等如何反应不在证明范围内。
+
+读内核结论时要记住四条局限：索引里没有某个函数，不证明源码里没有，它可能被内联了；一部分间接调用没有目标；字符串和调用说明函数里有什么，不说明先后和条件，次序要看汇编大纲或场景；只分析了 linux-x64-gnu 这一份二进制，macOS、arm64 与 musl 的内核没有核对。所以一条内核结论标 `confirmed` 时，至少有一处索引可核对的引用并且读过大纲，关于次序、时间和并发的还要有场景结果，文中写明是静态还是实测。
+
+新版本内核的分析由 `diff.mjs` 开始：它列出引用了已变函数的文档行、内嵌文档的差异，以及增删改的函数；再重新生成索引、重跑场景。改动一个很小的常量或一个比较方向可能不出现在报告里，这是它与 JavaScript 一侧逐声明 diff 的主要差别。
+
+---
+
 ## 产物地图
 
 | 你想要 | 去哪 |
@@ -265,6 +294,7 @@ esbuild 把每个函数里的参数和局部变量都改成一两个字母，`re
 | **改文档后的快速检查** | `reconstruction/tools/check_docs.sh`（用上一次运行的 `$OUT`，只跑引用与行号检查） |
 | **跟随上游升级** | `reconstruction/tools/bump.sh`（先跑它，再按它打印的顺序跑 `rebuild.sh`） |
 | **每道检查的实测记录** | `reconstruction/VERIFICATION.md` |
+| **Rust 内核的索引、内嵌文档与场景** | `reconstruction/kernel/`：`maps/kernel_symbols.json`、`maps/documents/`、`scenarios/`；查询用 `card.mjs`，全部检查用 `check.sh`，升级从 `diff.mjs` 开始 |
 
 ## 方法可迁移性
 

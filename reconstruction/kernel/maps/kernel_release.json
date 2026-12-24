@@ -1,0 +1,8 @@
+{
+  "package": "@openduo/duoduo-kernel-linux-x64-gnu",
+  "version": "0.10.0",
+  "platform": "linux-x64-gnu",
+  "sha256": "45f41c1a69041947bb0057900e7c76230fa6ebd0efbf2301fb163bebe3cc7480",
+  "buildId": "371bdb7c2143de752238ecdbd66201c3e7994b65",
+  "size": 22426568
+}

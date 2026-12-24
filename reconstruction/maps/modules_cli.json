@@ -63,12 +63,12 @@
     },
     {
       "marker": [
-        "MCP_BRIDGE_SUBCOMMAND",
-        "resolveMcpBridgeCommand",
-        "runMcpBridgeCommand"
+        "formatQuotaReply",
+        "parseUsageCli",
+        "runUsageSubcommand"
       ],
-      "names": 7,
-      "note": "mcp-bridge subcommand, new in v0.9.0: `duoduo mcp-bridge`, spawned by the daemon ACP runtimes (env DUODUO_MCP_SOCKET / DUODUO_MCP_TOKEN) to bridge stdio MCP to the daemon unix socket. First-party: its own error text names `duoduo mcp-bridge`, and the cli entry dispatches command \"mcp-bridge\" to runMcpBridgeCommand."
+      "names": 6,
+      "note": "usage subcommand, new in v0.10.0: `duoduo usage quota [--json]`, the subscription quota per harness. First-party: no installed package exports these names, its help text names `duoduo usage`, it calls the `usage.get` and `session.list` RPC methods and refers to the first-party renderRpcError, and the cli entry dispatches command \"usage\" to runUsageSubcommand. (v0.10.0 dropped the mcp-bridge module; its record is gone with it.)"
     }
   ]
 }

@@ -1,0 +1,38 @@
+{
+  "network": {
+    "port": { "env": "ALADUO_PORT", "fallback": 20233 },
+    "daemon_host": { "env": "ALADUO_DAEMON_HOST", "fallback": "127.0.0.1" }
+  },
+  "sessions": {
+    "max_concurrent_channel": { "env": "ALADUO_SESSION_MAX_CONCURRENT_CHANNEL", "fallback": 10 },
+    "max_concurrent_job": { "env": "ALADUO_SESSION_MAX_CONCURRENT_JOB", "fallback": 6 },
+    "idle_ms": { "env": "ALADUO_SESSION_IDLE_MS", "fallback": 3600000 }
+  },
+  "cadence": { "interval_ms": { "env": "ALADUO_CADENCE_INTERVAL_MS", "fallback": 2220000 } },
+  "transfer": {
+    "notify_unconsumed_hours": { "env": "ALADUO_NOTIFY_UNCONSUMED_HOURS", "fallback": 1 }
+  },
+  "logging": {
+    "log_level": { "env": "ALADUO_LOG_LEVEL", "fallback": "info" },
+    "telemetry_enabled": { "env": "ALADUO_TELEMETRY_ENABLED", "fallback": true }
+  },
+  "sdk": {
+    "permission_mode": { "env": "ALADUO_PERMISSION_MODE", "fallback": "default" },
+    "claude_auth_source": { "env": "ALADUO_CLAUDE_AUTH_SOURCE", "fallback": null },
+    "base_url": { "env": "ANTHROPIC_BASE_URL", "fallback": null },
+    "model_opus_model": { "env": "ANTHROPIC_DEFAULT_OPUS_MODEL", "fallback": null },
+    "model_sonnet_model": { "env": "ANTHROPIC_DEFAULT_SONNET_MODEL", "fallback": null },
+    "model_haiku_model": { "env": "ANTHROPIC_DEFAULT_HAIKU_MODEL", "fallback": null },
+    "api_timeout_ms": { "env": "API_TIMEOUT_MS", "fallback": null },
+    "disable_nonessential_traffic": {
+      "env": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+      "fallback": null
+    }
+  },
+  "paths": {
+    "work_dir": { "env": "ALADUO_WORK_DIR", "fallback": null },
+    "kernel_dir": { "env": "ALADUO_KERNEL_DIR", "fallback": null },
+    "bootstrap_dir": { "env": "ALADUO_BOOTSTRAP_DIR", "fallback": null },
+    "meta_prompt_path": { "env": "ALADUO_META_PROMPT_PATH", "fallback": null }
+  }
+}

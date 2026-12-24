@@ -1,9 +1,18 @@
-# Rebuild the reconstruction from the shipped npm package and run every gate.
+# Two independent jobs: `rebuild` for the JavaScript bundles, `kernel` for the Rust
+# kernel that replaced daemon.js at v0.10.0.
 #
-# The package version is the one maps/pipeline_report.json records, not the
-# latest release: this proves the committed reconstruction and docs against
-# the bundle they claim to describe. A new upstream release is retargeted by
-# hand (CLAUDE.md, "On a version bump").
+# rebuild: rebuild the reconstruction from the shipped npm package and run every gate.
+# The package versions are the ones maps/pipeline_report.json records for each
+# bundle ("packages"), not the latest release: this proves the committed
+# reconstruction and docs against the bundles they claim to describe. The two
+# differ since v0.10.0, when upstream's daemon became a native binary and the
+# daemon reconstruction was frozen (reconstruction/tools/releases.mjs). A new
+# upstream release is retargeted by hand (CLAUDE.md, "On a version bump").
+#
+# kernel: reconstruction/kernel/check.sh on the release that
+# reconstruction/kernel/maps/kernel_release.json records. The index is regenerated from
+# the binary, checked against binutils and against every kernel citation in the docs,
+# and the kernel is started for the scenarios. No model is reached and no login is used.
 #
 # A failure here needs judgement, not a mechanical rewrite — a vanished symbol,
 # a snippet no longer on its line, a new bare line number, committed artifacts
@@ -44,12 +53,16 @@ jobs:
         working-directory: reconstruction/tools
         run: npm ci --no-audit --no-fund
 
-      - name: Install the shipped runtime this repo is reconstructed to
+      - name: Install the shipped release each bundle is reconstructed to
         run: |
-          version=$(node -p 'require("./reconstruction/maps/pipeline_report.json").package.replace(/^v/, "")')
-          echo "reconstructed to @openduo/duoduo@$version"
-          npm install --prefix "$RUNNER_TEMP/pkg" "@openduo/duoduo@$version" --ignore-scripts --no-audit --no-fund
-          echo "PKG=$RUNNER_TEMP/pkg/node_modules/@openduo/duoduo/dist/release" >> "$GITHUB_ENV"
+          for bundle in daemon cli; do
+            version=$(node reconstruction/tools/releases.mjs report reconstruction/maps/pipeline_report.json "$bundle")
+            [ -n "$version" ] || { echo "maps/pipeline_report.json records no release for $bundle"; exit 1; }
+            echo "$bundle is reconstructed to @openduo/duoduo@${version#v}"
+            prefix="$RUNNER_TEMP/pkg-$version"
+            [ -d "$prefix" ] || npm install --prefix "$prefix" "@openduo/duoduo@${version#v}" --ignore-scripts --no-audit --no-fund
+            echo "PKG_${bundle^^}=$prefix/node_modules/@openduo/duoduo/dist/release" >> "$GITHUB_ENV"
+          done
 
       - name: Rebuild and verify (rebuild.sh)
         env:
@@ -77,3 +90,63 @@ jobs:
             ${{ runner.temp }}/out/pipeline_report.json
             ${{ runner.temp }}/out/verdicts.txt
           if-no-files-found: ignore
+
+  kernel:
+    # x64: the index describes the linux-x64-gnu binary. It asks for glibc 2.34; the
+    # install step refuses a runner that has less.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+
+      # binutils: the decoder and cross checks. tmux, script: the console scenario.
+      - name: Install binutils, tmux and script
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends binutils tmux bsdutils
+
+      # The kernel is an optional dependency of @openduo/duoduo, chosen by platform.
+      # v0.9.1 is needed by one scenario, which upgrades from it; the comparison of
+      # every scenario with v0.9.1 is a local run (KERNEL_COMPARE=1).
+      - name: Install the kernel release the index describes, and the last JavaScript daemon
+        run: |
+          kernel=$(node -p 'require("./reconstruction/kernel/maps/kernel_release.json").version')
+          daemon=$(node reconstruction/tools/releases.mjs report reconstruction/maps/pipeline_report.json daemon)
+          for v in "$kernel" "${daemon#v}"; do
+            npm install --prefix "$RUNNER_TEMP/kernel-pkg-$v" "@openduo/duoduo@$v" --include=optional --ignore-scripts --no-audit --no-fund
+          done
+          echo "KERNEL_PKG=$RUNNER_TEMP/kernel-pkg-$kernel" >> "$GITHUB_ENV"
+          echo "KERNEL_PKG_OLD=$RUNNER_TEMP/kernel-pkg-${daemon#v}" >> "$GITHUB_ENV"
+          binary="$RUNNER_TEMP/kernel-pkg-$kernel/node_modules/@openduo/duoduo-kernel-linux-x64-gnu/duoduo-kernel"
+          wants=$(readelf --version-info "$binary" | grep -o 'GLIBC_[0-9.]*' | sort -Vu | tail -1 | cut -d_ -f2)
+          has=$(getconf GNU_LIBC_VERSION | cut -d' ' -f2)
+          echo "$binary asks for glibc $wants, the runner has $has"
+          [ "$(printf '%s\n' "$wants" "$has" | sort -V | head -1)" = "$wants" ]
+
+      - name: Check the kernel index and run the scenarios (check.sh)
+        env:
+          OUT: ${{ runner.temp }}/kernel-out
+        run: bash reconstruction/kernel/check.sh
+
+      # what failed or was skipped comes first in the table, and is annotated as well
+      - name: Summarise verdicts
+        if: always()
+        env:
+          OUT: ${{ runner.temp }}/kernel-out
+        run: |
+          [ -f "$OUT/summary.md" ] || { echo "no kernel verdicts were recorded" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          grep -E '=skipped|not run:' "$OUT/verdicts.txt" | sed 's/^/::warning title=kernel check skipped::/' || true
+
+      - name: Keep the logs and the scenario output
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: kernel-checks
+          path: ${{ runner.temp }}/kernel-out
+          if-no-files-found: ignore
+          retention-days: 14

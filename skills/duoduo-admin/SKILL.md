@@ -1,6 +1,6 @@
 ---
 name: duoduo-admin
-description: "Explain and manage a host-mode duoduo installation after onboarding. Use when the user asks how duoduo works, how stdio/daemon/channel/session fit together, where duoduo stores config and state, how to inspect current setup, how to upgrade duoduo itself, where something lives on disk (kernel_dir, runtime_dir, .env, descriptor.md), how to archive or recover a specific session (`duoduo session archive`, sessions-archive directory, restoring an archived session), or for broad 'configure duoduo' / 'fix my duoduo' requests that haven't narrowed to a specific channel or runtime setting yet. Also trigger for Chinese: 帮我理解 duoduo, duoduo 是怎么工作的, 看看我现在的 duoduo 配置, 帮我管理 duoduo, 升级 duoduo, 升级要注意什么, duoduo 哪个路径存什么, 归档 session, 删掉 session, 恢复归档 session."
+description: "Explain and manage a host-mode duoduo installation after onboarding. Use when the user asks how duoduo works, how stdio/daemon/channel/session fit together, where duoduo stores config and state, how to inspect current setup, how to upgrade duoduo itself, look at or control duoduo from a terminal (`duoduo console`), where something lives on disk (kernel_dir, runtime_dir, .env, descriptor.md), how to archive or recover a specific session (`duoduo session archive`, sessions-archive directory, restoring an archived session), or for broad 'configure duoduo' / 'fix my duoduo' requests that haven't narrowed to a specific channel or runtime setting yet. Also trigger for Chinese: 帮我理解 duoduo, duoduo 是怎么工作的, 看看我现在的 duoduo 配置, 帮我管理 duoduo, 在终端里看多多, 升级 duoduo, 升级要注意什么, duoduo 哪个路径存什么, 归档 session, 删掉 session, 恢复归档 session."
 ---
 
 # Duoduo Admin
@@ -24,14 +24,20 @@ mental model of duoduo.
 Keep the explanation concrete and filesystem-first.
 
 - `stdio` is the default direct operator surface after onboarding.
+- `duoduo console` (0.10+) is a second terminal surface: switch between and
+  watch sessions, send them notes, read jobs, history and usage. When the user
+  wants to look at, talk to or control duoduo from a terminal, read
+  [references/console.md](references/console.md).
 - `duoduo daemon ...` manages the long-lived runtime process.
 - `duoduo channel ...` manages installable external channel plugins.
 - `~/.config/duoduo/.env` is the persistent host-mode settings file.
 - `kernel/config/<kind>.md` stores per-channel-kind defaults and kind prompts.
 - `var/channels/<channel_id>/descriptor.md` stores per-channel-instance
   overrides and instance prompts.
-- The host daemon is a detached background process. Updating package files alone
-  does not replace the running process.
+- macOS uses launchd. Other hosts start a detached process. A package update
+  takes effect when the daemon restarts. For a native distribution or a
+  separately selected executable, check the [host selection rules](references/host-mode-map.md#optional-native-daemon)
+  before upgrading or restarting.
 - Re-opening `duoduo` from the same real workspace path re-attaches the same
   stdio session key instead of creating a brand-new conversation surface.
 
@@ -134,6 +140,9 @@ bare `duoduo` interactive use works without any of them.
   `ALADUO_CLAUDE_AUTH_SOURCE`) instead of prompting. If those are missing, it exits with code 2 and prints
   the full env-var recipe on stderr — forward that recipe to the
   caller rather than guessing.
+  On native builds, interactive setup warns if Claude Code is unavailable.
+  The wizard can finish. Check `CLAUDE_CODE_EXECUTABLE` or restore the
+  optional Claude platform package before using Claude sessions.
 - **`DUODUO_NODE_BIN` env**: when set, the `duoduo` bash wrapper
   uses that absolute path instead of resolving `node` via PATH.
   Use this when a caller environment resets PATH (`bash -lc` in
@@ -146,31 +155,42 @@ bare `duoduo` interactive use works without any of them.
   of silence. The message carries the original error and suggests
   `DISABLE_ADAPTIVE=1 DISABLE_THINKING=1 DISABLE_INTERLEAVED_THINKING=1 MAX_THINKING_TOKENS=0`
   in `~/.config/duoduo/.env` as the common workaround.
-- **`duoduo session archive <session_key>`**: archives every
-  durable artifact of one session in one call
-  (session dir, ingress snapshots, outbox records, channel
-  descriptor). "Archive" literally — nothing is deleted, everything
-  moves to `var/<kind>-archive/` where the operator can `mv` it
-  back. Refuses when the target has a live actor; cancel it first
-  via `/cancel`. This is the right tool when the dashboard shows a
-  session that should no longer exist (e.g. after a channel reset)
-  or when you want a clean slate for one specific session without
-  touching the rest of the runtime. The
+- **`duoduo session archive <session_key>`** moves a session directory,
+  ingress snapshots and matching outbox records to `var/<kind>-archive/`.
+  Nothing is deleted. The chat keeps its settings, and its next message
+  starts a new session (before 0.10.0 the settings were archived too).
+  If a previous archive exists, check the timestamped entries before
+  restoring; if the session has started over since, move its new directory
+  aside first.
+  It refuses the main session (`main`: use `/clear`, or give the role to
+  another session first) and one that is running a turn or has unread input
+  (`active`: let queued work finish, or `/cancel` a turn you intend to stop).
+  If the native daemon reports that a link target would change, keep
+  the original session in place. Check the session directory, its
+  `state.json` and the archive location for links that depend on a path
+  the archive would move.
+  Native housekeeping runs on the regular cadence, first after a full
+  interval (37 minutes by default). It keeps the live outbox records and
+  replay log while a session link or the sessions directory link is broken.
+  To keep the session, restore the target and leave the link in place.
+  If the live name is gone and an archive exists, the next sweep can
+  delete sent and failed records and the replay log. Older TypeScript
+  daemons can do this even while a broken link remains. Both keep
+  pending replies.
+  Use this command to retire a stale dashboard session or to start one
+  session afresh without touching the rest of the runtime. The
   `reset-feishu-session.sh` script in `duoduo-channel-admin` drives
   this CLI; read that script as a worked example if you need to
   batch-archive per channel.
 - **Runtime selection**: Claude, Codex, Grok, Agy, and Pi are peer
   runtimes. Claude is the default when no runtime is declared; a
-  declared runtime duoduo does not know is refused, not replaced by a fallback. Codex,
-  Grok and Agy (`runtime: codex|grok|agy`, or `ALADUO_DEFAULT_RUNTIME`) have
-  **no silent Claude fallback** — install the CLI and have the owner sign
-  in; an unavailable runtime refuses the turn, and
-  sending the message again after fixing it is enough. Adding one to a
-  host: "Adding a runtime to this host" in `duoduo-runtime-admin`. Pi ships inside duoduo (nothing to
-  install, always available) with the same no-silent-fallback posture:
-  every pi session needs a model pointer (`provider/modelId` via job
-  frontmatter, `/model`, or partition frontmatter) and fails actionably
-  without one. Use `ALADUO_DEFAULT_RUNTIME=codex`, `=grok`, `=agy`, or `=pi`
+  declared runtime duoduo does not know is refused. For Codex, Grok,
+  Agy and Pi, check that the daemon can find the user's chosen CLI.
+  A failed check never routes the turn to Claude. See "Adding a runtime
+  to this host" in `duoduo-runtime-admin`. Pi is listed only when
+  `pi --version` succeeds at startup. Each Pi session needs a model
+  selected as `provider/modelId` in runtime settings, `/model`, job
+  frontmatter, or partition frontmatter. Use `ALADUO_DEFAULT_RUNTIME=codex`, `=grok`, `=agy`, or `=pi`
   only for an intentional global default change. A session is bound
   to the runtime that owns its conversation: changing only the runtime
   refuses the session's next turn. Switch with `/clear` first, then

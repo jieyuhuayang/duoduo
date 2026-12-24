@@ -1,18 +1,18 @@
 {
   "bundle": "cli",
-  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.9.1/cli.pretty.js",
-  "helper": "Ud",
+  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.10.0/cli.pretty.js",
+  "helper": "xd",
   "helperCandidates": {
-    "Ud": 8
+    "xd": 8
   },
   "blockCount": 8,
-  "namesInBlocks": 51,
-  "distinctNamesInBlocks": 51,
+  "namesInBlocks": 49,
+  "distinctNamesInBlocks": 49,
   "entryExportCount": 20,
   "blocks": [
     {
       "index": 0,
-      "line": 24498,
+      "line": 22207,
       "count": 16,
       "marker": [
         "PLIST_LABEL",
@@ -38,27 +38,27 @@
         "withProgramArguments"
       ],
       "mangled": [
-        "$B",
-        "zZ",
-        "Wf",
-        "th",
-        "KF",
-        "WF",
-        "Mu",
-        "JF",
-        "eR",
-        "jB",
-        "VF",
-        "XB",
-        "ZB",
-        "zF",
-        "a1",
-        "qF"
+        "MN",
+        "W$",
+        "Lf",
+        "x_",
+        "cF",
+        "lF",
+        "vu",
+        "uF",
+        "UN",
+        "xN",
+        "aF",
+        "kN",
+        "FN",
+        "dF",
+        "JS",
+        "AF"
       ]
     },
     {
       "index": 1,
-      "line": 25657,
+      "line": 23381,
       "count": 6,
       "marker": [
         "defaultCallerVerdict",
@@ -74,17 +74,17 @@
         "runSessionSubcommand"
       ],
       "mangled": [
-        "sR",
-        "Mee",
-        "xee",
-        "kee",
-        "Lee",
-        "QYe"
+        "qN",
+        "Lj",
+        "Mj",
+        "xj",
+        "wj",
+        "yHe"
       ]
     },
     {
       "index": 2,
-      "line": 68332,
+      "line": 66048,
       "count": 7,
       "marker": [
         "jobHelp",
@@ -101,18 +101,18 @@
         "runJobSubcommand"
       ],
       "mangled": [
-        "X9",
-        "w_e",
-        "x_e",
-        "L_e",
-        "M_e",
-        "Rb",
-        "zrt"
+        "R9",
+        "Hfe",
+        "qfe",
+        "Yfe",
+        "Vfe",
+        "Uh",
+        "Jet"
       ]
     },
     {
       "index": 3,
-      "line": 68582,
+      "line": 66286,
       "count": 8,
       "marker": [
         "dashboardHelp",
@@ -130,33 +130,59 @@
         "viewerLimitWarning"
       ],
       "mangled": [
-        "t5",
-        "G_e",
-        "H_e",
-        "W_e",
-        "q_e",
-        "K_e",
-        "Zrt",
-        "Y_e"
+        "b9",
+        "Jfe",
+        "zfe",
+        "Zfe",
+        "Xfe",
+        "epe",
+        "Zet",
+        "$fe"
       ]
     },
     {
       "index": 4,
-      "line": 68910,
-      "count": 1,
+      "line": 66477,
+      "count": 6,
       "marker": [
-        "runPromptsSubcommand"
+        "NO_QUOTA_REPORTS",
+        "formatQuotaReply",
+        "lookupSessionAliases"
       ],
       "names": [
-        "runPromptsSubcommand"
+        "NO_QUOTA_REPORTS",
+        "formatQuotaReply",
+        "lookupSessionAliases",
+        "parseUsageCli",
+        "runUsageSubcommand",
+        "usageHelp"
       ],
       "mangled": [
-        "tit"
+        "ope",
+        "Ape",
+        "lpe",
+        "ipe",
+        "rtt",
+        "Q9"
       ]
     },
     {
       "index": 5,
-      "line": 70900,
+      "line": 66702,
+      "count": 1,
+      "marker": [
+        "runPromptsSubcommand"
+      ],
+      "names": [
+        "runPromptsSubcommand"
+      ],
+      "mangled": [
+        "stt"
+      ]
+    },
+    {
+      "index": 6,
+      "line": 70813,
       "count": 1,
       "marker": [
         "runMemoryCommand"
@@ -165,41 +191,13 @@
         "runMemoryCommand"
       ],
       "mangled": [
-        "Pst"
-      ]
-    },
-    {
-      "index": 6,
-      "line": 71385,
-      "count": 7,
-      "marker": [
-        "MCP_BRIDGE_SOCKET_ENV",
-        "MCP_BRIDGE_SUBCOMMAND",
-        "MCP_BRIDGE_TOKEN_ENV"
-      ],
-      "names": [
-        "MCP_BRIDGE_SOCKET_ENV",
-        "MCP_BRIDGE_SUBCOMMAND",
-        "MCP_BRIDGE_TOKEN_ENV",
-        "resolveMcpBridgeCommand",
-        "runMcpBridge",
-        "runMcpBridgeCommand",
-        "sessionMcpBridgeEntry"
-      ],
-      "mangled": [
-        "Zb",
-        "K5",
-        "eQ",
-        "Zhe",
-        "eCe",
-        "$st",
-        "Kst"
+        "Zst"
       ]
     },
     {
       "index": 7,
-      "line": 71701,
-      "count": 5,
+      "line": 71410,
+      "count": 4,
       "marker": [
         "SpineCommandError",
         "executeSpine",
@@ -209,38 +207,36 @@
         "SpineCommandError",
         "executeSpine",
         "parseSpineArgs",
-        "runSpineCommand",
-        "spineParamsToArgs"
+        "runSpineCommand"
       ],
       "mangled": [
-        "BT",
-        "pCe",
-        "fCe",
-        "oot",
-        "Aot"
+        "yT",
+        "hCe",
+        "_Ce",
+        "uot"
       ]
     }
   ],
   "entryExports": {
-    "channelVerbInSession": "jot",
-    "defaultExistingDaemonChoice": "QCe",
-    "inferOnboardConfigFromProbe": "Mot",
-    "isDetachedRestartWorker": "Vot",
-    "isDetachedUpgradeWorker": "Yot",
-    "isInstallTargetFilePath": "Oot",
-    "main": "Zot",
-    "parseExistingDaemonChoice": "Lot",
-    "parseLogsArgs": "Pot",
-    "parseRestartArgs": "Uot",
-    "parseRootCli": "wot",
-    "parseUpgradeArgs": "Kot",
-    "printHelp": "vCe",
-    "readCliPackageVersion": "xot",
-    "readOption": "tC",
-    "reasonlessRestartRefusal": "Got",
-    "renderChannelNotInstalled": "Xot",
-    "restartWakeReport": "Hot",
-    "runDeclaredChannelVerb": "bCe",
-    "runUpgradeChannelPhase": "Jot"
+    "channelVerbInSession": "rat",
+    "defaultExistingDaemonChoice": "MCe",
+    "inferOnboardConfigFromProbe": "Got",
+    "isDetachedRestartWorker": "$ot",
+    "isDetachedUpgradeWorker": "zot",
+    "isInstallTargetFilePath": "Fot",
+    "main": "sat",
+    "parseExistingDaemonChoice": "Pot",
+    "parseLogsArgs": "Wot",
+    "parseRestartArgs": "qot",
+    "parseRootCli": "Uot",
+    "parseUpgradeArgs": "Zot",
+    "printHelp": "xCe",
+    "readCliPackageVersion": "Hot",
+    "readOption": "Xh",
+    "reasonlessRestartRefusal": "Kot",
+    "renderChannelNotInstalled": "iat",
+    "restartWakeReport": "Jot",
+    "runDeclaredChannelVerb": "LCe",
+    "runUpgradeChannelPhase": "eat"
   }
 }

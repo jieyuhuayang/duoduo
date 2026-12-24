@@ -26,7 +26,7 @@ LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RECON="$(cd "$LIB_DIR/.." && pwd)"
 TOOLS="$RECON/tools"
 OUT="${OUT:-$RECON/.build}"
-PKG="${PKG:-/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release}"
+PKG="${PKG_DAEMON:-${PKG:-/tmp/duoduo-pkg/node_modules/@openduo/duoduo/dist/release}}"
 TRACED="${TRACED:-$PKG/daemon.traced.js}"
 # each scenario gets its own TCP port (20300 + its number) so scenarios can run
 # side by side; ALADUO_PORT in the environment overrides it

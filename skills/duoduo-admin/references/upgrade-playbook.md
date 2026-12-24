@@ -4,6 +4,7 @@ Contents:
 
 - [Upgrading from inside a session (read this first if you are an agent)](#upgrading-from-inside-a-session-read-this-first-if-you-are-an-agent)
 - [One-line summary](#one-line-summary)
+- [Native daemon upgrades](#native-daemon-upgrades)
 - [Step 1 — Preflight (accelerator)](#step-1--preflight-accelerator)
 - [Step 2 — Pick the branch](#step-2--pick-the-branch)
 - [SDK architecture change landing in v0.5](#sdk-architecture-change-landing-in-v05)
@@ -19,6 +20,7 @@ Contents:
 - [Changes landing in v0.8.9](#changes-landing-in-v089)
 - [Changes landing in v0.8.10](#changes-landing-in-v0810)
 - [Changes landing in v0.9.1](#changes-landing-in-v091)
+- [Claude Code on native daemon builds](#claude-code-on-native-daemon-builds)
 - [Stdio output behavior in v0.5.3](#stdio-output-behavior-in-v053)
 - [Subconscious prompts are NOT auto-upgraded](#subconscious-prompts-are-not-auto-upgraded)
 - [Step 2.5 — Refresh these skills (they do NOT come with the upgrade)](#step-25--refresh-these-skills-they-do-not-come-with-the-upgrade)
@@ -66,7 +68,8 @@ Running from a terminal, over SSH, or from DuoduoManager? None of this applies
 
 ## One-line summary
 
-Standard upgrade is two commands:
+For a native distribution, check [platform compatibility](#native-daemon-upgrades)
+before installing. The standard upgrade uses two commands.
 
 ```bash
 npm install -g @openduo/duoduo@latest
@@ -80,9 +83,48 @@ the upgraded daemon — the bot accepts messages and answers none. See
 "Transport change landing in v0.7.0" below; that section is mandatory
 reading for this upgrade, not a footnote.
 
-The rest of this playbook only matters when (a) the user is crossing
-the v0.5 boundary AND has a Feishu channel, or (b) something goes
-wrong and we need to fall back to first-principles.
+### Native daemon upgrades
+
+Before upgrading to a native distribution, check the [supported platforms](host-mode-map.md#optional-native-daemon).
+On macOS, proceed only on Apple Silicon with arm64 Node. Skip the native
+upgrade on Intel Macs or when Node runs as x64 under Rosetta.
+
+For the first switch from TypeScript, record the runtime directory and
+follow the [first native startup checks](../../duoduo-runtime-admin/SKILL.md#first-native-startup).
+An abrupt stop can leave a writer record or local socket behind. Never
+remove either while the owner or a pending supervisor restart is uncertain.
+
+Keep optional dependencies enabled. A native distribution installs the
+matching kernel with the CLI. If lifecycle scripts are disabled, an older
+CLI such as v0.9.0 can stop a working daemon even when the kernel is
+missing. In that case, install the new package in the prefix that owns
+the current CLI, then run the restart command with the **new** CLI.
+Check `duoduo daemon status` even if the upgrade reports success.
+
+If the CLI says the daemon had not answered a health check yet, the
+restart was issued. The command exits with status 0 and tries any
+requested `--wake`. A slow start and an immediate crash can produce
+the same message. Check `duoduo daemon status` for the expected version,
+inspect `duoduo daemon logs` and check whether the wake succeeded.
+Avoid a second restart while startup is still in progress.
+
+For other restart outcomes, the native CLI checks health after restoring
+channels. An unavailable previously running or managed daemon makes the
+upgrade fail. If the old daemon still answers, the command can exit
+successfully with a restart warning. An intentionally stopped daemon stays
+stopped. For a detached upgrade, check the worker log for the result.
+
+On macOS, when a 0.9.x CLI runs the upgrade, launchd keeps starting the
+daemon through Node. After the daemon is healthy, run
+`duoduo daemon restart -r "start the kernel directly"` once with the new CLI.
+Upgrade the Feishu channel together with the daemon.
+
+If validation fails, leave the running daemon alone and restore the
+matching packages. To roll back after a switch, stop the new daemon,
+restore the previous CLI package and its dependencies in the same prefix,
+then start the daemon and verify status. Preserve any
+[operator-selected executable](host-mode-map.md#optional-native-daemon)
+that the previous installation used.
 
 ### Prefer `duoduo upgrade` where it is available
 
@@ -104,8 +146,8 @@ not: if duoduo was installed outside npm's default global prefix (the
 DuoduoManager menubar app does exactly this), the manual command
 installs a second copy elsewhere, leaves the running binary untouched,
 restarts the old daemon, and reports success. It also fills in the
-restart reason from the version it actually resolved, and waits for
-the new daemon to pass a health check instead of assuming it booted.
+restart reason from the version it actually resolved, and checks
+whether the daemon answers after restart.
 
 From v0.7.0 on it **also upgrades the channel plugins** — installing
 each one, restarting the daemon, then bringing the channels back, in an
@@ -469,7 +511,7 @@ forgot to reinstall a channel", and it repeats until fixed.
 
 Two more consequences worth stating before someone trips on them:
 
-- **`ALADUO_DAEMON_HOST` changed meaning.** It no longer moves the main
+- **`ALADUO_DAEMON_HOST` on v0.7 through v0.9.** It no longer moves the main
   port. The read-only port is pinned to loopback regardless. The
   variable now selects the bind address of the optional remote
   listener, which refuses to start unless `ALADUO_REMOTE_PORT` and a
@@ -734,7 +776,7 @@ The daemon refuses every share start while another tailcat version is on
 its PATH. Install route and the owner / public link kinds:
 `duoduo-runtime-admin` → "Remote Dashboard".
 
-**A rotated remote token takes effect at the next restart.** The daemon now
+**On v0.8.10 through v0.9 a rotated remote token takes effect at restart.** The daemon now
 reads `ALADUO_DAEMON_TOKEN` from `~/.config/duoduo/.env` even when its
 launchd entry carries an older copy. On a host that ran
 `duoduo daemon token new` earlier, the restart in this upgrade can turn
@@ -817,6 +859,52 @@ per-chat state under that directory, not `~/.aladuo`.
 node files git already tracks and leaves the commit to the
 `memory-committer` partition. Recovery: `duoduo-runtime-admin` →
 `references/memory-cli.md`.
+
+## Archiving and `/setup` (0.10 onward)
+
+No action is needed; tell the user what differs:
+
+- `duoduo session archive` leaves the chat's settings in place, so the next
+  message starts a new session instead of asking for setup. It refuses the main
+  session. To unbind a Feishu chat, use the reset script of
+  `duoduo-channel-admin`; the copy shipped before 0.10 does not move the
+  settings on a 0.10 daemon, so update the skill with duoduo.
+- `/setup` in a bound group can change the project and the runtime, not only
+  the mention rule. The kernel and the Feishu channel must be upgraded together.
+
+## Local management on native daemon builds (0.10 onward)
+
+Check whether any clients manage this host through its optional TCP
+listener before upgrading. They will lose that connection at restart.
+Use the local CLI on the daemon host. Local channel connections and
+dashboard sharing continue to work.
+
+The native daemon warns about `ALADUO_DAEMON_HOST` and `ALADUO_REMOTE_PORT`,
+ignores both and starts locally. It leaves the settings file untouched.
+The CLI no longer creates daemon tokens. Keep existing client credentials
+if this machine also connects to a pre-0.10 daemon.
+
+## Claude Code on native daemon builds
+
+The native kernel uses its matching Claude platform dependency by
+default. A separate Claude Code installation only takes precedence
+when selected with `CLAUDE_CODE_EXECUTABLE`. A broken override stops
+selection. Keep the existing authentication and session binding.
+No `/clear` is needed.
+
+For a global npm installation, `duoduo upgrade <installed-version>`
+requests the same duoduo version and lets npm resolve a newer compatible
+Claude patch. Substitute the exact installed version to keep the core
+and kernel unchanged. The unqualified `duoduo upgrade` follows the
+default tag and can also upgrade duoduo. A running Claude process keeps
+its current executable until it exits. An explicit override continues
+to select that installation.
+
+If the daemon cannot find Claude Code, check the override, the service
+environment and the optional platform package. After correcting the
+installation, resend any message marked as unexecuted. An unstarted
+one-time job stays scheduled. See the Claude Code entry in
+[runtime settings](../../duoduo-runtime-admin/references/runtime-settings.md).
 
 ## Stdio output behavior in v0.5.3
 
@@ -954,14 +1042,10 @@ Fall back to first-principles diagnosis:
 
 - Daemon won't start: check `duoduo daemon logs` for the first
   stack trace.
-- Restart or upgrade reports a health-check timeout: this is not by
-  itself a failed upgrade, and the CLI cannot tell you which of the two
-  causes it was. Check the real state (`duoduo daemon status`) before
-  retrying anything. From v0.8.0 the daemon log separates them for you:
-  shutting down waits for turns that are already running, and if a turn
-  outlasts that wait the log says so and names the sessions it stopped
-  waiting for. See that line and a session was mid-turn; see no such
-  line and the daemon was simply slow to boot.
+- After a health-check timeout, check `duoduo daemon status` and
+  `duoduo daemon logs` before retrying. From v0.8.0 the log names sessions
+  that kept shutdown waiting. Also check the replacement's startup log
+  for errors. See [native daemon upgrades](#native-daemon-upgrades).
 - Channel won't start: `duoduo channel <kind> logs`.
 - Feishu-specific symptoms after upgrade: route to
   `duoduo-channel-admin` → `references/diagnose-feishu.md`.
