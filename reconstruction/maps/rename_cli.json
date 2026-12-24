@@ -110,5 +110,7 @@
   "UCe": "spawnDetachedCliWorker",
   "es": "resolveDaemonTransport",
   "ZS": "isDescendantOfPid",
-  "jot": "handOffUpgradeToDetachedWorker"
+  "jot": "handOffUpgradeToDetachedWorker",
+  "TF": "resolveDaemonLogFilePath",
+  "rj": "readDaemonLogTail"
 }

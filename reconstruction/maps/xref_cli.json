@@ -1,8 +1,8 @@
 {
  "bundle": "cli",
  "version": "v0.10.0",
- "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.10.0/cli.pretty.js",
- "symbolCount": 112,
+ "source": "/tmp/main/p59/beautified/v0.10.0/cli.pretty.js",
+ "symbolCount": 114,
  "counts": {
   "env": 3,
   "logPrefixes": 0,
@@ -1746,6 +1746,29 @@
     "unknown"
    ]
   },
+  "readDaemonLogTail": {
+   "mangled": "rj",
+   "line": 23030,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "resolveDaemonLogFilePath"
+   ],
+   "refsUnnamed": [
+    "ZGe",
+    "eHe"
+   ],
+   "refBy": [
+    "runDaemonCommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
+  },
   "readOption": {
    "mangled": "Xh",
    "line": 78742,
@@ -2355,6 +2378,29 @@
     "target"
    ]
   },
+  "resolveDaemonLogFilePath": {
+   "mangled": "TF",
+   "line": 23027,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "oi",
+    "wl",
+    "z$"
+   ],
+   "refBy": [
+    "readDaemonLogTail",
+    "runDaemonCommand"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
+  },
   "resolveDaemonTransport": {
    "mangled": "es",
    "line": 22038,
@@ -2790,8 +2836,10 @@
     "isPlistReloadNeededForRestart",
     "parseLogsArgs",
     "parseRestartArgs",
+    "readDaemonLogTail",
     "readOption",
     "reasonlessRestartRefusal",
+    "resolveDaemonLogFilePath",
     "resolveDaemonTransport",
     "restartDaemonWithReason",
     "restartWakeReport",
@@ -2804,12 +2852,10 @@
     "FCe",
     "F_",
     "Fa",
-    "TF",
     "X$",
     "ej",
     "nj",
     "oi",
-    "rj",
     "vo",
     "x5",
     "xa",
@@ -6387,6 +6433,7 @@
    "kind": "function",
    "usedBy": [
     "loadPlist",
+    "resolveDaemonLogFilePath",
     "resolveDaemonTransport",
     "runDaemonCommand",
     "runSpineCommand",
@@ -6452,6 +6499,17 @@
     "runUpgradeCommand"
    ]
   },
+  "wl": {
+   "line": 22495,
+   "kind": "function",
+   "usedBy": [
+    "isPlistReloadNeededForRestart",
+    "resolveDaemonLogFilePath",
+    "restartDaemonWithReason",
+    "startDaemonIfNotHealthy",
+    "stopRunningDaemon"
+   ]
+  },
   "$S": {
    "line": 23069,
    "kind": "var (uninitialised)",
@@ -6480,16 +6538,6 @@
     "runDaemonCommand",
     "runKernelTerminalCommand",
     "runUpgradeCommand"
-   ]
-  },
-  "wl": {
-   "line": 22495,
-   "kind": "function",
-   "usedBy": [
-    "isPlistReloadNeededForRestart",
-    "restartDaemonWithReason",
-    "startDaemonIfNotHealthy",
-    "stopRunningDaemon"
    ]
   },
   "xa": {
@@ -6731,6 +6779,14 @@
     "stopRunningDaemon"
    ]
   },
+  "z$": {
+   "line": 22503,
+   "kind": "function",
+   "usedBy": [
+    "resolveDaemonLogFilePath",
+    "startDaemonAsDetachedProcess"
+   ]
+  },
   "_5": {
    "line": 71120,
    "kind": "function",
@@ -6869,6 +6925,13 @@
    "kind": "var",
    "usedBy": [
     "runUpgradeCommand"
+   ]
+  },
+  "eHe": {
+   "line": 23047,
+   "kind": "async function",
+   "usedBy": [
+    "readDaemonLogTail"
    ]
   },
   "ej": {
@@ -7263,13 +7326,6 @@
     "runSessionNotifyCommand"
    ]
   },
-  "rj": {
-   "line": 23030,
-   "kind": "async function",
-   "usedBy": [
-    "runDaemonCommand"
-   ]
-  },
   "Rj": {
    "line": 23896,
    "kind": "async function",
@@ -7303,13 +7359,6 @@
    "kind": "var",
    "usedBy": [
     "initDaemonSupervisorModule"
-   ]
-  },
-  "TF": {
-   "line": 23027,
-   "kind": "function",
-   "usedBy": [
-    "runDaemonCommand"
    ]
   },
   "ti": {
@@ -7522,13 +7571,6 @@
     "parseUpgradeArgs"
    ]
   },
-  "z$": {
-   "line": 22503,
-   "kind": "function",
-   "usedBy": [
-    "startDaemonAsDetachedProcess"
-   ]
-  },
   "Z4": {
    "line": 428,
    "kind": "var",
@@ -7548,6 +7590,13 @@
    "kind": "async function",
    "usedBy": [
     "stopRunningDaemon"
+   ]
+  },
+  "ZGe": {
+   "line": 23069,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "readDaemonLogTail"
    ]
   },
   "zHe": {

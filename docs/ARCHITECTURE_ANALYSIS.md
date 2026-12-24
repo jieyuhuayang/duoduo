@@ -309,7 +309,7 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 健康检查超时的 macOS 重启不删除原因文件，daemon 起来之后仍会送达 `--wake`；其他情形的失败会丢弃它，cli 打印 `--wake was dropped` 并给出手工补发的命令（`cli:restartWakeReport (Jot)`）。装了可选包 `@openduo/duoduo-launcher-darwin` 时，launchd 经 DuoDuo.app 里的启动器启动内核，macOS 的隐私提示与"完全磁盘访问"列表里显示的是 DuoDuo；`daemon status` 的 `launcher:` 一行给出启动器路径，没有时为 `none (launchd starts the kernel directly)`。`daemon start` 可以经 SSH 执行，但要有人登录着这台 Mac 的桌面。由于标签对每个用户固定，在 macOS 上用改过的 `HOME` 运行 `duoduo daemon start|stop|restart` 仍会操作本机真实的 daemon。
 
-`duoduo daemon logs [--lines N]` 显示最后 N 行，默认 200 行，并先打印所读的文件：Linux 上是 `run/daemon-supervisor.log`（confirmed，实测），macOS 上是 launchd 写的 `run/daemon.stderr.log`（未证实推测，静态阅读）。日志文件不轮转。
+`duoduo daemon logs [--lines N]` 显示最后 N 行，默认 200 行，并先打印所读的文件：Linux 上是 `run/daemon-supervisor.log`（confirmed，实测），macOS 上是 launchd 写的 `run/daemon.stderr.log`（confirmed，静态阅读，未在 macOS 上实测）。按平台选文件的是 `cli:resolveDaemonLogFilePath (TF)`，macOS 一支返回 `daemonStderrLogPath`（`cli:resolveDaemonLogFilePath`）；取末尾若干行的是 `cli:readDaemonLogTail (rj)`。日志文件不轮转。
 
 ### 5.3 升级与刷新分区提示词
 

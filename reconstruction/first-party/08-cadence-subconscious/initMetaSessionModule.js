@@ -29,7 +29,7 @@ var X0t, initMetaSessionModule = N(() => {
     initLogLevelModule();
     initDrainRecordModule();
     initSubconsciousPlaylistModule();
-    Da();
+    initPackageRootModule();
     initPartitionRunStateModule();
     X0t = new Set(["gradient-distiller", "intuition-weaver"])
 });

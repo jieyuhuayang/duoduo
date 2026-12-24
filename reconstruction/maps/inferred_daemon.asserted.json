@@ -136,6 +136,7 @@
   "logWarnMessage": "first-party only through a name asserted by hand, which is no evidence: its module (lines 32006-32083) holds parseEnvBooleanFlag (asserted by hand, allow-unproven)",
   "lookupInjectionPrompt": "no reference evidence either way; position: first-party region (nearest export block above: @86718 createOutboxDeliveryManager)",
   "lookupOutboxByIdIndexEntry": "no reference evidence either way; position: above every export block",
+  "lookupWorkerToolContext": "first-party only through a name asserted by hand, which is no evidence: its module (lines 56976-56992) holds issueWorkerToolContextToken (asserted by hand, allow-unproven)",
   "mapClaudeResultToDrainUsage": "no reference evidence either way; position: VENDOR region (nearest export block above: @54406 $brand, $input)",
   "memoizeIndexLoad": "no reference evidence either way; position: above every export block",
   "mergeKernelGitignoreEntries": "first-party only through a name asserted by hand, which is no evidence: its module (lines 68938-69038) refers to the module at lines 31903-31980 (parseEnvBooleanFlag)",

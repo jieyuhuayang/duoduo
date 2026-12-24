@@ -2,7 +2,7 @@
 
 下表把 esbuild `--minify` 后的短标识符映射回**真实原名**。名字来源：`__export()` 助手保留的导出符号名（权威）+ 少量逆向推断的内部函数名（标注 *inferred*；其中标注 *published source* 的名字是上游在同作者的公开源码包里的拼写，由 `maps/published_cli.json` 记录；标注 *historical export* 的名字是上游在旧版本 `__export` 块里的拼写，经版本配对追到本版本，由 `maps/historical_cli.json` 记录）。“原行号”指反混淆后的 `cli.pretty.js`。
 
-共 112 个一等公民符号，覆盖 1 个子系统。基于 `@openduo/duoduo` v0.10.0。
+共 114 个一等公民符号，覆盖 1 个子系统。基于 `@openduo/duoduo` v0.10.0。
 
 ## all
 
@@ -48,6 +48,8 @@
 | `HN` | `stopRunningDaemon` | inferred | 22745 |
 | `SF` | `restartDaemonWithReason` | inferred | 22928 |
 | `tj` | `notifyRestartWakeTargets` | inferred | 22977 |
+| `TF` | `resolveDaemonLogFilePath` | inferred | 23027 |
+| `rj` | `readDaemonLogTail` | inferred | 23030 |
 | `yF` | `initDaemonSupervisorModule` | inferred | 23069 |
 | `ZS` | `isDescendantOfPid` | inferred | 23124 |
 | `qN` | `defaultCallerVerdict` | __export | 23392 |

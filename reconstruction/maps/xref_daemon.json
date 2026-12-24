@@ -2,14 +2,14 @@
  "bundle": "daemon",
  "version": "v0.9.1",
  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.9.1/daemon.pretty.js",
- "symbolCount": 956,
+ "symbolCount": 962,
  "counts": {
   "env": 30,
   "logPrefixes": 42,
   "dotted": 94,
   "paths": 250,
-  "strings": 2875,
-  "unnamedUsed": 635
+  "strings": 2882,
+  "unnamedUsed": 631
  },
  "symbols": {
   "AGY_JOBS_SERVER_NAME": {
@@ -867,6 +867,7 @@
     "computeDedupKey",
     "createSpineEvent",
     "enqueueSessionInboxLine",
+    "ensureIngestChannelDescriptor",
     "findOutboxRecordByEventId",
     "isVoidRuntimeSession",
     "loadRegistryDedupStore",
@@ -880,8 +881,7 @@
     "writeVoidSessionOutboxRecord"
    ],
    "refsUnnamed": [
-    "Ju",
-    "Lpe"
+    "Ju"
    ],
    "refBy": [
     "ingestChannelCommand",
@@ -2785,6 +2785,30 @@
    "dotted": [],
    "paths": [],
    "strings": []
+  },
+  "buildUninterpretableArgError": {
+   "mangled": "K6",
+   "line": 66090,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "parseManageJobBooleanArg",
+    "parseManageJobPromptMode",
+    "parseManageJobStringListArg"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    " Send the whole create call again with every argument.",
+    " has a value this tool cannot interpret: ",
+    ". No job was created. "
+   ]
   },
   "buildWorkerToolSpecs": {
    "mangled": "nN",
@@ -6008,6 +6032,7 @@
     "logTraceMessage",
     "logWarnMessage",
     "lookupOutboxByIdIndexEntry",
+    "lookupWorkerToolContext",
     "normalizeReturnMask",
     "openDashboardShareListener",
     "openPublicShareListener",
@@ -6060,7 +6085,6 @@
    "refsUnnamed": [
     "An",
     "DCe",
-    "Fbe",
     "Lbe",
     "Mr",
     "ORt",
@@ -9729,6 +9753,37 @@
    "paths": [],
    "strings": []
   },
+  "ensureIngestChannelDescriptor": {
+   "mangled": "Lpe",
+   "line": 88240,
+   "kind": "async function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [
+    "isValidChannelId",
+    "logWarnMessage"
+   ],
+   "refsUnnamed": [
+    "Kot",
+    "ipe",
+    "qr"
+   ],
+   "refBy": [
+    "appendBeforeExecuteGateway"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [
+    "[gateway]"
+   ],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    " names the global config file",
+    "\" (channel_id=\"",
+    "\") — "
+   ]
+  },
   "ensureKernelGitRepo": {
    "mangled": "w0e",
    "line": 70725,
@@ -11950,12 +12005,12 @@
    "refs": [
     "initCallerSessionEnvModule",
     "initLogLevelModule",
+    "initPackageRootModule",
     "initSkipToolModule",
     "verifyClaudeCodeRuntimeAvailable"
    ],
    "refsUnnamed": [
     "Cbe",
-    "Da",
     "N",
     "iH",
     "nC"
@@ -12686,10 +12741,10 @@
    "refs": [
     "initGapSpanModule",
     "initMemorySignalDeliveryModule",
-    "initMemorySignalKindsModule"
+    "initMemorySignalKindsModule",
+    "initPackageRootModule"
    ],
    "refsUnnamed": [
-    "Da",
     "Gi",
     "N"
    ],
@@ -13713,10 +13768,10 @@
    "inner": [],
    "innerAnonymous": 1,
    "refs": [
-    "initMemorySignalKindsModule"
+    "initMemorySignalKindsModule",
+    "initPackageRootModule"
    ],
    "refsUnnamed": [
-    "Da",
     "N",
     "tJ"
    ],
@@ -13801,6 +13856,7 @@
     "initGapSpanModule",
     "initGrokAcpRuntimeModule",
     "initLogLevelModule",
+    "initPackageRootModule",
     "initPartitionRunStateModule",
     "initPiWorkerAdapterModule",
     "initRuntimeValidationModule",
@@ -13810,7 +13866,6 @@
     "initWorkerToolSpecsModule"
    ],
    "refsUnnamed": [
-    "Da",
     "N",
     "UG",
     "cZ",
@@ -13967,6 +14022,33 @@
    "dotted": [],
    "paths": [],
    "strings": []
+  },
+  "initPackageRootModule": {
+   "mangled": "Da",
+   "line": 33016,
+   "kind": "var",
+   "inner": [],
+   "innerAnonymous": 1,
+   "refs": [],
+   "refsUnnamed": [
+    "N"
+   ],
+   "refBy": [
+    "initAgentSdkAdapterModule",
+    "initGapLintModule",
+    "initMemorySignalDeliveryModule",
+    "initMetaSessionModule",
+    "initSubconsciousPlaylistModule",
+    "main"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    ".."
+   ]
   },
   "initPartitionRunStateModule": {
    "mangled": "MO",
@@ -14720,11 +14802,11 @@
    "refs": [
     "initChannelConfigFrontmatterModule",
     "initLogLevelModule",
+    "initPackageRootModule",
     "initRuntimeValidationModule"
    ],
    "refsUnnamed": [
     "$r",
-    "Da",
     "Hn",
     "N",
     "Qq",
@@ -15130,6 +15212,29 @@
    "dotted": [],
    "paths": [],
    "strings": []
+  },
+  "isBlankOrNullArgValue": {
+   "mangled": "lO",
+   "line": 66086,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "parseManageJobBooleanArg",
+    "parseManageJobPromptMode",
+    "parseManageJobStringListArg",
+    "rejectAdditionalDirectoriesArg"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "string"
+   ]
   },
   "isBoardIncludePathCandidate": {
    "mangled": "j0t",
@@ -17284,11 +17389,10 @@
    "refBy": [
     "assertValidChannelId",
     "describeChannelInstance",
+    "ensureIngestChannelDescriptor",
     "upsertChannelSpawnDescriptor"
    ],
-   "refByUnnamed": [
-    "Lpe"
-   ],
+   "refByUnnamed": [],
    "env": [],
    "logPrefixes": [],
    "dotted": [],
@@ -18533,6 +18637,7 @@
     "deliverMainRoleNoticeSafely",
     "deliverRouteEventToSession",
     "drainSessionMailbox",
+    "ensureIngestChannelDescriptor",
     "ensureSessionDescriptorAndStateFiles",
     "executeGatewayCommand",
     "fireDueWakeRecords",
@@ -18556,7 +18661,6 @@
    ],
    "refByUnnamed": [
     "$I",
-    "Lpe",
     "Ope",
     "Pxt",
     "kk",
@@ -18645,6 +18749,28 @@
    "paths": [],
    "strings": []
   },
+  "lookupWorkerToolContext": {
+   "mangled": "Fbe",
+   "line": 56986,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 0,
+   "refs": [],
+   "refsUnnamed": [
+    "fH"
+   ],
+   "refBy": [
+    "createDaemon"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": [
+    "string"
+   ]
+  },
   "main": {
    "mangled": "nIt",
    "line": 96574,
@@ -18693,6 +18819,7 @@
     "initGrokAcpRuntimeModule",
     "initJobSchedulerModule",
     "initMetaSessionModule",
+    "initPackageRootModule",
     "initRuntimeInitializationModule",
     "logAlwaysAtLevel",
     "logDebugMessage",
@@ -18710,7 +18837,6 @@
     "shutdownDaemon"
    ],
    "refsUnnamed": [
-    "Da",
     "Gke",
     "M6",
     "NZ",
@@ -20404,11 +20530,11 @@
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [
-    "K6",
-    "lO"
+   "refs": [
+    "buildUninterpretableArgError",
+    "isBlankOrNullArgValue"
    ],
+   "refsUnnamed": [],
    "refBy": [
     "runManageJobTool"
    ],
@@ -20431,11 +20557,11 @@
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [
-    "K6",
-    "lO"
+   "refs": [
+    "buildUninterpretableArgError",
+    "isBlankOrNullArgValue"
    ],
+   "refsUnnamed": [],
    "refBy": [
     "runManageJobTool"
    ],
@@ -20468,12 +20594,12 @@
     }
    ],
    "innerAnonymous": 1,
-   "refs": [],
-   "refsUnnamed": [
-    "K6",
-    "lO",
-    "lht"
+   "refs": [
+    "buildUninterpretableArgError",
+    "isBlankOrNullArgValue",
+    "splitListOutsideParens"
    ],
+   "refsUnnamed": [],
    "refBy": [
     "runManageJobTool"
    ],
@@ -23039,10 +23165,10 @@
    "kind": "function",
    "inner": [],
    "innerAnonymous": 0,
-   "refs": [],
-   "refsUnnamed": [
-    "lO"
+   "refs": [
+    "isBlankOrNullArgValue"
    ],
+   "refsUnnamed": [],
    "refBy": [
     "runManageJobTool"
    ],
@@ -28861,6 +28987,24 @@
    "paths": [],
    "strings": []
   },
+  "splitListOutsideParens": {
+   "mangled": "lht",
+   "line": 66110,
+   "kind": "function",
+   "inner": [],
+   "innerAnonymous": 2,
+   "refs": [],
+   "refsUnnamed": [],
+   "refBy": [
+    "parseManageJobStringListArg"
+   ],
+   "refByUnnamed": [],
+   "env": [],
+   "logPrefixes": [],
+   "dotted": [],
+   "paths": [],
+   "strings": []
+  },
   "stringToMessageGenerator": {
    "mangled": "aC",
    "line": 56669,
@@ -30259,6 +30403,7 @@
    "renderFoldGapBody"
   ],
   "[gateway]": [
+   "ensureIngestChannelDescriptor",
    "appendBeforeExecuteGateway",
    "executeGatewayCommand"
   ],
@@ -31840,6 +31985,9 @@
   " Send it again with that fixed.": [
    "renderParamsProblem"
   ],
+  " Send the whole create call again with every argument.": [
+   "buildUninterpretableArgError"
+  ],
   " Switching runtimes is ordinary — pick what fits the work. Available here: ": [
    "renderJobRuntimeFieldDescription"
   ],
@@ -31961,6 +32109,9 @@
   " from board — append-log, not the bounded current picture": [
    "renderEntityConvergeSignalBody"
   ],
+  " has a value this tool cannot interpret: ": [
+   "buildUninterpretableArgError"
+  ],
   " has an unparsable cron schedule \"": [
    "initJobManagerModule"
   ],
@@ -32066,6 +32217,9 @@
   ],
   " more, capped at ": [
    "renderHotOrphansSection"
+  ],
+  " names the global config file": [
+   "ensureIngestChannelDescriptor"
   ],
   " not found": [
    "initJobManagerModule"
@@ -32278,6 +32432,9 @@
   "\" (": [
    "applySessionConfigVerb"
   ],
+  "\" (channel_id=\"": [
+   "ensureIngestChannelDescriptor"
+  ],
   "\" because descriptor kind \"": [
    "resolveEffectiveChannelConfig"
   ],
@@ -32361,6 +32518,9 @@
   ],
   "\"\"\"": [
    "renderAgentToml"
+  ],
+  "\") — ": [
+   "ensureIngestChannelDescriptor"
   ],
   "\").": [
    "upsertChannelSpawnDescriptor"
@@ -33207,6 +33367,9 @@
   ],
   ". ManageJob accepts create, list and read.": [
    "runManageJobTool"
+  ],
+  ". No job was created. ": [
+   "buildUninterpretableArgError"
   ],
   ". Nothing was ": [
    "renderParamsProblem"
@@ -35987,6 +36150,9 @@
   ],
   "[gateway] gateway-targeted event (no enqueue)": [
    "appendBeforeExecuteGateway"
+  ],
+  "[gateway] refusing to auto-create a channel descriptor for reserved kind \"": [
+   "ensureIngestChannelDescriptor"
   ],
   "[gateway] session-targeted event": [
    "appendBeforeExecuteGateway"
@@ -41365,6 +41531,7 @@
     "initNotifyConsumerStalenessModule",
     "initNotifyToolModule",
     "initOrphanMemoryModule",
+    "initPackageRootModule",
     "initPartitionRunStateModule",
     "initPiWorkerAdapterModule",
     "initProtocolEffortModule",
@@ -41535,18 +41702,6 @@
     "initViewSessionsToolModule"
    ]
   },
-  "Da": {
-   "line": 33016,
-   "kind": "var",
-   "usedBy": [
-    "initAgentSdkAdapterModule",
-    "initGapLintModule",
-    "initMemorySignalDeliveryModule",
-    "initMetaSessionModule",
-    "initSubconsciousPlaylistModule",
-    "main"
-   ]
-  },
   "Hn": {
    "line": 48,
    "kind": "function-expr",
@@ -41615,6 +41770,17 @@
     "scheduleSessionWakeRecord"
    ]
   },
+  "qr": {
+   "line": 38034,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "appendConfigChangedEvent",
+    "applySessionConfigVerb",
+    "ensureIngestChannelDescriptor",
+    "loadGlobalRuntimeConfig",
+    "upsertChannelSpawnDescriptor"
+   ]
+  },
   "Ua": {
    "line": 36837,
    "kind": "var (uninitialised)",
@@ -41665,26 +41831,6 @@
     "createCodexAppServerAdapter",
     "createGrokAcpAdapter",
     "createPiWorkerAdapter"
-   ]
-  },
-  "lO": {
-   "line": 66086,
-   "kind": "function",
-   "usedBy": [
-    "parseManageJobBooleanArg",
-    "parseManageJobPromptMode",
-    "parseManageJobStringListArg",
-    "rejectAdditionalDirectoriesArg"
-   ]
-  },
-  "qr": {
-   "line": 38034,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "appendConfigChangedEvent",
-    "applySessionConfigVerb",
-    "loadGlobalRuntimeConfig",
-    "upsertChannelSpawnDescriptor"
    ]
   },
   "sl": {
@@ -41778,15 +41924,6 @@
     "createMetaSession",
     "createSessionManager",
     "initWorkerToolSpecsModule"
-   ]
-  },
-  "K6": {
-   "line": 66090,
-   "kind": "function",
-   "usedBy": [
-    "parseManageJobBooleanArg",
-    "parseManageJobPromptMode",
-    "parseManageJobStringListArg"
    ]
   },
   "Lg": {
@@ -42016,6 +42153,14 @@
    "usedBy": [
     "buildEffectiveChannelConfig",
     "mergeGlobalModelConfigLayers"
+   ]
+  },
+  "fH": {
+   "line": 56989,
+   "kind": "var (uninitialised)",
+   "usedBy": [
+    "issueWorkerToolContextToken",
+    "lookupWorkerToolContext"
    ]
   },
   "FS": {
@@ -43352,13 +43497,6 @@
     "recordExternalSpineEvent"
    ]
   },
-  "Fbe": {
-   "line": 56986,
-   "kind": "function",
-   "usedBy": [
-    "createDaemon"
-   ]
-  },
   "Fbt": {
    "line": 90975,
    "kind": "var",
@@ -43392,13 +43530,6 @@
    "kind": "async function",
    "usedBy": [
     "saveChannelUploadToInbox"
-   ]
-  },
-  "fH": {
-   "line": 56989,
-   "kind": "var (uninitialised)",
-   "usedBy": [
-    "issueWorkerToolContextToken"
    ]
   },
   "Fht": {
@@ -43814,6 +43945,13 @@
     "createGrokAcpAdapter"
    ]
   },
+  "ipe": {
+   "line": 37234,
+   "kind": "async function",
+   "usedBy": [
+    "ensureIngestChannelDescriptor"
+   ]
+  },
   "iRe": {
    "line": 90709,
    "kind": "var",
@@ -44094,6 +44232,13 @@
     "isValidChannelId"
    ]
   },
+  "Kot": {
+   "line": 88239,
+   "kind": "var",
+   "usedBy": [
+    "ensureIngestChannelDescriptor"
+   ]
+  },
   "KR": {
    "line": 33495,
    "kind": "var",
@@ -44164,13 +44309,6 @@
     "reconcileMemorySignalInboxes"
    ]
   },
-  "lht": {
-   "line": 66110,
-   "kind": "function",
-   "usedBy": [
-    "parseManageJobStringListArg"
-   ]
-  },
   "Lht": {
    "line": 67014,
    "kind": "function",
@@ -44204,13 +44342,6 @@
    "kind": "var (uninitialised)",
    "usedBy": [
     "initSharedToolSpecListModule"
-   ]
-  },
-  "Lpe": {
-   "line": 88240,
-   "kind": "async function",
-   "usedBy": [
-    "appendBeforeExecuteGateway"
    ]
   },
   "lq": {

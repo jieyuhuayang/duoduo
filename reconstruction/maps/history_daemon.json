@@ -62,7 +62,7 @@
   "0.9.0",
   "0.9.1"
  ],
- "symbolCount": 926,
+ "symbolCount": 962,
  "symbols": {
   "AGY_JOBS_SERVER_NAME": {
    "mangled": "aO",
@@ -821,6 +821,11 @@
     "0.8.10:0.923"
    ]
   },
+  "buildToolInputJsonSchema": {
+   "mangled": "SO",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "buildTransientUserBlocks": {
    "mangled": "Gkt",
    "firstSeen": "0.2.0",
@@ -852,6 +857,16 @@
     "0.9.1:0.87",
     "0.8.0:1"
    ]
+  },
+  "buildUninterpretableArgError": {
+   "mangled": "K6",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
+  "buildWorkerToolSpecs": {
+   "mangled": "nN",
+   "firstSeen": "0.9.1",
+   "changedIn": []
   },
   "bytesToKibCeil": {
    "mangled": "FO",
@@ -1312,6 +1327,11 @@
   "createAbortErrorWithCause": {
    "mangled": "Ng",
    "firstSeen": "0.2.0",
+   "changedIn": []
+  },
+  "createAcpTurnTracker": {
+   "mangled": "nO",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "createAgentSdkAdapter": {
@@ -1970,6 +1990,13 @@
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "ensureIngestChannelDescriptor": {
+   "mangled": "Lpe",
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.7.0"
+   ]
+  },
   "ensureKernelGitRepo": {
    "mangled": "w0e",
    "firstSeen": "0.2.0",
@@ -2369,6 +2396,11 @@
     "0.5.0:0.231 (wrapper by callers; helper extracted, union 0.346)"
    ]
   },
+  "handleAgentSdkStreamMessage": {
+   "mangled": "QP",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "handleDrainError": {
    "mangled": "ZA",
    "firstSeen": "0.5.0",
@@ -2605,6 +2637,11 @@
     "0.8.0:0.75"
    ]
   },
+  "initCliVersionProbeModule": {
+   "mangled": "YC",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "initCodexAppServerModule": {
    "mangled": "cp",
    "firstSeen": "0.4.4",
@@ -2748,6 +2785,14 @@
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "initJobWorkspacePathModule": {
+   "mangled": "p6",
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.8.5",
+    "0.9.1"
+   ]
+  },
   "initKernelGitModule": {
    "mangled": "hJ",
    "firstSeen": "0.2.0",
@@ -2790,6 +2835,16 @@
     "0.9.1:1",
     "0.8.0:1",
     "0.5.3:1"
+   ]
+  },
+  "initMailboxMergeModule": {
+   "mangled": "yf",
+   "firstSeen": "0.5.6",
+   "changedIn": [
+    "0.9.1"
+   ],
+   "similarSteps": [
+    "0.9.1:0.95"
    ]
   },
   "initMainSessionAliasModule": {
@@ -2903,6 +2958,16 @@
     "0.5.6:1"
    ]
   },
+  "initPackageRootModule": {
+   "mangled": "Da",
+   "firstSeen": "0.3.3",
+   "changedIn": [
+    "0.8.7"
+   ],
+   "similarSteps": [
+    "0.8.7:0.786"
+   ]
+  },
   "initPartitionRunStateModule": {
    "mangled": "MO",
    "firstSeen": "0.3.1",
@@ -3008,6 +3073,11 @@
    "firstSeen": "0.5.0",
    "changedIn": []
   },
+  "initSharedToolSpecListModule": {
+   "mangled": "VS",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "initSkipToolModule": {
    "mangled": "Qs",
    "firstSeen": "0.2.0",
@@ -3063,6 +3133,11 @@
     "0.9.0",
     "0.9.1"
    ]
+  },
+  "initWorkerToolSpecsModule": {
+   "mangled": "cK",
+   "firstSeen": "0.9.1",
+   "changedIn": []
   },
   "initializeRuntime": {
    "mangled": "pkt",
@@ -3142,6 +3217,11 @@
   "isAvailableWorkspacePath": {
    "mangled": "xPe",
    "firstSeen": "0.2.0",
+   "changedIn": []
+  },
+  "isBlankOrNullArgValue": {
+   "mangled": "lO",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "isBoardIncludePathCandidate": {
@@ -3652,6 +3732,11 @@
    "firstSeen": "0.5.10",
    "changedIn": []
   },
+  "isSuccessfulSkipToolCall": {
+   "mangled": "Ag",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "isSupportedRuntime": {
    "mangled": "ff",
    "firstSeen": "0.8.4",
@@ -3682,6 +3767,11 @@
   "isTelemetryEnabled": {
    "mangled": "Ytt",
    "firstSeen": "0.4.5",
+   "changedIn": []
+  },
+  "isToolErrorResultText": {
+   "mangled": "mW",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "isTruthyEnvFlag": {
@@ -3761,6 +3851,13 @@
    "firstSeen": "0.5.10",
    "changedIn": []
   },
+  "listKernelGitTrackedPaths": {
+   "mangled": "q_t",
+   "firstSeen": "0.5.5",
+   "changedIn": [
+    "0.9.1"
+   ]
+  },
   "listMailboxPendingItems": {
    "mangled": "Sv",
    "firstSeen": "0.3.1",
@@ -3792,6 +3889,18 @@
    "mangled": "H_t",
    "firstSeen": "0.5.5",
    "changedIn": []
+  },
+  "listOfferedToolSpecs": {
+   "mangled": "Yc",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
+  "listPartitionContractStatuses": {
+   "mangled": "jEe",
+   "firstSeen": "0.5.6",
+   "changedIn": [
+    "0.9.1"
+   ]
   },
   "listPendingInboxFiles": {
    "mangled": "bv",
@@ -3923,6 +4032,17 @@
     "0.8.0"
    ]
   },
+  "loadOutboxPendingIndex": {
+   "mangled": "zot",
+   "firstSeen": "0.3.1",
+   "changedIn": [
+    "0.8.0",
+    "0.9.1"
+   ],
+   "similarSteps": [
+    "0.9.1:0.522"
+   ]
+  },
   "loadRegistryDedupStore": {
    "mangled": "qv",
    "firstSeen": "0.2.0",
@@ -3996,6 +4116,11 @@
   "lookupOutboxByIdIndexEntry": {
    "mangled": "Gs",
    "firstSeen": "0.3.0",
+   "changedIn": []
+  },
+  "lookupWorkerToolContext": {
+   "mangled": "Fbe",
+   "firstSeen": "0.8.0",
    "changedIn": []
   },
   "main": {
@@ -4339,6 +4464,16 @@
     "0.7.0:0.316 (overlap 1)"
    ]
   },
+  "parseClaudeModelProfiles": {
+   "mangled": "got",
+   "firstSeen": "0.7.0",
+   "changedIn": [
+    "0.9.1"
+   ],
+   "similarSteps": [
+    "0.9.1:0.857"
+   ]
+  },
   "parseDotEnv": {
    "mangled": "eA",
    "firstSeen": "0.3.3",
@@ -4410,6 +4545,21 @@
   "parseLogLevelName": {
    "mangled": "nce",
    "firstSeen": "0.2.0",
+   "changedIn": []
+  },
+  "parseManageJobBooleanArg": {
+   "mangled": "uht",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
+  "parseManageJobPromptMode": {
+   "mangled": "cht",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
+  "parseManageJobStringListArg": {
+   "mangled": "J6",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "parseOriginHostname": {
@@ -4578,6 +4728,11 @@
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "probeRuntimeCliVersion": {
+   "mangled": "iy",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "probeSessionPendingWork": {
    "mangled": "vv",
    "firstSeen": "0.6.0",
@@ -4665,10 +4820,24 @@
     "0.8.0"
    ]
   },
+  "readEventSourceChannelDescriptor": {
+   "mangled": "spe",
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.9.1"
+   ]
+  },
   "readFileAsBase64": {
    "mangled": "Xke",
    "firstSeen": "0.2.0",
    "changedIn": []
+  },
+  "readFrontmatterStringList": {
+   "mangled": "Vfe",
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.9.1"
+   ]
   },
   "readGapLintDayEvents": {
    "mangled": "VEe",
@@ -4831,6 +5000,11 @@
   "readPiAgentSettings": {
    "mangled": "Pk",
    "firstSeen": "0.8.0",
+   "changedIn": []
+  },
+  "readPiSkipToolReason": {
+   "mangled": "nK",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "readPlaylistRound": {
@@ -5024,6 +5198,11 @@
     "0.9.1"
    ]
   },
+  "rejectAdditionalDirectoriesArg": {
+   "mangled": "aht",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "releaseRuntimeWriterLock": {
    "mangled": "AO",
    "firstSeen": "0.2.0",
@@ -5042,6 +5221,11 @@
   "removeOrphanMailboxItemFiles": {
    "mangled": "yce",
    "firstSeen": "0.4.2",
+   "changedIn": []
+  },
+  "removeOutboxPendingQueueRecord": {
+   "mangled": "Uot",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "renderActivationReportBody": {
@@ -5391,6 +5575,17 @@
    ],
    "similarSteps": [
     "0.8.0:0.5"
+   ]
+  },
+  "renderSessionNotifyBlock": {
+   "mangled": "Fkt",
+   "firstSeen": "0.3.0",
+   "changedIn": [
+    "0.4.5",
+    "0.5.3",
+    "0.5.4",
+    "0.6.0",
+    "0.9.1"
    ]
   },
   "renderSkipRewindBlock": {
@@ -6299,6 +6494,13 @@
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "setClaudeModelAliasEntry": {
+   "mangled": "RW",
+   "firstSeen": "0.7.0",
+   "changedIn": [
+    "0.9.1"
+   ]
+  },
   "setPendingInterruptedContext": {
    "mangled": "Ykt",
    "firstSeen": "0.2.0",
@@ -6381,6 +6583,11 @@
   "splitLinesDropTrailingEmpty": {
    "mangled": "Ho",
    "firstSeen": "0.5.5",
+   "changedIn": []
+  },
+  "splitListOutsideParens": {
+   "mangled": "lht",
+   "firstSeen": "0.9.1",
    "changedIn": []
   },
   "stringToMessageGenerator": {
@@ -6472,6 +6679,11 @@
    "firstSeen": "0.8.4",
    "changedIn": []
   },
+  "toAcpJsonRpcError": {
+   "mangled": "Jpt",
+   "firstSeen": "0.9.1",
+   "changedIn": []
+  },
   "transcludeBroadcastBoard": {
    "mangled": "KPe",
    "firstSeen": "0.5.2",
@@ -6500,6 +6712,13 @@
    ],
    "similarSteps": [
     "0.8.0:0.818"
+   ]
+  },
+  "updateInstanceClaudeBlockCas": {
+   "mangled": "$xe",
+   "firstSeen": "0.7.0",
+   "changedIn": [
+    "0.9.1"
    ]
   },
   "updateSessionDisplayName": {
@@ -6632,6 +6851,14 @@
    "firstSeen": "0.2.0",
    "changedIn": []
   },
+  "writeOutboxRecordFile": {
+   "mangled": "Tot",
+   "firstSeen": "0.2.0",
+   "changedIn": [
+    "0.3.1",
+    "0.9.1"
+   ]
+  },
   "writePartitionRunState": {
    "mangled": "zW",
    "firstSeen": "0.3.1",
@@ -6709,6 +6936,7 @@
     "enqueueSessionInboxLine",
     "ensureAbsoluteWorkspaceDir",
     "ensureDirectoryExists",
+    "ensureIngestChannelDescriptor",
     "ensureKernelGitRepo",
     "ensureSessionDescriptorAndStateFiles",
     "escapeXmlText",
@@ -6733,6 +6961,7 @@
     "initInstructionsFingerprintModule",
     "initJobManagerModule",
     "initJobSchedulerModule",
+    "initJobWorkspacePathModule",
     "initKernelGitModule",
     "initLogLevelModule",
     "initMailboxDrainRunnerModule",
@@ -6816,7 +7045,9 @@
     "readChannelDescriptor",
     "readDrainRecords",
     "readEnvIntegerOrFallback",
+    "readEventSourceChannelDescriptor",
     "readFileAsBase64",
+    "readFrontmatterStringList",
     "readOutboxRecord",
     "readOutboxRecordsPastCursor",
     "readPartitionInboxEntries",
@@ -6891,7 +7122,8 @@
     "writeFileAtomic",
     "writeIngressSnapshot",
     "writeJsonFileAtomic",
-    "writeLogLine"
+    "writeLogLine",
+    "writeOutboxRecordFile"
    ],
    "changed": []
   },
@@ -6985,6 +7217,7 @@
     "lookupOutboxByIdIndexEntry",
     "mapClaudeResultToDrainUsage",
     "recordTelemetryMetric",
+    "renderSessionNotifyBlock",
     "renderTimeGapContextBlock",
     "resolveOutboxByIdIndexPath",
     "resolveOutboxReplayDir",
@@ -7036,6 +7269,7 @@
     "isPartitionBackedOff",
     "listMailboxPendingItems",
     "listRetryableOutboxRecords",
+    "loadOutboxPendingIndex",
     "readEventAtIndexedOffset",
     "readEventById",
     "readPartitionRunState",
@@ -7058,7 +7292,8 @@
     "mergeInboxIntoMailbox",
     "recordOutboxDeliveryAttempt",
     "resolveRuntimePaths",
-    "summarizeDrainRecords"
+    "summarizeDrainRecords",
+    "writeOutboxRecordFile"
    ]
   },
   "0.3.2": {
@@ -7081,6 +7316,7 @@
    "born": [
     "buildSdkConfigReport",
     "buildSystemConfigReport",
+    "initPackageRootModule",
     "normalizeChannelCapabilityDeclarations",
     "parseDotEnv",
     "resolveEnvConfigEntry",
@@ -7270,6 +7506,7 @@
     "isJobScheduleDue",
     "patchSessionRuntimeState",
     "recordTelemetryMetric",
+    "renderSessionNotifyBlock",
     "runManageJobTool",
     "scanAndSpawnDueJobs"
    ]
@@ -7487,6 +7724,7 @@
     "renderJobFailureNotification",
     "renderMailboxEventPrompt",
     "renderPartitionRuntimeContext",
+    "renderSessionNotifyBlock",
     "resolveRuntimePaths",
     "runCadenceTick"
    ]
@@ -7529,6 +7767,7 @@
     "renderJobFileMarkdown",
     "renderJobMissionBlock",
     "renderMailboxEventPrompt",
+    "renderSessionNotifyBlock",
     "replaceSessionIndexEntry",
     "runManageJobTool"
    ]
@@ -7566,6 +7805,7 @@
     "isMergeableDrainBatch",
     "isSafeMemorySlug",
     "isTruthyEnvFlag",
+    "listKernelGitTrackedPaths",
     "listMarkdownSlugsSync",
     "listMemorySlugReferrers",
     "measureUtf8ByteLength",
@@ -7621,12 +7861,14 @@
     "evaluatePredicateOrFalse",
     "getCachedPartitionContract",
     "hasAnyMemorySignalConsumer",
+    "initMailboxMergeModule",
     "initMemoryCheckTickModule",
     "initMemorySignalDeliveryModule",
     "initMemorySignalKindsModule",
     "isOrphanWarningDeliverable",
     "isPlainJsonObject",
     "isSessionArchived",
+    "listPartitionContractStatuses",
     "listPendingInboxFiles",
     "moveFileIntoDirectory",
     "normalizeInputTokenTotals",
@@ -7837,6 +8079,7 @@
     "mapItemStartedToExecEvent",
     "renderDrainErrorRuntimeHint",
     "renderMailboxEventPrompt",
+    "renderSessionNotifyBlock",
     "replyToGatewayCommandEvent",
     "resolveIngressWorkspace",
     "resolveRoutingTarget",
@@ -7909,6 +8152,7 @@
     "materializeClaudeSettingsFile",
     "mergeGlobalModelConfigLayers",
     "overlayConfigEntriesByKey",
+    "parseClaudeModelProfiles",
     "parseHostHeaderHostname",
     "parseOriginHostname",
     "prepareClaudeContextProfile",
@@ -7919,6 +8163,8 @@
     "resolveDrainContextProfileOrRefuse",
     "resolveRemoteListenerConfig",
     "selectProfileIssuesForModel",
+    "setClaudeModelAliasEntry",
+    "updateInstanceClaudeBlockCas",
     "writeHostDaemonToken"
    ],
    "changed": [
@@ -7932,6 +8178,7 @@
     "createDaemon",
     "createSessionManager",
     "drainSessionMailbox",
+    "ensureIngestChannelDescriptor",
     "executeGatewayCommand",
     "extractJobSdkConfig",
     "initBoardTransclusionModule",
@@ -7969,7 +8216,6 @@
     "buildCodexDirectOnlyToolConfig",
     "checkGrokAvailability",
     "coerceToPlainObject",
-    "collectGrokToolCallNames",
     "countUnreadableMemoryPaths",
     "createGrokAcpAdapter",
     "flattenAcpContentText",
@@ -7984,6 +8230,7 @@
     "reconcileMemorySignalInboxes",
     "recordUnreadableMemoryPath",
     "renderPromptLayers",
+    "resolveGrokToolCallName",
     "runReadAuditedMemoryCheckStep"
    ],
    "changed": [
@@ -8073,6 +8320,7 @@
     "iterateStreamLines",
     "listEventPartitionDates",
     "listMemoryFragmentDates",
+    "lookupWorkerToolContext",
     "memoizeIndexLoad",
     "narrowToModelSettableAdapter",
     "parsePiToolResultDetails",
@@ -8194,6 +8442,7 @@
     "loadDrainItemEventCached",
     "loadEventIdIndex",
     "loadOutboxByEventIndex",
+    "loadOutboxPendingIndex",
     "lookupEventIdIndexEntry",
     "main",
     "mergeInboxIntoMailbox",
@@ -8496,6 +8745,7 @@
   "0.8.5": {
    "born": [],
    "changed": [
+    "initJobWorkspacePathModule",
     "isPathWithinDir",
     "resolveJobExecutionWorkspace"
    ]
@@ -8552,6 +8802,7 @@
     "filterDeliverableSessions",
     "initInstructionsFingerprintModule",
     "initNotifyToolModule",
+    "initPackageRootModule",
     "initProtocolSystemModule",
     "initReservedMainAliasModule",
     "initRuntimeInitializationModule",
@@ -8692,7 +8943,6 @@
     "addUsageSummaryTotals",
     "buildNotifyInputSchema",
     "checkGrokAvailability",
-    "collectGrokToolCallNames",
     "createAgentSdkAdapter",
     "createDaemon",
     "createEmptyUsageSummary",
@@ -8732,6 +8982,7 @@
     "renderNotifyToolDescription",
     "renderRuntimeUnavailableGuidance",
     "renderViewSessionDetail",
+    "resolveGrokToolCallName",
     "resolvePiWorkerCommand",
     "runManageJobTool"
    ]
@@ -8740,12 +8991,33 @@
    "born": [
     "appendOutboxPendingQueueRecord",
     "buildCodexDynamicTools",
+    "buildToolInputJsonSchema",
+    "buildUninterpretableArgError",
+    "buildWorkerToolSpecs",
     "computeDrainCoalesceKey",
+    "createAcpTurnTracker",
     "createAladuoMcpServer",
+    "handleAgentSdkStreamMessage",
     "initAcpProcessConstantsModule",
+    "initCliVersionProbeModule",
+    "initSharedToolSpecListModule",
+    "initWorkerToolSpecsModule",
+    "isBlankOrNullArgValue",
+    "isSuccessfulSkipToolCall",
+    "isToolErrorResultText",
+    "listOfferedToolSpecs",
     "normalizeTurnAbortReason",
     "notAcceptedIfAborted",
-    "resolveAdditionalDirClaudeMdAutoload"
+    "parseManageJobBooleanArg",
+    "parseManageJobPromptMode",
+    "parseManageJobStringListArg",
+    "probeRuntimeCliVersion",
+    "readPiSkipToolReason",
+    "rejectAdditionalDirectoriesArg",
+    "removeOutboxPendingQueueRecord",
+    "resolveAdditionalDirClaudeMdAutoload",
+    "splitListOutsideParens",
+    "toAcpJsonRpcError"
    ],
    "changed": [
     "CHANNEL_CONFIG_KEY_TYPES",
@@ -8801,7 +9073,9 @@
     "initGrokAcpRuntimeModule",
     "initInterruptMarkerTextModule",
     "initJobManagerModule",
+    "initJobWorkspacePathModule",
     "initMailboxDrainRunnerModule",
+    "initMailboxMergeModule",
     "initManageJobToolModule",
     "initMemorySignalDeliveryModule",
     "initMetaSessionModule",
@@ -8816,21 +9090,28 @@
     "isMergeableDrainBatch",
     "isSystemRuntimeInfo",
     "issueWorkerToolContextToken",
+    "listKernelGitTrackedPaths",
+    "listPartitionContractStatuses",
     "listRetryableOutboxRecords",
+    "loadOutboxPendingIndex",
     "loadSubconsciousPartitions",
     "main",
     "mergeInboxIntoMailbox",
     "parseChannelConfigFields",
+    "parseClaudeModelProfiles",
     "parsePartitionDefinition",
     "parseSdkConfigFrontmatter",
     "prepareJobExecutionWorkspace",
     "readClaudeAuthSourceEnv",
     "readDeliveryCursorFile",
+    "readEventSourceChannelDescriptor",
+    "readFrontmatterStringList",
     "readRoutingTarget",
     "recordOutboxDeliveryAttempt",
     "rehydrateSessionState",
     "renderJobFileMarkdown",
     "renderMailboxEventPrompt",
+    "renderSessionNotifyBlock",
     "replayOutboxBacklogToSubscriber",
     "replyToGatewayCommandEvent",
     "resolveEventSourceChannelId",
@@ -8849,10 +9130,13 @@
     "runInstructionsFingerprintGuard",
     "runManageJobTool",
     "runSkipTool",
+    "setClaudeModelAliasEntry",
     "shutdownDaemon",
     "spawnAcpJsonRpcProcess",
     "teardownStreamingSession",
-    "writeInstanceModelAlias"
+    "updateInstanceClaudeBlockCas",
+    "writeInstanceModelAlias",
+    "writeOutboxRecordFile"
    ]
   }
  },
