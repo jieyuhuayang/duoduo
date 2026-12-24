@@ -1,8 +1,8 @@
 {
   "bundle": "cli",
   "version": "v0.10.0",
-  "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.10.0/cli.pretty.js",
-  "symbolCount": 112,
+  "source": "/tmp/main/p59/beautified/v0.10.0/cli.pretty.js",
+  "symbolCount": 114,
   "notTopLevel": [],
   "symbols": {
     "PLIST_LABEL": {
@@ -900,6 +900,22 @@
       "kind": "async function",
       "bytes": 649,
       "signature": "dd27d79938c7d091aaa4"
+    },
+    "resolveDaemonLogFilePath": {
+      "mangled": "TF",
+      "line": 23027,
+      "endLine": 23029,
+      "kind": "function",
+      "bytes": 88,
+      "signature": "2d2d7e5dfd4542bd2667"
+    },
+    "readDaemonLogTail": {
+      "mangled": "rj",
+      "line": 23030,
+      "endLine": 23046,
+      "kind": "async function",
+      "bytes": 378,
+      "signature": "10f953bbe88cc9933e9b"
     }
   }
 }

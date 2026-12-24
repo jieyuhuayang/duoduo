@@ -89,6 +89,12 @@
     "disamb": null,
     "since": "v0.10.0"
   },
+  "readDaemonLogTail": {
+    "id": "f_10f953bbe88cc993",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
   "removeDeadDaemonLockAndSocket": {
     "id": "f_8efcfb8b9fa05777",
     "kind": "function",
@@ -121,6 +127,12 @@
   },
   "resolveDaemonLaunchCommand": {
     "id": "f_b0cf30bd9734b715",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.0"
+  },
+  "resolveDaemonLogFilePath": {
+    "id": "f_2d2d7e5dfd4542bd",
     "kind": "function",
     "disamb": null,
     "since": "v0.10.0"

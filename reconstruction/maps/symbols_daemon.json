@@ -2,7 +2,7 @@
   "bundle": "daemon",
   "version": "v0.9.1",
   "source": "/home/user/duoduo/reconstruction/tools/../.build/beautified/v0.9.1/daemon.pretty.js",
-  "symbolCount": 956,
+  "symbolCount": 962,
   "notTopLevel": [],
   "symbols": {
     "SUN_PATH_MAX_BYTES": {
@@ -7652,6 +7652,54 @@
       "kind": "var = call",
       "bytes": 2093,
       "signature": "cbe5e8da29bd09b88f12"
+    },
+    "splitListOutsideParens": {
+      "mangled": "lht",
+      "line": 66110,
+      "endLine": 66117,
+      "kind": "function",
+      "bytes": 279,
+      "signature": "f3ad8477601740418008"
+    },
+    "isBlankOrNullArgValue": {
+      "mangled": "lO",
+      "line": 66086,
+      "endLine": 66088,
+      "kind": "function",
+      "bytes": 76,
+      "signature": "cd544ebbc0bdf83b5ce4"
+    },
+    "buildUninterpretableArgError": {
+      "mangled": "K6",
+      "line": 66090,
+      "endLine": 66092,
+      "kind": "function",
+      "bytes": 194,
+      "signature": "3dba4463f08483c987e0"
+    },
+    "lookupWorkerToolContext": {
+      "mangled": "Fbe",
+      "line": 56986,
+      "endLine": 56988,
+      "kind": "function",
+      "bytes": 87,
+      "signature": "8f82567f09b15357147c"
+    },
+    "ensureIngestChannelDescriptor": {
+      "mangled": "Lpe",
+      "line": 88240,
+      "endLine": 88251,
+      "kind": "async function",
+      "bytes": 388,
+      "signature": "f8b7bd601c416dbc2e6c"
+    },
+    "initPackageRootModule": {
+      "mangled": "Da",
+      "line": 33016,
+      "endLine": 33019,
+      "kind": "var = call",
+      "bytes": 126,
+      "signature": "8617180553b45697339c"
     }
   }
 }

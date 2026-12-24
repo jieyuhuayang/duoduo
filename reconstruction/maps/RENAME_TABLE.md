@@ -2,7 +2,7 @@
 
 下表把 esbuild `--minify` 后的短标识符映射回**真实原名**。名字来源：`__export()` 助手保留的导出符号名（权威）+ 少量逆向推断的内部函数名（标注 *inferred*；其中标注 *published source* 的名字是上游在同作者的公开源码包里的拼写，由 `maps/published_daemon.json` 记录；标注 *historical export* 的名字是上游在旧版本 `__export` 块里的拼写，经版本配对追到本版本，由 `maps/historical_daemon.json` 记录）。“原行号”指反混淆后的 `daemon.pretty.js`。“首见版本”是 npm 上最早含有该声明的发行版（`maps/history_daemon.json`，由 `tools/history.sh` 逐版本配对得出）。
 
-共 956 个一等公民符号，覆盖 13 个子系统。基于 `@openduo/duoduo` v0.9.1。
+共 962 个一等公民符号，覆盖 13 个子系统。基于 `@openduo/duoduo` v0.9.1。
 
 ## 00-daemon-entry
 
@@ -144,7 +144,7 @@
 | `Iot` | `generateOutboxRecordId` | inferred | 37344 | v0.2.0 |
 | `zv` | `resolveOutboxRecordPath` | inferred | 37348 | v0.2.0 |
 | `Va` | `createOutboxRecord` | inferred | 37352 | v0.2.0 |
-| `Tot` | `writeOutboxRecordFile` | inferred | 37365 |  |
+| `Tot` | `writeOutboxRecordFile` | inferred | 37365 | v0.2.0 |
 | `Ha` | `persistOutboxRecord` | inferred | 37382 | v0.2.0 |
 | `Jq` | `indexOutboxRecordByEventId` | inferred | 37388 | v0.2.0 |
 | `Wa` | `readOutboxRecord` | inferred | 37396 | v0.2.0 |
@@ -164,9 +164,9 @@
 | `Gs` | `lookupOutboxByIdIndexEntry` | inferred | 37626 | v0.3.0 |
 | `Lot` | `ensureOutboxRecordInReplay` | inferred | 37679 | v0.3.0 |
 | `II` | `backfillOutboxByIdIndexFromReplay` | inferred | 37851 | v0.3.0 |
-| `zot` | `loadOutboxPendingIndex` | inferred | 37895 |  |
+| `zot` | `loadOutboxPendingIndex` | inferred | 37895 | v0.3.1 |
 | `kpe` | `appendOutboxPendingQueueRecord` | inferred | 37911 | v0.9.1 |
-| `Uot` | `removeOutboxPendingQueueRecord` | inferred | 37915 |  |
+| `Uot` | `removeOutboxPendingQueueRecord` | inferred | 37915 | v0.9.1 |
 | `xpe` | `listRetryableOutboxRecords` | inferred | 37919 | v0.3.1 |
 | `Ch` | `refreshSessionIndexEntry` | inferred | 38154 | v0.5.4 |
 | `jpe` | `listVoidChannelSessions` | inferred | 38188 | v0.8.4 |
@@ -187,6 +187,7 @@
 | `ks` | `deliverRouteEventToSession` | inferred | 67115 | v0.4.4 |
 | `ky` | `DAEMON_TOKEN_ENV_KEY` | __export | 71360 |  |
 | `Ipe` | `lookupInjectionPrompt` | inferred | 88220 | v0.5.7 |
+| `Lpe` | `ensureIngestChannelDescriptor` | inferred | 88240 | v0.2.0 |
 | `zpe` | `readRoutingTarget` | inferred | 88259 | v0.2.0 |
 | `Hpe` | `canonicalizeGatewayCommand` | inferred | 88272 | v0.2.0 |
 | `NI` | `parseInjectionPromptCommand` | inferred | 88282 | v0.5.7 |
@@ -304,7 +305,7 @@
 | `Sv` | `listMailboxPendingItems` | inferred | 34167 | v0.3.1 |
 | `Ws` | `deleteMailboxPendingItemsByEventIds` | inferred | 34189 | v0.3.1 |
 | `yce` | `removeOrphanMailboxItemFiles` | inferred | 34218 | v0.4.2 |
-| `yf` | `initMailboxMergeModule` | inferred | 34255 |  |
+| `yf` | `initMailboxMergeModule` | inferred | 34255 | v0.5.6 |
 | `_c` | `isAgyPromptOverrideRefused` | inferred | 36370 | v0.9.0 |
 | `wh` | `notifySessionFileChanged` | inferred | 36869 | v0.5.0 |
 | `If` | `stripUndefinedFieldsDeep` | inferred | 36889 | v0.2.0 |
@@ -328,6 +329,7 @@
 | `Of` | `initVoidRuntimeModule` | inferred | 38217 | v0.8.4 |
 | `XP` | `initCallerSessionEnvModule` | inferred | 56080 | v0.8.4 |
 | `cC` | `issueWorkerToolContextToken` | inferred | 56980 | v0.8.0 |
+| `Fbe` | `lookupWorkerToolContext` | inferred | 56986 | v0.8.0 |
 | `pS` | `initWorkerToolContextModule` | inferred | 56989 | v0.8.0 |
 | `jwe` | `assertJobWorkspaceUsable` | inferred | 62676 | v0.5.5 |
 | `Bwe` | `extractJobSdkConfig` | inferred | 62808 | v0.6.2 |
@@ -357,7 +359,7 @@
 | `JTe` | `selectInstructionsFingerprint` | inferred | 75446 | v0.8.0 |
 | `uK` | `canonicalizeJsonValue` | inferred | 75450 | v0.8.0 |
 | `GTe` | `buildPiConfigSignature` | inferred | 75459 | v0.8.0 |
-| `nN` | `buildWorkerToolSpecs` | inferred | 75475 |  |
+| `nN` | `buildWorkerToolSpecs` | inferred | 75475 | v0.9.1 |
 | `yPe` | `stringifyExecutionToolInput` | inferred | 81542 | v0.2.0 |
 | `_Pe` | `computeStreamEventDedupKey` | inferred | 81552 | v0.2.0 |
 | `bPe` | `buildSessionExecutionPayload` | inferred | 81556 | v0.2.0 |
@@ -420,7 +422,7 @@
 | `GG` | `renderForOwnerAttribute` | inferred | 73748 | v0.8.7 |
 | `PTe` | `describeStandInJobOwner` | inferred | 73752 | v0.8.7 |
 | `Lkt` | `renderJobFailureNotification` | inferred | 73760 | v0.4.0 |
-| `Fkt` | `renderSessionNotifyBlock` | inferred | 73769 |  |
+| `Fkt` | `renderSessionNotifyBlock` | inferred | 73769 | v0.3.0 |
 | `QA` | `renderMailboxEventPrompt` | inferred | 73789 | v0.2.0 |
 | `zkt` | `renderSkipRewindBlock` | inferred | 73873 | v0.2.0 |
 | `qkt` | `resolvePendingCompactNotice` | inferred | 73887 | v0.5.10 |
@@ -539,7 +541,7 @@
 | `Oct` | `extractStreamThinkingText` | inferred | 56165 | v0.3.0 |
 | `Act` | `parseToolUseBlockStart` | inferred | 56187 | v0.3.2 |
 | `Nct` | `parseInputJsonDelta` | inferred | 56202 | v0.3.2 |
-| `QP` | `handleAgentSdkStreamMessage` | inferred | 56215 |  |
+| `QP` | `handleAgentSdkStreamMessage` | inferred | 56215 | v0.9.1 |
 | `Dct` | `stringifyToolResultContent` | inferred | 56288 | v0.3.0 |
 | `Mct` | `selectDominantModelByInputTokens` | inferred | 56299 | v0.5.6 |
 | `aS` | `mapClaudeResultToDrainUsage` | inferred | 56324 | v0.3.0 |
@@ -594,7 +596,7 @@
 
 | minified | 还原名 | 来源 | pretty 行 | 首见版本 |
 |---|---|---|---|---|
-| `Ag` | `isSuccessfulSkipToolCall` | inferred | 56042 |  |
+| `Ag` | `isSuccessfulSkipToolCall` | inferred | 56042 | v0.9.1 |
 | `Jwe` | `initCodexTelemetryArgsModule` | inferred | 63509 | v0.9.0 |
 | `_6` | `buildCodexDirectOnlyToolConfig` | inferred | 63586 | v0.7.1 |
 | `S6` | `isCodexAvailable` | __export | 63592 | v0.5.0 |
@@ -620,10 +622,10 @@
 | `aSe` | `mapItemCompletedToExecEvent` | __export | 64420 | v0.4.4 |
 | `XC` | `ALADUO_TOOL_NAMESPACE` | __export | 64493 |  |
 | `cp` | `initCodexAppServerModule` | inferred | 64493 | v0.4.4 |
-| `SO` | `buildToolInputJsonSchema` | inferred | 67692 |  |
-| `mW` | `isToolErrorResultText` | inferred | 67699 |  |
-| `Yc` | `listOfferedToolSpecs` | inferred | 67703 |  |
-| `VS` | `initSharedToolSpecListModule` | inferred | 67711 |  |
+| `SO` | `buildToolInputJsonSchema` | inferred | 67692 | v0.9.1 |
+| `mW` | `isToolErrorResultText` | inferred | 67699 | v0.9.1 |
+| `Yc` | `listOfferedToolSpecs` | inferred | 67703 | v0.9.1 |
+| `VS` | `initSharedToolSpecListModule` | inferred | 67711 | v0.9.1 |
 | `ikt` | `generatePartitionCodexAgents` | __export | 72037 | v0.5.3 |
 | `QIe` | `parseAgentMarkdown` | __export | 72111 | v0.5.3 |
 | `eTe` | `renderAgentToml` | __export | 72126 | v0.5.3 |
@@ -653,7 +655,7 @@
 | `Dwe` | `resolveJobCwdRel` | inferred | 62658 | v0.2.0 |
 | `Lwe` | `resolveJobExecutionWorkspace` | inferred | 62685 | v0.2.0 |
 | `Fwe` | `prepareJobExecutionWorkspace` | inferred | 62702 | v0.2.0 |
-| `p6` | `initJobWorkspacePathModule` | inferred | 62724 |  |
+| `p6` | `initJobWorkspacePathModule` | inferred | 62724 | v0.2.0 |
 | `Xg` | `buildJobSessionKey` | inferred | 62747 | v0.2.0 |
 | `Uwe` | `parseJobFileFrontmatter` | inferred | 62769 | v0.2.0 |
 | `Upt` | `renderJobFileMarkdown` | inferred | 62790 | v0.2.0 |
@@ -667,10 +669,13 @@
 | `BSe` | `buildManageJobInputSchema` | inferred | 66065 |  |
 | `VSe` | `buildJobSessionInputSchema` | inferred | 66072 |  |
 | `eht` | `renderCronUtcScheduleNote` | inferred | 66079 | v0.9.0 |
-| `aht` | `rejectAdditionalDirectoriesArg` | inferred | 66094 |  |
-| `uht` | `parseManageJobBooleanArg` | inferred | 66098 |  |
-| `J6` | `parseManageJobStringListArg` | inferred | 66119 |  |
-| `cht` | `parseManageJobPromptMode` | inferred | 66139 |  |
+| `lO` | `isBlankOrNullArgValue` | inferred | 66086 | v0.9.1 |
+| `K6` | `buildUninterpretableArgError` | inferred | 66090 | v0.9.1 |
+| `aht` | `rejectAdditionalDirectoriesArg` | inferred | 66094 | v0.9.1 |
+| `uht` | `parseManageJobBooleanArg` | inferred | 66098 | v0.9.1 |
+| `lht` | `splitListOutsideParens` | inferred | 66110 | v0.9.1 |
+| `J6` | `parseManageJobStringListArg` | inferred | 66119 | v0.9.1 |
+| `cht` | `parseManageJobPromptMode` | inferred | 66139 | v0.9.1 |
 | `HSe` | `runManageJobTool` | inferred | 66145 | v0.2.0 |
 | `Z6` | `initManageJobToolModule` | inferred | 66301 | v0.8.0 |
 | `ske` | `classifyConsumerStaleness` | inferred | 66711 | v0.8.2 |
@@ -712,7 +717,7 @@
 | `qW` | `computePartitionBackoffUntil` | inferred | 68793 | v0.3.1 |
 | `MO` | `initPartitionRunStateModule` | inferred | 68805 | v0.3.1 |
 | `C0e` | `resolveCadenceIntervalMs` | __export | 70986 | v0.8.0 |
-| `cK` | `initWorkerToolSpecsModule` | inferred | 75482 |  |
+| `cK` | `initWorkerToolSpecsModule` | inferred | 75482 | v0.9.1 |
 | `wPe` | `isAutoArchivedJobSchedule` | inferred | 81591 | v0.4.0 |
 | `Kk` | `classifyJobScheduleType` | inferred | 81595 | v0.4.0 |
 | `pCe` | `normalizePartitionOutputText` | inferred | 86927 | v0.2.0 |
@@ -780,7 +785,7 @@
 | `CEe` | `initNodeLintModule` | inferred | 69410 | v0.5.5 |
 | `rk` | `initGapSpanModule` | inferred | 69546 | v0.8.4 |
 | `eJ` | `readPartitionContract` | inferred | 69554 | v0.5.6 |
-| `jEe` | `listPartitionContractStatuses` | inferred | 69608 |  |
+| `jEe` | `listPartitionContractStatuses` | inferred | 69608 | v0.5.6 |
 | `NEe` | `isPlainJsonObject` | inferred | 69631 | v0.5.6 |
 | `HO` | `getCachedPartitionContract` | inferred | 69644 | v0.5.6 |
 | `WO` | `postMemorySignalsToInboxes` | inferred | 69650 | v0.5.6 |
@@ -836,7 +841,7 @@
 | `x0e` | `detectOrphanMemory` | inferred | 70830 | v0.5.5 |
 | `E0e` | `buildOrphanNewbornSignals` | inferred | 70853 | v0.5.5 |
 | `R0e` | `forgetMemoryEntry` | inferred | 70862 | v0.5.5 |
-| `q_t` | `listKernelGitTrackedPaths` | inferred | 70875 |  |
+| `q_t` | `listKernelGitTrackedPaths` | inferred | 70875 | v0.5.5 |
 | `B_t` | `renderOrphanIslandsBody` | inferred | 70888 | v0.5.5 |
 | `I0e` | `filterOrphanIslands` | inferred | 70902 | v0.5.5 |
 | `T0e` | `buildOrphanIslandsSignal` | inferred | 70906 | v0.5.5 |
@@ -860,6 +865,7 @@
 |---|---|---|---|---|
 | `uv` | `resolveRuntimePaths` | __export | 32934 | v0.2.0 |
 | `df` | `SUN_PATH_MAX_BYTES` | __export | 33016 |  |
+| `Da` | `initPackageRootModule` | inferred | 33016 | v0.3.3 |
 | `ki` | `isEffortLevel` | inferred | 33065 | v0.6.0 |
 | `VR` | `isAgentRuntime` | inferred, published source (@openduo/protocol@0.8.4 channel.ts) | 33202 | v0.5.0 |
 | `JR` | `isKnownRuntimeValue` | inferred | 33340 | v0.7.1 |
@@ -889,16 +895,16 @@
 | `fs` | `recordTelemetryMetric` | inferred | 34310 | v0.3.0 |
 | `Co` | `formatYamlErrorMessage` | inferred | 36393 | v0.7.0 |
 | `Rf` | `normalizePromptMode` | inferred | 36439 | v0.2.0 |
-| `got` | `parseClaudeModelProfiles` | inferred | 36559 |  |
+| `got` | `parseClaudeModelProfiles` | inferred | 36559 | v0.7.0 |
 | `Ov` | `parseClaudeFrontmatterBlock` | inferred | 36633 | v0.5.10 |
-| `Vfe` | `readFrontmatterStringList` | inferred | 36733 |  |
+| `Vfe` | `readFrontmatterStringList` | inferred | 36733 | v0.2.0 |
 | `Av` | `listFrontmatterKeyAliases` | inferred | 36747 | v0.5.10 |
 | `jq` | `parseSdkConfigFrontmatter` | inferred | 36751 | v0.2.0 |
 | `vot` | `parseChannelRuntimeField` | inferred | 36762 | v0.8.4 |
 | `qa` | `resolveLayeredChannelRuntime` | inferred | 36771 | v0.8.4 |
 | `vI` | `parseChannelConfigFields` | inferred | 36808 | v0.5.10 |
 | `gr` | `initChannelConfigFrontmatterModule` | inferred | 36837 | v0.5.10 |
-| `spe` | `readEventSourceChannelDescriptor` | inferred | 37314 |  |
+| `spe` | `readEventSourceChannelDescriptor` | inferred | 37314 | v0.2.0 |
 | `ri` | `loadGlobalRuntimeConfig` | inferred | 37990 | v0.7.0 |
 | `Ja` | `loadChannelKindConfig` | inferred | 38018 | v0.7.0 |
 | `Ga` | `initChannelConfigLoaderModule` | inferred | 38034 | v0.7.0 |
@@ -942,7 +948,7 @@
 | `pkt` | `initializeRuntime` | __export | 72244 | v0.2.0 |
 | `iTe` | `initRuntimeInitializationModule` | inferred | 72272 | v0.2.0 |
 | `Oxt` | `parsePiToolResultDetails` | inferred | 74887 | v0.8.0 |
-| `nK` | `readPiSkipToolReason` | inferred | 74894 |  |
+| `nK` | `readPiSkipToolReason` | inferred | 74894 | v0.9.1 |
 | `jTe` | `handlePiToolEndObservation` | inferred | 74902 | v0.8.0 |
 | `oK` | `encodePiWorkerFrame` | inferred | 74928 | v0.8.0 |
 | `Tk` | `resolvePiWorkerCommand` | inferred | 74997 | v0.8.0 |
@@ -952,8 +958,8 @@
 | `kW` | `CHANNEL_CONFIG_KEY_TYPES` | inferred | 89004 |  |
 | `bgt` | `validateConfigValue` | inferred | 89042 | v0.5.10 |
 | `gxe` | `checkAgyPromptOverrideLayer` | inferred | 89238 | v0.9.0 |
-| `RW` | `setClaudeModelAliasEntry` | inferred | 89415 |  |
-| `$xe` | `updateInstanceClaudeBlockCas` | inferred | 89494 |  |
+| `RW` | `setClaudeModelAliasEntry` | inferred | 89415 | v0.7.0 |
+| `$xe` | `updateInstanceClaudeBlockCas` | inferred | 89494 | v0.7.0 |
 | `Dxe` | `writeInstanceModelAlias` | inferred | 89549 |  |
 | `rbt` | `isClaudeAuthSource` | inferred | 90370 | v0.4.3 |
 | `IJ` | `readClaudeAuthSourceEnv` | inferred | 90374 | v0.4.3 |
@@ -994,17 +1000,17 @@
 
 | minified | 还原名 | 来源 | pretty 行 | 首见版本 |
 |---|---|---|---|---|
-| `Jpt` | `toAcpJsonRpcError` | inferred | 63347 |  |
+| `Jpt` | `toAcpJsonRpcError` | inferred | 63347 | v0.9.1 |
 | `ty` | `spawnAcpJsonRpcProcess` | inferred | 63356 | v0.9.0 |
 | `Gpt` | `renderEffortNoticeText` | inferred | 63487 | v0.9.0 |
 | `Hwe` | `createEffortNoticeDeduper` | inferred | 63493 | v0.9.0 |
-| `iy` | `probeRuntimeCliVersion` | inferred | 63519 |  |
-| `YC` | `initCliVersionProbeModule` | inferred | 63542 |  |
+| `iy` | `probeRuntimeCliVersion` | inferred | 63519 | v0.9.1 |
+| `YC` | `initCliVersionProbeModule` | inferred | 63542 | v0.9.1 |
 | `fp` | `initAladuoMcpServerNameModule` | inferred | 64553 | v0.9.0 |
 | `eO` | `buildMcpBridgeServerSpec` | inferred | 64581 | v0.9.0 |
 | `$6` | `initMcpBridgeModule` | inferred | 64599 | v0.9.0 |
 | `Jc` | `flattenAcpContentText` | inferred | 64618 | v0.7.1 |
-| `nO` | `createAcpTurnTracker` | inferred | 64643 |  |
+| `nO` | `createAcpTurnTracker` | inferred | 64643 | v0.9.1 |
 | `_Se` | `initAgyTelemetryArgsModule` | inferred | 65318 | v0.9.0 |
 | `q6` | `isAgyAvailable` | __export | 65341 | v0.9.0 |
 | `$mt` | `agyUnavailableReason` | __export | 65345 |  |

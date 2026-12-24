@@ -509,6 +509,12 @@
     "disamb": null,
     "since": "v0.9.1"
   },
+  "buildUninterpretableArgError": {
+    "id": "f_3dba4463f08483c9",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "buildWorkerToolSpecs": {
     "id": "f_bc233ce1b565a609",
     "kind": "function",
@@ -1228,6 +1234,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "ensureIngestChannelDescriptor": {
+    "id": "f_f8b7bd601c416dbc",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "ensureKernelGitRepo": {
     "id": "f_bd54fb503ff4f469",
@@ -1955,6 +1967,12 @@
     "disamb": null,
     "since": "v0.9.1"
   },
+  "initPackageRootModule": {
+    "id": "m_8617180553b45697",
+    "kind": "moduleInit",
+    "disamb": null,
+    "since": "v0.9.1"
+  },
   "initPartitionRunStateModule": {
     "id": "m_3b1ee5ef2b211202",
     "kind": "moduleInit",
@@ -2113,6 +2131,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "isBlankOrNullArgValue": {
+    "id": "f_cd544ebbc0bdf83b",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "isBoardIncludePathCandidate": {
     "id": "f_451cb5f91528b9c8",
@@ -2968,6 +2992,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "lookupWorkerToolContext": {
+    "id": "f_8f82567f09b15357",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "mapAgyUsageToDrainUsage": {
     "id": "f_fbe3eeb94b1907bb",
@@ -4936,6 +4966,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.8.7"
+  },
+  "splitListOutsideParens": {
+    "id": "f_f3ad847760174041",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.9.1"
   },
   "stringifyExecutionToolInput": {
     "id": "f_e5f2785b600f7e27+c:4f53cda18c2b+p:1/2",

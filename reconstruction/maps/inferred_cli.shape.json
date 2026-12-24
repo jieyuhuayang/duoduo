@@ -1039,6 +1039,29 @@
         "logPath",
         "pid"
       ]
+    },
+    "resolveDaemonLogFilePath": {
+      "kind": "function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "daemonStderrLogPath",
+        "env"
+      ]
+    },
+    "readDaemonLogTail": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [],
+      "props": [
+        "env",
+        "join",
+        "length",
+        "lines",
+        "pop",
+        "slice",
+        "split"
+      ]
     }
   }
 }
