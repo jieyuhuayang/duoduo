@@ -1,16 +1,16 @@
 # 三个自治 Agent 框架对比调研：duoduo · hermes-agent · pi
 
-> 调研日期：2026-07-03。
+> 调研日期：2026-07-03；duoduo 一侧的事实 2026-12-24 更新到 v0.10.0。
 > 调研目标：理解三个项目各自的设计思路与实现逻辑，比较优劣，为构建**充分运用贝叶斯第一性原理、可持续自我迭代、擅长 long-horizon 金融预测任务的 agent** 提供选型与融合架构依据。
-> 版本对齐：本文关于 duoduo 机制的陈述（速览表的 duoduo 列、§1、§4 与 §5 的 duoduo 部分、§6 对 duoduo 机制的引用）对齐 `@openduo/duoduo` **v0.9.1**，已逐条对照本仓库的还原源码 `reconstruction/recon/daemon.recon.js` 与出厂分区提示词 `subconscious/` 核实；v0.8.9 相对 v0.8.8 改动的 daemon 代码（Claude 子进程环境、Codex 探测、job 到期计算、dashboard 用的新方法）与 v0.8.10 相对 v0.8.9 的改动（dashboard 分享、`channel.sent`、`spine.cat` 参数、用量汇总缓存、YAML-only front matter、Codex 工具参数与取消、远程口令的读取）都不涉及本文引用的机制；v0.9.0 新增第五个引擎 agy，并改变了 Grok 与 agy 取得自操作工具的方式和它们在后台分区里的工具限制，这些已写入下文相应处，同一版本的其余改动（工具说明缩短、厂商遥测关闭、Homebrew 下的 Node 路径）不涉及本文引用的机制；v0.9.1 删除了按会话的 drain 租约文件与消费进度文件，新消息不再抢占当前 turn，遗忘 GC 不再自己提交，pi 上的后台分区不再拿到 ManageJob，这些已写入 §1.2，同一版本删掉的设置与一次性迁移不涉及本文引用的机制。标"实测"的 duoduo 运行行为有两个来源：注明"早期版本"的来自 [`ARCHITECTURE_ANALYSIS.md`](./ARCHITECTURE_ANALYSIS.md) 记录的本机部署，v0.9.1 没有重新实测；注明"v0.8.4 的还原 daemon"的来自本仓库的场景测试（`reconstruction/scenarios/findings/`），v0.9.1 没有重跑这些场景，只静态核对了相关代码。hermes-agent 与 pi 的全部事实来自 2026-07-03 的调研（源码快照见附录），未随其上游更新，也未重新核实；横向对比（§4–§7）中涉及这两个项目的判断以该快照为准。
+> 版本对齐：本文关于 duoduo 机制的陈述（速览表的 duoduo 列、§1、§4 与 §5 的 duoduo 部分、§6 对 duoduo 机制的引用）对齐 `@openduo/duoduo` **v0.10.0**。这一版把 daemon 从 JavaScript 换成 Rust 编写的可执行文件，机制规则基本沿用 v0.9.1；下文的事实分两套证据，逐处写明属于哪个版本：v0.10.0 以可执行文件的索引和对照场景（同样的步骤在 v0.9.1 与 v0.10.0 上各运行一遍）为证，v0.9.1 以还原源码 `reconstruction/recon/daemon.recon.js` 为证。出厂分区提示词 `subconscious/` 在两个版本中相同。标"实测"的 duoduo 运行行为有三个来源：来自对照场景的（`reconstruction/kernel/scenarios/`），引擎由脚本冒充，没有接触真实模型；注明"早期版本"的来自 [`ARCHITECTURE_ANALYSIS.md`](./ARCHITECTURE_ANALYSIS.md) 记录的本机部署；注明"v0.8.4 的还原 daemon"的来自更早的场景测试（`reconstruction/scenarios/findings/`）。hermes-agent 与 pi 的全部事实来自 2026-07-03 的调研（源码快照见附录），未随其上游更新，也未重新核实；横向对比（§4–§7）中涉及这两个项目的判断以该快照为准。
 >
-> 取证方式：duoduo 的事实来自本仓库对压缩运行时的还原源码（入门读 [`DUODUO_FRAMEWORK_GUIDE.md`](./DUODUO_FRAMEWORK_GUIDE.md)，逐机制证据见 [`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)，部署与运维见 [`ARCHITECTURE_ANALYSIS.md`](./ARCHITECTURE_ANALYSIS.md)，下文分别简称 GUIDE、INTERNALS、ARCHITECTURE）。本文按符号名引用 duoduo 代码，写作 `真名 (短名)` 或 `代码片段`（`真名`），短名是 beautify 后 `daemon.pretty.js` 中的 mangled 名，两种写法都由构建中的验证工具核对。hermes-agent 与 pi 的事实来自克隆源码后由独立分析 agent 的系统阅读，关键论断带 `文件:行号` 证据。
+> 取证方式：入门读 [`DUODUO_FRAMEWORK_GUIDE.md`](./DUODUO_FRAMEWORK_GUIDE.md)，v0.9.1 的逐机制证据见 [`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)，v0.10.0 的见 [`RUST_KERNEL_ANALYSIS.md`](./RUST_KERNEL_ANALYSIS.md)，部署与运维见 [`ARCHITECTURE_ANALYSIS.md`](./ARCHITECTURE_ANALYSIS.md)，下文分别简称 GUIDE、INTERNALS、KERNEL、ARCHITECTURE。本文按符号名引用 duoduo 代码：v0.9.1 的写作 `真名 (短名)` 或 `代码片段`（`真名`），短名是 beautify 后 `daemon.pretty.js` 中的 mangled 名；v0.10.0 内核的写作以 kernel 开头的完整路径。这些写法都由仓库里的验证工具核对。hermes-agent 与 pi 的事实来自克隆源码后由独立分析 agent 的系统阅读，关键论断带 `文件:行号` 证据。
 
 ---
 
 ## 0 结论
 
-**三个项目对"agent 的哪一部分交给代码"给出不同答案：duoduo 把存储、调度、并发和边界检查交给代码，推理和记忆内容的修改交给模型，是三者中唯一同时具备事件日志、定时的后台自我维护、记忆整理流程和可回滚自我修改的运行时，但只发布压缩后的代码；hermes-agent 把缓存、崩溃恢复和安全边界交给代码，模型只能修改 skills 与记忆；pi 只把 agent 循环、会话树和多模型接入做进核心，其余能力由扩展提供，没有调度和跨会话记忆。**
+**三个项目对"agent 的哪一部分交给代码"给出不同答案：duoduo 把存储、调度、并发和边界检查交给代码，推理和记忆内容的修改交给模型，是三者中唯一同时具备事件日志、定时的后台自我维护、记忆整理流程和可回滚自我修改的运行时，但不发布源码（v0.10.0 起 daemon 是编译后的可执行文件）；hermes-agent 把缓存、崩溃恢复和安全边界交给代码，模型只能修改 skills 与记忆；pi 只把 agent 循环、会话树和多模型接入做进核心，其余能力由扩展提供，没有调度和跨会话记忆。**
 
 对目标 agent 而言，三个项目能提供的东西不同：duoduo 提供可参照的自治运行时设计，hermes-agent 提供长驻运行、崩溃恢复与学习闭环的开源实现，pi 提供可以直接复用的开源库。**目标 agent 最核心的贝叶斯层（预测记录簿、显式概率信念库、校准回路）三者都没有，必须自建**，融合路线见 §6。
 
@@ -21,8 +21,8 @@
 | 出品方 | openduo | Nous Research | Earendil Works（Mario Zechner，libGDX 作者） |
 | 定位 | "会自我编程"的长驻自治 agent **运行时** | 自我改进的长驻**个人 agent**，"活在你所在的地方" | 自我可扩展的**极简编码 harness**（库 + 终端产品） |
 | License | FSL-1.1-Apache-2.0 加 agent 附加条款（仓库根目录 `LICENSE` 与 `LICENSE.agents.yaml`）：允许阅读、反压缩、反编译、追踪、调试与分析已发布代码，禁止竞争性商业使用；每个版本在首次发布两年后转为 Apache-2.0 | MIT | MIT |
-| 语言与形态 | Node.js daemon（npm 分发压缩后的 JavaScript；beautify 后的行数见 [`pipeline_report.json`](../reconstruction/maps/pipeline_report.json) 的 `bundles.daemon.prettyLines`） | Python 单体核心（约 62 万行非测试代码）+ TS 界面层（约 26 万行） | TypeScript monorepo，5 个包共约 10.9 万行源码 + 8.1 万行测试 |
-| 推理引擎 | 委派给 Claude Agent SDK、Codex、Grok、Antigravity（agy）或 pi（配置字段 `runtime` 有六个取值，其中 `claude`、`codex`、`grok`、`agy`、`pi` 五个是引擎，`void` 表示不运行模型；引擎不可用时拒绝，不回退到其他引擎）；pi 引擎就是本文 §3 的 pi（npm 依赖 `@earendil-works/pi-coding-agent`，随 duoduo 一起安装），provider 由用户的 pi agent 目录配置，模型 id 由 duoduo 的配置或 `/model` 指定 | 自建 API 层，30 家 provider、5 种 api_mode | 自建 pi-ai 层，9 种协议 × 35 个 provider × 1034 个模型 |
+| 语言与形态 | Rust 编写的 daemon（按平台分发的可执行文件，npm 可选依赖；支持 Apple Silicon 的 macOS 与 x64、arm64 的 Linux，不支持 Intel Mac 与 Windows）+ JavaScript 的 CLI 与渠道适配器（压缩后分发）。到 v0.9.1 为止 daemon 也是压缩后的 JavaScript，在 Node.js 上运行 | Python 单体核心（约 62 万行非测试代码）+ TS 界面层（约 26 万行） | TypeScript monorepo，5 个包共约 10.9 万行源码 + 8.1 万行测试 |
+| 推理引擎 | 委派给 Claude Code、Codex、Grok、Antigravity（agy）或 pi（配置字段 `runtime` 有六个取值，其中 `claude`、`codex`、`grok`、`agy`、`pi` 五个是引擎，`void` 表示不运行模型；引擎不可用时拒绝，不回退到其他引擎）；Claude Code 随 duoduo 的平台包安装，由 daemon 直接启动，不再经 Claude Agent SDK；pi 引擎就是本文 §3 的 pi，v0.10.0 起不再随 duoduo 安装，用户要自己装 `pi` 命令，provider 由用户的 pi agent 目录配置，模型 id 由 duoduo 的配置或 `/model` 指定 | 自建 API 层，30 家 provider、5 种 api_mode | 自建 pi-ai 层，9 种协议 × 35 个 provider × 1034 个模型 |
 | 持久化方式 | **应用层事件日志（WAL）**，状态全部存为文件，不用数据库 | SQLite transcript 库（WAL 模式）+ 文件式记忆 | append-only JSONL **会话树**（可分支、可 fork，没有全局事件日志） |
 | 后台自治 | 心跳（默认每 37 分钟一次）触发后台分区会话；没有消息时也会运行，活动指纹不变时跳过 | gateway 常驻 + cron 调度器 + 后台 review agent | **无**（没有调度器和守护进程；可经 RPC/SDK 由外部驱动） |
 | 自我迭代面 | 提示词结构可自改（分区、轮转表 `playlist.md`、记忆板），git 回滚 | skills + memory 知识层（禁止自改代码与配置） | agent 可以给自己写扩展和 skill，`/reload` 立即生效（不会自主发起） |
@@ -34,51 +34,52 @@
 
 ### 1.1 定位与设计原则
 
-duoduo 是一个让大语言模型无人值守持续运行的程序；模型自身做不到的事（保存状态、调度、并发、边界检查）由运行时代码完成，需要判断的事交给模型。它是一个长驻的 agent 运行时，不是一次性的请求/响应包装器：状态保存在文件里，进程崩溃后从文件恢复。分工规则是：确定性的事交给代码，包括存储、排序、调度、并发、测量、校验；需要判断的事交给模型，包括推理、写作、决定记住什么、决定改什么。模型在配置里按引擎设置，换用其他模型只需改配置，不需要改运行时代码（INTERNALS 3.4）。
+duoduo 是一个让大语言模型无人值守持续运行的程序；模型自身做不到的事（保存状态、调度、并发、边界检查）由运行时代码完成，需要判断的事交给模型。它是一个长驻的 agent 运行时，不是一次性的请求/响应包装器：状态保存在文件里，进程崩溃后从文件恢复。分工规则是：确定性的事交给代码，包括存储、排序、调度、并发、测量、校验；需要判断的事交给模型，包括推理、写作、决定记住什么、决定改什么。模型在配置里按引擎设置，换用其他模型只需改配置，不需要改运行时代码（INTERNALS 3.4，KERNEL 3.7）。
 
-运行时以压缩后的 JavaScript 发布在 npm，GitHub 仓库不含源码。上游 README 的说法是：agent 能直接读懂压缩后的代码，压缩不是混淆，只是为了省带宽、少占上下文窗口。上游许可证的 agent 附加条款（`LICENSE.agents.yaml`）明确允许对每个已发布版本做反压缩、反编译和分析，并允许分享补丁，只禁止竞争性商业使用。本仓库已把它还原为可读、并经 AST 等价证明可以同样运行的源码（见 [`SOURCE_RECONSTRUCTION.md`](./SOURCE_RECONSTRUCTION.md)），因此下述机制都有源码级证据。
+运行时以 npm 包发布，GitHub 仓库不含源码。v0.10.0 起 daemon 是 Rust 编译的可执行文件，CLI 仍是压缩后的 JavaScript；上游 README 的说法是这套代码不是写给人读的，已发布的包就是 agent 可用的源码。上游许可证的 agent 附加条款（`LICENSE.agents.yaml`）明确允许对每个已发布版本做反压缩、反编译和分析，并允许分享补丁，只禁止竞争性商业使用。本仓库把 v0.9.1 的 JavaScript daemon 还原为可读、并经 AST 等价证明可以同样运行的源码（见 [`SOURCE_RECONSTRUCTION.md`](./SOURCE_RECONSTRUCTION.md)）；v0.10.0 的可执行文件做不到这一点，它没有还原出的源码，下文关于它的陈述来自静态提取和对照场景，证据强度低于源码。
 
 ### 1.2 架构与核心机制
 
-duoduo 是一个 daemon 进程，使用两个根目录：`~/aladuo` 是内核，存放 agent 的设定、提示词与记忆，由 git 管理，每个提交都是回滚点；`~/.aladuo` 是运行时数据（`var/`、`run/`）。控制面有三个入口：完整控制 JSON-RPC 走 unix socket（`~/.aladuo/run/daemon.sock`，文件权限 0600，所在目录必须归当前用户所有且权限为 0700，否则 daemon 拒绝启动）；`127.0.0.1:20233` 的 `/rpc` 只放行 7 个只读方法，同一端口的 `/dashboard` 返回包内的单文件页面 `dashboard.html`；带 bearer token 的远程完整控制监听只有在 `ALADUO_DAEMON_HOST`、`ALADUO_DAEMON_TOKEN`、`ALADUO_REMOTE_PORT` 三项同时设置时才开启（`resolveRemoteListenerConfig (XRt)`）。
+duoduo 是一个 daemon 进程，使用两个根目录：`~/aladuo` 是内核，存放 agent 的设定、提示词与记忆，由 git 管理，每个提交都是回滚点；`~/.aladuo` 是运行时数据（`var/`、`run/`）。控制面有两个入口（KERNEL 6.1）：完整控制 JSON-RPC 走 unix socket（`~/.aladuo/run/daemon.sock`，文件权限 0600；默认的 `run/` 目录由 daemon 启动时设为 0700，用环境变量把 socket 改到别的目录时，那个目录必须归当前用户所有且权限为 0700，否则 daemon 拒绝启动）；`127.0.0.1:20233` 的 `/rpc` 只放行 7 个只读方法，同一端口的 `/dashboard` 返回单文件页面。v0.9.1 另有第三个入口，即带 bearer token 的远程完整控制监听（`resolveRemoteListenerConfig (XRt)`），v0.10.0 删除了它，远程管理要先登录到本机（confirmed，实测）。v0.10.0 还新增了操作员终端 `duoduo console`，人可以在一个终端界面里查看和干预本机的所有会话（KERNEL 14）。
 
-**机制一：事件日志先追加、后执行（`atomicAppendEvent (Xt)`；网关入口 `appendBeforeExecuteGateway (Gpe)`，confirmed）。** 每条入站事件先由 `appendEventToPartition (Ett)` 追加一行到 `var/events/YYYY-MM-DD.jsonl`，再追加一行 by_id 索引，之后才写邮箱指针、唤醒会话执行；发给不运行模型的 void 会话的事件不写指针、不唤醒，改写成该会话的出站记录（INTERNALS 6.2）。这是两次写，不是原子事务：函数名里的 atomic 不表示两次写构成一个事务，进程在两次写之间退出时，事件在日志里有、索引里没有，按 id 读取时退回按日期扫描分区文件。
+**机制一：事件日志先追加、后执行（`kernel::wal::append`；网关入口 `kernel::daemon::gateway::Gateway::begin`，confirmed；v0.9.1 为 `atomicAppendEvent (Xt)` 与 `appendBeforeExecuteGateway (Gpe)`）。** 文件格式与写入次序在两个版本中相同（实测，KERNEL 5.1）。每条入站事件先追加一行到 `var/events/YYYY-MM-DD.jsonl`，再追加一行 by_id 索引，之后才写邮箱指针、唤醒会话执行；发给不运行模型的 void 会话的事件不写指针、不唤醒，改写成该会话的出站记录（INTERNALS 6.2）。这是两次写，不是原子事务，也不要求操作系统立即落盘；进程在两次写之间退出时，事件在日志里有、索引里没有，按 id 读取时退回按日期扫描分区文件。
 
-索引只有 by_id 一个，没有按会话切分的索引。重启时，`rehydrateSessionState (fce)` 从会话目录与邮箱指针找回待处理的会话，会话再按事件 id 从日志读回正文；会话目录与邮箱指针本身不能从日志重建；v0.9.0 及以前另写的消费进度文件只写不读，v0.9.1 已不再写（INTERNALS 5.5）。追加与写指针之间还有一个几次本地文件写入长度的窗口，进程在这里退出时事件留在日志里却没有指针，运行时不补。早期版本部署的实测：执行 `daemon restart` 后 `runtime_id` 不变，会话列表和事件日志里的事件都还在（ARCHITECTURE §7.4）。
+索引只有 by_id 一个，没有按会话切分的索引。重启时，`kernel::daemon::foreground::Sessions::recover` 从会话目录与邮箱指针找回待处理的会话，会话再按事件 id 从日志读回正文；会话目录与邮箱指针本身不能从日志重建。追加与写指针之间还有一个几次本地文件写入长度的窗口，进程在这里退出时事件留在日志里却没有指针，运行时不补。把 daemon 强制结束再启动，v0.10.0 与 v0.9.1 的恢复结果逐行相同，v0.9.1 中断的一轮也能由 v0.10.0 接着处理（实测，KERNEL 5.5）。
 
-**机制二：系统提示与每轮瞬时块分开装配（`buildSystemPromptForChannelConfig (fS)`、`buildTransientUserBlocks (Gkt)`，confirmed）。** 稳定内容由 `renderPromptLayers (Dbe)` 按身份、渠道人格（种类与实例两层）、记忆板、运行上下文、任务书的顺序拼成六层，`buildSystemPromptForChannelConfig` 决定整段替换引擎自带的系统提示还是追加在它之后；这段文本不含时间戳，内容不变时 prompt cache 可以持续命中。渠道会话的身份层在 `meta-prompt.md` 之后接一段角色文本：主会话读 `roles/main.md`，其余渠道会话读 `roles/member.md`，非渠道会话不读角色文本（`r = n.state === "held" && n.session_key === e ? "main" : "member"`（`selectSessionRolePrompt`））；所以一个会话成为或不再是主会话时，它的系统提示会变一次。每轮变化的状态（与上次交互的时间间隔、被打断那一轮的输入、job 回执、记忆板已更新的提醒等）由 `buildTransientUserBlocks` 生成每轮瞬时块，排在用户原文之前一起作为用户消息发送，不改变系统提示。五个引擎（Claude、Codex、Grok、agy、pi）收到同一段系统提示文本，差别只在传入方式：Codex 外层多包一层 `<aladuo:system-context>`，agy 只接受追加、`prompt_mode: override` 在 agy 上被拒绝，其余三个按 `prompt_mode` 追加在引擎自带的系统提示之后或整体替换它。
+**机制二：系统提示与每轮瞬时块分开装配（`kernel::daemon::actor_prompt::assemble_layers`、`kernel::daemon::turn_input::context::assemble`，confirmed；v0.9.1 为 `renderPromptLayers (Dbe)` 与 `buildTransientUserBlocks (Gkt)`）。** 稳定内容按身份、渠道人格（种类与实例两层）、记忆板、运行上下文、任务书的顺序拼成六层，配置字段 `prompt_mode` 决定整段替换引擎自带的系统提示还是追加在它之后；两个版本拼出的文本只差记忆板里独立注释被删去后的一个空行（实测，KERNEL 2.1）；这段文本不含时间戳，内容不变时 prompt cache 可以持续命中。渠道会话的身份层在 `meta-prompt.md` 之后接一段角色文本：主会话读 `roles/main.md`，其余渠道会话读 `roles/member.md`，非渠道会话不读角色文本；所以一个会话成为或不再是主会话时，它的系统提示会变一次。每轮变化的状态（与上次交互的时间间隔、被打断那一轮的输入、job 回执、记忆板已更新的提醒等）生成每轮瞬时块，排在用户原文之前一起作为用户消息发送，不改变系统提示。五个引擎（Claude、Codex、Grok、agy、pi）收到同一段系统提示文本，差别只在传入方式：Codex 外层多包一层 `<aladuo:system-context>`，agy 只接受追加、`prompt_mode: override` 在 agy 上被拒绝，其余三个按 `prompt_mode` 追加在引擎自带的系统提示之后或整体替换它。
 
-**机制三：会话 actor、锁与并发池（INTERNALS 第 8 节，confirmed）。** 每个会话键在 `createSessionManager (W0t)` 的内存 Map 里至多对应一个 actor。会话键的前缀决定会话类别：`job:` 前缀的会话进 job 池；`meta:`、`system:`、`cadence:` 前缀的会话来源为 system，拿到的自操作工具更少；对外的会话 RPC 也按前缀拒绝越界操作。锁与串行有三项：进程写锁 `acquireRuntimeWriterLock (MW)` 跨进程、跨重启，保证一个数据目录只有一个 daemon 写入；会话管理器在 actor 的 drain 还没结束时拒绝再启动一个（`[session-manager] refused to start a second drain loop`（`createSessionManager`）），保证同一会话同一时刻只有一个 drain 处理邮箱，v0.9.0 及以前另有落盘的 drain 租约文件 `run/locks/<会话键哈希>.json`，v0.9.1 删除了它；进程内的异步互斥 `runWithSessionMutex (zi)` 按会话键串行执行状态文件改动。并发池有两个，渠道池默认 10 个位置、job 池默认 6 个；actor 空闲时先释放池位，空闲超时（默认 1 小时）后，没有渠道附着的 actor 结束，有渠道附着的会话保留 actor、只关闭引擎进程。一个宿主上至多有一个渠道会话是主会话，即显示名为 `main` 的那个渠道会话；`resolveMainSession (cv)` 扫描会话索引，有两个以上这样的会话时状态为 `ambiguous`，哪一个都不算主会话（confirmed）。`main` 这个显示名只能经 RPC `session.set_alias` 设置或移动；没有其他去处的投递（owner 收不了的 job 结果、目标写 `main` 的 Notify）转给主会话（INTERNALS 8.6）。
+**机制三：会话 actor、锁与并发池（KERNEL 第 1.2、8 节，INTERNALS 第 8 节，confirmed）。** 每个会话键在内存里至多对应一个 actor。会话键的前缀决定会话类别：`job:` 前缀的会话进 job 池；`meta:`、`system:`、`cadence:` 前缀的会话来源为 system，拿到的自操作工具更少；对外的会话 RPC 也按前缀拒绝越界操作。串行与锁在 v0.10.0 上换了做法：一个应用线程依次处理所有请求与内部事件，事件日志、邮箱、会话状态和出站记录都由它写（`kernel::daemon::application`），代替了 v0.9.1 按会话键的异步互斥 `runWithSessionMutex (zi)`；进程写锁改用操作系统的文件锁（`kernel::daemon::ownership::Lease::acquire`），代替了 v0.9.1 按进程号与心跳时间判断的 `acquireRuntimeWriterLock (MW)`，仍保证一个数据目录只有一个 daemon 写入。并发池有两个，渠道池默认 10 个位置、job 池默认 6 个；actor 空闲时先释放池位，空闲超时（默认 1 小时）后，没有渠道附着的 actor 结束，有渠道附着的会话保留 actor、只关闭引擎进程。一个宿主上至多有一个渠道会话是主会话，即显示名为 `main` 的那个渠道会话；有两个以上这样的会话时，哪一个都不算主会话（confirmed，实测，KERNEL 8.5）。`main` 这个显示名只能经 RPC `session.set_alias` 设置或移动；没有其他去处的投递（owner 收不了的 job 结果、目标写 `main` 的 Notify）转给主会话（INTERNALS 8.6）。
 
-模型运行中到达的普通消息先尝试插话：Claude 渠道会话在主代理的下一次工具调用完成后把消息插入当前 turn（子代理的工具调用不接收插话），Codex、Grok、agy、pi 经引擎自己的插话接口送入；插不进时留到当前一轮结束后作为下一轮处理。v0.9.1 起新消息不再抢占正在进行的一轮（此前插不进时会软抢占当前 turn、把两条消息合成一个回答），只有用户的 `/cancel` 立即中止当前一轮：turn 的中止原因只剩 `user-cancel` 一种（`e === "user-cancel" ? e : void 0`（`normalizeTurnAbortReason`），confirmed）。
+模型运行中到达的普通消息先尝试插话：Claude 渠道会话在主代理的下一批工具调用完成后把消息插入当前 turn（`kernel::daemon::foreground::control::Interjection::take`；子代理的工具调用不接收插话），Codex、Grok、agy、pi 经引擎自己的插话接口送入（`kernel::daemon::foreground::adapter::steer`）；插不进时留到当前一轮结束后作为下一轮处理。v0.10.0 起，由通知等系统事件启动的一轮也接纳人的消息，带附件的消息同样可以插入；发给正在运行的 job 的通知也进入它当前的一轮（confirmed，实测，KERNEL 7.2、10.4）。新消息从不抢占正在进行的一轮，只有 `/cancel`、`/clear` 或 `session.interrupt` 会中止它（KERNEL 7.3）。
 
-**机制四：前台会话与后台分区两条循环（`drainSessionMailbox (TTe)`、`createMetaSession (oRt)`，confirmed，早期版本实测）。** 前台会话处理实时消息；后台分区（上游 subconscious）由心跳（cadence）触发，心跳默认每 37 分钟一次，可用 `ALADUO_CADENCE_INTERVAL_MS` 调整。每次心跳，后台分区调度器依次做四项检查：重入与停机；活动指纹，即 memory 下 fragments、entities、topics 三个目录的最新修改时间加最新一条外部事件的 id，与上一次心跳相同就跳过整次心跳（`hashActivityFingerprint (tRt)`）；每个分区的冷却与连续失败退避（`computePartitionBackoffUntil (qW)`）；前台活跃度，活跃会话不超过一个时才在同一次心跳里追加运行第二个分区。通过检查的分区以一个不保存历史的一次性会话运行。
+**机制四：前台会话与后台分区两条循环（`kernel::daemon::foreground::Sessions::beat`，v0.9.1 为 `createMetaSession (oRt)`；confirmed，两个版本实测，KERNEL 第 11 节）。** 前台会话处理实时消息；后台分区（上游 subconscious）由心跳（cadence）触发，心跳默认每 37 分钟一次，可用 `ALADUO_CADENCE_INTERVAL_MS` 调整。每次心跳，后台分区调度器依次做四项检查：重入与停机；活动指纹，即 memory 下 fragments、entities、topics 三个目录的最新修改时间加最新一条外部事件的 id，与上一次心跳相同就不运行分区；每个分区的冷却与连续失败退避；前台活跃度，活跃会话不超过一个时才在同一次心跳里追加运行第二个分区。通过检查的分区以一个不保存历史的一次性会话运行。
 
-后台分区总纲（`subconscious/CLAUDE.md`）的说法是：每次心跳通常唤醒一个分区，系统空闲时调度器可以按配置的上限多唤醒几个，每个分区做完就结束，除了写进文件的内容，不记得上一次。代码里这个上限固定为每次心跳至多两个分区：`main` 构造后台分区调度器时不传这个参数，也没有对应的环境变量（`e.maxPartitionsPerIdleTick ?? 2`（`createMetaSession`））。分区的运行顺序由纯文本轮转表 `playlist.md` 决定，agent 自己可以改写它。
+后台分区总纲（`subconscious/CLAUDE.md`）的说法是：每次心跳通常唤醒一个分区，系统空闲时调度器可以按配置的上限多唤醒几个，每个分区做完就结束，除了写进文件的内容，不记得上一次。代码里这个上限固定为每次心跳至多两个分区，没有对应的环境变量（`"maxPartitionsPerIdleTick"`（`kernel::daemon::cadence_input::CONTRACT`））。分区的运行顺序由纯文本轮转表 `playlist.md` 决定，agent 自己可以改写它。
 
-**机制五：记忆系统，代码测量、模型修改（INTERNALS 第 12 节，后台分区见第 11 节，confirmed）。** 一条记忆是否还在被使用，用图可达性度量：记忆板 `memory/CLAUDE.md`（上游 broadcast board）是唯一的根，沿 `[[slug]]` 链接走不到的节点是孤儿。daemon 只做两件事：只读检查（行数、行长、断链等测量，结果以任务单投给声明消费该信号的分区），以及默认关闭的遗忘 GC（`forgetMemoryEntry (R0e)`：两个实验开关都打开，文件在 `memory/topics/` 下、不可达、没有其他文件引用、最后修改已满 48 小时，才删除）。v0.9.1 起遗忘 GC 只从磁盘删除 git 已跟踪的这类文件、自己不暂存也不提交，删除由 memory-committer 分区连同其他记忆改动一起提交，被删文件能从 git 历史恢复到最后一次提交时的版本（`S0e.rmSync(ok.join(i, a)), s.push(a)`（`forgetMemoryEntry`），confirmed，静态阅读）；v0.9.0 及以前它先 `git rm` 再自己带路径提交，在 v0.8.4 的还原 daemon 上实测这个提交在默认的内核布局下因 pathspec 不匹配失败，删除停在暂存区（INTERNALS 12.3）。daemon 不修改任何记忆内容，内容的全部修改交给后台分区。
+**机制五：记忆系统，代码测量、模型修改（KERNEL 第 12 节、INTERNALS 第 12 节，confirmed）。** 一条记忆是否还在被使用，用图可达性度量：记忆板 `memory/CLAUDE.md`（上游 broadcast board）是唯一的根，沿 `[[slug]]` 链接走不到的节点是孤儿。v0.10.0 的 daemon 只做只读检查：测量行数、行长、断链等，结果以任务单投给声明消费该信号的分区（`kernel::daemon::cadence_memory::tick`）。同一份记忆目录上，两个版本写出的任务单逐字相同（实测，KERNEL 12.1）。v0.9.1 另有默认关闭的遗忘 GC（`forgetMemoryEntry (R0e)`：两个实验开关都打开，文件在 `memory/topics/` 下、不可达、没有其他文件引用、最后修改已满 48 小时、git 已跟踪，才从磁盘删除）；v0.10.0 的 daemon 不再执行它，两个开关都打开时也不删除任何文件（实测，KERNEL 12.2），清理只剩手动命令 `duoduo memory reclaim`，被删文件能从 git 历史恢复到最后一次提交时的版本。daemon 不修改任何记忆内容，内容的全部修改交给后台分区。
 
 出厂四个分区的分工写在各自的提示词里：gradient-distiller 读事件日志、写证据碎片（fragment），此外只写自己的 `scan-gap.cursor`（任务单没读完时的续读进度，不是记忆证据），读完后删除自己收件箱里的这张任务单作为确认；pattern-tracker 是 `lesson-`、`groove-` 规则节点的唯一写者；intuition-weaver 是记忆板、效果记录（effectiveness）与实体档案的唯一写者；memory-committer 把记忆板、档案与规则节点的改动提交进 git，碎片与效果记录被 `.gitignore` 排除，不进 git。"事件 → 碎片 → 效果记录 → 修改记忆板"每一步都留下文件，提示词要求报告里的计数能从磁盘重新数出来（运行时不检查），用来防止模型编造统计数字。实体档案里的陈述带六种认知状态标签：`[observation]`、`[inference]`、`[instruction]`、`[conditional]`、`[hypothesis (unratified)]`、`[superseded]`。完整的循环是：经验写进事件日志，后台分区把它加工成碎片、效果记录和记忆板的修改，下一次会话经系统提示读到记忆板。
 
-**机制六：后台分区可以修改自己的提示词结构，边界分代码检查与提示词约束两层。** 分区可以改自己的提示词、新建分区、调整轮转表、写记忆板；后台分区总纲禁止它们改事件日志数据、锁文件、收件箱目录（只能删除自己收件箱里已处理的任务单）、其他分区的 `CLAUDE.md`、任何分区的 `contract:` frontmatter，也不许自建 job。内核目录是 git 仓库，memory-committer 每次运行把允许范围内的改动合成至多一个提交，每个提交都是回滚点。这些边界里由代码强制的有三处：契约过滤（`enforceContractGate (JO)`，六种拒绝原因，决定运行时的任务单投给哪个分区）；分区工具白名单（`PARTITION_CORE_TOOLS (aH)` 的六个工具加 frontmatter `claude.tools` 追加的项，只在 Claude 引擎上生效：Codex 的内置工具无法禁用，靠沙箱限制可写目录，pi 的适配器不使用这份列表；Grok 与 agy 各有自己的分区限制：Grok 分区的 agent profile 另外禁用 `Task`、PreToolUse 钩子拒绝 `spawn_subagent`（`GROK_PARTITION_DISALLOWED_TOOLS (dSe)`、`decideGrokToolGate (Smt)`），agy 分区使用 duoduo 写的代理文件，其中没有 `invoke_subagent` 与 `send_message`（`writeAgyAgentDefinitions (Dmt)`））；自操作工具层不给分区会话 ManageJob（`createAladuoMcpServer (Qy)`、`buildCodexDynamicTools (RN)`；v0.9.1 起 pi 与 Codex 从同一份工具清单取工具，pi 上的分区会话也不再拿到 ManageJob，此前 pi 是例外）。其余边界只写在提示词里，由模型遵守；分区会话有 `Bash`，权限模式默认 `bypassPermissions`，能写操作系统用户有权限的任何路径。不给 ManageJob 也挡不住自建 job：同一操作系统用户的任何进程都能经 unix socket 调用控制面的 `job.create`，daemon 不区分调用者（在 v0.8.4 的还原 daemon 上实测，见 ARCHITECTURE §4），分区会话的 `Bash` 也是这样的进程。
+**机制六：后台分区可以修改自己的提示词结构，边界分代码检查与提示词约束两层。** 分区可以改自己的提示词、新建分区、调整轮转表、写记忆板；后台分区总纲禁止它们改事件日志数据、锁文件、收件箱目录（只能删除自己收件箱里已处理的任务单）、其他分区的 `CLAUDE.md`、任何分区的 `contract:` frontmatter，也不许自建 job。内核目录是 git 仓库，memory-committer 每次运行把允许范围内的改动合成至多一个提交，每个提交都是回滚点。这些边界里由代码强制的有三处：契约过滤（`kernel::daemon::cadence_memory::Inbox::read`、`kernel::daemon::cadence_memory::Inbox::post`，决定运行时的任务单投给哪个分区；v0.9.1 为 `enforceContractGate (JO)`）；分区工具白名单（六个工具加 frontmatter `claude.tools` 追加的项，只在 Claude 引擎上生效：Codex 的内置工具无法禁用，靠沙箱限制可写目录；Grok 分区的 agent profile 另外禁用 `Task`，调用前检查拒绝启动子代理（`kernel::daemon::acp_hook::decide`）；agy 分区使用 duoduo 写的代理文件，其中没有启动子代理与发消息的工具（`kernel::daemon::acp_bridge::agent_files`））；自操作工具层在五个引擎上都不给分区会话 ManageJob（`kernel::daemon::actor_mcp::Manifest::for_caller`；实测，KERNEL 4.1）。其余边界只写在提示词里，由模型遵守；分区会话有 `Bash`，权限模式默认 `bypassPermissions`，能写操作系统用户有权限的任何路径。不给 ManageJob 也挡不住自建 job：控制面的 `job.create` 已在 v0.10.0 删除，但扫描器每次都重新读 job 目录，任何能写这个目录的进程放进一个合法的 job 文件就创建了 job（实测，KERNEL 10.1），分区会话的 `Bash` 也是这样的进程。
 
-分区之外，运行时整体由代码强制的检查还有：渠道与 job 会话的 Claude 工具白名单（`CLAUDE_CORE_TOOLS (Mg)` 的 15 个工具加 `claude.tools` 追加的项；`disallowedTools` 只用于排除 MCP 工具，`"disallowedTools no longer governs built-in tools"`（`createAgentSdkAdapter`））、控制面三个监听器的访问控制、进程写锁、会话 RPC 的前缀隔离、ManageJob 的创建条件、Notify 的拒投和遗忘 GC 的条件（完整清单见 GUIDE 5.1 与 INTERNALS 的"结论"一节）。逐项划清"哪些约束必须由运行时代码强制、哪些可以留在提示词里"，是这个设计里最值得借鉴的一点。
+分区之外，运行时整体由代码强制的检查还有：渠道与 job 会话的 Claude 工具白名单（15 个工具加 `claude.tools` 追加的项；`disallowedTools` 只用于排除 MCP 工具；KERNEL 3.3）、控制面两个监听器共用的权限类别表（`kernel::rpc::METHODS`、`kernel::rpc::control::authorize`）、进程写锁、会话 RPC 的前缀隔离、ManageJob 的创建条件、Notify 的拒投，以及 v0.10.0 新增的 Skip 拒绝：人的消息可能还没有被模型读到时，模型不能静默结束这一轮（KERNEL 4.2）。完整清单见 GUIDE 5.1。逐项划清"哪些约束必须由运行时代码强制、哪些可以留在提示词里"，是这个设计里最值得借鉴的一点。
 
 ### 1.3 优势与局限
 
 **优势**
-1. **后台自我维护做进了运行时**：进程崩溃后从文件恢复（早期版本实测重启后会话与事件完好）；没有消息时心跳也会运行后台分区，活动指纹不变时跳过，不产生模型调用；每次 drain 和每次分区运行都记入用量账本 `var/usage`，后台开销按分区名分开记录。
+1. **后台自我维护做进了运行时**：进程崩溃后从文件恢复（强制结束后重启，未完成的一轮重新执行，实测）；没有消息时心跳也会运行后台分区，活动指纹不变时跳过，不产生模型调用；每次 drain 和每次分区运行都记入用量账本 `var/usage`，后台开销按分区名分开记录。
 2. **记忆整理流程的自动化程度最高**：从事件到记忆板的每一步都由后台分区自动执行，每一步都留下可以查看的文件（事件 → 碎片 → 效果记录 → 记忆板修改）。
-3. **分工规则清楚**：确定性的事交给代码（可达性计算、只读检查、遗忘 GC），需要判断的事交给模型（记忆内容改写、碎片的走向判定），这条规则贯穿整个运行时。
+3. **分工规则清楚**：确定性的事交给代码（可达性计算、只读检查、调度），需要判断的事交给模型（记忆内容改写、碎片的走向判定），这条规则贯穿整个运行时。
 4. **自我修改有回滚手段**：分区能修改提示词结构，改动由 memory-committer 提交进 git，每个提交都能回滚；任务单投给哪个分区由代码强制的契约过滤决定，不由分区自己决定。
 5. **系统提示与每轮瞬时块分开装配**是可以单独复用的设计：稳定内容留在系统提示里，让 prompt cache 持续命中；每轮变化的状态放进用户消息，模型仍能得知时间间隔、被打断等信息。
 
 **局限**
-1. **只发布压缩代码**：上游不提供可读源码，内核代码的修改要对压缩产物进行；官方支持的自定义在提示词与分区层。审计依赖逆向（本仓库的还原源码解决了可读性问题）。
-2. **单机单进程**：用内存 Map 与 Promise 编排，不能横向扩展；控制面按单用户设计（完整控制入口靠 unix socket 的文件权限隔离，远程完整控制访问只凭一个 bearer token，没有多用户与角色区分）；未捕获的同步异常使进程直接退出，靠外部的进程管理器重启。
+1. **不发布源码**：v0.10.0 起 daemon 是编译后的可执行文件，修改它的代码不再现实；官方支持的自定义在提示词与分区层。审计依赖逆向：v0.9.1 有可运行的还原源码，v0.10.0 只能靠静态提取与对照场景，也只支持部分平台。
+2. **单机单进程**：全部编排在一个 daemon 进程里完成，不能横向扩展；控制面按单用户设计（完整控制入口靠 unix socket 的文件权限隔离，没有多用户与角色区分，v0.10.0 起也没有远程入口）。
 3. **没有人对话时后台仍可能消耗 token**：在最近一个外部事件（如渠道消息）之后，只要 fragments、entities、topics 三个记忆目录里还有文件在变，每次心跳都可能运行分区；活动指纹只在这三个目录的最新修改时间与最新外部事件都不变时跳过整次心跳（心跳间隔可调）。
 4. **引擎种类固定**：配置字段 `runtime` 能运行模型的取值只有 claude、codex、grok、agy、pi 五个，另一个取值 `void` 表示渠道会话不运行模型，写错的值被拒绝、不回退到其他引擎；新增一种引擎要等上游支持；模型与 provider 的选择不受这一限制，pi 引擎就是 §3 的 pi，可以使用用户在 pi 配置里接入的任一 provider。
-5. **没有预测与校准基础设施**：效果记录的走向（STRENGTHENING/WEAKENING）与 `[hypothesis (unratified)]`→`[superseded]` 标签可以看作信念更新的初步形式，但没有显式概率，也没有打分规则。
+5. **少数失败没有通知**：v0.10.0 上 Claude Code 一启动就退出时，渠道里的用户收不到回复，日志与事件日志也没有记录；v0.9.1 会把原因回复给用户（实测，KERNEL 7.5）。对无人值守的运行时，这类失败的代价高于报错。
+6. **没有预测与校准基础设施**：效果记录的走向（STRENGTHENING/WEAKENING）与 `[hypothesis (unratified)]`→`[superseded]` 标签可以看作信念更新的初步形式，但没有显式概率，也没有打分规则。
 
 ---
 
@@ -210,16 +211,16 @@ README 里有一段设计声明（`packages/coding-agent/README.md:487-501`）�
 
 | 维度 | duoduo | hermes-agent | pi |
 |---|---|---|---|
-| **① 设计原则** | **确定性的事交给代码，需要判断的事交给模型**；代码强制的检查集中在少数几处（工具白名单、契约过滤、控制面分层、写锁、遗忘 GC 的条件、ManageJob 的创建条件、Notify 的拒投），分区自我修改的其余边界写在提示词里 | "缓存神圣 + 窄腰核心"：一切决策服从成本与稳定运行 | 精简核心 + 自我扩展：核心只留 loop、会话树、模型层，治理交给外部 |
-| **② 持久化与崩溃恢复** | **应用层事件日志（WAL），先追加、后执行**；重启时从会话目录与邮箱指针找回待处理的工作，按 id 从日志读回正文；早期版本实测重启后会话与事件完好 | transcript 级：API 调用前落盘 + SQLite WAL + resume 前清理损坏尾部 + 重启熔断；恢复到"最后一次已提交的往返" | 会话粒度的 append-only JSONL；可恢复、可分支，但没有全局事件日志，也没有后台任务，所以不涉及后台任务的恢复 |
+| **① 设计原则** | **确定性的事交给代码，需要判断的事交给模型**；代码强制的检查集中在少数几处（工具白名单、契约过滤、控制面分层、写锁、ManageJob 的创建条件、Notify 与 Skip 的拒绝条件），分区自我修改的其余边界写在提示词里 | "缓存神圣 + 窄腰核心"：一切决策服从成本与稳定运行 | 精简核心 + 自我扩展：核心只留 loop、会话树、模型层，治理交给外部 |
+| **② 持久化与崩溃恢复** | **应用层事件日志（WAL），先追加、后执行**；重启时从会话目录与邮箱指针找回待处理的工作，按 id 从日志读回正文；实测强制结束后重启，未完成的一轮重新执行 | transcript 级：API 调用前落盘 + SQLite WAL + resume 前清理损坏尾部 + 重启熔断；恢复到"最后一次已提交的往返" | 会话粒度的 append-only JSONL；可恢复、可分支，但没有全局事件日志，也没有后台任务，所以不涉及后台任务的恢复 |
 | **③ 上下文工程** | 系统提示与每轮瞬时块分开装配：稳定内容（身份、渠道人格、记忆板）进系统提示，每轮变化的状态（时间间隔、被打断的输入、job 回执）进用户消息前的瞬时块；记忆板上的 `[[slug]]` 链接不展开，模型需要时自己读档案 | **缓存工程最完整**：三层 prompt、日期级时间戳、skill 走 user 消息、resume 字节级复用 | 极短 prompt，只给文档路径；skills 渐进披露；`transformContext` 钩子可以整体重写上下文 |
 | **④ 记忆与知识沉淀** | **闭环最完整**：事件日志 → 后台分区写碎片与效果记录 → 修改记忆板与档案（以记忆板为根的可达性作为是否被使用的度量）→ 下一次会话经系统提示读到；档案陈述带六种认知状态标签；提示词要求计数可以从磁盘重新数出 | 三层记忆（冻结快照文件 + FTS5 全历史 + provider 插件）；后台 review agent 自动沉淀 | 无（设计上不提供，靠扩展自建） |
 | **⑤ 后台自治与长时程** | **心跳 + 后台分区 + 四个跳过条件**（重入与停机、活动指纹、冷却与退避、前台活跃度；活动指纹不变时整次心跳不运行分区，没有新证据就不调用模型）；每次分区运行是一个不保存历史的新会话 | cron（自然语言任务 + 前置脚本 + 任务链）+ kanban 队列 + Chronos scale-to-zero | 无；RPC/SDK 协议完备，可以由外部调度器驱动 |
 | **⑥ 自我迭代** | **提示词与分区层自改 + git 回滚 + 代码强制的契约过滤与分区工具白名单**；三者中唯一允许 agent 修改自己的提示词结构（新建分区、改轮转表）的 | 知识层自改（skills/memory），curator 生命周期 + 快照回滚；禁止自改代码与配置 | 工具层自改（agent 写扩展 + `/reload` 立即生效），但需要人发起，也没有验证步骤 |
 | **⑦ 多模型后端** | 配置字段 `runtime` 的五个引擎取值 claude、codex、grok、agy、pi（第六个取值 void 不运行模型），引擎种类由上游固定，不可用时拒绝、不回退；pi 引擎运行的就是本文 §3 的 pi，provider 随用户的 pi agent 目录配置 | 30 个 provider × 5 种 api_mode + credential_pool + fallback_chain | **9 种协议 × 35 个 provider × 1034 个模型 + 中途换模型**，且 pi-ai 可以单独复用 |
-| **⑧ 工具与安全** | Claude 引擎的内置工具按白名单提供（渠道与 job 会话 15 个、分区 6 个，`claude.tools` 可追加）；Claude SDK 的 permissionMode 无条件默认 `bypassPermissions`（可由 `ALADUO_PERMISSION_MODE` 覆盖）；控制面：unix socket（0600）完整控制、TCP 只读 6 个方法、远程完整控制需要 bearer token | **分层最完整**：硬底线（yolo 也不能绕过）+ 审批三档 + 六种终端后端 + 凭据剥离 | 内置 7 个工具、没有权限系统（靠容器）；`beforeToolCall` 拦截机制现成，策略需要自建 |
-| **⑨ 可观测性与成本** | **用量账本（按会话键记录每次 drain 的用量与成本）+ 单文件 dashboard + `spine.tail`**；后台分区的每次运行按分区名单独记账 | 实时 token 占用的八类分解；成本按 models.dev 价格核算 | 逐 token 成本核算内建于 pi-ai；会话可以导出为 HTML |
-| **⑩ 开放性与工程成熟度** | 只发布压缩后的 JavaScript，许可证为 FSL-1.1-Apache-2.0（明确允许反压缩与分析，禁止竞争性商业使用）；本仓库的还原源码可读，并经 AST 等价证明 | MIT；上万个 PR、69 万行测试，开发规范的文档化程度少见 | **MIT；测试与源码之比 0.74:1、faux provider 全栈回归、供应链加固** |
+| **⑧ 工具与安全** | Claude 引擎的内置工具按白名单提供（渠道与 job 会话 15 个、分区 6 个，`claude.tools` 可追加）；Claude Code 的权限模式默认 `bypassPermissions`（可由 `ALADUO_PERMISSION_MODE` 覆盖）；控制面：unix socket（0600）完整控制、TCP 只读 7 个方法，v0.10.0 起没有远程入口 | **分层最完整**：硬底线（yolo 也不能绕过）+ 审批三档 + 六种终端后端 + 凭据剥离 | 内置 7 个工具、没有权限系统（靠容器）；`beforeToolCall` 拦截机制现成，策略需要自建 |
+| **⑨ 可观测性与成本** | **用量账本（按会话键记录每次 drain 的用量与成本）+ 单文件 dashboard + `spine.tail`**；后台分区的每次运行按分区名单独记账；v0.10.0 新增操作员终端 `duoduo console` 与 Claude、Codex 订阅额度的查询 | 实时 token 占用的八类分解；成本按 models.dev 价格核算 | 逐 token 成本核算内建于 pi-ai；会话可以导出为 HTML |
+| **⑩ 开放性与工程成熟度** | 不发布源码：daemon 是编译后的可执行文件，CLI 是压缩后的 JavaScript；许可证为 FSL-1.1-Apache-2.0（明确允许反编译与分析，禁止竞争性商业使用）；本仓库的还原源码只覆盖到 v0.9.1 的 daemon，并经 AST 等价证明 | MIT；上万个 PR、69 万行测试，开发规范的文档化程度少见 | **MIT；测试与源码之比 0.74:1、faux provider 全栈回归、供应链加固** |
 
 这张表可以归纳为三点：
 
@@ -233,8 +234,8 @@ README 里有一段设计声明（`packages/coding-agent/README.md:487-501`）�
 
 **duoduo：可以借鉴的是架构设计，代码不能直接使用。**
 - 最强：先追加、后执行的事件日志（每次执行都能追溯到已落库的输入）；"代码测量、模型修改"的记忆整理流程；代码检查与提示词约束两层能力边界，自我修改以 git 提交作为回滚点。
-- 最弱：只发布压缩代码；单机单进程，控制面按单用户设计；引擎种类由上游固定。
-- 用途：**架构参照**。它说明"运行时只做模型做不到的事、判断交给模型"这条路线在一个实际运行的系统里可行，而且每个子系统的取舍都值得逐条研究（INTERNALS 分 14 节给出这些取舍的代码证据）。
+- 最弱：不发布源码；单机单进程，控制面按单用户设计；引擎种类由上游固定。
+- 用途：**架构参照**。它说明"运行时只做模型做不到的事、判断交给模型"这条路线在一个实际运行的系统里可行，而且每个子系统的取舍都值得逐条研究（INTERNALS 给出 v0.9.1 的代码证据，KERNEL 给出 v0.10.0 的变化）。
 
 **hermes-agent：长驻运行与学习闭环可以直接借鉴的开源实现。**
 - 最强：缓存工程（直接省钱）、系统化的崩溃恢复措施、已经实现的学习闭环（nudge → 后台 review → curator 回滚）。
@@ -277,7 +278,7 @@ fork hermes-agent，不改核心，全部改动放在它预留的扩展面上（
 
 **路线 B：用 pi 的三层库自建 daemon（架构可控，TS 技术栈）。**
 取 pi-ai（多模型）+ pi-agent-core（loop 与两个钩子）+ 会话树设计，不用它的交互产品形态，自建一个仿照 duoduo 的外层：
-- daemon、心跳与事件日志全部参照 duoduo 的设计自己实现（本仓库的还原源码可以逐函数对照）；
+- daemon、心跳与事件日志全部参照 duoduo 的设计自己实现（本仓库还原的 v0.9.1 源码可以逐函数对照）；
 - 信念注入走 `transformContext`/`prepareNextTurn` 两个钩子（对应 duoduo 把系统提示与每轮瞬时块分开装配的做法：稳定的信念库进系统提示，行情快照与时间间隔进每轮瞬时块）；
 - 会话树用于**多假设的反事实推演**：做多、做空、观望各开一个分支推演，用 `branchWithSummary` 回到分叉点并保留各分支的结论，这是三个项目里唯一现成的"平行假设"结构，在金融场景价值很高；
 - 回归测试采用 faux provider 模式：给定行情脚本，断言 agent 的推理链与预测输出；**agent 行为可以回归测试**在金融场景是硬性需求；
@@ -332,7 +333,7 @@ fork hermes-agent，不改核心，全部改动放在它预留的扩展面上（
 
 ## 附录：证据与材料索引
 
-- **duoduo**：[`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)（14 节：端到端路径、系统提示装配、引擎、自操作工具、事件日志、网关与控制面、Drain 与 turn 控制、会话 actor 与并发池、渠道适配器、job 调度、心跳与后台分区、记忆系统、指令指纹与改动生效、未证实与待实测；按符号名引用代码、不带行号，引用由构建核对；每条主张带 confirmed/未证实推测标注）、[`ARCHITECTURE_ANALYSIS.md`](./ARCHITECTURE_ANALYSIS.md)（部署与运维，含运行中 daemon 的实测记录）、[`../reconstruction/`](../reconstruction/)（可运行的还原源码）。
+- **duoduo**：[`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)（14 节：端到端路径、系统提示装配、引擎、自操作工具、事件日志、网关与控制面、Drain 与 turn 控制、会话 actor 与并发池、渠道适配器、job 调度、心跳与后台分区、记忆系统、指令指纹与改动生效、未证实与待实测；按符号名引用代码、不带行号，引用由构建核对；每条主张带 confirmed/未证实推测标注；对齐 v0.9.1）、[`RUST_KERNEL_ANALYSIS.md`](./RUST_KERNEL_ANALYSIS.md)（v0.10.0 内核的证据与两个版本的差别）、[`ARCHITECTURE_ANALYSIS.md`](./ARCHITECTURE_ANALYSIS.md)（部署与运维，含运行中 daemon 的实测记录）、[`../reconstruction/`](../reconstruction/)（v0.9.1 daemon 可运行的还原源码；`kernel/` 是 v0.10.0 内核的取证工具与对照场景）。
 - **hermes-agent**：`github.com/nousresearch/hermes-agent` @ v0.18.0（2026-07-02 快照）；本文的行号锚点如 `AGENTS.md:16-27`、`agent/conversation_loop.py:633`、`tools/memory_tool.py:11-15`、`agent/background_review.py:171-274`、`agent/curator.py:1537`、`tools/code_execution_tool.py:10-25` 等，均指该快照。
 - **pi**：`github.com/earendil-works/pi` @ `21cb380`（2026-07-02）；行号锚点如 `packages/coding-agent/README.md:487-501`、`packages/agent/src/agent-loop.ts:155-269`、`session-manager.ts:1277-1315`、`core/compaction/compaction.ts:225-227`、`api/transform-messages.ts:64-220` 等，均指该提交。
-- 局限声明：hermes 与 pi 的分析基于单日的源码快照与文档，没有做运行实测（duoduo 有早期版本的本机部署实测，以及 v0.8.4 还原 daemon 上的场景实测；v0.8.8 的 duoduo 陈述经静态核对）；两个仓库均为浅克隆，提交活跃度依据代码内的证据（PR 编号、提交日期）推断。
+- 局限声明：hermes 与 pi 的分析基于单日的源码快照与文档，没有做运行实测（duoduo 有早期版本的本机部署实测、v0.8.4 还原 daemon 上的场景实测，以及 v0.10.0 与 v0.9.1 的对照场景）；两个仓库均为浅克隆，提交活跃度依据代码内的证据（PR 编号、提交日期）推断。

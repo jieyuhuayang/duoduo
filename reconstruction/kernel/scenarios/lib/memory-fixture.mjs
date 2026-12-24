@@ -1,7 +1,7 @@
 // One memory directory that trips every memory check, plus an event log for the
 // gap check and the activation report. Paths in the log are absolute, as the
 // engines record them.
-import { put } from "./helper.mjs";
+import { put } from "./state.mjs";
 const H = 3600e3, D = 24 * H, day = (ms) => new Date(ms).toISOString().slice(0, 10);
 export function fixture(d) {
   const old = 10 * D, m = "aladuo/memory", mem = `${d.home}/aladuo/memory`, now = Date.now();

@@ -1,8 +1,8 @@
 // One job per way of ending, run by a scripted stand-in for Claude Code. The
 // owner is a channel session: it creates the first job itself through ManageJob
 // and gets the outcomes.
-import { sleep } from "./lib.mjs";
-import { brief, events, exists, job, list, read, state, stub, stubEnv, until } from "./40-lib/helper.mjs";
+import { sleep } from "./lib/daemon.mjs";
+import { brief, events, exists, job, list, read, state, stub, stubEnv, until } from "./lib/jobs.mjs";
 export default async function (d) {
   const owner = "scen:owner", ch = "scen-owner", files = {
     "ok-every": ["@every 1w", "STUB_SAY=weekly", ""], "ok-notified": ["@every 1w", 'STUB_TOOL={"name":"Notify","arguments":{"target":"scen:owner","notify_content":"told you"}}END', ""],

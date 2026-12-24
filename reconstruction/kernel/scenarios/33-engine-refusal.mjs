@@ -2,8 +2,8 @@
 // channel is answered, whether installing the CLI is enough or the daemon must
 // restart; refused runtime values, a runtime change under existing history, and
 // `prompt_mode: override` on agy.
-import { ENGINES, config, events, install, outbox, records, say, spawnChannel, uninstall } from "./30_engines.mjs";
-import { logLines, sleep } from "./lib.mjs";
+import { ENGINES, config, events, install, outbox, records, say, spawnChannel, uninstall } from "./lib/engines.mjs";
+import { logLines, sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   install(d); for (const e of ENGINES) if (e !== "claude") uninstall(d, e); // recorders stay, commands are gone
   await d.start({ CLAUDE_CODE_EXECUTABLE: d.home + "/rec/missing" }); await sleep(1500);
@@ -28,7 +28,7 @@ export default async function (d) {
   config(d, "nomodel", "---\n---\n"); d.step("pi without a model", await f("p1", "nomodel", { runtime: "pi" }));
   // history mismatch through the kind file: the descriptor names no runtime
   config(d, "flip", "---\nruntime: codex\n---\n"); await f("f1", "flip"); config(d, "flip", "---\nruntime: grok\n---\n");
-  await d.rpc("sock", "session.interrupt", { session_key: "flip:f1" }); await d.stop(); d.dead = false;
+  await d.rpc("sock", "session.interrupt", { session_key: "flip:f1" }); await d.stop();
   await d.start({ CLAUDE_CODE_EXECUTABLE: d.home + "/rec/missing", ALADUO_DEFAULT_RUNTIME: "codex" }); await sleep(500);
   await d.rpc("sock", "channel.ingress", { session_key: "flip:f1", channel_id: "f1", source_kind: "flip", text: "after the flip", idempotency_key: "flip2" }); await sleep(900); d.step("history belongs to another engine", outbox(d, "flip:f1").map(text));
   d.expect("history of another engine is refused", outbox(d, "flip:f1").some(o => /is bound to runtime 'codex'/.test(text(o)) && /now 'grok'/.test(text(o)))); d.expect("a kind file with an unknown runtime is refused", outbox(d, "bad:b1").some(o => /not a runtime this duoduo knows/.test(text(o))));
@@ -37,5 +37,5 @@ export default async function (d) {
   d.step("agent.error events", events(d).filter(e => e.type === "agent.error").map(e => [e.session_key, e.payload]));
   d.step("boot log, everything installed", logLines(d).split("\n").filter(l => /runtimes|Reason/.test(l)).at(-1));
   await d.stop();
-  for (const v of ["void", "nope", " Codex "]) { d.dead = false; let r; try { await d.start({ ALADUO_DEFAULT_RUNTIME: v }); r = "started"; await d.stop(); } catch (e) { r = e.message.split("\n").slice(-6).join("\n"); } d.step(`ALADUO_DEFAULT_RUNTIME=${JSON.stringify(v)}`, r); d.expect(`default ${v}`, (r === "started") === (v === " Codex ")); }
+  for (const v of ["void", "nope", " Codex "]) { let r; try { await d.start({ ALADUO_DEFAULT_RUNTIME: v }); r = "started"; await d.stop(); } catch (e) { r = e.message.split("\n").slice(-6).join("\n"); } d.step(`ALADUO_DEFAULT_RUNTIME=${JSON.stringify(v)}`, r); d.expect(`default ${v}`, (r === "started") === (v === " Codex ")); }
 }

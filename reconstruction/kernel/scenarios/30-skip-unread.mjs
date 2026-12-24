@@ -1,7 +1,7 @@
 // The model calls Skip while a person's message has just joined the turn: is
 // the call refused, is the message answered, and does a second call count.
-import { ENGINES, config, install, outbox, records, say, spawnChannel } from "./30_engines.mjs";
-import { sleep } from "./lib.mjs";
+import { ENGINES, config, install, outbox, records, say, spawnChannel } from "./lib/engines.mjs";
+import { sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   const engines = d.kind === "old" ? ENGINES.filter(e => e !== "pi") : ENGINES, later = {}; await d.start(install(d)); await sleep(300); config(d, "scen", "---\npi:\n  model: stub/one\n---\n");
   await Promise.all(engines.map(async e => {

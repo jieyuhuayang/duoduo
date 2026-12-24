@@ -1,9 +1,9 @@
 // The memory check on one fixture directory: every ticket it writes, whether it
 // touches the directory, what a second beat does, and what is withdrawn.
 import crypto from "node:crypto";
-import { sleep } from "./lib.mjs";
-import { events, list, partition, put, read, until } from "./40-lib/helper.mjs";
-import { fixture } from "./40-lib/memory-fixture.mjs";
+import { sleep } from "./lib/daemon.mjs";
+import { events, list, partition, put, read, until } from "./lib/jobs.mjs";
+import { fixture } from "./lib/memory-fixture.mjs";
 import fs from "node:fs";
 export default async function (d) {
   fixture(d); await d.start({ ALADUO_CADENCE_INTERVAL_MS: "2500", CLAUDE_CODE_EXECUTABLE: "/nonexistent/claude" }); // no engine: partitions are refused, tickets stay
@@ -12,9 +12,10 @@ export default async function (d) {
   const before = tree(), ticks = () => events(d).filter(e => e.type === "system.cadence_tick").length;
   await until("the first beat", () => ticks() >= 1); await sleep(1200); const one = inboxes();
   d.step("tickets", Object.keys(one).join("\n")); for (const [k, v] of Object.entries(one)) d.step(`ticket ${k}`, v);
+  const kinds = ["scan-gap", "activation-report", "claude-compress", "claude-flatten", "claude-lint", "entity-converge-unwired", "fold-gap", "merge-twin", "orphan-islands", "orphan-newborn-newborn-topic", "lesson-long", "old-pattern"]; d.expect("each of the twelve signals writes its ticket", kinds.every(k => Object.keys(one).some(f => f.endsWith(`/${k}.md.pending`))));
   d.step("handed spans", read(d, ".aladuo/var/memory/gap-handed-days.txt")); d.step("telemetry", list(d, ".aladuo/var/telemetry").filter(f => /jsonl$/.test(f)).map(f => read(d, `.aladuo/var/telemetry/${f}`)).join("").split("\n").filter(l => /memory_activation/.test(l)).slice(0, 1).join("\n"));
   d.expect("the check does not touch the memory directory", tree() === before);
-  d.expect("the check flag is off", (await d.rpc("tcp", "system.status", {})).result.memory_check.check_enabled === false);
+  d.expect("the check flag is off", (await d.result("tcp", "system.status", {})).memory_check.check_enabled === false);
   const mark = "aladuo-marker\n", kept = ".aladuo/var/subconscious/intuition-weaver/inbox/claude-lint.md.pending"; put(d, kept, mark); put(d, ".aladuo/var/subconscious/intuition-weaver/inbox/own-note.pending", "mine\n"); fs.rmSync(`${d.home}/.aladuo/var/subconscious/gradient-distiller/inbox/scan-gap.md.pending`);
   // repair the headings: that ticket has to be withdrawn
   put(d, "aladuo/memory/CLAUDE.md", read(d, "aladuo/memory/CLAUDE.md").replace("# A heading\n", "").replace("## Second\n", "")); const t = ticks(); await until("two more beats", () => ticks() >= t + 2); await sleep(1200); const two = inboxes();

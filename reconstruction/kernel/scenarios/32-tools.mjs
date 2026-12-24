@@ -1,8 +1,8 @@
 // Which duoduo tools each engine is offered in a channel session, a job and a
 // background partition, with their texts and schemas.
 import { createHash } from "node:crypto";
-import { ENGINES, bootstrap, config, install, records, say, spawnChannel, tools, until, uninstall } from "./30_engines.mjs";
-import { logLines, sleep } from "./lib.mjs";
+import { ENGINES, bootstrap, config, install, records, say, spawnChannel, tools, waitFor, uninstall } from "./lib/engines.mjs";
+import { logLines, sleep } from "./lib/daemon.mjs";
 const norm = (t) => ({ name: t.name, description: t.description, schema: t.inputSchema ?? t.parameters, ...(t._meta ? { _meta: t._meta } : {}) });
 const hash = (v) => createHash("sha256").update(JSON.stringify(v, (k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x).sort()) : x))).digest("hex").slice(0, 12);
 const short = (v, k) => (typeof v === "string" ? (v.length > 400 ? `${v.slice(0, 160)} [...] ${v.slice(-200)} (${v.length} characters)` : v) : k === "tools" || k === "dynamicTools" ? "(tools)" : Array.isArray(v) ? v.map(x => short(x)) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([n, x]) => [n, short(x, n)])) : v);
@@ -15,7 +15,7 @@ export default async function (d) {
   await Promise.all(engines.map(async e => { await spawnChannel(d, e); const a = await say(d, e, "hello"); d.expect(`${e} channel answered`, !!a?.payload); }));
   for (const e of engines) await say(d, "claude", `CALL:ManageJob:${JSON.stringify({ action: "create", id: "j-" + e, cron: "once", instruction: "work", model: e === "pi" ? "stub/one" : "stub-model", acceptance: "done", runtime: e })}`);
   d.step("ManageJob results", records(d, "claude").filter(r => r.kind === "call ManageJob").map(r => r.v));
-  let n = 0; const all = await until(async () => { if (n++ % 15 === 0) await say(d, "claude", "again " + n); return engines.every(e => { const t = tools(d, e); return Object.keys(t).length >= 3; }) && 1; }, 25000);
+  let n = 0; const all = await waitFor(async () => { if (n++ % 15 === 0) await say(d, "claude", "again " + n); return engines.every(e => { const t = tools(d, e); return Object.keys(t).length >= 3; }) && 1; }, 25000);
   if (!all) d.step("callers seen", Object.fromEntries(engines.map(e => [e, records(d, e).filter(r => r.kind === "start").map(r => r.v.env.ALADUO_CALLER_SESSION ?? null)])));
   for (const [caller, test] of [["channel", s => s.startsWith("scen:")], ["job", s => s.startsWith("job:")], ["partition", s => !/^(scen|job):/.test(s)]]) for (const e of engines) {
     const by = tools(d, e)[pidOf(e, test)] ?? {}, list = Object.values(by).flat().map(norm).sort((a, b) => (a.name < b.name ? -1 : 1));

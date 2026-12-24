@@ -1,10 +1,12 @@
 # 还原正确性验证记录（Verification Log）
 
-目标命题：**还原产物（提交的 `recon/daemon.recon.js`，以及 `rebuild.sh` 生成在 `$OUT` 下的 `cli.recon.js`）与出厂 `dist/release/` 下的同名 bundle 是同一个程序，能同样运行。**
+目标命题：**还原产物（提交的 `recon/daemon.recon.js`，以及 `rebuild.sh` 生成在 `$OUT` 下的 `cli.recon.js`）与各自版本的出厂 `dist/release/` 下的同名 bundle 是同一个程序，能同样运行。**
 
-命题的静态部分在已提交报告记录的版本（报告的 `package` 字段）上成立，而且不是一次性结论：每次 `tools/rebuild.sh` 运行都从出厂包重新证明一遍。已提交的 [`maps/pipeline_report.json`](./maps/pipeline_report.json) 由一次带 `PKG` 的 `PROMOTE=1` 运行写入，每个证明类 verdict 都是 `pass`，并记录了出厂与美化 bundle 的 sha256；CI 在每个 PR 上用报告记录的版本重跑全部检查。命题的运行部分（第 4 节）不随每次运行重做：在 v0.8.3 上用提交 `221811b` 的还原产物做过一次启动对照，覆盖启动、控制面读接口、生成的 HOME 文件树与 SIGTERM 退出；覆盖面更大的一次 A/B 对照是在 v0.8.2 上做的；v0.8.4 上另有 11 个运行场景（`scenarios/findings/`）。本文不复述流水线计数，计数以报告为准；各项检查的机制说明见 [README.md](./README.md)，本文只记录它们证明了什么、证据在哪里。
+两个 bundle 的版本不同：daemon 冻结在 v0.9.1，cli 是 v0.10.0（报告的 `packages` 字段）。本文的命题不涉及 v0.10.0 的 Rust 内核；对它没有等价证明，只有索引核对与场景，记录在 [`kernel/README.md`](./kernel/README.md) 与本文第 12 节。
 
-九项证据按节编号，分工如下。第 1–3 节证明变换链不改程序，第 4 节是实机运行，第 5 节覆盖跨版本重定向，第 6、7 节覆盖人读的东西（可读树与文档引用，它们出错时前几节的证据照样全部通过），第 8 节反过来检验检查器本身，第 9 节把"`$OUT` 里的结论"变成"仓库里文件的结论"。
+命题的静态部分在已提交报告为每个 bundle 记录的版本上成立，而且不是一次性结论：每次 `tools/rebuild.sh` 运行都从出厂包重新证明一遍。已提交的 [`maps/pipeline_report.json`](./maps/pipeline_report.json) 由一次带 `PKG` 的 `PROMOTE=1` 运行写入，每个证明类 verdict 都是 `pass`，并记录了出厂与美化 bundle 的 sha256；CI 在每个 PR 上用报告记录的版本重跑全部检查。命题的运行部分（第 4 节）不随每次运行重做：在 v0.8.3 上用提交 `221811b` 的还原产物做过一次启动对照，覆盖启动、控制面读接口、生成的 HOME 文件树与 SIGTERM 退出；覆盖面更大的一次 A/B 对照是在 v0.8.2 上做的；v0.8.4 上另有 11 个运行场景（`scenarios/findings/`）。本文不复述流水线计数，计数以报告为准；各项检查的机制说明见 [README.md](./README.md)，本文只记录它们证明了什么、证据在哪里。
+
+证据按节编号，分工如下。第 1–3 节证明变换链不改程序，第 4 节是实机运行，第 5 节覆盖跨版本重定向，第 6、7 节覆盖人读的东西（可读树与文档引用，它们出错时前几节的证据照样全部通过），第 8 节反过来检验检查器本身，第 9 节把"`$OUT` 里的结论"变成"仓库里文件的结论"。
 
 | 节 | 证明什么 | 何时取得 | 记录在 |
 |------|----------|----------|--------|
@@ -19,6 +21,7 @@
 | 9 提交产物绑定出厂字节 | 仓库里的产物就是对应出厂字节生成的产物，文档与 `maps/` 描述同一版本 | 每次运行 | verdict `committedInSync`、`anchorTargetMatches`；报告的 `sha256` |
 | 10 命名交接的评测 | 命名交接格式的改动先在隐去真名的符号上打分再采用 | 改命名交接时运行 `naming_bench.mjs`，不随每次运行重做 | 本文；`tools/fixtures/naming_bench_v0.8.7/` |
 | 11 类型播种 | protocol 签名经 TypeScript checker 传播后，命名任务拿到的参数、返回与局部类型的覆盖率 | 人工测量，不进入任何 gate | 本文 |
+| 12 Rust 内核的索引与场景 | 提交的索引由记录了哈希的二进制生成，文档的内核引用成立，场景的断言通过；不证明任何等价关系 | 每次运行 `kernel/check.sh` | 本文；`kernel/README.md` |
 
 ---
 
@@ -474,7 +477,7 @@ check 模式检查已提交的树；`PROMOTE=1` 或 `MAPS` 覆盖时检查 `$OUT
 
 - **已提交产物等于生成产物**（verdict `committedInSync`）。check 模式把 `recon/daemon.recon.js`、`maps/` 下的生成文件、两份改名表和整棵 `first-party/` 与本次生成的逐一比较，并要求已提交的报告本身满足 promote 条件：每个证明类 verdict 为 `pass`、版本号是正式版本、每个 bundle 的出厂与美化哈希都在。
 - **记录绑定到字节**。报告的 `sha256.<bundle>.shipped` 与 `sha256.<bundle>.pretty` 记录了生成它的运行读到的出厂文件与美化文件；check 模式比较报告时，这两个哈希必须与本次运行一致（没给 `PKG` 的运行读不到出厂文件，只比较美化哈希）。
-- **文档与 `maps/` 描述同一版本**（verdict `anchorTargetMatches`）：`docs/.pretty-anchor-target` 必须等于已提交报告的 `package`。
+- **文档与 `maps/` 描述同一版本**（verdict `anchorTargetMatches`）：`docs/.pretty-anchor-target` 里每个 bundle 的一行必须等于已提交报告 `packages` 里的同一项。冻结的 daemon 被标成比 v0.9.1 新的版本，或某个 bundle 的报告版本与已提交符号索引里的版本不符，都记为 `committedInSync=fail`（2026-12-24 用改坏的副本逐一试过：这几种改动都让退出码为 1，真正的升级中状态仍为 `retarget-pending`）。
 
 已提交报告里 `committedInSync` 为 `promoted`，表示它由一次写入成功的 `PROMOTE=1` 运行生成；`anchorTargetMatches` 为 `pass`。2026-11-05 六个工具包合并后用 v0.8.7 出厂包做了一次 `PROMOTE=1` 运行（Node v22.23.4）：20 个 verdict 全部 `pass`，写入仓库的产物与合并前逐字节相同（0 个产物改变），已提交报告只多出 `appendixSets` 一行；随后的 check 模式运行 `committedInSync=pass`：每个比较过的产物都与已提交版本一致，包括报告里的两组哈希。
 
@@ -532,9 +535,22 @@ v0.8.7 的测量（还原 bundle 取本仓库 check 模式运行的 `.build/daem
 
 ---
 
+## 12 Rust 内核：索引核对与对照场景
+
+对 v0.10.0 的内核没有等价证明，下面的检查只说明证据本身取得正确。`kernel/check.sh` 每项打印一行结论，任何一项失败则退出码为 1；各项的含义、实测的遗漏率与误差见 [`kernel/README.md`](./kernel/README.md) 的"检查"一节。
+
+| 检查 | 证明什么 | 不证明什么 |
+|---|---|---|
+| `indexInSync` | 提交的索引由 `kernel/maps/kernel_release.json` 记录的那份二进制逐字节重新生成 | 提取规则没有错 |
+| `decoders`、`crossCheck` | 指令边界、符号名、调用与字符串和 `objdump`、`nm`、`readelf` 的输出一致 | 间接调用的目标；`inline` 类字符串的长度 |
+| `citations`、`citationCheckerMutants` | 文档里的内核引用在索引里成立，检查器能发现注入的错误 | 引用旁边那句中文说得对 |
+| `scenarios` | 每个场景的断言在真实内核上成立；另加 `KERNEL_COMPARE=1` 并给出 v0.9.1 的包时，也在 v0.9.1 上运行每个场景，生成两个版本的差异报告 | 没有触发的分支；真实引擎的反应 |
+
+场景对 v0.9.1 运行的是 npm 发布的 `daemon.js`，不是还原产物，所以它同时给出了一批 v0.9.1 自身的实测结论，写进了 INTERNALS（例如并发的重复消息会被重复接纳）。2026-12-24 又在 Linux x64 上用 cli 直接启停两个版本的 daemon，做了一次性运行，验证了场景没有覆盖的启动路径：`daemon start`、`status`、`restart`、`stop`，v0.9.1 正在运行时由新 cli 重启，v0.9.1 被强制结束后由新 cli 清理并启动，以及从 v0.10.0 装回 v0.9.1。结论写在 `docs/ARCHITECTURE_ANALYSIS.md`，标为"实测，cli 直接启动"；这些运行没有写成场景，不会自动重做。
+
 ## 汇总
 
-已提交报告的 verdicts（版本见报告的 `package`）：
+已提交报告的 verdicts（各 bundle 的版本见报告的 `packages`）：
 
 | 检查 | verdict 键 | daemon | cli |
 |------|-----------|--------|-----|
@@ -559,7 +575,7 @@ v0.8.7 的测量（还原 bundle 取本仓库 check 模式运行的 `.build/daem
 | 出厂与美化字节 | `sha256` | daemon、cli 均已记录 |
 | 实机 A/B 对照 | 无 | 人工对照；版本、还原产物所在的提交与覆盖路径见第 4 节 |
 
-覆盖面限于有自研导出表的 daemon 与 cli。`stdio`、`pi-worker`、`channel-acp`、`feishu-gateway` 几乎恢复不出自研真名，不进入流水线，没有任何检查；`duoduo` 命令实际执行的 cli、daemon、pi-worker 三个 bundle 里，pi-worker 没有还原。
+覆盖面限于有自研导出表的 daemon 与 cli。`stdio`、`pi-worker`、`channel-acp`、`feishu-gateway` 几乎恢复不出自研真名，不进入流水线，没有任何检查；其中 v0.9.1 的包只剩 `pi-worker`，v0.10.0 的包里四个都不存在。
 
 **结论**：在已提交报告记录的版本上，所覆盖 bundle 的还原产物与出厂产物语义全等（两处不覆盖的行为见第 3 节），仓库里的产物就是由记录了哈希的出厂字节生成的；运行效果在实机对照覆盖的路径上一致（对照所在版本、还原产物所在的提交与覆盖范围见第 4 节）。
 
@@ -573,17 +589,23 @@ cd reconstruction/tools && npm ci
 
 # 0) 取出厂包，装到独立前缀，不改动本机全局安装的实例
 SP=/tmp/duoduo-recon && mkdir -p "$SP/pkgs"
-V=$(node -p 'require("../maps/pipeline_report.json").package.slice(1)')
-npm install --prefix "$SP/pkgs/$V" "@openduo/duoduo@$V" --ignore-scripts --no-audit --no-fund
-PKG="$SP/pkgs/$V/node_modules/@openduo/duoduo/dist/release"
+for b in daemon cli; do                       # 两个 bundle 的版本不同，各装一份
+  V=$(node releases.mjs report ../maps/pipeline_report.json $b)
+  npm install --prefix "$SP/pkgs/$V" "@openduo/duoduo@${V#v}" --ignore-scripts --no-audit --no-fund
+  export "PKG_$(echo $b | tr a-z A-Z)=$SP/pkgs/$V/node_modules/@openduo/duoduo/dist/release"
+done
+PKG="$PKG_DAEMON"                             # 第 4 节的实机对照用 daemon 的包
 
 # 1) 第 1–3 节与第 6–9 节：一次 check 模式运行，只写 $OUT，不改仓库；
 #    结论在 $OUT/verdicts.txt 与 $OUT/pipeline_report.json
-PKG="$PKG" bash rebuild.sh
+bash rebuild.sh                               # 读 PKG_DAEMON 与 PKG_CLI
 
 # 2) 第 5 节（仅升级时）：OLD 是 maps/ 记录的版本，NEW 是新版本；
 #    其后的步骤按 bump.sh 打印的顺序执行（README.md「跟随上游升级」）
-PKG_OLD="$PKG" PKG_NEW=<新版本的 dist/release> bash bump.sh
+PKG_OLD="$PKG_CLI" PKG_NEW=<新版本的 dist/release> bash bump.sh   # 只移动 cli，daemon 用 PKG_DAEMON
+
+# 2b) 第 12 节：内核的检查；KERNEL_PKG_OLD 可省，省去时跳过 26-upgrade；加 KERNEL_COMPARE=1 才与 v0.9.1 逐场景比较
+KERNEL_PKG="$SP/pkgs/v0.10.0" KERNEL_PKG_OLD="$SP/pkgs/v0.9.1" bash ../kernel/check.sh
 
 # 3) 第 4 节：隔离 HOME + 备用端口，勿用默认的 :20233
 PORT=${PORT:-20353}

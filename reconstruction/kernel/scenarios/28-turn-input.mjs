@@ -2,7 +2,7 @@
 // that go before the text, and a turn Claude Code opens for a finished task.
 import fs from "node:fs";
 import path from "node:path";
-import { Stub, until, sleep, textOf } from "./20_stub.mjs";
+import { Stub, until, sleep, textOf } from "./lib/claude-turns.mjs";
 export default async function (d) {
   const isNew = d.kind === "new", s = new Stub(d); await s.start({ ALADUO_SESSION_MAX_CONCURRENT_CHANNEL: "1" }); const evs = {};
   const rows = ch => s.runs().filter(r => r.rows[0].env.ALADUO_CALLER_SESSION === ch.session_key).flatMap(r => r.rows), users = ch => rows(ch).filter(r => r.ev === "in" && r.frame.type === "user").map(r => textOf(r.frame)), say = async (ch, label, t, x) => { evs[(await s.say(ch, t, x)).event_id] = label; }, replies = ch => s.outbox(ch).map(o => ({ text: o.payload.text, in_reply_to: evs[o.in_reply_to_event_id] ?? (o.in_reply_to_event_id ? "system event" : null) }));

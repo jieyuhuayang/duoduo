@@ -1,8 +1,8 @@
 // Models, effort, tool lists and model profiles from the config layers: what
 // they become on each engine's command line, in its environment and frames.
 import fs from "node:fs";
-import { ENGINES, config, install, records, say, spawnChannel } from "./30_engines.mjs";
-import { sleep } from "./lib.mjs";
+import { ENGINES, config, install, records, say, spawnChannel } from "./lib/engines.mjs";
+import { sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   const engines = d.kind === "old" ? ENGINES.filter(e => e !== "pi") : ENGINES, env = install(d); fs.symlinkSync(env.CLAUDE_CODE_EXECUTABLE, d.bin + "/claude-by-name");
   await d.start({ CLAUDE_CODE_EXECUTABLE: d.kind === "old" ? env.CLAUDE_CODE_EXECUTABLE : "claude-by-name", ALADUO_PERMISSION_MODE: "plan", ALADUO_CODEX_SANDBOX: "read-only", CLAUDE_CODE_USE_BEDROCK: "", NODE_OPTIONS: "--no-warnings", CLAUDECODE: "1", DEBUG: "x" }); await sleep(300);

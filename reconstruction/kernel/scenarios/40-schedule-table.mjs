@@ -2,7 +2,7 @@
 // next_run_at by job.list. Nothing runs: every claim is already recorded, or the
 // job cannot start before the daemon is asked.
 import fs from "node:fs";
-import { job, put } from "./40-lib/helper.mjs";
+import { job, put } from "./lib/jobs.mjs";
 export default async function (d) {
   const now = Date.now(), iso = (ms) => new Date(now + ms).toISOString(), H = 3600e3, D = 24 * H;
   const cases = {
@@ -30,5 +30,5 @@ export default async function (d) {
   d.expect("run_at comes before a later periodic time", Date.parse(at("every-run-at-first")) === now + 3 * H);
   d.expect("run_at makes a claimed once job due again", Date.parse(at("once-claimed-run-at")) === now + 5 * H);
   d.step("one row", { ...rows.find(x => x.id === "every-claimed"), next_run_at: "-" });
-  const reported = (await d.rpc("tcp", "system.status", {})).result.cadence.interval_ms; d.step("heartbeat interval with ALADUO_CADENCE_INTERVAL_MS=500", { "system.status": reported, log: fs.readFileSync(d.log, "utf8").match(/cadence timer started[^\n]*/)?.[0] ?? "none" });
+  const reported = (await d.result("tcp", "system.status", {})).cadence.interval_ms; d.step("heartbeat interval with ALADUO_CADENCE_INTERVAL_MS=500", { "system.status": reported, log: fs.readFileSync(d.log, "utf8").match(/cadence timer started[^\n]*/)?.[0] ?? "none" });
 }

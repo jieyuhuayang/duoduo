@@ -2,17 +2,17 @@
 // removes. Then the CLI's `memory reclaim` on the same directory.
 import { spawnSync } from "node:child_process";
 import path from "node:path";
-import { events, list, partition, put, read, until } from "./40-lib/helper.mjs";
-import { fixture } from "./40-lib/memory-fixture.mjs";
-import { sleep } from "./lib.mjs";
+import { events, list, partition, put, read, until } from "./lib/jobs.mjs";
+import { fixture } from "./lib/memory-fixture.mjs";
+import { sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   fixture(d); partition(d, "pattern-tracker", "schedule:\n  enabled: true\n  cooldown_ticks: 1"); const env = { ALADUO_CADENCE_INTERVAL_MS: "1500", CLAUDE_CODE_EXECUTABLE: "/nonexistent/claude" }, topics = () => list(d, "aladuo/memory/topics");
   const ticks = () => events(d).filter(e => e.type === "system.cadence_tick").length, beats = async (n) => { const t = ticks(); await until(`${n} beats`, () => ticks() >= t + n); await sleep(500); };
-  const flags = async () => { const m = (await d.rpc("tcp", "system.status", {})).result.memory_check; return { check_enabled: m.check_enabled, forget_enabled: m.forget_enabled }; };
-  await d.start(env); put(d, "aladuo/memory/topics/stale-untracked-2.md", "# Stale, never committed\n", 240 * 3600e3); const git = (...a) => spawnSync("git", ["-C", path.join(d.home, "aladuo"), ...a], { encoding: "utf8", env: { PATH: process.env.PATH, HOME: d.home, GIT_CONFIG_NOSYSTEM: "1" } }).stdout; const all = topics();
+  const flags = async () => { const m = (await d.result("tcp", "system.status", {})).memory_check; return { check_enabled: m.check_enabled, forget_enabled: m.forget_enabled }; };
+  await d.start(env); put(d, "aladuo/memory/topics/stale-untracked-2.md", "# Stale, never committed\n", 240 * 3600e3); const git = (...a) => spawnSync("git", ["-C", path.join(d.home, "aladuo"), ...a], { encoding: "utf8", env: { PATH: d.bin, HOME: d.home, GIT_CONFIG_NOSYSTEM: "1" } }).stdout; const all = topics();
   const inbox = () => list(d, ".aladuo/var/subconscious/pattern-tracker/inbox").filter(f => /pending$/.test(f));
-  await beats(2); d.step("flags off", await flags()); d.step("tickets for a partition without a contract, flags off", inbox().length); d.expect("nothing is removed with the flags off", topics().length === all.length); await d.stop(); d.dead = false;
-  await d.start({ ...env, ALADUO_EXP_MEMORY_FORGET: "1" }); await beats(2); d.step("forget without check", await flags()); d.expect("nothing is removed without the check flag", topics().length === all.length); await d.stop(); d.dead = false;
+  await beats(2); d.step("flags off", await flags()); d.step("tickets for a partition without a contract, flags off", inbox().length); d.expect("nothing is removed with the flags off", topics().length === all.length); await d.stop();
+  await d.start({ ...env, ALADUO_EXP_MEMORY_FORGET: "1" }); await beats(2); d.step("forget without check", await flags()); d.expect("nothing is removed without the check flag", topics().length === all.length); await d.stop();
   await d.start({ ...env, ALADUO_EXP_MEMORY_FORGET: "1", ALADUO_EXP_MEMORY_CHECK: "1" }); await beats(3); d.step("both flags on", await flags()); d.step("tickets for a partition without a contract, check on", inbox().join("\n")); d.expect("the check flag lets a partition without a contract receive tickets", inbox().length > 0);
   const gone = all.filter(f => !topics().includes(f)); d.step("removed with both flags on", gone.join("\n") || "nothing"); d.step("git status of memory/topics", git("status", "--short", "--", "memory/topics"));
   d.expect(d.kind === "new" ? "the kernel removes nothing although it reports forget_enabled" : "v0.9.1 removes the tracked stale nodes", d.kind === "new" ? gone.length === 0 && (await flags()).forget_enabled : gone.length > 0 && !gone.includes("stale-untracked-2.md"));

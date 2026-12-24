@@ -1,6 +1,6 @@
 // One channel slot and a short idle time: who waits, when the slot and the
 // engine process are given back, and that the conversation is resumed.
-import { Stub, Watch, until, sleep } from "./20_stub.mjs";
+import { Stub, Watch, until, sleep } from "./lib/claude-turns.mjs";
 export default async function (d) {
   const s = new Stub(d); await s.start({ ALADUO_SESSION_MAX_CONCURRENT_CHANNEL: "1", ALADUO_SESSION_IDLE_MS: "1500" }); const a = await s.spawn("a"), b = await s.spawn("b"), c = await s.spawn("c");
   const ups = ch => s.runs().filter(r => r.rows[0].env.ALADUO_CALLER_SESSION === ch.session_key), ends = ch => ups(ch).map(r => r.rows.filter(x => ["SIGTERM", "stdin closed", "eof"].includes(x.ev)).map(x => x.ev)), resumed = ch => ups(ch).map(r => r.rows[0].argv.some(x => x.startsWith("--resume")));

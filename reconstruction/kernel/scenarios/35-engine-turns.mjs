@@ -2,8 +2,8 @@
 // process dies in the middle, a message arrives while it runs, /cancel; and the
 // commands that change model and effort or compact the history.
 import fs from "node:fs";
-import { ENGINES, config, events, install, outbox, records, say, spawnChannel, until } from "./30_engines.mjs";
-import { logLines, sleep } from "./lib.mjs";
+import { ENGINES, config, events, install, outbox, records, say, spawnChannel, waitFor } from "./lib/engines.mjs";
+import { logLines, sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   const engines = d.kind === "old" ? ENGINES.filter(e => e !== "pi") : ENGINES; await d.start({ ...install(d), ALADUO_CODEX_SANDBOX: "danger-full-access" }); await sleep(300); config(d, "scen", "---\npi:\n  model: stub/one\n---\n");
   const later = {};

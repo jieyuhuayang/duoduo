@@ -1,6 +1,6 @@
 // /cancel, /clear and session.interrupt against a scripted Claude: what stops,
 // what the next turn is told, and what happens to a message that was waiting.
-import { Stub, Watch, until, sleep, textOf } from "./20_stub.mjs";
+import { Stub, Watch, until, sleep, textOf } from "./lib/claude-turns.mjs";
 export default async function (d) {
   const isNew = d.kind === "new", s = new Stub(d); await s.start(); const evs = {}, report = {};
   const ups = ch => s.runs().filter(r => r.rows[0].env.ALADUO_CALLER_SESSION === ch.session_key), users = ch => ups(ch).flatMap(r => r.rows).filter(r => r.ev === "in" && r.frame.type === "user").map(r => textOf(r.frame));
@@ -15,5 +15,7 @@ export default async function (d) {
     part("clear", async (ch, step, check) => { await say(ch, "first", "one DO(wait never)"); await users_n(ch, 1); await sleep(200); step("clear: /clear returns", (await say(ch, "clear", "/clear")).gateway_response); await sleep(500); await say(ch, "second", "next"); await users_n(ch, 2); check("after /clear no process resumes", !ups(ch)[1].rows[0].argv.some(a => a.startsWith("--resume"))); }),
     part("interrupt", async (ch, step) => { if (isNew) step("interrupt: session.interrupt, session never ran", await d.rpc("sock", "session.interrupt", { target: ch.session_key })); await say(ch, "first", "one DO(wait never)"); await users_n(ch, 1); await sleep(200); const r = await d.rpc("sock", "session.interrupt", { target: ch.session_key }); step("interrupt: session.interrupt", r); await sleep(400); await say(ch, "second", "next"); if (isNew && r.result) await users_n(ch, 2); else await sleep(600); }),
   ]);
+  const steps = (n, l) => report[n].find(([k]) => k === `${n}: ${l}`)[1]; report.cancel.push(["the cancelled conversation is resumed in a new process", null, JSON.stringify(steps("cancel", "processes").map(p => p.resumed)) === "[false,true]"], ["subscribers are told that the turn was interrupted", null, steps("cancel", "stream_end").some(e => e.reason === "interrupted" && e.anchor === "first")]);
+  report.system.push(["a turn started by a notification can be cancelled too", null, steps("system", "user messages").at(-1).startsWith("[Request interrupted by user]")]); report.interrupt.push([isNew ? "session.interrupt does what /cancel does, without a reply" : "v0.9.1 has no session.interrupt", null, isNew ? !steps("interrupt", "replies").length && steps("interrupt", "user messages").at(-1).startsWith("[Request interrupted by user]") : steps("interrupt", "session.interrupt").error?.code === -32601]);
   for (const k of Object.keys(report).sort()) for (const [l, v, ok] of report[k]) if (ok === undefined) d.step(l, v); else d.expect(l, ok);
 }

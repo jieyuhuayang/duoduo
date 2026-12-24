@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Check what the docs say about the Rust kernel against the committed index.
 //
-//   node verify_citations.mjs [--index <kernel_symbols.json>] [--list] <doc.md...>
+//   node verify_citations.mjs [--index <kernel_symbols.json>] [--list] [doc.md...]
+//   without a doc: docs/*.md, CLAUDE.md and every .md under reconstruction/ except .build
 //
 // Forms (each inside one code span):
 //   K  `kernel::daemon::cadence_selection::Sweep::next`
@@ -30,6 +31,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { loadIndex } from "./lib/indexdb.mjs";
+import { repoDocs } from "./lib/docs.mjs";
 
 const SEG = "[A-Za-z_][A-Za-z0-9_]*";
 const PATH = `(?:kernel|console)(?:::${SEG})+`;
@@ -96,8 +98,7 @@ function literals(code) {
 
 if (import.meta.url === new URL(process.argv[1], "file:").href) {
   const a = process.argv.slice(2); let index; const i = a.indexOf("--index"); if (i >= 0) [, index] = a.splice(i, 2);
-  const listing = a.includes("--list"), docs = a.filter(x => x !== "--list");
-  if (!docs.length) { console.error("usage: node verify_citations.mjs [--index <kernel_symbols.json>] [--list] <doc.md...>"); process.exit(2); }
+  const listing = a.includes("--list"), given = a.filter(x => x !== "--list"), docs = given.length ? given : repoDocs();
   const db = loadIndex(index); let bad = 0; const sum = {};
   for (const f of docs) {
     const r = checkDoc(fs.readFileSync(f, "utf8"), db); bad += r.errors.length;

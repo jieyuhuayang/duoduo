@@ -3,14 +3,14 @@
 // tool bridge started by hand, and what is left of pi's temporary directory.
 import fs from "node:fs";
 import { spawn } from "node:child_process";
-import { config, install, records, say, spawnChannel, until } from "./30_engines.mjs";
-import { logLines, sleep } from "./lib.mjs";
+import { config, install, records, say, spawnChannel, waitFor } from "./lib/engines.mjs";
+import { logLines, sleep } from "./lib/daemon.mjs";
 import { findBinary } from "../lib/release.mjs";
 export default async function (d) {
   const env = install(d); delete env.CLAUDE_CODE_EXECUTABLE; // the packaged Claude Code
   fs.mkdirSync(d.home + "/.aladuo", { mode: 0o700 }); fs.writeFileSync(d.home + "/.aladuo/agy", "in the way"); // not a directory
   const t0 = Date.now(); await d.start({ ...env, STUB_VERSION_HANG: "grok", STUB_PI_NO_EXTENSION: "1" }); const up = Date.now() - t0;
-  const line = () => logLines(d).split("\n").filter(l => /available runtimes|Reason|^ +(claude|codex|grok|agy|pi):|^}/.test(l)).join("\n"); await until(() => /available runtimes/.test(line()), 8000); await sleep(100);
+  const line = () => logLines(d).split("\n").filter(l => /available runtimes|Reason|^ +(claude|codex|grok|agy|pi):|^}/.test(l)).join("\n"); await waitFor(() => /available runtimes/.test(line()), 8000); await sleep(100);
   d.expect("a CLI that never answers delays the start by about 5 s", up > 4500 && up < 9000); d.step("boot log", line()); d.expect("only v0.9.1 logs why grok and agy are unavailable", /did not answer '--version'/.test(line()) === (d.kind === "old") && /could not write its agy agent files/.test(line()) === (d.kind === "old"));
   config(d, "scen", "---\npi:\n  model: stub/one\n---\n"); const text = (a) => a?.payload?.text ?? a;
   d.step("available_runtimes", (await d.rpc("sock", "channel.describe", { channel_id: "x", channel_kind: "scen" })).result?.available_runtimes);

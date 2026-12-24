@@ -1,7 +1,7 @@
 // Messages that arrive while a turn is running, on a scripted Claude. Each part
 // uses its own session. v0.9.1 runs the same steps; where the releases are known
 // to differ the check says which one it expects.
-import { Stub, Watch, until, sleep, textOf } from "./20_stub.mjs";
+import { Stub, Watch, until, sleep, textOf } from "./lib/claude-turns.mjs";
 export default async function (d) {
   const isNew = d.kind === "new", s = new Stub(d); await s.start(); const done = async (ch, n) => { await until(`${n} replies in ${ch.session_key}`, () => s.outbox(ch).length >= n); await sleep(400); };
   const text = ch => s.outbox(ch).map(o => o.payload.text); const ups = ch => s.runs().filter(r => r.rows[0].env.ALADUO_CALLER_SESSION === ch.session_key).flatMap(r => r.rows); const joins = ch => ups(ch).filter(r => r.ev === "joined").map(r => r.text); const users = ch => ups(ch).filter(r => r.ev === "in" && r.frame.type === "user").length;

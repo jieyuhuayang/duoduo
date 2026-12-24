@@ -1,13 +1,14 @@
 // Subscription quota as claude and codex report it: what a turn writes to the
 // usage ledger, and what usage.get answers (mode "quota" is new).
-import { ENGINES, config, install, say, spawnChannel } from "./30_engines.mjs";
-import { sleep } from "./lib.mjs";
+import { ENGINES, config, install, say, spawnChannel } from "./lib/engines.mjs";
+import { sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   const engines = d.kind === "old" ? ENGINES.filter(e => e !== "pi") : ENGINES; await d.start(install(d)); await sleep(300); config(d, "scen", "---\npi:\n  model: stub/one\n---\n");
   d.step("usage.get quota, empty ledger", await d.rpc("tcp", "usage.get", { mode: "quota" }));
   for (const e of engines) { await spawnChannel(d, e); await say(d, e, "hello QUOTA"); if (e === "claude") await say(d, e, "CALL:ViewSessions:{}"); await say(d, e, "second"); } await sleep(300);
   const f = d.files(".aladuo/var/usage", /jsonl$/); d.step("ledger files", Object.keys(f).map(k => k.replace(/[0-9a-f]{20,}/, "<hash>"))); const rows = Object.values(f).filter(v => v !== "file").flatMap(v => v.trim().split("\n").map(l => JSON.parse(l))); d.step("ledger rows", rows);
-  const q = await d.rpc("tcp", "usage.get", { mode: "quota" }); d.step("usage.get quota", q); d.step("usage.get per session", await d.rpc("tcp", "usage.get", { session_key: "scen:claude" })); d.step("usage.get", await d.rpc("tcp", "usage.get", {}));
+  const per = {}; for (const r of rows) per[r.session_key.slice(5)] = (per[r.session_key.slice(5)] ?? 0) + 1; d.expect("one ledger row per turn, on every engine", engines.every(e => per[e] === (e === "claude" ? 3 : 2)));
+  const q = await d.rpc("tcp", "usage.get", { mode: "quota" }); d.expect("only v0.10.0 answers in quota mode", !!q.result?.quota === (d.kind === "new")); d.step("usage.get quota", q); d.step("usage.get per session", await d.rpc("tcp", "usage.get", { session_key: "scen:claude" })); d.step("usage.get", await d.rpc("tcp", "usage.get", {}));
   if (d.kind === "new") {
     await d.rpc("sock", "channel.spawn", { channel_kind: "scen", channel_id: "scen-claude", runtime: "claude", cwd_abs: d.work, session_key: "scen:other" });
     for (const n of [40, 60, 50]) { await say(d, "claude", "QUOTA" + n); await say(d, "codex", "QUOTA" + n); d.step(`usage.get quota after a report of ${n} percent`, await d.rpc("tcp", "usage.get", { mode: "quota" })); }

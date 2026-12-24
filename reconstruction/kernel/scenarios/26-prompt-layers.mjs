@@ -3,7 +3,7 @@
 // two releases must agree byte for byte (diff.txt), and the layers come in order.
 import fs from "node:fs";
 import path from "node:path";
-import { Stub, until, sleep, textOf } from "./20_stub.mjs";
+import { Stub, until, sleep, textOf } from "./lib/claude-turns.mjs";
 const b64 = o => Buffer.from(JSON.stringify(o)).toString("base64").replace(/=+$/, "");
 export default async function (d) {
   const s = new Stub(d), put = (p, t) => { const f = path.join(d.home, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); };
@@ -25,5 +25,5 @@ export default async function (d) {
   const order = (t, ...xs) => xs.map(x => t.indexOf(x)).every((v, i, a) => v >= 0 && (i === 0 || v > a[i - 1])); const get = k => short(whole(runs.find(r => r.key.startsWith(k)).init));
   d.expect("chat: identity, role, kind, instance, board, runtime context", order(get("scen:plain"), "<meta-prompt.md>", "<roles/member.md>", "KIND PROMPT", "INSTANCE PROMPT", "# Board", "## Runtime Context")); d.expect("the main session gets the main role", get("scen:mainroom").includes("<roles/main.md>"));
   d.expect("job: identity, board, runtime context, mission", order(get("job:"), "<meta-prompt.md>", "# Board", "## Runtime Context", "## Job Mission"));
-  if (d.kind === "new") for (const c of [plain, over]) { const r = (await d.rpc("sock", "session.prompt", { target: c.session_key })).result; d.step(`session.prompt ${c.session_key}`, { ...r, layers: r.layers.map(l => ({ ...l, text: short(l.text), shipped: l.shipped && short(l.shipped) })) }); }
+  if (d.kind === "new") for (const c of [plain, over]) { const r = (await d.result("sock", "session.prompt", { target: c.session_key })); d.step(`session.prompt ${c.session_key}`, { ...r, layers: r.layers.map(l => ({ ...l, text: short(l.text), shipped: l.shipped && short(l.shipped) })) }); }
 }

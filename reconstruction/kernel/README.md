@@ -61,7 +61,7 @@ Rust 字符串没有结束符，在常量区里首尾相连，只有指针而没
 
 ## 文档里怎么引用内核代码
 
-四种写法，都由 `verify_citations.mjs` 只凭已提交的索引核对，不需要二进制：
+四种写法，都由 `verify_citations.mjs` 只凭已提交的索引核对，不需要二进制。不给文件名时它检查 `docs/*.md`、`CLAUDE.md` 和 `reconstruction/` 下除 `.build` 外的全部 `.md`：
 
 - `kernel::daemon::cadence_selection::Sweep::next`：函数、类型、静态变量或模块，从 crate 写起的完整路径。写在正文、表格或代码块里都会核对。T 的某个方法名只属于一个 trait 时可以写成 `kernel::daemon::gateway::Gateway::effort_levels`，否则写带 `as` 的形式。
 - `kernel:src/daemon/shares.rs`：源文件，不带行号。
@@ -75,8 +75,8 @@ Rust 字符串没有结束符，在常量区里首尾相连，只有指针而没
 ## 检查
 
 ```bash
-KERNEL_PKG=<安装目录> bash check.sh      # 全部检查，每项一行结论，任何一项失败则退出码为 1
-bash check.sh --index-only [文档...]      # 只做不需要二进制的两项
+KERNEL_PKG=<安装目录> KERNEL_PKG_OLD=<v0.9.1 安装目录> bash check.sh   # 全部检查，4 核上约 70 秒；任何一项失败则退出码为 1
+bash check.sh --index-only [文档...]                                    # 只做不需要二进制的两项
 ```
 
 | 结论行 | 内容 |
@@ -85,11 +85,20 @@ bash check.sh --index-only [文档...]      # 只做不需要二进制的两项
 | `citations` | 文档里的内核引用全部成立 |
 | `indexInSync` | 文件的 sha256 与版本等于 `maps/kernel_release.json`，且重新生成的索引与已提交的逐字节相同 |
 | `decoders` | 指令边界、跳转目标、数据地址与 `objdump` 相同，符号名与 `nm -C` 相同，范围是整个 `.text` 和整个符号表；没有 binutils 时为 `skipped` |
-| `crossCheck` | 已提交的索引与 `objdump`、`readelf` 的文本输出逐项对照，不使用 `lib/` 里的解码和提取代码：有没有遗漏或多出的调用、字符串、文字常量，长度有没有出现在代码里 |
+| `crossCheck` | 已提交的索引与 `objdump`、`readelf` 的文本输出逐项对照，不使用 `lib/` 里的解码和提取代码：有没有遗漏或多出的调用、字符串、文字常量，长度有没有出现在代码里；没有 binutils 时为 `skipped` |
 | `dashboardPage` | 内嵌页面与包里的文件相同 |
-| `scenarios` | 三个场景能在真实内核上走完，并通过其中的断言；非 Linux x64 时为 `skipped` |
+| `scenarios` | 全部场景在真实内核上走完，并通过其中的断言；非 Linux x64 时为 `skipped` |
+| `scenario.<名字>` | 每个场景一行：断言数、用时，以及没有执行的部分和原因（`not run: …`） |
 
-除 node 和 npm 包外没有别的依赖。`indexInSync` 只证明索引由这份二进制生成，不证明提取规则没有错；后者靠 `decoders`、`crossCheck` 和人工抽查。
+全部结论写在 `$OUT/verdicts.txt`，`$OUT/summary.md` 是同一内容的表格，失败和没有执行的排在最前面；`$OUT` 缺省为 `.build`。`skipped` 不会使退出码变为 1，所以要看这张表，不能只看退出码。
+
+除 node 和 npm 包外没有别的必需依赖。`indexInSync` 只证明索引由这份二进制生成，不证明提取规则没有错；后者靠 `decoders`、`crossCheck` 和人工抽查。
+
+### CI
+
+`.github/workflows/verify.yml` 的 `kernel` 任务与还原 JavaScript 的 `rebuild` 任务并行，在 GitHub 的 ubuntu x64 机器上运行 `check.sh`。它安装 `maps/kernel_release.json` 记录的版本（不是最新版本）和 v0.9.1，都带 `--ignore-scripts`；把 `summary.md` 写进运行摘要，给每一项没有执行的检查加一条警告，并上传日志和场景输出（`kernel-checks`）。二进制要求 glibc 2.34，安装步骤会与机器的版本比较，不够就失败。
+
+CI 只在内核上运行场景。v0.9.1 只供 `26-upgrade` 使用，因为它先运行 v0.9.1、再在同一个目录上启动内核；其余场景对 v0.9.1 的断言在本地用 `KERNEL_COMPARE=1` 核对，这个版本已经冻结，结果不会再变。`36-claude-start-failure` 的最后一步用 root 身份启动包里真正的 Claude Code，CI 的用户不是 root，这一步在 CI 里显示为没有执行；同一场景的其余断言用替身程序，在 CI 里照常运行。
 
 ### 实测的准确率和遗漏率
 
@@ -111,30 +120,110 @@ bash check.sh --index-only [文档...]      # 只做不需要二进制的两项
 
 ## 场景
 
-`scenarios/run.mjs` 用全新的短路径 HOME 和独立端口启动 daemon，环境变量从空白构造，不会用到机器上的登录信息，也不调用 duoduo 的 CLI。它到不了模型，也不会把 dashboard 公开出去：`PATH` 里只有 node、git、sh 三个链接，机器上装的 `claude`、`codex`、`tailcat` 等程序找不到；API key 是假的，代理变量和模型地址都指向本机一个关闭的端口。结束时只终止自己启动的进程组，并删除 HOME；场景程序被 Ctrl-C 或 SIGTERM 中断时也一样（被 SIGKILL 时来不及清理，会留下 `/tmp/dk-*` 和一个 daemon）。同样的步骤可以在 v0.9.1 上再跑一遍，两边的结果去掉时间、id、端口后逐行比较：
+`scenarios/run.mjs` 用全新的短路径 HOME 启动 daemon，环境变量从空白构造，不会用到机器上的登录信息。它到不了模型，也不会把 dashboard 公开出去：`PATH` 里只有 node、git、sh 三个链接，机器上装的 `claude`、`codex`、`tailcat` 等程序找不到；API key 是假的，代理变量和模型地址都指向本机一个关闭的端口。需要引擎的场景使用 `scenarios/stubs/` 里的替身程序，它们只说各引擎的协议，并记下收到的全部内容；所以场景能证明 duoduo 发出和接受了什么，不能证明真实引擎如何反应。CLI 只在两处使用（`46-forget` 的 `memory reclaim` 和 `47-console` 的控制台命令），从不调用它的 daemon 子命令。
 
 ```bash
-node scenarios/run.mjs --new /tmp/pkg-new --old /tmp/pkg-old [--strace] [01-boot ...]   # 输出在 .build/scenarios/<名字>/
+node scenarios/run.mjs --new /tmp/pkg-new [01-boot ...]                      # 只在内核上运行
+node scenarios/run.mjs --new /tmp/pkg-new --old /tmp/pkg-old [01-boot ...]   # 同样的步骤也在 v0.9.1 上走一遍，并逐行比较
+node scenarios/run.mjs --new /tmp/pkg-next --any --base /tmp/pkg-new         # 比较两个内核版本
 ```
 
-在 v0.10.0 与 v0.9.1 上的实测结果：
+每个场景在自己的进程里运行，端口临时预留（`/tmp/dk-port-*`），所以几次运行可以同时进行。同时运行的场景数缺省为 CPU 数的 1.5 倍，用 `--jobs` 或环境变量 `JOBS` 改。每个场景输出一行；抛出错误、超过 180 秒、断言不成立、一条断言都没有，都算失败，两个版本有差别不算失败。`--strace` 记录每次启动后的文件操作。每个场景的输出在 `.build/scenarios/<名字>/`：`new/steps.txt` 是逐步的结果，去掉了时间、id 和端口；`diff.txt` 是两个版本的差别；`boot.log` 是 daemon 的日志。结束时只终止自己启动的进程组，并删除 HOME；中断时也一样，被 SIGKILL 时来不及清理，会留下 `/tmp/dk-*` 和一个 daemon。
 
-- `03-void-ingress`：一条 `void` 频道消息、重复消息、通知、被拒绝的命令、拉取与确认，两个版本写出的事件日志、outbox、去重表、会话文件和 RPC 返回在归一化后没有差别。
-- `02-rpc-catalog`：新增 `session.interrupt`、`session.prompt`、`skip.decide`，不再有 `job.create`；只读 TCP 端口放行的方法两边相同。
-- `01-boot`：`daemon-writer.json` 的字段不同（没有 `boot_id`，多了 `locked_directory` 和 `socket`）；`system.config` 少了 `sdk_debug` 等四个日志开关；启动时的运行时探测把 `pi` 报为不可用（v0.9.1 报为可用）；启动日志的条目不同。
+下表是各场景断言的主要结论。实测结果和解释在 `docs/RUST_KERNEL_ANALYSIS.md`，那里用场景名引用。
 
-写新场景时在 `scenarios/` 加一个 `NN-名字.mjs`，导出一个函数，用 `d.rpc("sock"|"tcp", 方法, 参数)`、`d.step`、`d.fileStep`、`d.expect` 记录结果。
+| 场景 | 断言 |
+|---|---|
+| `01-boot` | TCP 只监听 127.0.0.1；各路由的状态码；写锁的字段；SIGTERM 后退出码为 0，socket 与锁被删除 |
+| `02-rpc-catalog` | 内核识别的方法恰好是内嵌表里的 41 个，v0.9.1 是 39 个；只读端口放行 7 个 |
+| `03-void-ingress` | `void` 会话的消息只进事件日志和 outbox，没有邮箱指针；重复消息只记一次；唤醒与压缩被拒绝 |
+| `10-writer-lock` | 第二个 daemon 被拒绝；被 SIGKILL 后可以直接接管；内核不接管 v0.9 的锁，启动程序先删除它 |
+| `11-kill-recover` | 崩溃后哪些消息重新运行、哪些不会；重启原因的投递；残缺的日志行 |
+| `12-idempotency` | 去重键的范围；八个并发重复只产生一个事件；键对应的事件不在日志里时按新消息处理 |
+| `13-archive` | 会话归档移动什么、拒绝什么；归档后的下一条消息 |
+| `14-http-rpc` | Host 与 Origin 检查、畸形请求、请求体上限、只读方法名单、`/mcp` 与 `/readyz` |
+| `15-delivery` | 拉取、确认、WebSocket 推送、重启后的续传、残缺 replay 日志的补齐 |
+| `16-event-log` | 索引只保留 7 天而日志不删；按 id 读取；脱敏规则；文件权限；`memory.read` 不越界 |
+| `17-share` | 两种分享各能读什么；PIN 锁定；观看上限；隧道中断；用 `tailcat` 的替身 |
+| `18-main-session` | 主会话的设置、移交、两个会话同名时的处理 |
+| `19-gateway` | 哪些文字由网关回答、哪些交给引擎；文件上传；`/cancel` 后等待中的消息 |
+| `20-turn-basics` | 一轮普通对话：参数、环境、hook、两条回复 |
+| `21-join-turn` | 一轮进行中到达的消息何时加入（Claude），十九种情形 |
+| `21-join-engines` | 同上，Codex、Grok、agy、pi |
+| `22-cancel` | `/cancel`、`/clear`、`session.interrupt` 之后引擎进程、下一轮输入和回复 |
+| `23-engine-failure` | 引擎进程退出或返回错误时的重试、回复与记录 |
+| `24-restart` | 有一轮在运行时停止 daemon，重启后各会话收到什么 |
+| `25-slots-idle` | 并发槽位的归还与排队次序；空闲进程的结束与恢复 |
+| `26-prompt-layers` | 系统提示各层的次序，以及聊天、主会话和 job 的区别 |
+| `26-upgrade` | v0.9.1 用过的目录由内核接手，对话继续（需要 v0.9.1 的安装，否则 `skipped`） |
+| `27-instruction-changes` | 提示词、配置和记忆板改动后，引擎进程保留还是重启 |
+| `28-turn-input` | 一批消息怎样切成几轮；时间间隔提示；后台任务结束后的那一轮 |
+| `29-config-layers` | `session.config` 三层的优先级、拒绝的写法、写回文件时保留什么 |
+| `30-skip-unread` | 有未读消息时调用 Skip 被拒绝，五种引擎 |
+| `31-engine-launch` | 每种引擎的启动参数、环境和最初的消息 |
+| `32-tools` | 渠道、job、分区三种会话各得到哪些 duoduo 工具，说明和参数结构不变 |
+| `33-engine-refusal` | 引擎不可用、未知 runtime、历史属于另一引擎时的回答；安装后不必重启 |
+| `34-engine-tools` | 经各引擎自己的通道调用 duoduo 工具，包括被拒绝的调用 |
+| `35-engine-turns` | 出错、崩溃、取消、切换模型和压缩，五种引擎 |
+| `36-claude-start-failure` | Claude Code 还没有回答就退出时内核不报告；最后一步需要 root |
+| `36-silent-failure` | 其他没有回答的失败；以及会得到回答的失败 |
+| `37-quota-windows`、`37-usage-quota` | 订阅额度的计算；每一轮写进用量账本的内容 |
+| `38-engine-settings` | 模型、力度、工具名单从配置到各引擎命令行的对应 |
+| `39-engine-probes` | 启动时探测引擎的边界情形；pi 的临时目录；MCP 桥接程序 |
+| `40-schedule-table` | 各种 job 规则的下一次运行时间 |
+| `41-job-lifecycle` | job 的创建校验、各种结束方式、结果投递和提醒 |
+| `42-job-control` | 给运行中的 job 发通知、打断、归档、改期；停止 daemon 之后 |
+| `43-cadence` | 一次心跳里各步的先后；没有外部活动时不运行分区 |
+| `44-partitions` | 分区的选择次序、冷却、退避；有活跃会话时只运行一个 |
+| `45-memory-check` | 十二类记忆检查信号各写一份任务单，不改动 memory 目录 |
+| `46-forget` | 内核不执行孤儿遗忘，`duoduo memory reclaim` 仍会删除 |
+| `47-console` | 操作员控制台：管道方式、有屏幕时（需要 tmux）、图片（需要 script） |
+| `48-first-files` | 首次启动写出的文件；再次启动保留改动、补回缺失 |
+| `49-frontmatter` | 十八种 job 文件头各自接受还是拒绝，YAML 1.1 的取值 |
+
+写新场景时在 `scenarios/` 加一个 `NN-名字.mjs`，导出一个函数。参数 `d` 是 `lib/daemon.mjs` 的 `Daemon`：`d.start`、`d.stop`、`d.restart`、`d.crash` 控制进程，`d.rpc("sock"|"tcp", 方法, 参数)` 返回结果或错误，`d.result(…)` 只接受结果；`d.step`、`d.fileStep` 记录，`d.expect(说明, 是否成立)` 断言，`d.skip(哪一部分, 原因)` 声明没有执行的部分。`d.kind` 为 `new` 或 `old`，两个版本预期不同的地方由它区分。等待某件事发生用 `lib/state.mjs` 的 `until`（没有等到就失败）或 `waitFor`（没有等到返回 null），不要用固定的时长代替等待，否则机器繁忙时会偶尔失败。
 
 ## 升级到新的内核版本
 
+内核与 cli 分别升级，cli 走 `../tools/bump.sh`。下面的次序有两处不能颠倒：先生成报告再更新 `maps/`，因为报告把已提交的索引当作旧版本；先改文档再运行 `check.sh`，因为更新索引后失效的引用都会报错。
+
 ```bash
-npm install --prefix /tmp/pkg-next @openduo/duoduo@<版本>
-node diff.mjs maps /tmp/pkg-next --docs ../../docs --out .build/diff.md   # 先读这份报告
-node index.mjs --from /tmp/pkg-next --promote --release                   # 更新 maps/
-KERNEL_PKG=/tmp/pkg-next KERNEL_PKG_OLD=/tmp/pkg-old bash check.sh
+cd reconstruction/kernel
+# 1. 安装新版本；已提交的版本也要装一份
+npm install --prefix /tmp/pkg-next @openduo/duoduo@<新版本> --ignore-scripts
+npm install --prefix /tmp/pkg-now  @openduo/duoduo@$(node -p 'require("./maps/kernel_release.json").version') --ignore-scripts
+# 2. 静态差别，并列出文档里受影响的段落
+mkdir -p .build/bump
+node diff.mjs maps /tmp/pkg-next --out .build/bump/diff.md --json .build/bump/diff.json --docs
+# 3. 行为差别：同样的场景在两个内核上各走一遍，逐行比较
+node scenarios/run.mjs --new /tmp/pkg-next --any --base /tmp/pkg-now --old <v0.9.1 安装目录> --out .build/bump/scenarios
+# 4. 更新索引和版本记录
+node index.mjs --from /tmp/pkg-next --promote --release
+# 5. 按报告改文档；引用随时可以单独检查
+node verify_citations.mjs
+# 6. 全部检查；docs/ 之外要改的是本文件里的实测数字和场景表
+KERNEL_PKG=/tmp/pkg-next KERNEL_PKG_OLD=<v0.9.1 安装目录> bash check.sh
 ```
 
-报告依次列出：引用了已变函数的文档行、内嵌文档的变化、可能改名或移动的函数、新增和删除的函数、字符串或调用或数值有变化的函数（`NEW`、`GONE` 标出在整个二进制里新出现或消失的字符串）、只有大小变化的函数。大小变化和字符串在函数之间移动常常只是内联不同，不等于行为改变；反过来，改动一个小于 1000 的常量或一个比较方向不会出现在报告里，只会表现为大小变化或完全不出现。`diff.mjs` 已在 0.10.0-rc.1 与 0.10.0 之间试跑。
+第 2 步的报告先列文档，后列代码。文档部分按需要重读的程度排列：
+
+1. 在新版本里不再成立的引用，逐条给出文件、行号和原因。这些必须改，第 5 步的检查器会指出同样的条目。
+2. 引用了已删除或已变函数的段落。每个函数给出新出现（`NEW`）和消失（`GONE`）的字符串，以及调用、数值变化的数量，后面是引用它的段落、所在的节和开头文字。函数取消后若有另一个函数持有相同的字符串，标出可能的新名字。
+3. 引用了某个类型、而该类型的方法有增删改的段落；以及引用了某个函数、而它现在调用一个新增函数的段落。
+4. 引用了只有大小变化的函数的段落，只给行号。大小变化常常只是内联不同。
+5. 没有任何文档引用、但带有新出现或消失的字符串的函数。新功能通常在这里，用 `card.mjs` 查清后决定要不要写进文档。
+
+代码部分依次是内嵌文档的变化、源文件的增减、可能改名的函数、新增、删除和变化的函数，以及全部新出现和消失的字符串。报告有两个盲区：改动一个小于 1000 的常量，或者一个比较的方向，只会表现为大小变化或完全不出现；引用写在不带反引号的泛称里时找不到。第 3 步补上一部分：断言失败的场景指出已经改变的规则，`diff.txt` 指出没有被断言的差别。规则有意改变时，改场景里的断言，并在文档里写明从哪个版本起改变。
+
+这套步骤已经在 0.10.0-rc.1 到 0.10.0 上走过一遍，见下节。
+
+### 在 0.10.0-rc.1 到 0.10.0 上的试跑
+
+静态报告：新增 75 个函数、删除 30 个（其中 1 个可能是改名），315 个函数的字符串、调用或数值有变化，404 个只有大小变化。文档一侧，61 个已变函数被直接引用，17 个新增函数与某处引用相邻，另有 45 个带新文字或消失文字的函数没有被引用；把 0.10.0 的文档拿给 rc.1 的索引核对，有 18 处引用不成立，例如 `kernel::wal::sent::Sent::frame` 当时还不存在。
+
+行为比较：47 个场景里 43 个在两个内核上都通过，4 个只在 rc.1 一侧失败，每一处都是两个版本之间的真实差别。`15-delivery`：rc.1 不推送 `session.sent`。`35-engine-turns`：rc.1 恢复 Codex 会话时没有要求省略历史，CHANGELOG 把它列为长会话恢复的修复。`43-cadence`：rc.1 仍与 v0.9.1 一样，心跳事件、记忆检查和选分区没有先后关系，没有外部活动时也会多运行一次分区。`47-console`：在 rc.1 的控制台里看过会话的画面后，消息没有算作已读。前三处在静态报告里也能看到。
+
+最后按第 4 步更新，得到的 `maps/` 与已提交的逐字节相同。
 
 如果新版本换了 Rust 工具链，格式化模板或 panic 位置的内存布局可能改变，`index.mjs` 在各类字符串数量异常时会拒绝生成；这时先对照新工具链修改 `lib/analyse.mjs` 的 `template` 和 `location`，再跑 `selftest.mjs` 和 `crosscheck.mjs`。
 
@@ -147,6 +236,11 @@ KERNEL_PKG=/tmp/pkg-next KERNEL_PKG_OLD=/tmp/pkg-old bash check.sh
 | `lib/demangle.mjs`、`lib/names.mjs` | v0 符号名解析；归一化名字与分组规则 |
 | `lib/analyse.mjs` | 单个函数的控制流、常量传播、字符串与调用的提取 |
 | `lib/model.mjs`、`lib/indexdb.mjs`、`lib/release.mjs` | 按函数分组；加载索引；找到并核对二进制 |
+| `lib/docs.mjs`、`lib/docimpact.mjs` | 要检查的文档范围和分段；新版本影响哪些段落 |
 | `index.mjs`、`card.mjs`、`diff.mjs`、`verify_citations.mjs`、`mutate_citations.mjs`、`selftest.mjs`、`crosscheck.mjs`、`check.sh` | 上文各节的命令 |
+| `scenarios/run.mjs` | 并行运行场景、比较版本 |
+| `scenarios/lib/daemon.mjs`、`state.mjs`、`websocket.mjs` | 隔离环境里的 daemon；读取它写出的文件和等待；`/ws` 客户端 |
+| `scenarios/lib/gateway.mjs`、`claude-turns.mjs`、`engines.mjs`、`jobs.mjs`、`memory-fixture.mjs` | 编号 10、20、30、40 各组场景共用的步骤和数据 |
+| `scenarios/stubs/` | 替身程序：三种 Claude Code（回显、按脚本、按指令）、五种引擎合一的一个、`tailcat` |
 
 目前只支持 linux-x64-gnu 这一份二进制；macOS 和 arm64 的内核由同一份源码编译，但指令不同，这里没有验证。`maps/` 全部是生成物，不要手改。

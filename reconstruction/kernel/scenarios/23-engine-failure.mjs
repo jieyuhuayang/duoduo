@@ -2,7 +2,7 @@
 // the session: what the user is told, what is retried, what the next turn sees.
 import fs from "node:fs";
 import path from "node:path";
-import { Stub, Watch, until, sleep, textOf } from "./20_stub.mjs";
+import { Stub, Watch, until, sleep, textOf } from "./lib/claude-turns.mjs";
 export default async function (d) {
   const s = new Stub(d); await s.start(); const evs = {}, report = {};
   const ups = ch => s.runs().filter(r => r.rows[0].env.ALADUO_CALLER_SESSION === ch.session_key), users = ch => ups(ch).flatMap(r => r.rows).filter(r => r.ev === "in" && r.frame.type === "user").map(r => textOf(r.frame));

@@ -1,9 +1,9 @@
 // The arithmetic of usage.get in quota mode, from ledger rows written by hand:
 // a window that was reset, several sessions, several limit ids, old rows.
 import fs from "node:fs";
-import { sleep } from "./lib.mjs";
+import { sleep } from "./lib/daemon.mjs";
 export default async function (d) {
-  if (d.kind === "old") return; // v0.9.1 has no quota mode
+  if (d.kind === "old") return d.skip("quota windows", "v0.9.1 has no quota mode");
   const u = d.home + "/.aladuo/var/usage"; fs.mkdirSync(u, { recursive: true, mode: 0o700 }); fs.chmodSync(d.home + "/.aladuo", 0o700); await d.start(); await sleep(200);
   const T = Date.now(), DAY = 1440, at = (min) => new Date(T + min * 6e4).toISOString(), sec = Math.floor(T / 1e3), PAST = sec - 3600, NEXT = sec + 14400, WEEK = sec + 86400 * 3;
   const line = (sk, min, cost, quota) => JSON.stringify({ id: "r", session_key: sk, sdk_session_id: "s", drain_started_at: at(min), events_processed: 1, usage: { protocol: "anthropic", input_tokens: 1, output_tokens: 1, total_cost_usd: cost }, ...(quota ? { quota: { observed_at: at(min), ...quota } } : {}) });

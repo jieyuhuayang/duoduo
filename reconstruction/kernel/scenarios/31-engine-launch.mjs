@@ -1,7 +1,7 @@
 // What each engine is started with and what it is told first: argv, working
 // directory, environment against the daemon's own, and the first frames.
-import { ENGINES, config, envDelta, events, install, outbox, records, say, spawnChannel, uninstall } from "./30_engines.mjs";
-import { logLines, sleep } from "./lib.mjs";
+import { ENGINES, config, envDelta, events, install, outbox, records, say, spawnChannel, uninstall } from "./lib/engines.mjs";
+import { logLines, sleep } from "./lib/daemon.mjs";
 export default async function (d) {
   const engines = d.kind === "old" ? ENGINES.filter(e => e !== "pi") : ENGINES, env = install(d); await d.start({ ...env, GROK_HOME: d.home + "/grok-home" }); await sleep(300);
   config(d, "scen", `---\npi:\n  model: stub/one\n---\nKIND BODY\n`);
