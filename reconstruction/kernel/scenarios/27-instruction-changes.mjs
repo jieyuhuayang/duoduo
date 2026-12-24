@@ -1,0 +1,20 @@
+// What a change of the prompt files, settings and board does to a chat whose
+// Claude process is alive: kept, restarted with --resume, or told in the turn.
+import fs from "node:fs";
+import path from "node:path";
+import { Stub, until, sleep, textOf } from "./20_stub.mjs";
+export default async function (d) {
+  const s = new Stub(d), put = (p, t) => { const f = path.join(d.home, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, t); }, kind = (fm, body) => put("aladuo/config/scen.md", `---\n${fm}---\n\n${body}\n`), board = t => put("aladuo/memory/CLAUDE.md", t);
+  kind("time_gap_minutes: 60\n", "KIND ONE"); board("BOARD ONE\n"); await s.start(); const ch = await s.spawn("chat");
+  let n = 0; const turn = async (label, text = "hi") => { const before = s.runs().length, seen = s.rows("in").length; await s.say(ch, text); n++; await until(`turn ${n}`, () => s.rows("result").length >= n); await sleep(350); const run = s.runs().at(-1), rows = s.rows("in").slice(seen), init = run.rows.find(r => r.frame?.request?.subtype === "initialize").frame.request, prompt = init.appendSystemPrompt ?? init.systemPrompt.join("");
+    const r = { process: s.runs().length > before ? (run.rows[0].argv.some(a => a.startsWith("--resume")) ? "new, resumed" : "new") : "kept", prompt_has: [...prompt.matchAll(/(KIND|BOARD) (ONE|TWO|THREE|FOUR|FIVE)/g)].map(m => m[0]), mode: init.appendSystemPrompt === undefined ? "override" : "append", user: rows.filter(x => x.frame.type === "user").map(x => textOf(x.frame)), control: rows.filter(x => x.frame.type === "control_request" && !["initialize", "get_context_usage"].includes(x.frame.request.subtype)).map(x => x.frame.request) }; d.step(label, r); return r; };
+  const layers = async (label) => { if (d.kind !== "new") return; const r = (await d.rpc("sock", "session.prompt", { target: ch.session_key })).result; d.step(label, r.layers.map(l => ({ name: l.name, changed_on_disk: l.changed_on_disk, text: l.text.slice(0, 40) }))); };
+  await turn("first turn"); board("BOARD TWO\n"); let r = await turn("the board changed"); d.expect("board only: the process and its prompt are kept, the turn is told", r.process === "kept" && r.prompt_has.includes("BOARD ONE") && r.user[0].includes("<board-updated>")); r = await turn("the turn after"); d.expect("told once", !r.user[0].includes("<board-updated>"));
+  kind("time_gap_minutes: 60\n", "KIND TWO"); await layers("session.prompt after editing the kind prompt"); r = await turn("the kind prompt changed"); d.expect("other instructions: restarted, resumed, new prompt and new board", r.process === "new, resumed" && r.prompt_has.join() === "KIND TWO,BOARD TWO"); await layers("session.prompt after the restart");
+  board("BOARD THREE\n"); r = await turn("a compaction in a turn after the board changed", "DO(compact; text done)"); d.expect("the compacting turn itself keeps the process", r.process === "kept"); r = await turn("the turn after the compaction"); d.expect("after a compaction the next turn loads the new board", r.process === "new, resumed" && r.prompt_has.includes("BOARD THREE"));
+  kind("time_gap_minutes: 60\nprompt_mode: override\n", "KIND TWO"); r = await turn("only prompt_mode changed"); d.expect("prompt_mode alone does not restart", r.process === "kept");
+  kind("time_gap_minutes: 60\nclaude:\n  tools: [WebFetch]\n", "KIND TWO"); r = await turn("the tool list changed"); d.expect("a tool list change restarts and resumes", r.process === "new, resumed");
+  d.step("/effort", (await s.say(ch, "/effort low")).gateway_response); await turn("effort changed"); d.step("/model", (await s.say(ch, "/model claude-other")).gateway_response); await sleep(500); await turn("model changed");
+  d.step("control requests over the scenario", s.rows("in").filter(x => x.frame.type === "control_request" && !["initialize", "get_context_usage"].includes(x.frame.request.subtype)).map(x => x.frame.request));
+  d.step("state", (({ compact_stats, last_compact_at, model, effort, transcript_path }) => ({ compact_stats, last_compact_at, model, effort, transcript_path }))(s.state(ch)));
+}
