@@ -1,6 +1,10 @@
 {
   "generatedBy": "reconstruction/tools/rebuild.sh",
-  "package": "v0.9.1",
+  "package": "v0.10.0",
+  "packages": {
+    "daemon": "v0.9.1",
+    "cli": "v0.10.0"
+  },
   "note": "Generated. Do not hand-edit, and do not restate these numbers in prose — cite this file.",
   "bundles": {
     "daemon": {
@@ -36,21 +40,21 @@
       }
     },
     "cli": {
-      "prettyLines": 79832,
+      "prettyLines": 79683,
       "exportBlocks": 8,
       "firstPartyBlocks": 8,
       "vendorBlocks": 0,
-      "namesInBlocks": 51,
-      "distinctNamesInBlocks": 51,
-      "firstPartyNamesFromBlocks": 51,
+      "namesInBlocks": 49,
+      "distinctNamesInBlocks": 49,
+      "firstPartyNamesFromBlocks": 49,
       "namesFromEntryExports": 20,
-      "inferredNames": 18,
-      "renameEntries": 89,
-      "renamesApplied": 89,
-      "referencesRewritten": 301,
+      "inferredNames": 43,
+      "renameEntries": 112,
+      "renamesApplied": 112,
+      "referencesRewritten": 387,
       "renamesSkippedMissing": 0,
       "renamesSkippedCollision": 0,
-      "indexedSymbols": 89
+      "indexedSymbols": 112
     }
   },
   "sha256": {
@@ -59,8 +63,8 @@
       "pretty": "adcf26389aa3a5adc13e21eec469f1a53fd122c6f9e5ff879d1312bea1df2003"
     },
     "cli": {
-      "shipped": "15c8596127be7a47f5262eb7b83c36efc6ff74ec5846400ae24de86c3cf355dc",
-      "pretty": "968589f45c8203448d65615b1d9c7ded367b6ed68edc084c4d432e463c71cd8e"
+      "shipped": "ec4c1465833ed7e068d15d208792d5ace3e2b7ab548a729e588d25609c433d2b",
+      "pretty": "30af9252ac1d378cda7714f61f3b6771294d8fe91011724cc01edd61e8f5677a"
     }
   },
   "firstPartyTree": {
@@ -105,13 +109,13 @@
     "lineAnchors": "pass"
   },
   "environment": {
-    "node": "v22.23.5",
+    "node": "v22.24.0",
     "@babel/parser": "7.29.7",
     "@babel/traverse": "7.29.7",
     "js-beautify": "2.0.3"
   },
   "totals": {
     "coveredBundles": 2,
-    "firstPartySymbols": 1045
+    "firstPartySymbols": 1068
   }
 }

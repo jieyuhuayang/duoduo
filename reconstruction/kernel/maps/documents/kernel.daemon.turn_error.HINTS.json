@@ -1,0 +1,13 @@
+{
+  "displayUnits": 4000,
+  "crashMarkers": [
+    "process exited with code",
+    "process terminated by signal",
+    "failed to spawn",
+    "pi worker exited"
+  ],
+  "crash": "The local Claude runtime process exited abnormally. The two common causes are a broken/partial install — the Claude Code native binary (shipped via the SDK's npm optional dependency) failed to download or is corrupt — or a flaky model endpoint that reset the connection mid-request. If you have not changed endpoints, a reinstall/upgrade is the usual fix; adjust the command for how you installed duoduo (npm -g shown here; use your manager/prefix if that is how you installed it), then restart the daemon:\n  npm install -g @openduo/duoduo@latest\n  duoduo daemon restart -r \"reinstalled duoduo after a claude runtime crash\"\n\nIf it persists after reinstalling, or recurs on an official Anthropic endpoint, please file an issue at github.com/openduo/duoduo.",
+  "modelPrefix": "This session runs under a /model override (`",
+  "modelSuffix": "`). If that is the id being rejected, `/model reset` puts the session back on the runtime default, starting with your next message.\n\n",
+  "endpoint": "If this error is from your model endpoint (HTTP 4xx, validation errors, etc.), the endpoint likely doesn't accept the exact wire format Claude Code uses for this version. For third-party compatible endpoints, the most common cause is the `thinking` feature; setting DISABLE_ADAPTIVE=1 DISABLE_THINKING=1 DISABLE_INTERLEAVED_THINKING=1 MAX_THINKING_TOKENS=0 in ~/.config/duoduo/.env and restarting the daemon is the usual fix. If this error recurs on an official Anthropic endpoint, please file an issue at github.com/openduo/duoduo."
+}

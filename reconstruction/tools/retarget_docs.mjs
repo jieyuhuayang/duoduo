@@ -22,18 +22,22 @@
 //
 // APPLY IS ONE-SHOT PER BUMP, and cannot be made idempotent: after a rewrite the
 // docs hold NEW line numbers, and a new number that happens to also be an old
-// key would be remapped a second time. Pass `--stamp <version>` and the tool
-// records what the docs are targeting in docs/.pretty-anchor-target, then
-// refuses to run again against the same target.
+// key would be remapped a second time. Pass `--stamp <bundle>=<version>` and the
+// tool records what the docs are targeting in docs/.pretty-anchor-target (one
+// line per bundle, releases.mjs; `--stamp <version>` alone stamps every bundle),
+// then refuses to run again with a map for a bundle already at that target.
+// Every bundle a map is given for must be stamped, or nothing would guard it; a
+// bundle may be stamped without a map when it did not change in the release.
 //
 // Usage:
 //   node retarget_docs.mjs collect [--scope <bundle>] <doc.md...>   > lines.txt
-//   node retarget_docs.mjs apply [--stamp <ver>] <bundle>=<map.json>[,...] <doc.md...>
-// e.g. node retarget_docs.mjs apply --stamp v0.6.2 daemon=daemon_map.json docs/*.md
+//   node retarget_docs.mjs apply [--stamp <ver>|<bundle>=<ver>[,...]] <bundle>=<map.json>[,...] <doc.md...>
+// e.g. node retarget_docs.mjs apply --stamp cli=v0.10.0 cli=cli_map.json docs/*.md
 // Unresolved lines are left untouched and reported — a stale anchor is visible,
 // a wrong one is not.
 import fs from "node:fs";
 import path from "node:path";
+import { formatTarget, parseStamp, parseTarget } from "./releases.mjs";
 
 const BUNDLES = ["daemon", "cli", "stdio"];
 const MIN = 1000, MAX = 999999;
@@ -113,7 +117,7 @@ if (MODE === "collect") {
 
 if (MODE !== "apply") {
   console.error("usage: node retarget_docs.mjs collect [--scope <bundle>] <doc.md...>\n" +
-                "       node retarget_docs.mjs apply [--stamp <ver>] <bundle>=<map.json>[,...] <doc.md...>");
+                "       node retarget_docs.mjs apply [--stamp <ver>|<bundle>=<ver>[,...]] <bundle>=<map.json>[,...] <doc.md...>");
   process.exit(2);
 }
 
@@ -146,15 +150,23 @@ const pick = (bundle) => {
 
 // one-shot guard: line-number remapping is not idempotent
 const stampFile = docFiles.length ? path.join(path.dirname(docFiles[0]), ".pretty-anchor-target") : null;
-if (stamp && stampFile && fs.existsSync(stampFile)) {
-  const current = fs.readFileSync(stampFile, "utf8").trim();
-  if (current === stamp) {
-    console.error(`refusing to run: ${stampFile} already says "${stamp}".`);
+let target = null; // {bundle: version} after this run
+if (stamp) {
+  let set;
+  try { set = parseStamp(stamp); } catch (e) { console.error(`--stamp: ${e.message}`); process.exit(2); }
+  const unguarded = Object.keys(maps).filter((b) => b !== "stdio" && !set[b]);
+  if (unguarded.length) { console.error(`refusing to run: a map is given for ${unguarded.join(", ")}, but --stamp ${stamp} does not stamp it, so nothing would stop a second run`); process.exit(1); }
+  const current = stampFile && fs.existsSync(stampFile) ? parseTarget(fs.readFileSync(stampFile, "utf8")) : { packages: {}, error: "empty" };
+  if (current.error && current.error !== "empty") { console.error(`${stampFile}: ${current.error}`); process.exit(1); }
+  const stale = Object.keys(set).filter((b) => current.packages[b] === set[b] && (maps[b] || Object.keys(set).every((x) => current.packages[x] === set[x])));
+  if (stale.length) {
+    console.error(`refusing to run: ${stampFile} already says ${stale.map((b) => `"${b} ${set[b]}"`).join(", ")}.`);
     console.error("These anchors are already retargeted. Re-running would remap them a second time");
     console.error("(a new line number that is also an old key gets moved again). Revert the docs first.");
     process.exit(1);
   }
-  console.error(`retargeting anchors: ${current} -> ${stamp}`);
+  target = { ...current.packages, ...set };
+  console.error(`retargeting anchors: ${Object.keys(set).map((b) => `${b} ${current.packages[b] || "(none)"} -> ${set[b]}`).join(", ")}`);
 }
 
 for (const f of docFiles) {
@@ -163,7 +175,7 @@ for (const f of docFiles) {
   if (after !== before) { fs.writeFileSync(f, after); console.error(`rewrote ${f}`); }
   else console.error(`unchanged ${f}`);
 }
-if (stamp && stampFile) fs.writeFileSync(stampFile, stamp + "\n");
+if (target && stampFile) fs.writeFileSync(stampFile, formatTarget(target));
 console.error(`\n${rewritten.size} distinct anchors retargeted`);
 if (untouchedScope.size) console.error(`left alone (no map supplied): ${[...untouchedScope].join(", ")}`);
 if (unresolved.size) {

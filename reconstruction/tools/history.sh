@@ -12,13 +12,16 @@
 #
 # Steps (each is skipped when its output exists, so a rerun after a new release
 # only fetches and pairs the new one):
-#   1. versions.txt   npm's release list (plain X.Y.Z only; pre-releases are not releases)
+#   1. versions.txt   npm's release list (plain X.Y.Z only; pre-releases are not releases), up to
+#                     the release the daemon reconstruction is frozen at (releases.mjs FROZEN):
+#                     from v0.10.0 on daemon.js is a launcher of the native kernel, with no
+#                     declaration to follow
 #   2. pretty/<v>.pretty.js   daemon.js of each release, beautified (the tarball is kept in tarballs/)
 #   3. fp/<a>__<b>.json       fingerprint_match.mjs for each consecutive pair
 #   4. pairs/<a>__<b>.json    pair_changes.mjs for each consecutive pair
 #   5. features/<v>.json      decl_features.mjs for each release
 #   6. history_daemon.json    history_chain.mjs over all of it, for maps/rename_daemon.json
-# The current rename map must describe the newest release in versions.txt;
+# The current rename map must describe the daemon of the newest release in versions.txt;
 # otherwise the chain starts from the wrong bundle and the script refuses. That
 # map is maps/rename_daemon.json, or with --build the one a check-mode rebuild.sh
 # wrote into <OUT> (its symbols_daemon.json records the release). Without
@@ -48,7 +51,7 @@ if [ -n "$BUILD" ]; then
   SOURCE="$BUILD (check-mode run)"
 else
   RENAME="$RECON/maps/rename_daemon.json"
-  COMMITTED="$(node -p 'require(process.argv[1]).package' "$RECON/maps/pipeline_report.json")"
+  COMMITTED="$(node "$HERE/releases.mjs" report "$RECON/maps/pipeline_report.json" daemon)"
   SOURCE="maps/"
 fi
 source ~/.nvm/nvm.sh >/dev/null 2>&1 && nvm use 22 >/dev/null 2>&1 || true
@@ -58,10 +61,18 @@ mkdir -p "$OUT/tarballs" "$OUT/pretty" "$OUT/fp" "$OUT/pairs" "$OUT/features"
 cd "$OUT"
 
 # 1. releases
-npm view "$PACKAGE" versions --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).filter(v=>/^\d+\.\d+\.\d+$/.test(v)).join("\n")))' > versions.txt
+FROZEN="$(node "$HERE/releases.mjs" frozen daemon)"
+npm view "$PACKAGE" versions --json | node -e '
+  const n = (v) => v.replace(/^v/, "").split(".").map(Number);
+  const cmp = (a, b) => { const x = n(a), y = n(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+  const last = process.argv[1];
+  let s = "";
+  process.stdin.on("data", (d) => (s += d)).on("end", () =>
+    console.log(JSON.parse(s).filter((v) => /^\d+\.\d+\.\d+$/.test(v) && (!last || cmp(v, last) <= 0)).join("\n")));
+' "$FROZEN" > versions.txt
 NEWEST="$(tail -1 versions.txt)"
-[ "v$NEWEST" = "$COMMITTED" ] || { echo "newest release is $NEWEST but $SOURCE describes $COMMITTED: bump first, or mid-bump pass --build <the check-mode run's OUT> (the chain must start from a rename map of the newest release)"; exit 1; }
-echo "releases: $(wc -l < versions.txt) (newest $NEWEST)"
+[ "v$NEWEST" = "$COMMITTED" ] || { echo "the newest daemon release is $NEWEST but $SOURCE describes $COMMITTED: bump first, or mid-bump pass --build <the check-mode run's OUT> (the chain must start from a rename map of the newest release)"; exit 1; }
+echo "releases: $(wc -l < versions.txt) (newest $NEWEST${FROZEN:+; the daemon is frozen at $FROZEN})"
 
 # 2. fetch + beautify
 fetch_one() {

@@ -11,9 +11,13 @@ export const meta = {
 
 // args (bump.sh prints them in its hand-off, step 3b):
 //   bump   bump.sh's OUT: impact.json, impact.md, diff/, plaintext/, pretty_new/, chunks/
-//   build  the step-2 check-mode run's OUT: symbols_*.json, blocks_*.json, beautified/<to>/, daemon.recon.js
+//   build  the step-2 check-mode run's OUT: symbols_*.json, blocks_*.json, beautified/<release>/, daemon.recon.js
 //   pkg    the new release's dist/release dir
 //   from, to   the two release tags, e.g. "v0.8.3", "v0.8.4"
+//   The bundles move separately since the daemon was frozen at v0.9.1:
+//   bundles  (optional) the bundles this bump moves, e.g. "cli"; default "daemon cli"
+//   rebuild  (optional) the package variables of rebuild.sh, e.g. "PKG_DAEMON=... PKG_CLI=..."; default "PKG=<pkg>"
+//   pretty   (optional) { daemon, cli }: each bundle's pretty file in build; default beautified/<to>/<bundle>.pretty.js
 //   groups (optional) impact.json's `groups`; read from the file when absent
 //   repo   (optional) repository root, default the working directory
 const A = args || {}
@@ -22,19 +26,22 @@ const REPO = A.repo || '.'
 const WHERE = A.repo ? `the repository root ${A.repo}` : 'the repository root (your working directory)'
 const T = `${REPO}/reconstruction/tools`
 const B = A.bump, BUILD = A.build
-const PRETTY = `${BUILD}/beautified/${A.to}`
+const PRETTY = Object.assign({ daemon: `${BUILD}/beautified/${A.to}/daemon.pretty.js`, cli: `${BUILD}/beautified/${A.to}/cli.pretty.js` }, A.pretty || {})
+const MOVED = (A.bundles || 'daemon cli').split(/[ ,]+/)
+const HELD = ['daemon', 'cli'].filter((b) => !MOVED.includes(b))
+const REBUILD = A.rebuild || `PKG=${A.pkg}`
 
 const CONTEXT = `
-The duoduo runtime moved from ${A.from} to ${A.to}. The reconstruction pipeline has already carried the names across and retargeted every citation mechanically; what is left is substance: statements in the docs that the new code makes wrong, incomplete or outdated, and new behaviour no doc describes. The doc rules are in the project CLAUDE.md ("Writing / editing the analysis docs"): cite code by name only, tag every mechanism claim confirmed / 未证实推测, update in place to the latest verified conclusion with no errata or version narration in AGENT_INTERNALS_ANALYSIS.md, and keep the Pyramid structure.
+The duoduo runtime moved from ${A.from} to ${A.to}.${HELD.length ? ` This bump covers only the ${MOVED.join(' and ')} bundle: the ${HELD.join(' and ')} reconstruction stays at the release its index records, so statements about ${HELD.join(' and ')} code keep describing that release, and no diff here says anything about it.` : ''} The reconstruction pipeline has already carried the names across and retargeted every citation mechanically; what is left is substance: statements in the docs that the new code makes wrong, incomplete or outdated, and new behaviour no doc describes. The doc rules are in the project CLAUDE.md ("Writing / editing the analysis docs"): cite code by name only, tag every mechanism claim confirmed / 未证实推测, update in place to the latest verified conclusion with no errata or version narration in AGENT_INTERNALS_ANALYSIS.md, and keep the Pyramid structure.
 Material (paths are absolute or relative to ${WHERE}):
-- ${B}/impact.md and ${B}/impact.json: every doc citation of changed code with a tier (1 re-read, 2 check, 3 skim) and the reason, plus tier 2c: citations of unchanged code whose direct callee changed, each naming the callee and its diff; tier 4: paragraphs that cite none of the changed code but share a keyword with a first-party change no doc cites (often a description of the old behaviour); the literal delta of the bundles outside the pipeline (feishu-gateway, pi-worker, stdio, channel-acp; full lists in ${B}/literals/literals.md); the changed declarations with their readable diff files; what no doc covers yet; the plain-text delta.
+- ${B}/impact.md and ${B}/impact.json: every doc citation of changed code with a tier (1 re-read, 2 check, 3 skim) and the reason, plus tier 2c: citations of unchanged code whose direct callee changed, each naming the callee and its diff; tier 4: paragraphs that cite none of the changed code but share a keyword with a first-party change no doc cites (often a description of the old behaviour); the literal delta of the bundles outside the pipeline (full lists in ${B}/literals/literals.md); the changed declarations with their readable diff files; what no doc covers yet; the plain-text delta.
 - ${B}/diff/<bundle>/*.diff: readable diffs. Top-level names are real names where known, else ${A.to} short names; \`old:X\` is a ${A.from} name with no counterpart; lines differing only in local-variable names are context.
 - ${B}/plaintext/package.diff and upstream.diff (CHANGELOG, skills/, bootstrap prompts): upstream's own words for the change.
-- New code: ${PRETTY}/daemon.pretty.js and cli.pretty.js; ${BUILD}/daemon.recon.js (same lines, first-party names applied); new names in ${BUILD}/symbols_daemon.json and symbols_cli.json.
+- Code: ${PRETTY.daemon} and ${PRETTY.cli}; ${BUILD}/daemon.recon.js (same lines, first-party names applied); new names in ${BUILD}/symbols_daemon.json and symbols_cli.json.
 - Doc sections: ${B}/chunks/<doc name>/NN.md, one file per \`## \` section (NN.md is section NN; manifest.json lists titles and each section's first line in the doc). A unit key "docs/X.md#N" is ${B}/chunks/X/NN.md.
 Checks for .md files (run from ${WHERE}):
-  node ${T}/verify_citations.mjs ${BUILD}/symbols_daemon.json,${BUILD}/symbols_cli.json --bundle daemon=${PRETTY}/daemon.pretty.js --bundle cli=${PRETTY}/cli.pretty.js <files>
-  node ${T}/check_bare_anchors.mjs --index ${BUILD}/symbols_daemon.json,${BUILD}/symbols_cli.json --bundle cli=${PRETTY}/cli.pretty.js ${PRETTY}/daemon.pretty.js ${BUILD}/blocks_daemon.json ${REPO}/reconstruction/maps/modules_daemon.json <files>
+  node ${T}/verify_citations.mjs ${BUILD}/symbols_daemon.json,${BUILD}/symbols_cli.json --bundle daemon=${PRETTY.daemon} --bundle cli=${PRETTY.cli} <files>
+  node ${T}/check_bare_anchors.mjs --index ${BUILD}/symbols_daemon.json,${BUILD}/symbols_cli.json --bundle cli=${PRETTY.cli} ${PRETTY.daemon} ${BUILD}/blocks_daemon.json ${REPO}/reconstruction/maps/modules_daemon.json <files>
 Never run git, rebuild.sh or name_symbol.mjs without --dry-run unless your task says so; never edit reconstruction/maps/.`
 
 const UNITS_SCHEMA = { type: 'array', items: { type: 'object', properties: {
@@ -128,7 +135,7 @@ ${g.units.map((u) => `- ${chunk(u.key)}  (${u.doc} section ${u.section}: ${u.tit
 Your citations: node -e 'const r=require("${B}/impact.json"), k=new Set(${JSON.stringify(keys)}); for (const c of r.citations) if (k.has(c.doc+"#"+c.section)) console.log(c.tier, c.doc+":"+c.line, c.real, c.form, c.code||"", "--", c.why)'
 The survey's notes for your sections:
 ${JSON.stringify(mine, null, 1)}
-Work tier 1 first: re-read the code each citation names in the new version (its readable diff, then the new pretty bundle or recon), and correct the statement, its snippet and its confidence tag so they hold for ${A.to}. Then tier 2, and tier 2c (the cited code did not change, but a callee it names did: read the claim against that callee's diff; impact.md groups tier 2c by callee, and when an entry's reason says the callee's change only adds or removes literal assignments to members, one read of that diff settles every entry of the group); then skim tier 3 against the diff summaries; read every tier-4 paragraph against the diff it names (the changed code has no citation, so nothing else points at it). Write the new behaviour the notes assign to your sections, in the section's structure and style. A snippet must hold in the new code (check_bare_anchors). To cite unnamed daemon code, propose a name: check it with \`node ${T}/name_symbol.mjs --dry-run --build ${BUILD} ${PRETTY}/daemon.pretty.js <short> <name> <NN-subsystem>\` (--build: until PROMOTE, maps/ still indexes the old release), use it in the doc, and return it in \`names\`; the integration step registers it, so until then verify_citations reports it as missing, which is expected. Run both checks on your files until nothing else fails.`,
+Work tier 1 first: re-read the code each citation names in the new version (its readable diff, then the new pretty bundle or recon), and correct the statement, its snippet and its confidence tag so they hold for ${A.to}. Then tier 2, and tier 2c (the cited code did not change, but a callee it names did: read the claim against that callee's diff; impact.md groups tier 2c by callee, and when an entry's reason says the callee's change only adds or removes literal assignments to members, one read of that diff settles every entry of the group); then skim tier 3 against the diff summaries; read every tier-4 paragraph against the diff it names (the changed code has no citation, so nothing else points at it). Write the new behaviour the notes assign to your sections, in the section's structure and style. A snippet must hold in the new code (check_bare_anchors). To cite unnamed daemon code, propose a name: check it with \`node ${T}/name_symbol.mjs --dry-run --build ${BUILD} ${PRETTY.daemon} <short> <name> <NN-subsystem>\` (--build: until PROMOTE, maps/ still indexes the old release), use it in the doc, and return it in \`names\`; the integration step registers it, so until then verify_citations reports it as missing, which is expected. Run both checks on your files until nothing else fails.`,
       { label: `write:${g.id}`, phase: 'Update', schema: WRITE_SCHEMA })
   },
   (w, g) => w && agent(CONTEXT + `
@@ -170,11 +177,11 @@ const integrate = await agent(CONTEXT + `
 
 YOUR TASK: finish the doc update. In order:
 1. Join the sections back into the docs: node ${T}/doc_sections.mjs join ${B}/chunks
-2. Register the proposed names in one batch (write them to ${B}/names.tsv as short<TAB>name<TAB>subsystem; drop duplicates and settle conflicts by reading the code): node ${T}/name_symbol.mjs --build ${BUILD} ${PRETTY}/daemon.pretty.js --batch ${B}/names.tsv. Proposed: ${JSON.stringify(names)}
-3. Run the check-mode rebuild: OUT=${BUILD} PKG=${A.pkg} bash ${T}/rebuild.sh (1 to 3 minutes: give the Bash call a 600000 ms timeout). Before PROMOTE these verdicts are expected and are not yours to fix: committedInSync=retarget-pending, anchorTargetMatches=pass or retarget-pending, firstPartyTree=fail (the committed first-party/ is the old release until PROMOTE; never edit it). Every other verdict must pass; fix what fails in the docs (citations, snippets, line anchors) and rerun until it does. If a step dies with exit 137 or "Killed", rerun with JOBS=1 before concluding anything.
+2. Register the proposed names in one batch (write them to ${B}/names.tsv as short<TAB>name<TAB>subsystem; drop duplicates and settle conflicts by reading the code): node ${T}/name_symbol.mjs --build ${BUILD} ${PRETTY.daemon} --batch ${B}/names.tsv. Proposed: ${JSON.stringify(names)}
+3. Run the check-mode rebuild: OUT=${BUILD} ${REBUILD} bash ${T}/rebuild.sh (1 to 3 minutes: give the Bash call a 600000 ms timeout). Before PROMOTE these verdicts are expected and are not yours to fix: committedInSync=retarget-pending, anchorTargetMatches=pass or retarget-pending${HELD.includes('daemon') ? '' : ', firstPartyTree=fail (the committed first-party/ is the old release until PROMOTE; never edit it)'}. Every other verdict must pass; fix what fails in the docs (citations, snippets, line anchors) and rerun until it does. If a step dies with exit 137 or "Killed", rerun with JOBS=1 before concluding anything.
 4. Update docs/DUODUO_FRAMEWORK_GUIDE.md for these changes, in plain language with no code names (its rules are in CLAUDE.md), and record the release in its Appendix D: ${JSON.stringify(survey ? survey.guide : [])}
    Also update the facts in CLAUDE.md "duoduo runtime architecture" and in docs/README.md if a note changes one.
-5. Record the acknowledgements for the docs as they now stand (every paragraph with citations, against ${A.to}): node ${T}/doc_acks.mjs record ${BUILD}/symbols_daemon.json,${BUILD}/symbols_cli.json --bundle daemon=${PRETTY}/daemon.pretty.js --bundle cli=${PRETTY}/cli.pretty.js --version ${A.to} docs/*.md CLAUDE.md  (writes reconstruction/maps/doc_acks.json, the one map this step may write; the next bump reads it)
+5. Record the acknowledgements for the docs as they now stand (every paragraph with citations, each bundle against the release its index records): node ${T}/doc_acks.mjs record ${BUILD}/symbols_daemon.json,${BUILD}/symbols_cli.json --bundle daemon=${PRETTY.daemon} --bundle cli=${PRETTY.cli} docs/*.md CLAUDE.md  (writes reconstruction/maps/doc_acks.json, the one map this step may write; the next bump reads it)
 6. Leave PROMOTE, git and the unresolved items to the person running the bump.
 Unresolved items from the groups: ${JSON.stringify(unresolved)}
 Return a short report: the verdict line of the last rebuild, what you changed in step 4, and everything still open.`,

@@ -50,7 +50,9 @@
 //
 // Usage:
 //   node replay_score.mjs --old-maps <dir> --new-maps <dir> --bump <bump OUT>
-//        [--old-label vX] [--new-label vY] [--json <score.json>] [--md <score.md>]
+//        [--bundles daemon,cli] [--old-label vX] [--new-label vY] [--json <score.json>] [--md <score.md>]
+// --bundles: those the bump ran on (replay_bump.sh passes them); one it held
+// has no outputs and must not be read as byte-identical.
 // Writes only the two named outputs; prints a table per bundle and one summary
 // line per bundle. Exit 0 always (the numbers are the result, not a gate).
 import fs from "node:fs";
@@ -60,13 +62,13 @@ const argv = process.argv.slice(2);
 const opt = (name) => { const i = argv.indexOf(name); if (i < 0) return undefined; const v = argv[i + 1]; argv.splice(i, 2); return v; };
 const OLD_MAPS = opt("--old-maps"), NEW_MAPS = opt("--new-maps"), BUMP = opt("--bump");
 const OLD_LABEL = opt("--old-label") || "old", NEW_LABEL = opt("--new-label") || "new";
+const BUNDLES = (opt("--bundles") || "daemon,cli").split(",");
 const JSON_OUT = opt("--json"), MD_OUT = opt("--md");
 if (!OLD_MAPS || !NEW_MAPS || !BUMP || argv.length) {
-  console.error("usage: node replay_score.mjs --old-maps <dir> --new-maps <dir> --bump <bump OUT> [--old-label v] [--new-label v] [--json <o.json>] [--md <o.md>]");
+  console.error("usage: node replay_score.mjs --old-maps <dir> --new-maps <dir> --bump <bump OUT> [--bundles daemon,cli] [--old-label v] [--new-label v] [--json <o.json>] [--md <o.md>]");
   process.exit(2);
 }
 const readJSON = (p, dflt) => (fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : dflt);
-const BUNDLES = ["daemon", "cli"];
 const VERDICTS = ["carried-correct", "carried-wrong", "confirmed-correct", "confirmed-wrong", "proposed-correct", "proposed-wrong", "unresolved", "gone"];
 
 const invert = (m) => { const o = new Map(); for (const [k, v] of Object.entries(m || {})) o.set(v, k); return o; };

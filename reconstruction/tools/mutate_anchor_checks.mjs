@@ -190,33 +190,43 @@ const checks = {
   check_bare_anchors: (doc, d = DAEMON) => bareArgs(doc, d),
 };
 
+// A mutant is the clean doc with one piece of text swapped. The replacement goes
+// in through a function: a short name can end in `$`, and in a replacement
+// STRING "$`" means "the text before the match", so a mutant naming `W$` kept
+// the citation valid and was reported as survived. A text that is not in the
+// doc would make a mutant identical to the clean doc.
+const swap = (from, to) => {
+  if (!clean.includes(from)) throw new Error(`mutant source text not in the clean doc: ${from}`);
+  return clean.replace(from, () => to);
+};
+
 const mutants = [
-  ["F1 short name swapped", "verify_citations", clean.replace(`${A.real} (${A.e.mangled})`, `${A.real} (${other.mangled})`)],
-  ["F2 short name swapped", "check_doc_anchors", clean.replace(`F2 \`${A.e.mangled}\``, `F2 \`${other.mangled}\``)],
-  ["F2 range end moved before start", "check_doc_anchors", clean.replace(`${A.e.line}-${A.e.endLine}`, `${A.e.line}-${A.e.line - 7}`)],
+  ["F1 short name swapped", "verify_citations", swap(`${A.real} (${A.e.mangled})`, `${A.real} (${other.mangled})`)],
+  ["F2 short name swapped", "check_doc_anchors", swap(`F2 \`${A.e.mangled}\``, `F2 \`${other.mangled}\``)],
+  ["F2 range end moved before start", "check_doc_anchors", swap(`${A.e.line}-${A.e.endLine}`, `${A.e.line}-${A.e.line - 7}`)],
   ["F2 short name on the line only inside a longer word", "check_doc_anchors", clean + `\nsee \`${inWord.s}\`（\`${inWord.line}\`）\n`],
   // a cli citation used to be skipped whatever it said
-  ["F2 cli short name swapped", "check_doc_anchors", clean.replace(`F2cli \`${C.e.mangled}\``, `F2cli \`${otherC.mangled}\``)],
-  ["line-less pair: short name swapped", "verify_citations", clean.replace(`P \`${A.real} (${A.e.mangled})\``, `P \`${A.real} (${other.mangled})\``)],
+  ["F2 cli short name swapped", "check_doc_anchors", swap(`F2cli \`${C.e.mangled}\``, `F2cli \`${otherC.mangled}\``)],
+  ["line-less pair: short name swapped", "verify_citations", swap(`P \`${A.real} (${A.e.mangled})\``, `P \`${A.real} (${other.mangled})\``)],
   // was skipped as "not a citation" because the real name is not indexed
-  ["line-less pair: real name exists nowhere", "verify_citations", clean.replace(`P \`${A.real} (`, "P `vanishedSymbolName (")],
-  ["slash pair: short name swapped", "verify_citations", clean.replace(`S \`${A.real}/${A.e.mangled}\``, `S \`${A.real}/${other.mangled}\``)],
-  ["slash pair: real name exists nowhere", "verify_citations", clean.replace(`S \`${A.real}/`, "S `vanishedSymbolName/")],
-  ["slash pair in a fenced diagram: short name swapped", "verify_citations", clean.replace(`drain ${A.real}/${A.e.mangled}`, `drain ${A.real}/${other.mangled}`)],
+  ["line-less pair: real name exists nowhere", "verify_citations", swap(`P \`${A.real} (`, "P `vanishedSymbolName (")],
+  ["slash pair: short name swapped", "verify_citations", swap(`S \`${A.real}/${A.e.mangled}\``, `S \`${A.real}/${other.mangled}\``)],
+  ["slash pair: real name exists nowhere", "verify_citations", swap(`S \`${A.real}/`, "S `vanishedSymbolName/")],
+  ["slash pair in a fenced diagram: short name swapped", "verify_citations", swap(`drain ${A.real}/${A.e.mangled}`, `drain ${A.real}/${other.mangled}`)],
   // each of these three passed while the line-less checks were narrower
-  ["slash pair: stale all-lowercase short name that is indexed nowhere", "verify_citations", clean.replace(`S \`${A.real}/${A.e.mangled}\``, `S \`${A.real}/${lowerNowhere}\``)],
-  ["slash pair: real and short name both indexed nowhere", "verify_citations", clean.replace(`S \`${A.real}/${A.e.mangled}\``, `S \`vanishedSymbolName/${mangledNowhere}\``)],
-  ["line-less pair: PascalCase (class) real name exists nowhere", "verify_citations", clean.replace(`P \`${A.real} (`, "P `VanishedSymbolError (")],
+  ["slash pair: stale all-lowercase short name that is indexed nowhere", "verify_citations", swap(`S \`${A.real}/${A.e.mangled}\``, `S \`${A.real}/${lowerNowhere}\``)],
+  ["slash pair: real and short name both indexed nowhere", "verify_citations", swap(`S \`${A.real}/${A.e.mangled}\``, `S \`vanishedSymbolName/${mangledNowhere}\``)],
+  ["line-less pair: PascalCase (class) real name exists nowhere", "verify_citations", swap(`P \`${A.real} (`, "P `VanishedSymbolError (")],
   ...(shared ? [
-    ["line-less pair: shared real name, unqualified, with the cli's short name", "verify_citations", clean.replace(`Pd \`${shared.real} (${shared.d})\``, `Pd \`${shared.real} (${shared.c})\``)],
-    ["line-less pair: shared real name, cli-qualified, with the daemon's short name", "verify_citations", clean.replace(`Pc \`cli:${shared.real} (${shared.c})\``, `Pc \`cli:${shared.real} (${shared.d})\``)],
+    ["line-less pair: shared real name, unqualified, with the cli's short name", "verify_citations", swap(`Pd \`${shared.real} (${shared.d})\``, `Pd \`${shared.real} (${shared.c})\``)],
+    ["line-less pair: shared real name, cli-qualified, with the daemon's short name", "verify_citations", swap(`Pc \`cli:${shared.real} (${shared.c})\``, `Pc \`cli:${shared.real} (${shared.d})\``)],
   ] : []),
-  ["F3 line moved by 50", "check_bare_anchors", clean.replace(`\`${A.code}\`（\`${A.ln}\`）`, `\`${A.code}\`（\`${A.ln + 50}\`）`)],
-  ["cli anchor loses its bundle prefix", "check_bare_anchors", clean.replace(`cli.pretty.js:${C.ln}`, `${C.ln}`)],
+  ["F3 line moved by 50", "check_bare_anchors", swap(`\`${A.code}\`（\`${A.ln}\`）`, `\`${A.code}\`（\`${A.ln + 50}\`）`)],
+  ["cli anchor loses its bundle prefix", "check_bare_anchors", swap(`cli.pretty.js:${C.ln}`, `${C.ln}`)],
   ["a new bare line number", "check_bare_anchors", clean + `\nsee \`${A.ln}\`\n`],
   ["bare range runs backwards", "check_bare_anchors", clean + `\nsee \`${A.e.endLine}-${A.e.line}\`\n`],
   // the literal still matches, but the callee quoted with it is not on the line
-  ["F3 snippet keeps its literal but calls a re-mangled name", "check_bare_anchors", clean.replace(`\`${A.code}\`（`, `\`Zq9(${A.code})\`（`)],
+  ["F3 snippet keeps its literal but calls a re-mangled name", "check_bare_anchors", swap(`\`${A.code}\`（`, `\`Zq9(${A.code})\`（`)],
   // shaped like `real (short)` but indexed nowhere, so verify_citations skips it
   ["call-shaped snippet with a wrong line", "check_bare_anchors", clean + `\nsee \`zqxwvut(e)\`（\`${A.ln}\`）\n`],
   // written where lineSpan() cannot match: every one used to pass unexamined
@@ -229,20 +239,20 @@ const mutants = [
   ["line number inside a fenced diagram", "check_bare_anchors", clean + "\n```\n" + `step ① ${A.real}  [${A.ln}]` + "\n```\n"],
   ["space-qualified number in a table row", "check_bare_anchors", clean + `\n| claim | \`${A.code}\` | daemon ${A.ln} | confirmed |\n`],
   ["un-backticked number in a parenthesis after a snippet", "check_bare_anchors", clean + `\nsee \`${A.code}\`(${A.ln})\n`],
-  ["N snippet bound to a symbol that does not contain it", "check_bare_anchors", clean.replace(`\`${A.code}\`（\`${A.real}\`）`, `\`${A.code}\`（\`${otherReal}\`）`)],
-  ["N snippet bound to a real name that is not indexed", "check_bare_anchors", clean.replace(`\`${A.code}\`（\`${A.real}\`）`, `\`${A.code}\`（\`nonexistentSymbolName\`）`)],
+  ["N snippet bound to a symbol that does not contain it", "check_bare_anchors", swap(`\`${A.code}\`（\`${A.real}\`）`, `\`${A.code}\`（\`${otherReal}\`）`)],
+  ["N snippet bound to a real name that is not indexed", "check_bare_anchors", swap(`\`${A.code}\`（\`${A.real}\`）`, `\`${A.code}\`（\`nonexistentSymbolName\`）`)],
   // UPPER_SNAKE has no lower-case letter, and looksReal alone read it as prose
-  ["N snippet bound to an UPPER_SNAKE constant name that is not indexed", "check_bare_anchors", clean.replace(`\`${A.code}\`（\`${A.real}\`）`, `\`${A.code}\`（\`VANISHED_CONSTANT_NAME\`）`)],
+  ["N snippet bound to an UPPER_SNAKE constant name that is not indexed", "check_bare_anchors", swap(`\`${A.code}\`（\`${A.real}\`）`, `\`${A.code}\`（\`VANISHED_CONSTANT_NAME\`）`)],
   // the identifier still matches; only the number is wrong
-  ...(K3 ? [["N constant keeps its name but cites a wrong number", "check_bare_anchors", clean.replace(`Nk3 \`${K3.code}\``, `Nk3 \`${K3.wrong}\``)]] : []),
+  ...(K3 ? [["N constant keeps its name but cites a wrong number", "check_bare_anchors", swap(`Nk3 \`${K3.code}\``, `Nk3 \`${K3.wrong}\``)]] : []),
   // ...and a wrong number the span does hold elsewhere
-  ...(K3?.wrongInSpan ? [["N constant cites another number of the same span", "check_bare_anchors", clean.replace(`Nk3 \`${K3.code}\``, `Nk3 \`${K3.wrongInSpan}\``)]] : []),
+  ...(K3?.wrongInSpan ? [["N constant cites another number of the same span", "check_bare_anchors", swap(`Nk3 \`${K3.code}\``, `Nk3 \`${K3.wrongInSpan}\``)]] : []),
   // no distinctive token at all: used to be uncheckable, now a token sequence
-  ...(K2 ? [["N short-name constant cites a wrong number", "check_bare_anchors", clean.replace(`Nk2 \`${K2.code}\``, `Nk2 \`${K2.wrong}\``)]] : []),
+  ...(K2 ? [["N short-name constant cites a wrong number", "check_bare_anchors", swap(`Nk2 \`${K2.code}\``, `Nk2 \`${K2.wrong}\``)]] : []),
   // both passed the token rules: the literal still matched, a local is not a
   // distinctive token, and an all-lowercase callee is not the shape of a short name
-  ...(VL ? [["N snippet keeps its literal but quotes a stale local", "check_bare_anchors", clean.replace(`Nv \`${VL.code}\``, `Nv \`${VL.stale}\``)]] : []),
-  ["N snippet keeps its literal but calls a stale all-lowercase name", "check_bare_anchors", clean.replace(`\`${A.code}\`（\`${A.real}\`）`, `\`${lowerNowhere}(${A.code})\`（\`${A.real}\`）`)],
+  ...(VL ? [["N snippet keeps its literal but quotes a stale local", "check_bare_anchors", swap(`Nv \`${VL.code}\``, `Nv \`${VL.stale}\``)]] : []),
+  ["N snippet keeps its literal but calls a stale all-lowercase name", "check_bare_anchors", swap(`\`${A.code}\`（\`${A.real}\`）`, `\`${lowerNowhere}(${A.code})\`（\`${A.real}\`）`)],
   // line numbers are legacy: even a correct, well-formed one may not be added
   ["a new, correct F1 line number beyond the ratchet", "check_bare_anchors", clean + `\nagain \`${A.real} (${A.e.mangled})\`（\`${A.e.line}\`）\n`],
 ];

@@ -9,7 +9,9 @@
 # It proves nothing about the reconstruction and writes nothing: no verdict, no
 # report, no promote. rebuild.sh, which CI runs, stays the gate. The checkers
 # each refuse a bundle their index was not built from (bundle_guard.mjs), so a
-# stale $OUT fails loudly rather than checking the wrong release.
+# stale $OUT fails loudly rather than checking the wrong release. Each bundle is
+# checked against the pretty file its own index records as its source: the two
+# may be of different releases (releases.mjs), in two directories.
 #
 # Mid-bump (docs already retargeted, maps/ not yet promoted) point OUT at the
 # step-2 check-mode run's directory, which indexes the new release, as for
@@ -32,13 +34,14 @@ for f in "$OUT/symbols_daemon.json" "$OUT/symbols_cli.json" "$OUT/blocks_daemon.
   [ -f "$f" ] || { echo "no $f: run rebuild.sh once (OUT=$OUT) to produce the index this checks against"; exit 2; }
 done
 IDX="$OUT/symbols_daemon.json,$OUT/symbols_cli.json"
-# the index records the pretty bundle it was built from
-BEAUTIFIED="$(node -p 'require("path").dirname(require(process.argv[1]).source)' "$OUT/symbols_daemon.json")"
-VERSION="$(node -p 'require(process.argv[1]).version' "$OUT/symbols_daemon.json")"
-for b in daemon cli; do
-  [ -f "$BEAUTIFIED/$b.pretty.js" ] || { echo "no $BEAUTIFIED/$b.pretty.js (the index's source): run rebuild.sh again"; exit 2; }
+# each index records the pretty bundle it was built from, and its release
+index_field() { node -p 'require(process.argv[1])[process.argv[2]]' "$OUT/symbols_$1.json" "$2"; }
+PRETTY_daemon="$(index_field daemon source)"
+PRETTY_cli="$(index_field cli source)"
+for f in "$PRETTY_daemon" "$PRETTY_cli"; do
+  [ -f "$f" ] || { echo "no $f (the index's source): run rebuild.sh again"; exit 2; }
 done
-echo "checking against $VERSION ($OUT)"
+echo "checking against daemon $(index_field daemon version), cli $(index_field cli version) ($OUT)"
 
 if [ "$#" -gt 0 ]; then
   CITE=("$@"); ANCHOR=()
@@ -50,18 +53,18 @@ fi
 rc=0
 echo "==== citations (by symbol identity) ===="
 node "$HERE/verify_citations.mjs" "$IDX" \
-  --bundle "daemon=$BEAUTIFIED/daemon.pretty.js" --bundle "cli=$BEAUTIFIED/cli.pretty.js" "${CITE[@]}" || rc=1
+  --bundle "daemon=$PRETTY_daemon" --bundle "cli=$PRETTY_cli" "${CITE[@]}" || rc=1
 
 echo "==== line anchors (short names, snippets, unbound) ===="
 if [ "${#ANCHOR[@]}" -eq 0 ]; then
   echo "  (no file under docs/ given: rebuild.sh runs these only over docs/*.md)"
 else
   # the ceilings are per doc, so a subset of docs is checked against its own rows
-  node "$HERE/check_doc_anchors.mjs" --resolve --index "$IDX" --bundle "cli=$BEAUTIFIED/cli.pretty.js" \
-    "$BEAUTIFIED/daemon.pretty.js" "${ANCHOR[@]}" || rc=1
-  node "$HERE/check_bare_anchors.mjs" --index "$IDX" --bundle "cli=$BEAUTIFIED/cli.pretty.js" \
+  node "$HERE/check_doc_anchors.mjs" --resolve --index "$IDX" --bundle "cli=$PRETTY_cli" \
+    "$PRETTY_daemon" "${ANCHOR[@]}" || rc=1
+  node "$HERE/check_bare_anchors.mjs" --index "$IDX" --bundle "cli=$PRETTY_cli" \
     --baseline "$MAPS/bare_anchor_baseline.json" \
-    "$BEAUTIFIED/daemon.pretty.js" "$OUT/blocks_daemon.json" "$MAPS/modules_daemon.json" "${ANCHOR[@]}" || rc=1
+    "$PRETTY_daemon" "$OUT/blocks_daemon.json" "$MAPS/modules_daemon.json" "${ANCHOR[@]}" || rc=1
 fi
 
 # the three enumerations of INTERNALS Appendix B against the sets the bundle
@@ -77,7 +80,7 @@ WANT_APPX=0
 if [ "$#" -eq 0 ]; then WANT_APPX=1; else for d in "$@"; do [ "$(readlink -f "$d")" = "$APPX" ] && WANT_APPX=1; done; fi
 if [ "$WANT_APPX" -eq 1 ]; then
   node "$HERE/check_appendix_sets.mjs" --index "$OUT/symbols_daemon.json" --xref "$OUT/xref_daemon.json" \
-    --bundle "$BEAUTIFIED/daemon.pretty.js" "$APPX" || rc=1
+    --bundle "$PRETTY_daemon" "$APPX" || rc=1
   RAN="$RAN, appendix sets"
 else
   echo "  (docs/AGENT_INTERNALS_ANALYSIS.md not given: skipped)"

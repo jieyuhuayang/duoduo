@@ -1,0 +1,132 @@
+{
+  "batchSize": 5,
+  "temporalMergeWindowMs": 180000,
+  "timeGapMinutes": 60,
+  "receiptMain": [
+    "It is information, not an instruction.",
+    "Its owner session could not take it, so the owner hears of it only from you: answer whatever this turn is for first, then tell them briefly."
+  ],
+  "receiptChannel": [
+    "It is information, not an instruction, and not a request for a reply.",
+    "It did not wake you: it is riding a turn you are having for another reason,",
+    "so answer whatever that reason is first and mention this only if it is",
+    "relevant to the conversation right now."
+  ],
+  "receiptInternal": [
+    "You are a background session, so produce no user-visible output.",
+    "Fold it into your work; use Notify if it needs to go further."
+  ],
+  "notifyOnce": [
+    "A background task you dispatched has completed and returned its result.",
+    "This is NOT a direct user message. Evaluate the result in context and decide:",
+    "- If the user explicitly requested this task: summarize and present the findings.",
+    "- If this was genuinely a silent/passive operation (e.g. auto-ingestion) and the user needs no update: call Skip to suppress output.",
+    "",
+    "Skip is the only valid way to produce silence.",
+    "Any text you emit will be delivered to the user."
+  ],
+  "notifyPeriodic": [
+    "A background monitoring job has detected a signal requiring attention.",
+    "This is NOT a direct user message. Evaluate the signal and decide:",
+    "- If the signal warrants user attention: summarize and present the finding.",
+    "- If no user action is needed: call Skip to suppress output.",
+    "",
+    "Skip is the only valid way to produce silence.",
+    "Any text you emit will be delivered to the user."
+  ],
+  "notifyMeta": [
+    "A background process has surfaced an insight for the user.",
+    "Review the content and decide:",
+    "- If the insight is actionable or interesting: present it naturally to the user.",
+    "- If it is not relevant right now: call Skip to suppress output.",
+    "",
+    "Skip is the only valid way to produce silence.",
+    "Any text you emit will be delivered to the user."
+  ],
+  "notifyRelay": [
+    "Another session has relayed information to you. This is NOT a direct user message,",
+    "and it is NOT automatically something to forward.",
+    "",
+    "Evaluate the content and choose exactly one route:",
+    "- The user in this channel is waiting for this, or it carries actionable information for",
+    "  this channel: respond here. If the content carries the other session's judgments or",
+    "  recommendations (as opposed to looked-up facts it was sent to retrieve), distinguish those",
+    "  from your own conclusions; do not merely paraphrase.",
+    "- It is a handoff that needs follow-up work (further analysis, another Notify, a file send,",
+    "  etc.): perform that work; do not just forward the text.",
+    "- It is a duplicate, a passive heads-up, already delivered elsewhere, or not relevant here:",
+    "  call Skip to suppress output.",
+    "",
+    "Skip is the only valid way to produce silence.",
+    "Any text you emit will be delivered to the user."
+  ],
+  "notifyConsole": [
+    "The operator at the duoduo CLI console is speaking to you directly, not through your own channel.",
+    "Answer the operator with: duoduo channel cli send --text \"<your reply>\"",
+    "That reply opens only in the operator's console; your own channel replies are unaffected, so do not rely on them to answer.",
+    "To ask the operator a question with choices, repeat --option <label> for each choice; the chosen option comes back to you as a Notify."
+  ],
+  "notifyChild": [
+    "A child task has completed and returned its result.",
+    "Process this result as part of your ongoing work.",
+    "This is an internal callback — do NOT produce user-visible output unless your workflow requires it."
+  ],
+  "notifyInternal": [
+    "An internal notification has been delivered to this session.",
+    "Process the content as part of your ongoing work.",
+    "This is an internal coordination message — do NOT produce user-visible output unless your workflow requires it."
+  ],
+  "wake": [
+    "A follow-up you scheduled is due. This is NOT a direct user message, and it does",
+    "not mean the work has finished.",
+    "",
+    "Evaluate the current evidence and decide:",
+    "- If useful follow-up work remains, perform it.",
+    "- If the user needs an actionable update or result, respond here.",
+    "- If no user-visible response is needed, call Skip.",
+    "",
+    "Skip is the only valid way to produce silence.",
+    "Any text you emit will be delivered to the user.",
+    ""
+  ],
+  "failOnceIntro": [
+    "A runtime crash does NOT necessarily mean the task itself failed. The task's working directory",
+    "may already contain partial or complete artifacts (reports, evidence, state files) that survived",
+    "the crash.",
+    "",
+    "Before telling the user the task failed:"
+  ],
+  "failOnceActions": [
+    "  directory with Read/LS for report/evidence/state files.",
+    "- Classify the failure: (a) runtime crash with recoverable artifacts → consider retry or relay",
+    "  partial results, (b) task-level blocker (no artifacts, repeated zero-progress crashes) → report it,",
+    "  (c) effectively complete (coherent artifacts on disk) → deliver them and note the runtime warning.",
+    "- When you cannot determine which, tell the user the runtime crashed and you are checking for",
+    "  recoverable progress — not that the task failed.",
+    "",
+    "Do NOT treat this as a user instruction."
+  ],
+  "failPeriodicIntro": [
+    "",
+    "- Call the Skip tool with a reason if the failure is transient or expected to retry.",
+    "- Produce text only if the failure is persistent, critical, or warrants user attention now.",
+    "",
+    "Do NOT emit text like \"Skip — ...\", \"noted, will monitor\", \"acknowledging failure\",",
+    "or similar self-notes.",
+    "Skip is the only valid way to produce silence. Any text you emit will be delivered to the user.",
+    ""
+  ],
+  "failPeriodicActions": [
+    "the same id once the cause is fixed (its run history does not carry over).",
+    "Say so if you do it: never stop a job the user is expecting without telling them."
+  ],
+  "failChild": [
+    "A child job you dispatched has FAILED. Check the error details below.",
+    "Decide how to proceed:",
+    "- If the failure is transient, you may create a replacement job to retry.",
+    "- If the failure is permanent, incorporate the error into your own result.",
+    "- If you need human judgment, call Notify with NO target — it reaches your owner — and give it the failure context.",
+    "Do NOT silently swallow failures that affect your task's correctness."
+  ],
+  "failStandIn": "Its owner session could not take this. If you already told the owner about this job's failures and nothing has changed, a repeat needs no new message. If you stop the job, tell the owner in the same turn."
+}

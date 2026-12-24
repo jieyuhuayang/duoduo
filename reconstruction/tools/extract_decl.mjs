@@ -32,6 +32,7 @@ import _traverse from "@babel/traverse";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { daemonRefusal } from "./releases.mjs";
 const traverse = _traverse.default || _traverse;
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -45,7 +46,7 @@ if (!PKG || !NAMES.length) {
   console.error("usage: node extract_decl.mjs --pkg <dist/release> [--recon <daemon.recon.js>] [--out <file name>] <realName...>");
   process.exit(2);
 }
-if (!fs.existsSync(path.join(PKG, "daemon.js"))) { console.error(`${PKG} has no daemon.js: pass the dist/release dir of an installed @openduo/duoduo`); process.exit(2); }
+{ const why = daemonRefusal(path.join(PKG, "daemon.js")); if (why) { console.error(`--pkg: ${why}`); process.exit(2); } }
 
 const src = fs.readFileSync(RECON, "utf8");
 const ast = parse(src, { sourceType: "module" });

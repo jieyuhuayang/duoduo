@@ -1,9 +1,11 @@
 # Rebuild the reconstruction from the shipped npm package and run every gate.
 #
-# The package version is the one maps/pipeline_report.json records, not the
-# latest release: this proves the committed reconstruction and docs against
-# the bundle they claim to describe. A new upstream release is retargeted by
-# hand (CLAUDE.md, "On a version bump").
+# The package versions are the ones maps/pipeline_report.json records for each
+# bundle ("packages"), not the latest release: this proves the committed
+# reconstruction and docs against the bundles they claim to describe. The two
+# differ since v0.10.0, when upstream's daemon became a native binary and the
+# daemon reconstruction was frozen (reconstruction/tools/releases.mjs). A new
+# upstream release is retargeted by hand (CLAUDE.md, "On a version bump").
 #
 # A failure here needs judgement, not a mechanical rewrite — a vanished symbol,
 # a snippet no longer on its line, a new bare line number, committed artifacts
@@ -44,12 +46,16 @@ jobs:
         working-directory: reconstruction/tools
         run: npm ci --no-audit --no-fund
 
-      - name: Install the shipped runtime this repo is reconstructed to
+      - name: Install the shipped release each bundle is reconstructed to
         run: |
-          version=$(node -p 'require("./reconstruction/maps/pipeline_report.json").package.replace(/^v/, "")')
-          echo "reconstructed to @openduo/duoduo@$version"
-          npm install --prefix "$RUNNER_TEMP/pkg" "@openduo/duoduo@$version" --ignore-scripts --no-audit --no-fund
-          echo "PKG=$RUNNER_TEMP/pkg/node_modules/@openduo/duoduo/dist/release" >> "$GITHUB_ENV"
+          for bundle in daemon cli; do
+            version=$(node reconstruction/tools/releases.mjs report reconstruction/maps/pipeline_report.json "$bundle")
+            [ -n "$version" ] || { echo "maps/pipeline_report.json records no release for $bundle"; exit 1; }
+            echo "$bundle is reconstructed to @openduo/duoduo@${version#v}"
+            prefix="$RUNNER_TEMP/pkg-$version"
+            [ -d "$prefix" ] || npm install --prefix "$prefix" "@openduo/duoduo@${version#v}" --ignore-scripts --no-audit --no-fund
+            echo "PKG_${bundle^^}=$prefix/node_modules/@openduo/duoduo/dist/release" >> "$GITHUB_ENV"
+          done
 
       - name: Rebuild and verify (rebuild.sh)
         env:

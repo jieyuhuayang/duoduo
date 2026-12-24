@@ -1,7 +1,7 @@
 {
   "source": "cli.pretty.js",
-  "recorded": "2026-12-16",
-  "package": "v0.9.1",
+  "recorded": "2026-12-24",
+  "package": "v0.10.0",
   "shapes": {
     "runSessionNotifyCommand": {
       "kind": "async function",
@@ -86,53 +86,6 @@
         "session_key"
       ]
     },
-    "createDaemonToken": {
-      "kind": "async function",
-      "params": 2,
-      "literals": [
-        "a daemon token already exists; rotating it will break every connected remote gateway (they keep presenting the old token). Re-run with --force to rotate."
-      ],
-      "props": [
-        "env",
-        "force"
-      ]
-    },
-    "generateDaemonTokenHex": {
-      "kind": "function",
-      "params": 0,
-      "literals": [],
-      "props": [
-        "randomBytes",
-        "toString"
-      ]
-    },
-    "writeDaemonTokenToEnvFile": {
-      "kind": "async function",
-      "params": 2,
-      "literals": [
-        "utf8"
-      ],
-      "props": [
-        "env",
-        "length",
-        "push",
-        "readFile"
-      ]
-    },
-    "readDaemonTokenFromEnvFile": {
-      "kind": "async function",
-      "params": 1,
-      "literals": [
-        "ENOENT",
-        "utf8"
-      ],
-      "props": [
-        "code",
-        "env",
-        "readFile",
-        "trim"
-      ]
-    },
     "resolveHostEnvFilePath": {
       "kind": "function",
       "params": 1,
@@ -208,6 +161,86 @@
         "write"
       ]
     },
+    "renderSessionMainColumn": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "candidate",
+        "held",
+        "main since ",
+        "main? (ambiguous)"
+      ],
+      "props": [
+        "main",
+        "main_since"
+      ]
+    },
+    "runChannelCommand": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "\nLocal-tarball installs run arbitrary code as a daemon plugin. If you intend this, re-run:\n  duoduo channel install --from-path ",
+        "\nOtherwise install from the npm registry by package name.",
+        "  duoduo channel <channelType> <start|stop|status|logs|doctor> [--instance <name>] [args...]",
+        "  duoduo channel install --from-path <plugin.tgz>   # from a local tarball",
+        "  duoduo channel install <package-name>             # from npm registry",
+        "  duoduo channel list",
+        " --instance ",
+        " already running pid=",
+        " not installed",
+        " not running",
+        " pid=",
+        "(no channel plugins installed)",
+        "(no logs for ",
+        "--daemon-url",
+        "--from-path",
+        "--from-path expects a local tarball path, got: ",
+        "--help",
+        "--instance",
+        "--instance needs a name: --instance <name>",
+        "Missing action for channel '",
+        "Refusing to install from a local path without --from-path: ",
+        "Unknown channel action: ",
+        "Usage:",
+        "doctor"
+      ],
+      "props": [
+        "channelType",
+        "doctor",
+        "env",
+        "error",
+        "execPath",
+        "exit",
+        "exitCode",
+        "find",
+        "includes",
+        "installFromNpm",
+        "installFromTarball",
+        "length",
+        "listInstalled",
+        "listInstances",
+        "log",
+        "manifest",
+        "name",
+        "packageName",
+        "pid",
+        "pluginRoot",
+        "readLogs",
+        "rest",
+        "running",
+        "slice",
+        "start",
+        "started",
+        "status",
+        "stderr",
+        "stdout",
+        "stop",
+        "stopped",
+        "value",
+        "version",
+        "write"
+      ]
+    },
     "sessionHelpText": {
       "kind": "function",
       "params": 0,
@@ -232,27 +265,13 @@
         "                          Show, set, or clear a session alias. `main` marks the",
         "                          Show, set, or reset a session's model override.",
         "                          Show, set, or reset reasoning effort.",
+        "                          and a session that is busy or has unread input.",
         "                          auto-compact knobs). Default scope = the current",
         "                          context window (tokens) per EXACT model id.",
-        "                          for the trade-off table and lifecycle rules.",
-        "                          gets. Cancel before it fires with `duoduo job archive"
+        "                          for the trade-off table and lifecycle rules."
       ],
       "props": [
         "join"
-      ]
-    },
-    "renderSessionMainColumn": {
-      "kind": "function",
-      "params": 1,
-      "literals": [
-        "candidate",
-        "held",
-        "main since ",
-        "main? (ambiguous)"
-      ],
-      "props": [
-        "main",
-        "main_since"
       ]
     },
     "restartDaemonWithReason": {
@@ -262,6 +281,7 @@
         "daemon restart timed out waiting for health checks at "
       ],
       "props": [
+        "ALADUO_RUST_DAEMON",
         "env",
         "filter",
         "healthy",
@@ -378,6 +398,7 @@
       "literals": [
         " (npm default prefix)...",
         " and the restart was issued, but the daemon had not answered a health check yet. On a slow-booting host this is expected — confirm with: duoduo daemon status",
+        " but could not confirm daemon health. Check duoduo daemon status and duoduo daemon logs before retrying.",
         " but the daemon restart failed (",
         " failed:\n",
         "). Restart it manually: duoduo daemon restart -r \"upgraded @openduo/duoduo to ",
@@ -388,6 +409,7 @@
         "@openduo/duoduo@",
         "daemon restarted pid=",
         "darwin",
+        "error: installed @openduo/duoduo@",
         "failed to wake ",
         "install",
         "installed @openduo/duoduo@",
@@ -397,9 +419,7 @@
         "note: agent skills are published from the GitHub repo, not this package. If you use them, refresh them too:\n  npx -y skills add https://github.com/openduo/duoduo --global --all",
         "note: installed @openduo/duoduo@",
         "npm install of ",
-        "restarting daemon...",
-        "unknown",
-        "unknown error"
+        "restarting daemon..."
       ],
       "props": [
         "all",
@@ -442,70 +462,582 @@
         "wake"
       ]
     },
-    "runChannelCommand": {
+    "resolveDaemonLaunchCommand": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "Cannot find the duoduo kernel. In a source checkout, build it with: pnpm run build:kernel",
+        "duoduo-kernel",
+        "release",
+        "rust",
+        "target"
+      ],
+      "props": [
+        "ALADUO_RUST_DAEMON",
+        "env",
+        "join",
+        "resolve"
+      ]
+    },
+    "startDaemonIfNotHealthy": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [],
+      "props": [
+        "ALADUO_RUST_DAEMON",
+        "env",
+        "healthy",
+        "pollIntervalMs",
+        "probeTimeoutMs",
+        "startupTimeoutMs"
+      ]
+    },
+    "startDaemonViaLaunchd": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        "daemon start timed out waiting for health checks at "
+      ],
+      "props": [
+        "healthy",
+        "now",
+        "pollIntervalMs",
+        "probeTimeoutMs",
+        "startupTimeoutMs"
+      ]
+    },
+    "startDaemonAsDetachedProcess": {
+      "kind": "async function",
+      "params": 3,
+      "literals": [
+        "SIGTERM",
+        "daemon start failed: missing child pid",
+        "daemon start timed out waiting for health checks at ",
+        "ignore",
+        "spawn"
+      ],
+      "props": [
+        "args",
+        "close",
+        "command",
+        "dirname",
+        "fd",
+        "healthy",
+        "kill",
+        "now",
+        "open",
+        "pid",
+        "pollIntervalMs",
+        "probeTimeoutMs",
+        "startupTimeoutMs",
+        "unref"
+      ]
+    },
+    "resolveLaunchdProgramConfig": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "Native launcher"
+      ],
+      "props": [
+        "args",
+        "command",
+        "executablePath"
+      ]
+    },
+    "resolvePlistReloadForRestart": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "Cannot select a native daemon without installed launchd ProgramArguments",
+        "Native launchd job is unloaded. Set ALADUO_RUST_DAEMON to restart it or use daemon start with the current package.",
+        "Native launcher"
+      ],
+      "props": [
+        "ALADUO_RUST_DAEMON",
+        "every",
+        "indexOf",
+        "length"
+      ]
+    },
+    "isPlistReloadNeededForRestart": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [],
+      "props": [
+        "env"
+      ]
+    },
+    "collectLaunchdEnvironment": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "ALADUO_",
+        "ALADUO_RUST_DAEMON",
+        "ALADUO_RUST_KERNEL",
+        "ANTHROPIC_",
+        "HOME",
+        "LANG",
+        "LC_ALL",
+        "PATH"
+      ],
+      "props": [
+        "CLAUDE_CODE_EXECUTABLE",
+        "entries",
+        "startsWith"
+      ]
+    },
+    "stopRunningDaemon": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "SIGTERM",
+        "not_running"
+      ],
+      "props": [
+        "env",
+        "healthy",
+        "kill"
+      ]
+    },
+    "initDaemonSupervisorModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "--host",
+        "--init",
+        "--package-root",
+        "daemon",
+        "idle_ms",
+        "interval_ms",
+        "max_duration_ms"
+      ],
+      "props": [
+        "dirname",
+        "resolve",
+        "url"
+      ],
+      "values": [
+        "27badc983df1780b",
+        "ec545fd13474e398"
+      ]
+    },
+    "runDaemonCommand": {
       "kind": "async function",
       "params": 1,
       "literals": [
-        "\nLocal-tarball installs run arbitrary code as a daemon plugin. If you intend this, re-run:\n  duoduo channel install --from-path ",
-        "\nOtherwise install from the npm registry by package name.",
-        "  duoduo channel <channelType> <start|stop|status|logs|doctor> [--instance <name>] [args...]",
-        "  duoduo channel install --from-path <plugin.tgz>   # from a local tarball",
-        "  duoduo channel install <package-name>             # from npm registry",
-        "  duoduo channel list",
-        " --instance ",
-        " already running pid=",
-        " not installed",
-        " not running",
-        " pid=",
-        "(no channel plugins installed)",
-        "(no logs for ",
+        "\n  The daemon will restart shortly; this turn may be cut off before it completes.",
+        "       duoduo daemon uninstall",
+        "  contract: ",
+        " (posting governed by partition contracts below)",
+        " (started ",
+        " [disabled]",
+        " but has no tracked PID. Run \"",
+        " but is still responding. Wait a moment and retry.",
+        " but rejected remote shutdown. Stop it from the original supervisor or upgrade that daemon first.",
+        " forget=",
+        " partitions done",
+        " session(s)",
+        " sessions are aliased main",
+        " tool call(s)",
+        " — last took output ",
+        "\" to shut it down first.",
+        "(consumes nothing)",
+        "(no daemon logs)",
+        ").\n  The daemon's launch arguments changed (new launcher or node), so this restart\n  reloads the launchd service in a detached process; the reason and --wake\n  targets go with it. The result is in ",
+        ", every ",
         "--daemon-url",
-        "--from-path",
-        "--from-path expects a local tarball path, got: ",
         "--help",
-        "--instance",
-        "--instance needs a name: --instance <name>",
-        "Missing action for channel '",
-        "Refusing to install from a local path without --from-path: ",
-        "Unknown channel action: ",
-        "Usage:",
-        "doctor"
+        "The launchd service is installed; the daemon will start on login.",
+        "Unknown daemon command: "
       ],
       "props": [
-        "channelType",
-        "doctor",
+        "bundlePath",
+        "cadence",
+        "candidates",
+        "check_enabled",
+        "consumes",
+        "contract",
+        "done",
+        "enabled",
+        "env",
+        "error",
+        "exitCode",
+        "filter",
+        "final_subscriber_count",
+        "flatMap",
+        "forEach",
+        "forget_enabled",
+        "ghost",
+        "healthy",
+        "in_flight_tools",
+        "interval_ms",
+        "isArray",
+        "join",
+        "kind",
+        "last_cursor_advance_at",
+        "last_tick",
+        "launchdManaged",
+        "launcher",
+        "length",
+        "lines",
+        "log",
+        "logPath",
+        "main_session",
+        "map",
+        "memory_check",
+        "name",
+        "now",
+        "parse",
+        "partitions",
+        "pid",
+        "pidAlive",
+        "platform",
+        "reason",
+        "rest",
+        "round",
+        "runtimeInfo",
+        "runtime_dir",
+        "runtime_id",
+        "runtime_mode",
+        "sessionKey",
+        "session_key",
+        "sessions",
+        "slice",
+        "some",
+        "started",
+        "started_at",
+        "stderr",
+        "stdout",
+        "stopped",
+        "subconscious",
+        "systemStatus"
+      ]
+    },
+    "resolveKernelPlatformTag": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "-gnu",
+        "-musl",
+        "linux"
+      ],
+      "props": [
+        "arch",
+        "getReport",
+        "glibcVersionRuntime",
+        "header",
+        "platform",
+        "report"
+      ]
+    },
+    "assertAbsoluteExecutableFile": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        " requires an absolute executable file: ",
+        "ALADUO_RUST_DAEMON"
+      ],
+      "props": [
+        "X_OK",
+        "isAbsolute",
+        "isFile"
+      ]
+    },
+    "resolveInstalledKernelPath": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "/package.json",
+        "Expected kernel package: ",
+        "Missing kernel package: ",
+        "Unsupported kernel platform: ",
+        "dist/release/cli.js",
+        "duoduo-kernel",
+        "package.json",
+        "utf8"
+      ],
+      "props": [
+        "dirname",
+        "hasOwn",
+        "join",
+        "keys",
+        "length",
+        "name",
+        "optionalDependencies",
+        "parse",
+        "resolve",
+        "slice",
+        "some",
+        "startsWith",
+        "version"
+      ]
+    },
+    "initKernelPackageModule": {
+      "kind": "moduleInit",
+      "params": 0,
+      "literals": [
+        "@openduo/duoduo-kernel-"
+      ],
+      "props": [],
+      "values": [
+        "da0ca1b3b1bc7fd8"
+      ]
+    },
+    "removeDeadDaemonLockAndSocket": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "daemon-writer.json",
+        "daemon.sock",
+        "utf8"
+      ],
+      "props": [
+        "catch",
+        "isSocket",
+        "join",
+        "lstat",
+        "readFile",
+        "rm",
+        "runDir",
+        "runLocksDir",
+        "runtimeDir"
+      ]
+    },
+    "isDaemonLockOwnerDead": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "ESRCH",
+        "locked_directory"
+      ],
+      "props": [
+        "code",
+        "isInteger",
+        "kill",
+        "parse",
+        "pid",
+        "runtime_dir"
+      ]
+    },
+    "isUnixSocketConnectionRefused": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "ECONNREFUSED",
+        "connect",
+        "error"
+      ],
+      "props": [
+        "code",
+        "connect",
+        "destroy",
+        "once"
+      ]
+    },
+    "runKernelTerminalCommand": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "SIGHUP",
+        "SIGINT",
+        "SIGQUIT",
+        "SIGTERM",
+        "SIGUSR1",
+        "SIGUSR2",
+        "channel",
+        "duoduo channel cli send",
+        "duoduo console",
+        "error",
+        "exit",
+        "inherit"
+      ],
+      "props": [
+        "clear",
+        "dirname",
+        "env",
+        "execve",
+        "kill",
+        "message",
+        "off",
+        "on",
+        "pid",
+        "resolve",
+        "root",
+        "set",
+        "spawn",
+        "stderr",
+        "url",
+        "write"
+      ]
+    },
+    "renderMissingKernelMessage": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        " Reinstall @openduo/duoduo with its kernel package for this platform, then run the same command again.",
+        " cannot run. ",
+        ", so ",
+        "Nothing was done.",
+        "Nothing was sent.",
+        "This installation has no duoduo kernel executable",
+        "duoduo channel cli send"
+      ],
+      "props": []
+    },
+    "isCliChannelSendCommand": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "send"
+      ],
+      "props": []
+    },
+    "renderCliChannelVerbError": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        ". Nothing was done. It is built in, with one verb: send, which shows the operator a message, or a question when it has options. See duoduo channel cli send --help.",
+        "The cli channel has no verb ",
+        "The cli channel needs a verb"
+      ],
+      "props": []
+    },
+    "resolveClaudeExecutablePath": {
+      "kind": "function",
+      "params": 2,
+      "literals": [
+        "../../"
+      ],
+      "props": [
+        "CLAUDE_CODE_EXECUTABLE",
+        "PATH",
+        "delimiter",
+        "includes",
+        "sep",
+        "split",
+        "trim",
+        "url"
+      ]
+    },
+    "resolvePackagedClaudeExecutable": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "@anthropic-ai/claude-agent-sdk",
+        "@openduo/duoduo",
+        "@openduo/duoduo-kernel-",
+        "claude",
+        "package.json",
+        "string"
+      ],
+      "props": [
+        "dirname",
+        "join",
+        "keys",
+        "optionalDependencies",
+        "replace",
+        "some",
+        "startsWith",
+        "version"
+      ]
+    },
+    "probeClaudeAuthStatus": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "--json",
+        "ENOENT",
+        "auth",
+        "command_failed",
+        "invalid_output",
+        "not_installed",
+        "not_logged_in",
+        "status",
+        "string",
+        "utf8"
+      ],
+      "props": [
+        "authMethod",
+        "code",
+        "email",
+        "env",
+        "loggedIn",
+        "orgId",
+        "orgName",
+        "stdout",
+        "subscriptionType",
+        "trim"
+      ]
+    },
+    "spawnDetachedCliWorker": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        " cannot be handed off to a detached process. Run `duoduo ",
+        "` from a terminal instead.",
+        "error: cannot determine this CLI's entry path, so the ",
+        "ignore",
+        "node:child_process",
+        "node:fs"
+      ],
+      "props": [
+        "argv",
+        "closeSync",
         "env",
         "error",
         "execPath",
-        "exit",
         "exitCode",
-        "find",
-        "includes",
-        "installFromNpm",
-        "installFromTarball",
-        "length",
-        "listInstalled",
-        "listInstances",
-        "log",
-        "manifest",
-        "name",
-        "packageName",
+        "join",
+        "logName",
+        "markerEnv",
+        "mkdirSync",
+        "openSync",
         "pid",
-        "pluginRoot",
-        "readLogs",
-        "rest",
-        "running",
-        "slice",
-        "start",
-        "started",
-        "status",
-        "stderr",
-        "stdout",
-        "stop",
-        "stopped",
-        "value",
-        "version",
-        "write"
+        "runDir",
+        "unref",
+        "verb"
+      ]
+    },
+    "resolveDaemonTransport": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "socket"
+      ],
+      "props": [
+        "ALADUO_DAEMON_TOKEN",
+        "ALADUO_DAEMON_URL",
+        "ALADUO_WS_URL",
+        "daemonSocketPath",
+        "daemonUrlOverride",
+        "env",
+        "trim"
+      ]
+    },
+    "isDescendantOfPid": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "descendant"
+      ],
+      "props": []
+    },
+    "handOffUpgradeToDetachedWorker": {
+      "kind": "async function",
+      "params": 1,
+      "literals": [
+        "\n  The daemon will restart shortly; this turn may be cut off before it completes.",
+        ").\n  This command runs inside a session, and the daemon restart it performs would\n  kill this process before it could restart the channel gateways — leaving them\n  stopped. The detached process survives the restart and finishes the job.\n  Progress and result: ",
+        "unknown",
+        "upgrade",
+        "upgrade handed off to a detached process (pid=",
+        "upgrade.log"
+      ],
+      "props": [
+        "log",
+        "logPath",
+        "pid"
       ]
     }
   }

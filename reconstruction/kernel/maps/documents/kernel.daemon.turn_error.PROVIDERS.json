@@ -1,0 +1,18 @@
+{
+  "codex": {
+    "crash": "The local Codex runtime process exited abnormally. duoduo shells out to the `codex` CLI it finds on PATH — reinstalling duoduo will not help. The common causes are a missing/upgraded/broken `codex` install or an expired login. Check both, then restart the daemon:\n  codex --version\n  codex login status\n  duoduo daemon restart -r \"recovering from a codex runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+    "endpoint": "The error above came from the Codex backend in its own words — it is not a duoduo message. Codex runs under the account you authorized with `codex login`, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo."
+  },
+  "grok": {
+    "crash": "The local Grok runtime process exited abnormally. duoduo shells out to the `grok` CLI it finds on PATH — reinstalling duoduo or Claude will not help. The common causes are a missing/upgraded/broken `grok` install or a lapsed login. Check both, then restart the daemon:\n  grok --version\n  grok login\n  duoduo daemon restart -r \"recovering from a grok runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+    "endpoint": "The error above came from the Grok backend in its own words — it is not a duoduo message. Grok runs under the account you authorized with `grok login`, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo."
+  },
+  "agy": {
+    "crash": "The local Antigravity (agy) runtime process exited abnormally. duoduo shells out to the `agy` CLI it finds on PATH — reinstalling duoduo or Claude will not help. The common causes are a missing/upgraded/broken `agy` install or lapsed cached credentials (sign in once in an interactive `agy` session). Check both, then restart the daemon:\n  agy --version\n  duoduo daemon restart -r \"recovering from an agy runtime crash\"\n\nIf it persists, please file an issue at github.com/openduo/duoduo.",
+    "endpoint": "The error above came from the Antigravity (agy) backend in its own words — it is not a duoduo message. agy runs under the account its cached credentials belong to, and a model id has to be one that account can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo."
+  },
+  "pi": {
+    "crash": "The local Pi process exited abnormally. Check that `pi --version` works in the daemon environment and that the selected provider is available. After correcting the problem, restart the daemon:\n  duoduo daemon restart -r \"recovering from a Pi runtime crash\"",
+    "endpoint": "The error above came from the model provider in pi's own words — it is not a duoduo message. pi talks to the providers configured in your pi agent dir — `models.json`, `auth.json`, or an extension that registers them — and a model id has to be one those credentials can actually serve. The DISABLE_THINKING/DISABLE_ADAPTIVE knobs in ~/.config/duoduo/.env are Claude-only and have no effect here. If the message does not explain itself, please file an issue at github.com/openduo/duoduo."
+  }
+}

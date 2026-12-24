@@ -165,7 +165,7 @@ function rewrite(text, file) {
     }
     if (replaced == null) continue;                // quoted expression — locals live here
     spansEligible++;
-    const next = ticks + inner.replace(trimmed, replaced) + ticks;
+    const next = ticks + inner.replace(trimmed, () => replaced) + ticks;
     if (next !== span) edits.push({ start: m.index, end: m.index + span.length, text: next });
   }
   // real/short, anywhere (header): only an identity with the old map moves it
