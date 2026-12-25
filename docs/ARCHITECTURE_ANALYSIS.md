@@ -415,7 +415,7 @@ duoduo memory reclaim --tag=<说明>             # 删除
 | `duoduo-pipeline` | 用不调用模型的采集层加 `session notify` 唤醒 job，搭建事件驱动的流水线 |
 | `duoduo-loop` | `/loop` 命令及其创建的周期后台任务 |
 | `smart-compaction` | 渠道会话空闲自动压缩：开关、统计数据与阈值调整 |
-| `duoduo-tether` | 经 tether 渠道把 owner 的其他 AI 助手接入 duoduo，owner 用 passkey 批准每个连接；包括公网与 tailnet 内两类接入路线、邮件委派与撤销 |
+| `duoduo-tether` | 经 tether 渠道把 owner 的其他 AI 助手接入 duoduo，或把另一台主机上的 duoduo 以只收发邮件的方式连进来（要求批准方的渠道包和接入方的 `duoduo-tether` 命令都不低于 0.3.0，两边的 duoduo 都不低于 0.10.0）；owner 用 passkey 批准每个连接，并选择给全部权限还是只给邮件；包括公网与 tailnet 内两类接入路线、邮件委派与撤销 |
 | `duoduo-ambient` | 经 ambient 渠道让 owner 从 iPhone 应用「多多随身」和刷了 pocket 固件的硬件与 duoduo 对话；每台设备单独配对，用 `duoduo channel ambient device add\|list\|revoke` 管理 |
 
 ### 5.8 排错
