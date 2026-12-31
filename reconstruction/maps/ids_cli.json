@@ -174,10 +174,10 @@
     "since": "v0.10.0"
   },
   "resolvePlistReloadForRestart": {
-    "id": "f_2c26d20ad7942ac0",
+    "id": "f_ef2390966cdeb366",
     "kind": "function",
     "disamb": null,
-    "since": "v0.10.0"
+    "since": "v0.10.1"
   },
   "resolveRestartReasonFilePath": {
     "id": "f_75743d38543efb5e",

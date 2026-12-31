@@ -1,7 +1,7 @@
 {
   "source": "cli.pretty.js",
-  "recorded": "2026-12-24",
-  "package": "v0.10.0",
+  "recorded": "2026-12-31",
+  "package": "v0.10.1",
   "shapes": {
     "runSessionNotifyCommand": {
       "kind": "async function",
@@ -545,21 +545,6 @@
         "executablePath"
       ]
     },
-    "resolvePlistReloadForRestart": {
-      "kind": "async function",
-      "params": 2,
-      "literals": [
-        "Cannot select a native daemon without installed launchd ProgramArguments",
-        "Native launchd job is unloaded. Set ALADUO_RUST_DAEMON to restart it or use daemon start with the current package.",
-        "Native launcher"
-      ],
-      "props": [
-        "ALADUO_RUST_DAEMON",
-        "every",
-        "indexOf",
-        "length"
-      ]
-    },
     "isPlistReloadNeededForRestart": {
       "kind": "async function",
       "params": 1,
@@ -1061,6 +1046,21 @@
         "pop",
         "slice",
         "split"
+      ]
+    },
+    "resolvePlistReloadForRestart": {
+      "kind": "async function",
+      "params": 2,
+      "literals": [
+        "Cannot select a native daemon without installed launchd ProgramArguments",
+        "Native launchd job is unloaded. Set ALADUO_RUST_DAEMON to restart it or use daemon start with the current package.",
+        "Native launcher"
+      ],
+      "props": [
+        "ALADUO_RUST_DAEMON",
+        "every",
+        "indexOf",
+        "length"
       ]
     }
   }
