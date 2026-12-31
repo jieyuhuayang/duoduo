@@ -35,7 +35,7 @@
 
 ### 运维者要知道的变化
 
-- **安装依赖一个平台包。** 必须保留 npm 的 optional dependencies。上游说明支持的平台是 Apple 芯片的 macOS 11 及以上、glibc 2.35 及以上或 musl 的 Linux x64 与 arm64；Intel Mac 与 Windows 不支持，应留在 v0.9.1（来自 CHANGELOG；CLI 按平台查找的包见 `cli:resolveInstalledKernelPath (DE)`）。
+- **安装依赖一个平台包。** 必须保留 npm 的 optional dependencies。上游说明支持的平台是 Apple 芯片的 macOS 11 及以上、glibc 2.35 及以上或 musl 的 Linux x64 与 arm64；Intel Mac 与 Windows 不支持，应留在 v0.9.1（来自 CHANGELOG；CLI 按平台查找的包见 `cli:resolveInstalledKernelPath (Ou)`）。
 - **从 v0.9.x 升级的 macOS 主机要多重启一次。** 升级命令由旧 CLI 执行，launchd 仍经 Node 启动 daemon；用新 CLI 再运行一次 `duoduo daemon restart`，launchd 才直接启动内核（来自 CHANGELOG，未在 macOS 上运行）。
 - **没有远程管理端口了。** 只剩本机只读 TCP 与 unix socket 两个监听器；`ALADUO_DAEMON_HOST` 与 `ALADUO_REMOTE_PORT` 只产生一行警告，`duoduo daemon token new` 已删除（6.1）。
 - **进程写锁改用操作系统的文件锁。** 被强制结束的 daemon 可以立即接管；手工删除 `run/locks` 会在半分钟内停掉正在运行的 daemon（8.1）。
@@ -97,7 +97,7 @@ v0.9.1 的 JavaScript 也只有一个主线程，差别在于让出执行权的�
 
 ### 1.3 启动形式、环境与目录
 
-`duoduo daemon start` 直接派生内核可执行文件，不经过 `daemon.js`：CLI 在 `@openduo/duoduo-kernel-<平台>` 包里找到它（`cli:resolveDaemonLaunchCommand (CF)`），清除可以确认无主的 v0.9 锁（`cli:removeDeadDaemonLockAndSocket (pD)`，条件见 8.1），再以参数 `daemon --host --init --package-root <包根>` 启动；macOS 上把同样的参数写进 launchd 条目，加载之前也做同样的清除（confirmed(静态)，读自 cli；Linux 上的启动、重启与停止另有一次性运行，见 ARCHITECTURE §5.2；macOS 一侧没有运行）。`dist/release/daemon.js` 只有几 KB，留给仍以 Node 启动 daemon 的配置，例如 v0.9 写下的 launchd 条目。它读入 `.env`，核对平台包与主包版本相同，做同样的清除，再执行内核；Node 支持 `process.execve` 时它被内核替换，否则内核是它的子进程，它转发 SIGINT 与 SIGTERM。缺少平台包时两者都报 "Missing kernel package"，所以安装时不能关闭 optional dependencies（confirmed(静态)，读自随包 JavaScript；查找规则见 ARCHITECTURE §2.1）。
+`duoduo daemon start` 直接派生内核可执行文件，不经过 `daemon.js`：CLI 在 `@openduo/duoduo-kernel-<平台>` 包里找到它（`cli:resolveDaemonLaunchCommand (fR)`），清除可以确认无主的 v0.9 锁（`cli:removeDeadDaemonLockAndSocket (ah)`，条件见 8.1），再以参数 `daemon --host --init --package-root <包根>` 启动；macOS 上把同样的参数写进 launchd 条目，加载之前也做同样的清除（confirmed(静态)，读自 cli；Linux 上的启动、重启与停止另有一次性运行，见 ARCHITECTURE §5.2；macOS 一侧没有运行）。`dist/release/daemon.js` 只有几 KB，留给仍以 Node 启动 daemon 的配置，例如 v0.9 写下的 launchd 条目。它读入 `.env`，核对平台包与主包版本相同，做同样的清除，再执行内核；Node 支持 `process.execve` 时它被内核替换，否则内核是它的子进程，它转发 SIGINT 与 SIGTERM。缺少平台包时两者都报 "Missing kernel package"，所以安装时不能关闭 optional dependencies（confirmed(静态)，读自随包 JavaScript；查找规则见 ARCHITECTURE §2.1）。
 
 内核可执行文件有五种运行形式，由 `kernel::main` 按参数分派（confirmed(静态)，最后一种另以 `--help` 实际执行过）：`daemon`；`daemon` 之后跟 `"--mcp-stdio"`（`kernel::main`），供引擎连接工具（3.5）；`daemon` 之后跟 `"--tunnel-watcher"`（`kernel::main`），看护分享隧道（6.3）；终端控制台 `"console"`（`kernel::main`）；以及 `channel cli send`，供会话向控制台发消息（第 14 节；`"usage: duoduo channel cli send"`（`console::cli_send::run`））。第二、三种在 v0.9.1 分别是 `duoduo mcp-bridge` 与包内的 `tunnel-watcher.js`。
 
@@ -246,7 +246,7 @@ pi 会话被拒绝有两种原因。命令不可用时是上文那一句通用�
 
 新增的是 `quota` 字段。内核保存引擎自己报告的订阅额度：claude 来自 `rate_limit_event`（`"\"rate_limit_event\""`（`kernel::daemon::drain_usage::claude_quota`）），codex 来自额度更新通知；原始内容连同观察时间、引擎名写进这一行。codex 只在收到通知的那一轮写入；claude 在同一进程的后续各行重复最近一次的内容，观察时间不变。grok、agy、pi 没有这项数据（confirmed(实测)）。
 
-`usage.get` 带 `mode: quota` 时，内核从各账本读出这些记录，按引擎和额度窗口整理（`kernel::usage::quota::answer`）；CLI 的 `duoduo usage quota`（`cli:runUsageSubcommand (rtt)`）与控制台都读它。每个窗口给出已用比例、重置时间，另有两个推算值：`consumed` 是相邻两次报告之间增加量的合计，窗口重置之后的第一次报告从零算起；`anomalies` 是重置时间没有变而已用比例下降的次数。例如依次报告 25%、40%、60%、50% 时，已用 0.5、`consumed` 0.35、`anomalies` 1；70%、90%、重置、10%、30% 时，`consumed` 为 0.2 加 0.1 加 0.2，即 0.5，`anomalies` 为 0。codex 按 `limitId` 分成各自的窗口。claude 另按会话给出费用与份额，份额是该会话的费用占各会话费用之和的比例，所以是估算，不是厂商报告的数字；只累计带有额度记录、且七天窗口的重置时间与当前相同的行。内核只看最近七天：6.5 天前的记录计入，7.5 天前的不计入，最后修改在 7.5 天前的账本文件不读；请求里的 `since` 在这种方式下不起作用（以上 confirmed(实测)，场景 `37-usage-quota` 与 `37-quota-windows`，后者直接写入账本行来检验算法）。没有任何记录时返回空对象，内核不会主动向厂商查询额度（返回空对象 confirmed(实测)；不主动查询来自未发现相关请求，是否定性证据）。
+`usage.get` 带 `mode: quota` 时，内核从各账本读出这些记录，按引擎和额度窗口整理（`kernel::usage::quota::answer`）；CLI 的 `duoduo usage quota`（`cli:runUsageSubcommand (kge)`）与控制台都读它。每个窗口给出已用比例、重置时间，另有两个推算值：`consumed` 是相邻两次报告之间增加量的合计，窗口重置之后的第一次报告从零算起；`anomalies` 是重置时间没有变而已用比例下降的次数。例如依次报告 25%、40%、60%、50% 时，已用 0.5、`consumed` 0.35、`anomalies` 1；70%、90%、重置、10%、30% 时，`consumed` 为 0.2 加 0.1 加 0.2，即 0.5，`anomalies` 为 0。codex 按 `limitId` 分成各自的窗口。claude 另按会话给出费用与份额，份额是该会话的费用占各会话费用之和的比例，所以是估算，不是厂商报告的数字；只累计带有额度记录、且七天窗口的重置时间与当前相同的行。内核只看最近七天：6.5 天前的记录计入，7.5 天前的不计入，最后修改在 7.5 天前的账本文件不读；请求里的 `since` 在这种方式下不起作用（以上 confirmed(实测)，场景 `37-usage-quota` 与 `37-quota-windows`，后者直接写入账本行来检验算法）。没有任何记录时返回空对象，内核不会主动向厂商查询额度（返回空对象 confirmed(实测)；不主动查询来自未发现相关请求，是否定性证据）。
 
 ## 4 自操作工具
 
@@ -735,7 +735,7 @@ v0.10.0 的 daemon 不再执行孤儿遗忘，即使 `ALADUO_EXP_MEMORY_CHECK` �
 
 `duoduo console` 是内核可执行文件里的一个终端程序，用来在本机查看和操作所有会话；v0.9.1 没有对应物，不带子命令的 `duoduo` 仍是 JavaScript 的聊天界面（后半句来自 CHANGELOG 与 CLI 的用法文字，未在场景里核对）。
 
-**启动。** CLI 把 `duoduo console …` 和 `duoduo channel cli send …` 原样交给内核可执行文件，在支持 `process.execve` 的 Node 上直接替换自身，否则作为子进程运行并转发信号（confirmed(静态)，`cli:runKernelTerminalCommand (N9)`、`cli:isCliChannelSendCommand (Ufe)`）。内核的 `kernel::main` 按第一个参数分派到 `console::run` 或 `console::cli_send::run`。它连接 daemon 的 unix socket 上的 `"ws://localhost/ws"`（`console::connection::Connection::open`），socket 路径由 `console::connection::socket_path` 从 `ALADUO_DAEMON_SOCKET`、`ALADUO_RUNTIME_DIR`、`ALADUO_HOME` 或 HOME 得出，所以只能管理本机的 daemon。会话键由 `"stdio:{}:{}"`（`console::line::session_key`）生成，两项是会话名和当前目录的哈希，会话名用 `-n <名字>` 指定，默认为 default；所以同一个名字在不同目录下是不同的会话。
+**启动。** CLI 把 `duoduo console …` 和 `duoduo channel cli send …` 原样交给内核可执行文件，在支持 `process.execve` 的 Node 上直接替换自身，否则作为子进程运行并转发信号（confirmed(静态)，`cli:runKernelTerminalCommand (CA)`、`cli:isCliChannelSendCommand (Kq)`）。内核的 `kernel::main` 按第一个参数分派到 `console::run` 或 `console::cli_send::run`。它连接 daemon 的 unix socket 上的 `"ws://localhost/ws"`（`console::connection::Connection::open`），socket 路径由 `console::connection::socket_path` 从 `ALADUO_DAEMON_SOCKET`、`ALADUO_RUNTIME_DIR`、`ALADUO_HOME` 或 HOME 得出，所以只能管理本机的 daemon。会话键由 `"stdio:{}:{}"`（`console::line::session_key`）生成，两项是会话名和当前目录的哈希，会话名用 `-n <名字>` 指定，默认为 default；所以同一个名字在不同目录下是不同的会话。
 
 **没有屏幕时。** 标准输入或输出不是终端、或 `ALADUO_CLI_PLAIN` 设为非空值时，改用 `console::line::run`：一行输入一轮，输入结束后退出（confirmed(静态)；管道方式 confirmed(实测)，场景 `47-console`：输入一行，得到该轮的回复，退出码 0）。
 

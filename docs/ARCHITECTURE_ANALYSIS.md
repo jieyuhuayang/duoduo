@@ -58,7 +58,7 @@ duoduo onboard && duoduo daemon start && duoduo daemon status
 `duoduo onboard` 做首次配置，只写配置，不启动 daemon，也不进入对话（`Run onboarding wizard and exit (no chat, no daemon)`（`cli:printHelp`））。没有交互终端时，它从环境变量读取答案，规则如下（未证实推测：静态阅读 cli 所得，onboard 的函数没有真名；缺必需变量时以退出码 2 结束，在 §7.1 的部署中观测过）：
 
 - 必须设置 `ALADUO_CLAUDE_AUTH_SOURCE`，否则在 stderr 打印完整的变量说明，以退出码 2 结束。
-- `anthropic_api_key` 还需要 `ANTHROPIC_API_KEY`；`compatible_endpoint` 还需要 `ANTHROPIC_BASE_URL`，`ANTHROPIC_AUTH_TOKEN` 可以不设；`claude_code_local` 要求本机已登录 Claude Code，onboard 用 `claude auth status` 检查，执行检查的是随包安装的 Claude Code，设置了 `CLAUDE_CODE_EXECUTABLE` 时改用它指定的可执行文件（`cli:resolveClaudeExecutablePath (HF)`、`cli:probeClaudeAuthStatus (YF)`）。找不到可用的可执行文件时报 `reason=not_installed`。
+- `anthropic_api_key` 还需要 `ANTHROPIC_API_KEY`；`compatible_endpoint` 还需要 `ANTHROPIC_BASE_URL`，`ANTHROPIC_AUTH_TOKEN` 可以不设；`claude_code_local` 要求本机已登录 Claude Code，onboard 用 `claude auth status` 检查，执行检查的是随包安装的 Claude Code，设置了 `CLAUDE_CODE_EXECUTABLE` 时改用它指定的可执行文件（`cli:resolveClaudeExecutablePath (kR)`、`cli:probeClaudeAuthStatus (FR)`）。找不到可用的可执行文件时报 `reason=not_installed`。
 - `DUODUO_ONBOARD_YES=1` 跳过所有确认提示；`ALADUO_WORK_DIR`、`ALADUO_KERNEL_DIR` 可选。
 - `ALADUO_RUNTIME_MODE` 不需要设置：daemon 不读它，cli 只在它等于 `container` 时提示这个模式不受支持、按 host 模式继续。
 
@@ -86,7 +86,7 @@ duoduo onboard && duoduo daemon start && duoduo daemon status
 | agy | 自己安装 Antigravity CLI，再运行 `agy acp --login` | `agy --version`，并且代理定义文件能写进运行时目录 | 同上 |
 | pi | 自己安装 `pi`（v0.10.0 起不再随包） | `pi --version`，同上 | 还要给会话配置 `provider/modelId` 形式的模型，否则拒绝执行；提供方与凭据用用户自己的 pi 配置 |
 
-检查命令时用的是 daemon 的 `PATH`，不是你的终端的 `PATH`。macOS 上它来自 launchd 条目，Linux 上来自启动 daemon 的 shell 或 systemd 单元。所以 pi 或 codex 在终端里能用、duoduo 却说不可用时，先比较两边的 `PATH`。启动日志有一行 `"[pid0] available runtimes at boot"`（`kernel::daemon::serve`）列出五个引擎的结果，只有 `ALADUO_LOG_LEVEL=info` 时才有；不可用的原因只打印 pi 的，grok 与 agy 的原因要给对应渠道发一条消息才能看到。一个不应答 `--version` 的命令会让 daemon 推迟约 5 秒才开始应答（confirmed，实测：`/healthz` 在 5.07 秒时第一次应答）。cli 等待健康检查的时限也是 5 秒，到时没有应答就结束它刚启动的进程（`startupTimeoutMs ?? 5e3`（`cli:startDaemonIfNotHealthy`）、`cli:startDaemonAsDetachedProcess (JGe)`），所以这时 `duoduo daemon start` 可能报健康检查超时而启动失败（未证实推测：由两个时限推出，没有用 cli 实际执行）。
+检查命令时用的是 daemon 的 `PATH`，不是你的终端的 `PATH`。macOS 上它来自 launchd 条目，Linux 上来自启动 daemon 的 shell 或 systemd 单元。所以 pi 或 codex 在终端里能用、duoduo 却说不可用时，先比较两边的 `PATH`。启动日志有一行 `"[pid0] available runtimes at boot"`（`kernel::daemon::serve`）列出五个引擎的结果，只有 `ALADUO_LOG_LEVEL=info` 时才有；不可用的原因只打印 pi 的，grok 与 agy 的原因要给对应渠道发一条消息才能看到。一个不应答 `--version` 的命令会让 daemon 推迟约 5 秒才开始应答（confirmed，实测：`/healthz` 在 5.07 秒时第一次应答）。cli 等待健康检查的时限也是 5 秒，到时没有应答就结束它刚启动的进程（`startupTimeoutMs ?? 5e3`（`cli:startDaemonIfNotHealthy`）、`cli:startDaemonAsDetachedProcess (IZ)`），所以这时 `duoduo daemon start` 可能报健康检查超时而启动失败（未证实推测：由两个时限推出，没有用 cli 实际执行）。
 
 **修好引擎之后不需要重启 daemon。** 五个引擎都在每条消息执行时重新检查，v0.9.1 里"修好 Claude 要重启"的规则不再适用（confirmed，实测，场景 `33-engine-refusal`）。有两个例外：ManageJob 与设置卡片列出的引擎取自启动时的结果，要让新装的引擎出现在那里仍要重启；agy 的代理定义文件只在启动时写一次，写不成时要修好目录再重启。
 
@@ -112,7 +112,7 @@ duoduo onboard && duoduo daemon start && duoduo daemon status
 
 `DUODUO_NODE_BIN` 不能放 `.env`，因为 wrapper 在任何 JavaScript 运行之前执行，不读 `.env`。它解决的是"`PATH` 被重置后 `duoduo` 找不到 node"；daemon 自己不再需要 node，但渠道适配器仍由 cli 用正在运行的 node 启动。
 
-daemon 最终看到哪些变量，还取决于平台（confirmed，静态阅读 `cli:collectLaunchdEnvironment (KGe)` 与 `cli:startDaemonAsDetachedProcess (JGe)`）。macOS 上 daemon 由 launchd 托管，cli 在 `daemon start` 启动一个没在运行的 daemon 时重写 plist，把一份环境变量白名单写进去：`ALADUO_*`（`ALADUO_DAEMON_TOKEN`、`ALADUO_RUST_DAEMON` 与 `ALADUO_RUST_KERNEL` 除外）、`ANTHROPIC_*`、`CLAUDE_CODE_EXECUTABLE`、`PATH`、`HOME`、`LANG`、`LC_ALL`。plist 里已有的键优先于 `.env`。服务已加载时，`duoduo daemon restart` 不重写这些变量（§5.2），所以改过的 shell 变量要 `duoduo daemon stop` 再 `start` 才进入 daemon，改过的 `.env` 重启即可生效。Linux 上，cli 直接派生 daemon，传入自己的全部环境变量（`env: t`（`cli:startDaemonAsDetachedProcess`））。
+daemon 最终看到哪些变量，还取决于平台（confirmed，静态阅读 `cli:collectLaunchdEnvironment (OZ)` 与 `cli:startDaemonAsDetachedProcess (IZ)`）。macOS 上 daemon 由 launchd 托管，cli 在 `daemon start` 启动一个没在运行的 daemon 时重写 plist，把一份环境变量白名单写进去：`ALADUO_*`（`ALADUO_DAEMON_TOKEN`、`ALADUO_RUST_DAEMON` 与 `ALADUO_RUST_KERNEL` 除外）、`ANTHROPIC_*`、`CLAUDE_CODE_EXECUTABLE`、`PATH`、`HOME`、`LANG`、`LC_ALL`。plist 里已有的键优先于 `.env`。服务已加载时，`duoduo daemon restart` 不重写这些变量（§5.2），所以改过的 shell 变量要 `duoduo daemon stop` 再 `start` 才进入 daemon，改过的 `.env` 重启即可生效。Linux 上，cli 直接派生 daemon，传入自己的全部环境变量（`env: t`（`cli:startDaemonAsDetachedProcess`））。
 
 v0.10.0 增加、取消和不再起作用的变量如下。写在 `.env` 里的已取消变量不报错，可以删除。
 
@@ -121,7 +121,7 @@ v0.10.0 增加、取消和不再起作用的变量如下。写在 `.env` 里的�
 | `ALADUO_RUST_DAEMON` | 新增。启动 daemon 时用它指定的可执行文件代替包里的内核，必须是绝对路径（`requires an absolute executable file`（`cli:assertAbsoluteExecutableFile`））。不进入 launchd 的环境，Linux 上每次启动都要带上 |
 | `ALADUO_DAEMON_SOCKET`、`ALADUO_CLI_PLAIN` | `duoduo console` 也读它们：前者改 socket 路径，后者为非空值时不使用全屏界面 |
 | `ALADUO_DAEMON_HOST`、`ALADUO_REMOTE_PORT` | 忽略并打印一行警告 `"[daemon] ignoring ALADUO_DAEMON_HOST and ALADUO_REMOTE_PORT. Native daemon management is local only."`（`kernel::daemon::run_with`）（confirmed，实测） |
-| `ALADUO_DAEMON_TOKEN` | daemon 一侧没有用途了（未证实推测：索引里没有别的读取者，但索引会漏掉被内联的代码）；cli 仍把它与 `ALADUO_DAEMON_URL` 一起用于连接 v0.9 及以前的远程 daemon（`cli:resolveDaemonTransport (es)`） |
+| `ALADUO_DAEMON_TOKEN` | daemon 一侧没有用途了（未证实推测：索引里没有别的读取者，但索引会漏掉被内联的代码）；cli 仍把它与 `ALADUO_DAEMON_URL` 一起用于连接 v0.9 及以前的远程 daemon（`cli:resolveDaemonTransport (fi)`） |
 | `ALADUO_SDK_DEBUG`、`ALADUO_LOG_SESSION_LIFECYCLE`、`ALADUO_LOG_RUNNER_TOOL_EVENTS`、`ALADUO_LOG_RUNNER_THOUGHT_CHUNKS` | 已取消，内核里不再出现这些名字（confirmed，否定性证据与 CHANGELOG）。工具调用与结果看 `duoduo spine cat` |
 | `ALADUO_EXP_MEMORY_FORGET` | daemon 只在状态报告里显示它，不再据此删除任何文件（confirmed，实测，场景 `46-forget`；§5.5） |
 | `CLAUDE_CODE_EXECUTABLE` | 仍有效；写错时 Claude 不可用（§2.3） |
@@ -219,7 +219,7 @@ v0.10.0 增加、取消和不再起作用的变量如下。写在 `.env` 里的�
 
 - **v0.10 daemon 被强制结束后可以直接再启动**，不需要清理文件，也不需要等心跳过期。
 - **不要在 daemon 运行时删除或替换 `run/locks`。** daemon 每 30 秒核对一次，发现锁不对就退出，退出码为 1（confirmed，实测，cli 直接启动：删除目录后 30 秒内退出，日志末行是 `No such file or directory`）。
-- **被强制结束的 v0.9 daemon 留下的锁要先清除**，内核自己不接受它。cli 与 `daemon.js` 在启动内核之前清除它，条件是锁文件记的运行时目录相同、没有 `locked_directory` 字段、pid 已不存在，并且 socket 不存在或拒绝连接（`cli:removeDeadDaemonLockAndSocket (pD)`、`"locked_directory" in n`（`cli:isDaemonLockOwnerDead`））；任何一项不满足就什么也不删。清不掉的情形见 §5.8。
+- **被强制结束的 v0.9 daemon 留下的锁要先清除**，内核自己不接受它。cli 与 `daemon.js` 在启动内核之前清除它，条件是锁文件记的运行时目录相同、没有 `locked_directory` 字段、pid 已不存在，并且 socket 不存在或拒绝连接（`cli:removeDeadDaemonLockAndSocket (ah)`、`"locked_directory" in n`（`cli:isDaemonLockOwnerDead`））；任何一项不满足就什么也不删。清不掉的情形见 §5.8。
 
 v0.9.1 里另有按会话键的进程内互斥，以及心跳加 pid 判断过期的规则，见 INTERNALS 8.2。
 
@@ -269,18 +269,18 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 | `duoduo onboard` | 首次配置，只写配置文件后退出（§2.1） |
 | `duoduo [chat]` | 在终端里对话，这就是 stdio 渠道，cli 自带（§6） |
 | `duoduo console [-n <name>]` | v0.10.0 新增：查看并操作本机全部会话的终端控制台（§5.7） |
-| `duoduo daemon start\|stop\|restart\|status\|config\|logs` | daemon 生命周期与诊断（`cli:runDaemonCommand (Xot)`）。`daemon token new` 已删除，执行它得到 `Unknown daemon command` |
+| `duoduo daemon start\|stop\|restart\|status\|config\|logs` | daemon 生命周期与诊断（`cli:runDaemonCommand (Eye)`）。`daemon token new` 已删除，执行它得到 `Unknown daemon command` |
 | `duoduo daemon uninstall` | 只在 macOS 上提供：卸载 launchd 服务并删除 plist |
 | `duoduo upgrade [version] [--wake …]`、`duoduo --version` | 升级（§5.3）；`--version` 直接读包自身的 `package.json`，不需要 daemon |
-| `duoduo session list\|alias\|notify\|wake\|compact\|model\|effort\|config\|archive` | 会话操作（`cli:runSessionSubcommand (yHe)`），见表后说明 |
-| `duoduo job list\|read\|archive\|interrupt\|reschedule` | job 处置（§5.4，`cli:runJobSubcommand (Jet)`） |
-| `duoduo usage quota [--json]` | v0.10.0 新增：按引擎打印订阅额度各窗口的已用比例与重置时间，Claude 另列各会话的费用份额（`cli:runUsageSubcommand (rtt)`）。数字来自引擎自己的报告，只有 Claude 与 Codex 会报告；还没有报告时打印 `No quota reports found.` |
-| `duoduo memory check\|reclaim\|board-lint\|entity-lint\|node-lint` | 测量记忆树并向分区收件箱投递任务单；`reclaim` 删除陈旧的孤立节点（§5.5，`cli:runMemoryCommand (Zst)`） |
-| `duoduo spine cat\|show` | 读事件日志（`cli:parseSpineArgs (_Ce)`、`cli:executeSpine (hCe)`；§5.6） |
+| `duoduo session list\|alias\|notify\|wake\|compact\|model\|effort\|config\|archive` | 会话操作（`cli:runSessionSubcommand (oee)`），见表后说明 |
+| `duoduo job list\|read\|archive\|interrupt\|reschedule` | job 处置（§5.4，`cli:runJobSubcommand (Dge)`） |
+| `duoduo usage quota [--json]` | v0.10.0 新增：按引擎打印订阅额度各窗口的已用比例与重置时间，Claude 另列各会话的费用份额（`cli:runUsageSubcommand (kge)`）。数字来自引擎自己的报告，只有 Claude 与 Codex 会报告；还没有报告时打印 `No quota reports found.` |
+| `duoduo memory check\|reclaim\|board-lint\|entity-lint\|node-lint` | 测量记忆树并向分区收件箱投递任务单；`reclaim` 删除陈旧的孤立节点（§5.5，`cli:runMemoryCommand (gbe)`） |
+| `duoduo spine cat\|show` | 读事件日志（`cli:parseSpineArgs (_z)`、`cli:executeSpine (pz)`；§5.6） |
 | `duoduo channel install\|list`、`duoduo channel <kind> start\|stop\|status\|logs\|doctor`、`duoduo channel <kind> <适配器声明的动词>` | 渠道适配器的安装、生命周期与适配器自带的命令（§6） |
-| `duoduo channel cli send --text … [--option …]` | v0.10.0 新增：会话向控制台的操作员发消息或提问；只能在会话里执行，`cli` 渠道没有别的动词（`cli:isCliChannelSendCommand (Ufe)`、`cli:renderCliChannelVerbError (Gfe)`） |
+| `duoduo channel cli send --text … [--option …]` | v0.10.0 新增：会话向控制台的操作员发消息或提问；只能在会话里执行，`cli` 渠道没有别的动词（`cli:isCliChannelSendCommand (Kq)`、`cli:renderCliChannelVerbError (Qq)`） |
 | `duoduo prompts [name]` | 列出或打印命名提示词（`cli:runPromptsSubcommand (stt)`） |
-| `duoduo dashboard share …` | 临时分享 dashboard（§4 末尾，`cli:runDashboardSubcommand (Zet)`） |
+| `duoduo dashboard share …` | 临时分享 dashboard（§4 末尾，`cli:runDashboardSubcommand (wge)`） |
 
 四条会话命令有需要记住的规则：
 
@@ -293,13 +293,13 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 改了 `.env` 或全局环境后要重启，因为 daemon 不热加载启动时读取的设置。重启应该用 `duoduo daemon restart -r "<改了什么>" [--wake <会话或别名>]`：`-r` 的理由会告诉跨越重启的渠道会话，`--wake` 指定的会话会收到一条通知并开始新的一轮。被打断的会话不会自己重做那一轮，只有邮箱里还有消息的会话和被 `--wake` 点名的会话会自己开始（confirmed，实测，场景 `24-restart`）。
 
-从 daemon 派生的会话里执行重启时必须带 `-r`，否则 cli 拒绝执行（`refusing to restart the daemon without --reason`（`cli:reasonlessRestartRefusal`））。cli 沿父进程链查找 daemon 来判断自己是否在会话里（`cli:isDescendantOfPid (ZS)`）；`ps` 不可用、或进程被 nohup 包过时判断不出来，就按人工调用放行。
+从 daemon 派生的会话里执行重启时必须带 `-r`，否则 cli 拒绝执行（`refusing to restart the daemon without --reason`（`cli:reasonlessRestartRefusal`））。cli 沿父进程链查找 daemon 来判断自己是否在会话里（`cli:isDescendantOfPid (VE)`）；`ps` 不可用、或进程被 nohup 包过时判断不出来，就按人工调用放行。
 
-理由与唤醒目标经文件 `var/daemon-restart-reason.json` 交给新 daemon。cli 先确认要启动的内核可执行文件存在，再写这个文件，最后停旧 daemon，所以缺内核包时旧 daemon 继续运行，也不留下文件（`cli:restartDaemonWithReason (SF)`）。新 daemon 启动时读走并删除它，不看里面的时间；下一次启动的 daemon 会读走当时留在那里的任何这个文件（confirmed，实测，场景 `11-kill-recover`；KERNEL 6.6）。`-r` 与 `--wake` 不在 `duoduo daemon --help` 的用法行里。
+理由与唤醒目标经文件 `var/daemon-restart-reason.json` 交给新 daemon。cli 先确认要启动的内核可执行文件存在，再写这个文件，最后停旧 daemon，所以缺内核包时旧 daemon 继续运行，也不留下文件（`cli:restartDaemonWithReason (ER)`）。新 daemon 启动时读走并删除它，不看里面的时间；下一次启动的 daemon 会读走当时留在那里的任何这个文件（confirmed，实测，场景 `11-kill-recover`；KERNEL 6.6）。`-r` 与 `--wake` 不在 `duoduo daemon --help` 的用法行里。
 
-**Linux** 上，cli 停掉旧进程，清理 v0.9 遗留的锁，再以 `duoduo-kernel daemon --host --init --package-root <主包目录>` 派生新进程（`cli:startDaemonAsDetachedProcess (JGe)`、`"daemon", "--host", "--init", "--package-root"`（`cli:initDaemonSupervisorModule`）），然后等健康检查通过；start、status、stop 与带理由或不带理由的 restart 都已实测（confirmed，实测，cli 直接启动）。启动失败时 cli 只报 `daemon start timed out waiting for health checks`，原因在 `duoduo daemon logs` 的最后几行。
+**Linux** 上，cli 停掉旧进程，清理 v0.9 遗留的锁，再以 `duoduo-kernel daemon --host --init --package-root <主包目录>` 派生新进程（`cli:startDaemonAsDetachedProcess (IZ)`、`"daemon", "--host", "--init", "--package-root"`（`cli:initDaemonSupervisorModule`）），然后等健康检查通过；start、status、stop 与带理由或不带理由的 restart 都已实测（confirmed，实测，cli 直接启动）。启动失败时 cli 只报 `daemon start timed out waiting for health checks`，原因在 `duoduo daemon logs` 的最后几行。
 
-**macOS** 上，daemon 是用户级 launchd 服务，标签 `ai.openduo.daemon`，plist 设了 `KeepAlive`，进程退出后 launchd 会再启动它。`daemon restart` 按已安装的 plist 分三种情形（confirmed，静态阅读 `cli:resolvePlistReloadForRestart ($$)`、`cli:restartDaemonWithReason (SF)`；macOS 上未运行）：
+**macOS** 上，daemon 是用户级 launchd 服务，标签 `ai.openduo.daemon`，plist 设了 `KeepAlive`，进程退出后 launchd 会再启动它。`daemon restart` 按已安装的 plist 分三种情形（confirmed，静态阅读 `cli:resolvePlistReloadForRestart (rL)`、`cli:restartDaemonWithReason (ER)`；macOS 上未运行）：
 
 | 已安装的 plist | `duoduo daemon restart` 做什么 |
 |---|---|
@@ -307,9 +307,9 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 | 服务已加载，plist 仍用 node 启动 `daemon.js`（v0.9 写下的），或设置了 `ALADUO_RUST_DAEMON` | 只把启动参数换成启动器与内核，重新加载服务，环境变量原样保留 |
 | 服务未加载，plist 已直接启动内核，没有设置 `ALADUO_RUST_DAEMON` | 拒绝，报 `Native launchd job is unloaded.`（`cli:resolvePlistReloadForRestart`）；改用 `duoduo daemon start` |
 
-健康检查超时的 macOS 重启不删除原因文件，daemon 起来之后仍会送达 `--wake`；其他情形的失败会丢弃它，cli 打印 `--wake was dropped` 并给出手工补发的命令（`cli:restartWakeReport (Jot)`）。装了可选包 `@openduo/duoduo-launcher-darwin` 时，launchd 经 DuoDuo.app 里的启动器启动内核，macOS 的隐私提示与"完全磁盘访问"列表里显示的是 DuoDuo；`daemon status` 的 `launcher:` 一行给出启动器路径，没有时为 `none (launchd starts the kernel directly)`。`daemon start` 可以经 SSH 执行，但要有人登录着这台 Mac 的桌面。由于标签对每个用户固定，在 macOS 上用改过的 `HOME` 运行 `duoduo daemon start|stop|restart` 仍会操作本机真实的 daemon。
+健康检查超时的 macOS 重启不删除原因文件，daemon 起来之后仍会送达 `--wake`；其他情形的失败会丢弃它，cli 打印 `--wake was dropped` 并给出手工补发的命令（`cli:restartWakeReport (_ye)`）。装了可选包 `@openduo/duoduo-launcher-darwin` 时，launchd 经 DuoDuo.app 里的启动器启动内核，macOS 的隐私提示与"完全磁盘访问"列表里显示的是 DuoDuo；`daemon status` 的 `launcher:` 一行给出启动器路径，没有时为 `none (launchd starts the kernel directly)`。`daemon start` 可以经 SSH 执行，但要有人登录着这台 Mac 的桌面。由于标签对每个用户固定，在 macOS 上用改过的 `HOME` 运行 `duoduo daemon start|stop|restart` 仍会操作本机真实的 daemon。
 
-`duoduo daemon logs [--lines N]` 显示最后 N 行，默认 200 行，并先打印所读的文件：Linux 上是 `run/daemon-supervisor.log`（confirmed，实测），macOS 上是 launchd 写的 `run/daemon.stderr.log`（confirmed，静态阅读，未在 macOS 上实测）。按平台选文件的是 `cli:resolveDaemonLogFilePath (TF)`，macOS 一支返回 `daemonStderrLogPath`（`cli:resolveDaemonLogFilePath`）；取末尾若干行的是 `cli:readDaemonLogTail (rj)`。日志文件不轮转。
+`duoduo daemon logs [--lines N]` 显示最后 N 行，默认 200 行，并先打印所读的文件：Linux 上是 `run/daemon-supervisor.log`（confirmed，实测），macOS 上是 launchd 写的 `run/daemon.stderr.log`（confirmed，静态阅读，未在 macOS 上实测）。按平台选文件的是 `cli:resolveDaemonLogFilePath (gR)`，macOS 一支返回 `daemonStderrLogPath`（`cli:resolveDaemonLogFilePath`）；取末尾若干行的是 `cli:readDaemonLogTail (uL)`。日志文件不轮转。
 
 ### 5.3 升级与刷新分区提示词
 
@@ -339,15 +339,15 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 #### 升级命令的执行顺序
 
-以下是 v0.10.0 的 cli 执行升级时的顺序，从 v0.10.0 往后的升级适用（confirmed，静态阅读 `cli:runUpgradeCommand (tat)`）：
+以下是 v0.10.0 的 cli 执行升级时的顺序，从 v0.10.0 往后的升级适用（confirmed，静态阅读 `cli:runUpgradeCommand (hye)`）：
 
 1. cli 是 daemon 进程的后代时，把升级交给一个脱离会话的子进程，进度写进 `<runDir>/upgrade.log`，因为升级触发的重启会结束会话里的 cli 进程。
 2. 判断 daemon 是否在运行（v0.9.1 在安装之后才判断），再执行 `npm install -g @openduo/duoduo@<版本>`，并提醒刷新技能。版本参数只接受版本号或 dist-tag（`Installing from a path, URL or git remote is not supported here.`（`cli:parseUpgradeArgs`））。
-3. 对每个已安装的渠道包查询最新版本，需要升级的先安装，再停掉其中正在运行的默认实例和具名实例（`cli:runUpgradeChannelPhase (eat)`）。
+3. 对每个已安装的渠道包查询最新版本，需要升级的先安装，再停掉其中正在运行的默认实例和具名实例（`cli:runUpgradeChannelPhase (Sye)`）。
 4. 以 `upgraded @openduo/duoduo to <版本>` 为理由重启 daemon；原本没有运行的不重启。
 5. 重新启动第 3 步停掉的渠道，原先没在运行的保持停止（`left stopped (was not running before the upgrade)`（`cli:runUpgradeChannelPhase`））。
 6. 再查一次健康状态。升级前在运行的 daemon 此时不健康，就报 `but could not confirm daemon health`（`cli:runUpgradeCommand`），以退出码 1 结束，不投递 `--wake`；重启那一步已经报告健康检查超时的除外，那时退出码是 0，要自己用 `daemon status` 确认。
-7. 投递 `--wake` 的通知（`cli:notifyRestartWakeTargets (tj)`）。
+7. 投递 `--wake` 的通知（`cli:notifyRestartWakeTargets (lL)`）。
 
 手工等价步骤是 `npm i -g @openduo/duoduo@latest` 后 `duoduo daemon restart -r "<改了什么>"`，但它不升级渠道包。在 systemd 单元托管的 Linux 主机上，升级之后还要执行一次 `systemctl --user restart duoduo`（§7.7）。
 
@@ -372,7 +372,7 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 ### 5.4 job 处置
 
-job 的归档、打断和改期只经 cli 与对应的 RPC 提供，会话里的 ManageJob 工具只能创建、列出和读取；创建 job 只剩 ManageJob，或直接写一个合法的 job 文件。派发入口是 `cli:runJobSubcommand (Jet)`，参数解析是 `cli:parseJobCli (Hfe)`。三个动作各有一条需要注意的规则：
+job 的归档、打断和改期只经 cli 与对应的 RPC 提供，会话里的 ManageJob 工具只能创建、列出和读取；创建 job 只剩 ManageJob，或直接写一个合法的 job 文件。派发入口是 `cli:runJobSubcommand (Dge)`，参数解析是 `cli:parseJobCli (jq)`。三个动作各有一条需要注意的规则：
 
 - **`interrupt` 必须写理由。** 缺 `-r` 时报 `error: duoduo job interrupt requires -r "<reason>"`（`cli:parseJobCli`），理由在这个 job 下一次运行时告诉它。引擎已经开始工作的一次性 job 被打断后，从 v0.10.0 起一律归档、不再重跑，即使还有没读到的通知；没读到的通知退回发出它的会话。引擎还没有任何输出就被打断的一次性 job 留在 `active/`，daemon 重启后会再次运行，要它不再运行就执行 `duoduo job archive`。打断一个没有在运行的 job 得到 `not_found`，这只说明没有正在进行的运行，不说明 job 不存在（confirmed，实测，场景 `42-job-control`）。
 - **`archive` 不删除任何东西。** 它停止之后的调度，正在进行的运行照常结束，文件移到 `var/jobs/archive/`（`Nothing is deleted: an archived job's files move to var/jobs/archive/.`（`cli:jobHelp`））。
@@ -452,13 +452,13 @@ duoduo channel install @openduo/channel-feishu   # 或 @openduo/channel-acp
 duoduo channel feishu start                       # 或 duoduo channel acp start
 ```
 
-**安装。**`duoduo channel install` 接受 npm 包名，或带 `--from-path` 的本地 `.tgz` 包；看起来是本地路径的参数不带 `--from-path` 时被拒绝，因为本地包安装后会运行其中的任意代码（cli 提示原文 "Local-tarball installs run arbitrary code"；`cli:isInstallTargetFilePath (Fot)` 按 `.`、`/`、`~` 开头或 `.tgz` 结尾识别路径，confirmed）。其余参数一律交给 `npm pack` 解析；技能文档不建议用 GitHub 地址安装，本文未实测 git 规格能否装成。适配器装在运行时目录下的 `plugins/channels/<kind>/`（默认 `~/.aladuo/plugins/channels/<kind>/`，只能随 `ALADUO_RUNTIME_DIR` 移动）；安装时还把适配器包自带的 `config/` 文件复制进内核的 `config/`，只补缺失、不覆盖（未证实推测，cli 函数无真名，见 INTERNALS 9.1、9.3）。README 的包列表（Packages 表）是 `@openduo/duoduo`（核心运行时与 cli）、`@openduo/channel-feishu`（飞书与 Lark 适配器）和 `@openduo/protocol`（零依赖的共享 RPC 类型）；README 的可用渠道列表除 `@openduo/channel-feishu` 外还列出 `@openduo/channel-ambient`（ambient 渠道，源码在 `openduo/ambient`）和 `@openduo/channel-tether`（tether 渠道，源码在 `openduo/tether`），分别由 `duoduo-ambient` 与 `duoduo-tether` 技能指导安装；`@openduo/channel-acp` 由 `duoduo-channel-admin` 技能的 `references/acp.md` 说明，用于 Zed、Cursor 等支持 ACP 的编辑器。
+**安装。**`duoduo channel install` 接受 npm 包名，或带 `--from-path` 的本地 `.tgz` 包；看起来是本地路径的参数不带 `--from-path` 时被拒绝，因为本地包安装后会运行其中的任意代码（cli 提示原文 "Local-tarball installs run arbitrary code"；`cli:isInstallTargetFilePath (nye)` 按 `.`、`/`、`~` 开头或 `.tgz` 结尾识别路径，confirmed）。其余参数一律交给 `npm pack` 解析；技能文档不建议用 GitHub 地址安装，本文未实测 git 规格能否装成。适配器装在运行时目录下的 `plugins/channels/<kind>/`（默认 `~/.aladuo/plugins/channels/<kind>/`，只能随 `ALADUO_RUNTIME_DIR` 移动）；安装时还把适配器包自带的 `config/` 文件复制进内核的 `config/`，只补缺失、不覆盖（未证实推测，cli 函数无真名，见 INTERNALS 9.1、9.3）。README 的包列表（Packages 表）是 `@openduo/duoduo`（核心运行时与 cli）、`@openduo/channel-feishu`（飞书与 Lark 适配器）和 `@openduo/protocol`（零依赖的共享 RPC 类型）；README 的可用渠道列表除 `@openduo/channel-feishu` 外还列出 `@openduo/channel-ambient`（ambient 渠道，源码在 `openduo/ambient`）和 `@openduo/channel-tether`（tether 渠道，源码在 `openduo/tether`），分别由 `duoduo-ambient` 与 `duoduo-tether` 技能指导安装；`@openduo/channel-acp` 由 `duoduo-channel-admin` 技能的 `references/acp.md` 说明，用于 Zed、Cursor 等支持 ACP 的编辑器。
 
 **生命周期。**`install` 只写磁盘：它把新包写入并原子替换，不停止、不重启正在运行的适配器进程，运行中的进程继续使用旧代码，直到执行 `duoduo channel <kind> stop` 再 `start`（技能原文 `references/channel-lifecycle.md`）。cli 没有 `restart` 子命令；`doctor` 要求适配器先停止（`Cannot run doctor while … is running`，cli bundle 字符串）。cli 用 `process.execPath` 以 detached 方式启动适配器进程，pid 写在适配器目录的 `run/pid.json`，输出追加到 `run/plugin.log`（未证实推测：静态阅读 cli bundle，这组管理函数没有真名，见 INTERNALS 9.1）。`duoduo upgrade` 只重启它升级过的渠道（§5.3）；daemon 重启后，适配器要自己重新连接，升级命令的告警文字也写明 daemon 重启可能断开渠道连接（`The daemon restart may still drop its connection`（`cli:runUpgradeChannelPhase`））。
 
-**适配器自带的命令。**适配器包可以在 `package.json` 的 `aladuo.channel.verbs` 里声明额外的动词，`duoduo channel <kind> <动词>` 遇到不是内置动作的动词时，只在已安装的适配器声明过它时才执行（`(l.manifest.verbs ?? []).includes(n)`（`cli:runDeclaredChannelVerb`）），否则仍报 `Unknown channel action`；适配器没有安装时，cli 说明什么也没做并给出安装命令（`is not installed here, so duoduo channel`（`cli:renderChannelNotInstalled`）），以退出码 1 结束（confirmed）。`duoduo channel <kind> status` 打印运行状态之后，若适配器声明了 `status` 动词，也执行它（未证实推测，渠道命令的分派函数无真名）。动词由 cli 在前台运行：用 `process.execPath` 以适配器入口加动词为参数派生子进程、继承终端输入输出，环境与 `start` 相同（基础变量、daemon 连接变量与 envAllowlist），cli 判断自己在会话里时再加 `ALADUO_CALLER_IN_SESSION=1`，适配器据此限制会话里能做的事（未证实推测，执行动词的 cli 函数无真名；`inSession: await s()`（`cli:runDeclaredChannelVerb`）只表明是否在会话里由调用方传入）。帮助文本的用法行仍只列 `start|stop|status|logs|doctor`，可用的动词要看适配器自己的说明。目前用到这个机制的是 tether 渠道（`@openduo/channel-tether`，2026-10-08 在 npm 上的最新版本是 0.2.1；技能要求经 `duoduo-tether` cli 接入的 agent 使用 0.2.1 及以上）：`duoduo-tether` 技能用 `duoduo channel tether passkey add|list`、`list`、`revoke <name>` 等动词管理 passkey 与已接入的助手，并写明 tether 的 `passkey add` 在已有助手接入后拒绝在会话里执行（技能原文）。上游技能把 `void` 引擎（§2.3）说明为给 tether 这类插件用的取值；这个包列在 README 的可用渠道列表里，但不在 Packages 表里，也不在本仓库的还原范围内。
+**适配器自带的命令。**适配器包可以在 `package.json` 的 `aladuo.channel.verbs` 里声明额外的动词，`duoduo channel <kind> <动词>` 遇到不是内置动作的动词时，只在已安装的适配器声明过它时才执行（`(_.manifest.verbs ?? []).includes(n)`（`cli:runDeclaredChannelVerb`）），否则仍报 `Unknown channel action`；适配器没有安装时，cli 说明什么也没做并给出安装命令（`is not installed here, so duoduo channel`（`cli:renderChannelNotInstalled`）），以退出码 1 结束（confirmed）。`duoduo channel <kind> status` 打印运行状态之后，若适配器声明了 `status` 动词，也执行它（未证实推测，渠道命令的分派函数无真名）。动词由 cli 在前台运行：用 `process.execPath` 以适配器入口加动词为参数派生子进程、继承终端输入输出，环境与 `start` 相同（基础变量、daemon 连接变量与 envAllowlist），cli 判断自己在会话里时再加 `ALADUO_CALLER_IN_SESSION=1`，适配器据此限制会话里能做的事（未证实推测，执行动词的 cli 函数无真名；`inSession: await s()`（`cli:runDeclaredChannelVerb`）只表明是否在会话里由调用方传入）。帮助文本的用法行仍只列 `start|stop|status|logs|doctor`，可用的动词要看适配器自己的说明。目前用到这个机制的是 tether 渠道（`@openduo/channel-tether`，2026-10-08 在 npm 上的最新版本是 0.2.1；技能要求经 `duoduo-tether` cli 接入的 agent 使用 0.2.1 及以上）：`duoduo-tether` 技能用 `duoduo channel tether passkey add|list`、`list`、`revoke <name>` 等动词管理 passkey 与已接入的助手，并写明 tether 的 `passkey add` 在已有助手接入后拒绝在会话里执行（技能原文）。上游技能把 `void` 引擎（§2.3）说明为给 tether 这类插件用的取值；这个包列在 README 的可用渠道列表里，但不在 Packages 表里，也不在本仓库的还原范围内。
 
-**飞书的具名实例与转发（v0.8.7）。**以下内容来自上游技能原文（`skills/duoduo-channel-admin/references/feishu-second-app.md` 与 `feishu-forward.md`），飞书渠道包不在本仓库的还原范围内。一个飞书渠道包可以同时运行多个应用：不带 `--instance` 的是默认实例，与此前的单应用部署相同；另一个应用（另一个租户，或国际版 Lark）是一个具名实例，一个实例对应一个进程，凭据放在 `~/.config/duoduo/feishu.<name>.env`（权限 0600，键名与 `~/.config/duoduo/.env` 相同），实例名进入该应用每个会话的会话键。具名实例从不认领主会话，也不继承默认应用的凭据；同一个人在两个应用里的 open_id 不同。秘钥由 owner 在自己的终端里写进文件，技能要求只用 `stat` 与 `grep -c` 核对，不打印文件。`duoduo channel feishu forward --chat <chat_id> --to <会话|main>` 把一个聊天交给已有的会话，`--clear` 收回：此后该聊天里@机器人的消息（私聊里是每一条）以通知的形式送到目标会话，聊天自己的会话不再被创建或唤醒，所有消息另记一份只追加的聊天记录供目标会话自己读；`--to` 给会话键或别名时只在设置时解析一次，给 `main` 时每次投递都重新解析，job 会话不能做目标。目标会话用 `duoduo channel feishu send --chat <chat_id> --reply-to <id|none> (--text <t> | --file <path>)` 以机器人身份回复，只有该聊天被转发到的会话或 owner 能在那里发送。`forward` 与 `send` 是飞书包声明的动词，cli 在执行前判断调用是否来自会话内部，并把结果交给适配器（`inSession: await s(),`（`cli:runDeclaredChannelVerb`）；飞书以外的渠道用通用判定，飞书用 `cli:defaultCallerVerdict (qN)`，`e !== "feishu" ? await PCe()`（`cli:channelVerbInSession`））（confirmed：cli 侧；适配器据此怎样限制发送方，未证实推测）。
+**飞书的具名实例与转发（v0.8.7）。**以下内容来自上游技能原文（`skills/duoduo-channel-admin/references/feishu-second-app.md` 与 `feishu-forward.md`），飞书渠道包不在本仓库的还原范围内。一个飞书渠道包可以同时运行多个应用：不带 `--instance` 的是默认实例，与此前的单应用部署相同；另一个应用（另一个租户，或国际版 Lark）是一个具名实例，一个实例对应一个进程，凭据放在 `~/.config/duoduo/feishu.<name>.env`（权限 0600，键名与 `~/.config/duoduo/.env` 相同），实例名进入该应用每个会话的会话键。具名实例从不认领主会话，也不继承默认应用的凭据；同一个人在两个应用里的 open_id 不同。秘钥由 owner 在自己的终端里写进文件，技能要求只用 `stat` 与 `grep -c` 核对，不打印文件。`duoduo channel feishu forward --chat <chat_id> --to <会话|main>` 把一个聊天交给已有的会话，`--clear` 收回：此后该聊天里@机器人的消息（私聊里是每一条）以通知的形式送到目标会话，聊天自己的会话不再被创建或唤醒，所有消息另记一份只追加的聊天记录供目标会话自己读；`--to` 给会话键或别名时只在设置时解析一次，给 `main` 时每次投递都重新解析，job 会话不能做目标。目标会话用 `duoduo channel feishu send --chat <chat_id> --reply-to <id|none> (--text <t> | --file <path>)` 以机器人身份回复，只有该聊天被转发到的会话或 owner 能在那里发送。`forward` 与 `send` 是飞书包声明的动词，cli 在执行前判断调用是否来自会话内部，并把结果交给适配器（`inSession: await s(),`（`cli:runDeclaredChannelVerb`）；飞书以外的渠道用通用判定，飞书用 `cli:defaultCallerVerdict (Sh)`，`e !== "feishu" ? await Mz()`（`cli:channelVerbInSession`））（confirmed：cli 侧；适配器据此怎样限制发送方，未证实推测）。
 
 **向聊天里的人提问（v0.8.8）。**以下来自上游技能原文（`skills/duoduo-channel-admin/references/feishu-forward.md` 的 "Ask someone in a chat" 一节）。会话需要聊天里的人选择、批准或回答才能继续时，用 `duoduo channel feishu ask [--instance <name>] --chat <chat_id> [--reply-to <id|none>] --who <@name|owner|anyone|ou_…> --question "<text>" --context "<text>|-" [--option "<label>"]... [--multi] [--text "<field label>"] [--expires <n><s|m|h|d>]` 发一张提问卡片，可以在转发给它的聊天里，也可以在它自己的聊天里。答案稍后以通知的形式回到提问的会话，带着 `--context`，所以提问后结束这一轮；`--context` 不显示在卡片上，答案可能几天后才来，那时上下文可能已被压缩，所以要写进回答之后需要的一切。`--who` 取 `@<name>`（聊天里出现过的名字）、`owner`（`FEISHU_BOT_OWNER`，缺省取 `FEISHU_ALLOW_FROM` 第一项）、`anyone` 或一个 open_id；问 owner 的卡片，以及名字对不上任何人或对上多个人的卡片，改发到 owner 与机器人的私聊，并附一行说明是哪个会话、哪个聊天。要求某一个人批准的事，技能要求用 `--who owner` 或那个人的 open_id（被转发聊天的聊天记录里的 `sender_open_id`），不用名字。第一个有效答案生效，卡片随即对所有人换成答案；问题在 14 天后不能再回答（飞书此后不再投递卡片点击），`--expires` 可以设得更短；问题不能撤回。在被转发的聊天里 `--reply-to m42` 让卡片引用那条消息，但不算回复它，那条消息仍要用 `send --reply-to m42` 回答。`ask` 从终端执行时被拒绝（答案必须回到一个会话；要从终端提问，让一个会话，比如主会话，去问），只有聊天的转发目标或聊天自己的会话能在那里提问。卡片下出现 "This answer was not delivered" 的回复，说明答案没能送回提问的会话（会话已归档、没人读，或 daemon 不可达），日志里有 `ask answer not delivered` 或 `ask answer notify failed`；这时要从一个有人读的会话重新提问。投递走 daemon 已有的 `session.notify`（INTERNALS 9.2，confirmed：feishu-gateway.js 字面量与调用结构）。
 
