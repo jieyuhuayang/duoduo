@@ -2,6 +2,8 @@
 
 v0.10.0 起，duoduo 的 daemon 是一个 Rust 可执行文件（npm 包 `@openduo/duoduo-kernel-<平台>` 里的 `duoduo-kernel`），`dist/release/daemon.js` 只负责找到并启动它。本目录从这个文件里提取可以核对的事实：有哪些函数、谁调用谁、用到哪些字符串和数值、在真实运行时读写什么。
 
+**索引停在 v0.10.0。** v0.10.1 起上游发布的内核剥离了符号表，`nm` 列不出函数，`index.mjs` 和 `diff.mjs` 会拒绝处理。对这样的版本只能运行场景（`run.mjs --new <新版本> --any --base <v0.10.0>`），结论写进 KERNEL 第 16 节，`maps/` 不动。每次上游发版先用 `nm` 检查符号有没有恢复。
+
 **这里没有还原出的程序。** JavaScript 一侧（`../recon/`）给出一份能运行、AST 与发布包逐个绑定相同的源码；Rust 一侧做不到，编译已经丢掉了局部变量、类型和被内联的函数。本目录的产物只是证据：它能证明某个函数里有某条字符串、某次调用，不能证明一段用中文写的机制描述是对的。机制描述由人读汇编大纲、再用场景实测来支持，并照 `docs/` 的规则标 `confirmed` 或 `未证实推测`。
 
 ## 三种证据各能证明什么
@@ -180,6 +182,9 @@ node scenarios/run.mjs --new /tmp/pkg-next --any --base /tmp/pkg-new         # �
 | `47-console` | 操作员控制台：管道方式、有屏幕时（需要 tmux）、图片（需要 script） |
 | `48-first-files` | 首次启动写出的文件；再次启动保留改动、补回缺失 |
 | `49-frontmatter` | 十八种 job 文件头各自接受还是拒绝，YAML 1.1 的取值 |
+| `50-notices-join` | 单独的通知何时进入运行中的一轮、几条等待的通知开几轮、有未读消息时 Skip 是否生效；按版本分别断言 |
+| `51-fork-job` | `fork: true` 在五种引擎上怎样复制对话、哪些写法被拒绝；排队的文件遇到 Skip；`/loop`；按版本分别断言 |
+| `52-partition-alarm` | 分区连续失败时主会话是否收到通知；按版本分别断言 |
 
 写新场景时在 `scenarios/` 加一个 `NN-名字.mjs`，导出一个函数。参数 `d` 是 `lib/daemon.mjs` 的 `Daemon`：`d.start`、`d.stop`、`d.restart`、`d.crash` 控制进程，`d.rpc("sock"|"tcp", 方法, 参数)` 返回结果或错误，`d.result(…)` 只接受结果；`d.step`、`d.fileStep` 记录，`d.expect(说明, 是否成立)` 断言，`d.skip(哪一部分, 原因)` 声明没有执行的部分。`d.kind` 为 `new` 或 `old`，两个版本预期不同的地方由它区分。等待某件事发生用 `lib/state.mjs` 的 `until`（没有等到就失败）或 `waitFor`（没有等到返回 null），不要用固定的时长代替等待，否则机器繁忙时会偶尔失败。
 

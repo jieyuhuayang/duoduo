@@ -129,6 +129,7 @@ if (engine === "claude") {
     switch (m.method) {
       case "initialize": return reply(m.id, { protocolVersion: 1, agentCapabilities: { loadSession: true, promptCapabilities: { image: true } }, authMethods: [{ id: "cached_token", name: "cached" }], agentInfo: { name: engine, version: "9.9.9" } });
       case "authenticate": return reply(m.id, {});
+      case "session/fork": case "_x.ai/session/fork": return reply(m.id, { sessionId: "f0f0f0f0-0000-4000-8000-000000000001", newSessionId: "f0f0f0f0-0000-4000-8000-000000000001" });
       case "session/new": case "session/load": case "session/resume": {
         servers = (P.mcpServers ?? []).map(s => [s.name, bridge(s.name, s)]); // agy's own agent file names a second server
         const a = argv[argv.indexOf("--agent") + 1]; if (engine === "agy") { const f = `.agents/agents/${a}/agent.md`, t = fs.existsSync(f) ? fs.readFileSync(f, "utf8") : ""; rec("agent file", t); const c = /command: (.*)\n\s+args:((?:\n\s+- .*)+)/.exec(t); if (c) { const un = (s) => { s = s.trim(); return s[0] === '"' ? JSON.parse(s) : s; }; servers.push(["aladuo-jobs", bridge("aladuo-jobs", { command: un(c[1]), args: c[2].trim().split("\n").map(x => un(x.trim().slice(2))) })]); } }
