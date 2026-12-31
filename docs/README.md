@@ -1,10 +1,11 @@
 # duoduo 分析文档
 
-**duoduo 是一个让大语言模型无人值守持续运行的程序；模型自身做不到的事（保存状态、调度、并发、边界检查）由运行时代码完成，需要判断的事交给模型。本目录是这个运行时（npm 包 `@openduo/duoduo`）的分析文档，对齐 v0.10.0；其中一篇专讲 v0.9.1 的 daemon。**
+**duoduo 是一个让大语言模型无人值守持续运行的程序；模型自身做不到的事（保存状态、调度、并发、边界检查）由运行时代码完成，需要判断的事交给模型。本目录是这个运行时（npm 包 `@openduo/duoduo`）的分析文档，对齐 v0.10.1；其中一篇专讲 v0.9.1 的 daemon。**
 
-这两个版本要分开看，因为 v0.10.0 把 daemon 从 JavaScript 换成了 Rust 编写的可执行文件（上游称 kernel，本目录称"内核"），证据的种类也随之不同：
+这几个版本要分开看，因为 v0.10.0 把 daemon 从 JavaScript 换成了 Rust 编写的可执行文件（上游称 kernel，本目录称"内核"），证据的种类也随之不同：
 
-- **v0.9.1 的 daemon 与 v0.10.0 的 cli** 有还原源码：把 npm 包里的压缩 JavaScript 还原成可读代码，并证明它与出厂文件是同一个程序（[`../reconstruction/`](../reconstruction/)）。daemon 的还原冻结在 v0.9.1，cli 的继续随上游前进。
+- **v0.9.1 的 daemon 与 v0.10.1 的 cli** 有还原源码：把 npm 包里的压缩 JavaScript 还原成可读代码，并证明它与出厂文件是同一个程序（[`../reconstruction/`](../reconstruction/)）。daemon 的还原冻结在 v0.9.1，cli 的继续随上游前进。
+- **v0.10.1 的内核** 剥离了符号表，索引做不出来，只有第二种证据，即与 v0.10.0 走同样步骤的场景，结论集中在 KERNEL 第 16 节。
 - **v0.10.0 的内核** 没有还原源码，只有两种可以重新核对的证据：从二进制提取的函数、调用与字符串索引，以及用同样的步骤驱动 v0.10.0 与 v0.9.1、再逐行比较的场景（[`../reconstruction/kernel/`](../reconstruction/kernel/README.md)）。
 
 机制的规则在两个版本里大多相同，所以读过 v0.9.1 的分析仍然有用；不同之处由 KERNEL 逐条列出。两类证据各自能证明什么，见 [`SOURCE_RECONSTRUCTION.md`](./SOURCE_RECONSTRUCTION.md)。其余证据来自 npm 包内的提示词原文、本仓库的 [`../subconscious/`](../subconscious/) 与 [`../skills/`](../skills/)、上游 CHANGELOG，以及注明版本的本机部署实测。
@@ -19,7 +20,7 @@
 |---|---|
 | 第一次接触 duoduo，想在 15 分钟内建立全貌 | [GUIDE](./DUODUO_FRAMEWORK_GUIDE.md) 第 0 节，然后按 0.5 节的 15 分钟读法，读第一至第五部分各自的第一段和第六部分 |
 | 产品经理或架构师，想理解设计思路 | [GUIDE](./DUODUO_FRAMEWORK_GUIDE.md) 全文。自我改进在第四部分（全文核心）；代码强制的检查、成本控制、失败处置与可观测性在第五部分；可借鉴的设计与局限在第六部分 |
-| 想知道从 v0.7.1 到 v0.10.0 改了什么 | [GUIDE](./DUODUO_FRAMEWORK_GUIDE.md) 附录 D |
+| 想知道从 v0.7.1 到 v0.10.1 改了什么 | [GUIDE](./DUODUO_FRAMEWORK_GUIDE.md) 附录 D |
 | 正在用 v0.9.1，考虑升级 | [KERNEL](./RUST_KERNEL_ANALYSIS.md) 的"结论"（三项回归和行为变化），再按 [ARCHITECTURE](./ARCHITECTURE_ANALYSIS.md) §5.3 的核对清单执行 |
 | 要部署或运维 | [ARCHITECTURE](./ARCHITECTURE_ANALYSIS.md) §2（安装、认证来源、引擎、环境变量的位置）、§5（日常命令、重启、升级）；命令速查在附录 A |
 | 会话不回复，或 daemon 起不来 | [ARCHITECTURE](./ARCHITECTURE_ANALYSIS.md) §5.8 |
@@ -44,7 +45,7 @@ reconstruction/kernel/   内核索引与两版对照场景
      ├──────────▶ KERNEL         v0.10.0 daemon 的证据与两版差别
      │                 ▲ 附录 C：每一节对应的证据节
      │              GUIDE         写给产品经理的入门
-     ├──────────▶ ARCHITECTURE   v0.10.0 的部署、升级与运维
+     ├──────────▶ ARCHITECTURE   v0.10.1 的部署、升级与运维
      └──────────▶ COMPARISON、DUODUO_VS_BOTMUX
 
 SOURCE_RECONSTRUCTION    上面两类证据为什么可信、边界在哪里
@@ -52,16 +53,16 @@ SOURCE_RECONSTRUCTION    上面两类证据为什么可信、边界在哪里
 
 ## 文档清单与对齐版本
 
-除 INTERNALS 外，讲 duoduo 本身的文档都对齐 v0.10.0；引用 v0.9.1 的地方逐句写明版本。
+除 INTERNALS 外，讲 duoduo 本身的文档都对齐 v0.10.1，其中引用内核函数的结论以 v0.10.0 为准；引用 v0.9.1 的地方逐句写明版本。
 
 | 文档 | 读者与内容 | 对齐版本 |
 |---|---|---|
 | [DUODUO_FRAMEWORK_GUIDE.md](./DUODUO_FRAMEWORK_GUIDE.md) | 写给产品经理的入门，只假设读者知道大语言模型是输入文本、输出文本的程序。从模型的五个限制出发，第一至第四部分说明运行时的对策：五个可替换的引擎、一条消息的处理、两套独立的定时器、自我改进；第五部分讲无人值守下的检查、成本、失败与可观测性，第六部分总评。附录 C 是证据对照，附录 D 汇总版本变化 | v0.10.0 |
-| [RUST_KERNEL_ANALYSIS.md](./RUST_KERNEL_ANALYSIS.md) | 写给工程师与运维者的证据文档：v0.10.0 内核的每个子系统怎样实现、与 v0.9.1 相比哪些相同、哪些改变、哪些变差；第 14 节讲操作员终端，附录 A 是事件类型与 RPC 方法全集，附录 B 对应 INTERNALS 的节与场景 | v0.10.0，对照 v0.9.1 |
-| [AGENT_INTERNALS_ANALYSIS.md](./AGENT_INTERNALS_ANALYSIS.md) | 写给工程师的证据文档，讲最后一个 JavaScript 版 daemon。第 1 至 13 节各讲一个子系统，第 14 节汇总未证实的项；附录 B 列出事件类型、RPC 方法与只读端口放行的方法 | daemon v0.9.1，不再随上游前进；`cli:` 引用是 v0.10.0 |
-| [ARCHITECTURE_ANALYSIS.md](./ARCHITECTURE_ANALYSIS.md) | 部署与运维：分发形态与支持的平台、安装与配置、两个目录与写锁、控制面、日常命令、重启与升级、排错、渠道适配器、实测记录、运维风险 | v0.10.0；§7 的实测记录逐条注明测量时的版本 |
-| [AGENT_FRAMEWORKS_COMPARISON.md](./AGENT_FRAMEWORKS_COMPARISON.md) | duoduo、hermes-agent、pi 三个框架的设计哲学、十个维度的横向对比与优劣总评，以及面向自我迭代、擅长长周期金融预测任务的 agent 的融合架构建议 | duoduo 部分对齐 v0.10.0；hermes-agent 与 pi 的事实来自 2026-07-03 调研时的源码快照 |
-| [DUODUO_VS_BOTMUX.md](./DUODUO_VS_BOTMUX.md) | duoduo 与 botmux 驱动 Claude Code、Codex 的方式对比：集成边界、输入与 turn 结束的判断方式、两条路线各自的长处与代价 | duoduo 部分对齐 v0.10.0；botmux 对齐 2026-10-16 的 master 快照（commit `f77f32e`） |
+| [RUST_KERNEL_ANALYSIS.md](./RUST_KERNEL_ANALYSIS.md) | 写给工程师与运维者的证据文档：v0.10.0 内核的每个子系统怎样实现、与 v0.9.1 相比哪些相同、哪些改变、哪些变差；第 14 节讲操作员终端，第 16 节记录 v0.10.1 实测到的变化，附录 A 是事件类型与 RPC 方法全集，附录 B 对应 INTERNALS 的节与场景 | v0.10.0，对照 v0.9.1；第 16 节是 v0.10.1 |
+| [AGENT_INTERNALS_ANALYSIS.md](./AGENT_INTERNALS_ANALYSIS.md) | 写给工程师的证据文档，讲最后一个 JavaScript 版 daemon。第 1 至 13 节各讲一个子系统，第 14 节汇总未证实的项；附录 B 列出事件类型、RPC 方法与只读端口放行的方法 | daemon v0.9.1，不再随上游前进；`cli:` 引用是 v0.10.1 |
+| [ARCHITECTURE_ANALYSIS.md](./ARCHITECTURE_ANALYSIS.md) | 部署与运维：分发形态与支持的平台、安装与配置、两个目录与写锁、控制面、日常命令、重启与升级、排错、渠道适配器、实测记录、运维风险 | v0.10.1；§7 的实测记录逐条注明测量时的版本 |
+| [AGENT_FRAMEWORKS_COMPARISON.md](./AGENT_FRAMEWORKS_COMPARISON.md) | duoduo、hermes-agent、pi 三个框架的设计哲学、十个维度的横向对比与优劣总评，以及面向自我迭代、擅长长周期金融预测任务的 agent 的融合架构建议 | duoduo 部分对齐 v0.10.1；hermes-agent 与 pi 的事实来自 2026-07-03 调研时的源码快照 |
+| [DUODUO_VS_BOTMUX.md](./DUODUO_VS_BOTMUX.md) | duoduo 与 botmux 驱动 Claude Code、Codex 的方式对比：集成边界、输入与 turn 结束的判断方式、两条路线各自的长处与代价 | duoduo 部分对齐 v0.10.1；botmux 对齐 2026-10-16 的 master 快照（commit `f77f32e`） |
 | [SOURCE_RECONSTRUCTION.md](./SOURCE_RECONSTRUCTION.md) | 证据的方法：JavaScript 的还原为什么可以证明等价，升级时怎样迁移名字，文档引用怎样核对，Rust 内核的取证方法与局限 | 讲方法；各对象的版本见它的"结论"表 |
 | [RECONSTRUCTION_EFFICIENCY_RESEARCH.md](./RECONSTRUCTION_EFFICIENCY_RESEARCH.md) | 调研记录：针对"源码无法精确还原"与"每次升级都要重新锚定"两个痛点的外部方法与建议清单。不描述 duoduo 的机制 | 调研日期 2026-11-04，对流水线的描述以 v0.8.7 为准 |
 
@@ -142,4 +143,4 @@ node kernel/verify_citations.mjs ../docs/<改过的文档>.md
 
 机械更新之外，真名消失或片段不再成立的引用会被检查报出，要对照新版代码重新核对它支撑的主张。检查报不出的是引用仍然成立、但代码行为已经改了的主张。`bump.sh` 写出的 `.build/bump/impact.md` 按需要重读的程度列出这类位置。第 1 到 3 档是引用了改动代码的位置，分为重读、核对、略读。第 2c 档是引用的函数没变、但它直接调用的函数变了的位置。第 4 档是改动的代码没有任何文档引用、但段落里出现了改动行中的代码词或消息字符串的位置。仓库里保存的 workflow `upgrade-docs` 按这份清单分组更新文档（步骤见 [`../reconstruction/README.md`](../reconstruction/README.md) "跟随上游升级"一节）。
 
-文档对准的 JavaScript 版本记在 `docs/.pretty-anchor-target`，每个 bundle 一行（`daemon v0.9.1`、`cli v0.10.0`），构建检查它与 `pipeline_report.json` 的 `packages` 字段一致，只在升级进行中、文档已对准新版本而 `maps/` 尚未提升时例外；`PROMOTE=1` 要求它已经写成新版本，由 `retarget_docs.mjs apply --stamp` 写入。内核的版本记在 `reconstruction/kernel/maps/kernel_release.json`。
+文档对准的 JavaScript 版本记在 `docs/.pretty-anchor-target`，每个 bundle 一行（`daemon v0.9.1`、`cli v0.10.1`），构建检查它与 `pipeline_report.json` 的 `packages` 字段一致，只在升级进行中、文档已对准新版本而 `maps/` 尚未提升时例外；`PROMOTE=1` 要求它已经写成新版本，由 `retarget_docs.mjs apply --stamp` 写入。内核的版本记在 `reconstruction/kernel/maps/kernel_release.json`，停在 v0.10.0，因为 v0.10.1 起的内核没有符号表。

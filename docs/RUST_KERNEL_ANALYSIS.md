@@ -1,6 +1,7 @@
 # duoduo 的 Rust 内核（v0.10.0 证据文档）
 
 > **对齐版本**：`@openduo/duoduo` v0.10.0 与它的平台包 `@openduo/duoduo-kernel-linux-x64-gnu`。对照对象是 v0.9.1，即最后一个 JavaScript 版 daemon。正文逐条写明一个事实属于哪个版本。
+> **v0.10.1 的变化在第 16 节。** 从 v0.10.1 起，上游发布的内核剥离了符号表，本仓库的索引工具读不出函数，所以第 1 至 15 节与附录仍描述 v0.10.0，v0.10.1 只记录实际运行时看到的行为，没有函数级证据。被 v0.10.1 改变的主要规则，在原处注明"见第 16 节"。
 > **读者**：要核对 daemon 机制、或从 v0.9.1 升级的工程师与运维者。
 > **姊妹文档**：[INTERNALS](./AGENT_INTERNALS_ANALYSIS.md) 是 v0.9.1 daemon 的证据文档，本文第 1 至 13 节与它的同号节讲同一主题，没有变化的规则只引用不重复；[ARCHITECTURE](./ARCHITECTURE_ANALYSIS.md) 讲安装、升级与运维命令；[GUIDE](./DUODUO_FRAMEWORK_GUIDE.md) 是不要求代码知识的入门。取证工具与场景在 [`../reconstruction/kernel/`](../reconstruction/kernel/README.md)。
 
@@ -22,7 +23,9 @@
 
 `IS_SANDBOX=1` 写进 `.env` 后，以 root 运行的 daemon 启动的 Claude Code 不再立即退出，会话取得引擎会话 id（confirmed(实测)，一次性运行）。前两项里消息没有丢：它留在邮箱里，修好原因之后，下一条消息到来或 daemon 重启时才执行，只修好原因不会触发它。如果正是这条消息使进程退出，下一条消息会跟着失败。job 与后台分区不受第一项影响，它们照常记录失败。还有一种少见的同类情形：Claude Code 在等待 daemon 答复时退出，也可能不回复，取决于两件事的先后，但会留下 `last_error`。证据与机制见 7.5，遗忘 GC 见 12.2（confirmed(实测)，场景 `36-claude-start-failure`、`36-silent-failure`、`46-forget`）。
 
-另有两处诊断信息变少，会使排查更难：引擎崩溃后的错误文字不再带引擎写到标准错误的内容，日志里也没有（7.4）；没有 owner、又没有主会话的失败 job 不再写"无法投递"的警告，只能从事件日志查到（10.3）。
+**v0.10.1 只修好了第二项。** agy 渠道现在收到拒绝说明；第一项和第三项在 v0.10.1 上重跑同样的场景，结果不变（confirmed(实测)，16.3）。
+
+另有两处诊断信息变少，会使排查更难：引擎崩溃后的错误文字不再带引擎写到标准错误的内容，日志里也没有（7.4；v0.10.1 对 Claude 恢复了这部分内容，16.3）；没有 owner、又没有主会话的失败 job 不再写"无法投递"的警告，只能从事件日志查到（10.3）。
 
 ### 用户会感觉到的变化
 
@@ -283,6 +286,8 @@ pi 会话被拒绝有两种原因。命令不可用时是上文那一句通用�
 
 ### 4.2 Skip 何时被拒绝
 
+本节的拒绝规则只存在于 v0.10.0；v0.10.1 起 Skip 不再被拒绝，见 16.2。
+
 正常的 Skip 没有变：五个引擎都不产生出站记录，下一条用户消息前出现 `<skip-rewind>`，内容与 v0.9.1 相同；claude 由 PreToolUse hook 返回 `continue: false`，grok 与 agy 由 daemon 发 `session/cancel` 结束这一轮（confirmed(实测)，场景 `34-engine-tools`）。
 
 人的消息已经排给当前 turn、但模型可能还没有读到时，Skip 被拒绝，理由要求它先处理这条消息，读过之后仍认为不必回复就再调用一次。这个保护是 v0.10.0 新增的：同一步骤在 v0.9.1 的 Claude 上，Skip 直接结束 turn，人的消息在下一个 turn 单独回答；在 v0.9.1 的 codex、grok、agy 上，已经加入 turn 的那条消息因此没有任何回复（confirmed(实测)，场景 `21-join-turn`、`30-skip-unread`）。被拒绝几次取决于引擎。
@@ -383,6 +388,8 @@ owner 与 public 两种分享的参数、链接、PIN、五次错误锁定、观
 
 ### 6.4 入站
 
+`/loop` 在 v0.10.1 上已取消，见 16.7。
+
 入站的检查、路由与返回值没有变化（confirmed(实测)，场景 `19-gateway`、`14-http-rpc`；INTERNALS 6.2）。`kernel::rpc::ingress::admit` 检查 WebSocket 调用是否带来源种类与渠道 id，`kernel::daemon::ingress_workspace::workspace` 按"参数给出的目录 → 渠道配置的新会话目录 → 会话已绑定的目录 → daemon 的工作目录"的次序取工作目录，`kernel::daemon::ingress_workspace::bind` 记下渠道 id，`kernel::daemon::gateway::Gateway::begin` 登记去重键、写快照与事件，再决定由网关回答还是写邮箱指针。
 
 网关自己回答的文字仍是 `/status`、`/debug`（`#debug`）、`/cancel`、`/clear`（`/reset`）、`/model`、`/effort` 与不带参数的 `/loop`，回复逐字相同；`/task x`、`/nope` 这类不认识的输入经 `channel.ingress` 进入会话，经 `channel.command` 得到 `"Unsupported command: {}"`（`kernel::daemon::gateway_commands::render`）。首尾空白会先去掉，所以前面带空格的 `/status` 也由网关回答。路由表在 `kernel::ingress::action`。void 会话的拒绝文字、工作目录不存在时的 `-32010`、非法 `channel_id` 的错误、新渠道 id 自动建立描述符，也都相同。
@@ -418,11 +425,15 @@ replay 日志末行残缺或漏掉记录时，两版都能补齐：把 replay �
 
 ### 7.1 一批消息如何成为一个 turn
 
+v0.10.1 上等待中的通知不再按本节的规则切批，见 16.1。
+
 切批规则与 v0.9.1 相同：每批最多 5 条，相邻两条相隔不超过 180 秒，人的消息与系统事件不混在一批，含斜杠命令的批次逐条处理，合并后只回复一次、挂在最后一条上（confirmed(实测)，场景 `28-turn-input`：十二个排队的事件在两个版本上切出相同的九个 turn；把事件时间改成相隔 179 秒时合并，相隔 181 秒时分开）。两个数值现在写在内嵌文档里：`"batchSize": 5`（`kernel::daemon::turn_input::GUIDE`）与 `"temporalMergeWindowMs": 180000`（`kernel::daemon::turn_input::GUIDE`）。规则本身见 INTERNALS 7.2。唯一例外是 7.2 的插入路径，它允许系统事件与人的消息同批。
 
 选择函数在每次 turn 之前执行 `kernel::daemon::mailroom::merge` 把 inbox 并入邮箱，再读取待处理项，并跳过已有回复的事件（`kernel::daemon::output::Index::find`）；找不到正文的事件记一条日志，以 `"[runner] mailbox event unresolved"`（`kernel::daemon::turn_batch::select_with`）开头（confirmed(静态)）。
 
 ### 7.2 人的消息进入正在运行的 turn
+
+本节讲 v0.10.0。v0.10.1 起单独到达的通知也加入正在运行的 turn，见 16.1。
 
 人的消息在 Claude 会话里等到主代理的下一批工具调用结束，随工具结果一起进入当前 turn；当前 turn 之后不再调用工具时，消息成为下一个 turn。这一点与 v0.9.1 相同，变化是启动当前 turn 的事件不再受限制（confirmed(实测)，场景 `21-join-turn`）。各种情况的结果如下。
 
@@ -470,6 +481,8 @@ replay 日志末行残缺或漏掉记录时，两版都能补齐：把 replay �
 
 ### 7.4 引擎失败：重试与报告
 
+错误文字、邮箱项的结清时机和结束通知在 v0.10.1 上有变化，见 16.3。
+
 与 v0.9.1 相比有三处变化：有人的消息加入过的 turn 不再重试，错误文字不再带引擎的标准错误输出，三种情形下用户收不到任何回复（最后一项单独写在 7.5）。其余实测的情形相同（confirmed(实测)，场景 `23-engine-failure`、`35-engine-turns`）。
 
 **重试。** 已有历史的会话里，引擎进程在 turn 中途退出时，内核换一个新进程把同一条消息再发一次，成功就只在事件日志里留一条 stage 为 resume 的 `agent.error`，用户看不到；再失败才报告。重试时 claude 与 codex 不带原来的会话 id，也就是用一个没有历史的新会话（`kernel::daemon::foreground::Session::retry_without_resume`）；grok 与 agy 恢复原会话。代价是 claude 会话从此接在重试建立的新会话上，无论重试成败，之前的对话都不在其中；codex 在重试也失败之后仍续接原线程。claude、codex、grok、agy 的这些行为与 v0.9.1 相同，pi 只在内核上测过（confirmed(实测)）。
@@ -483,6 +496,8 @@ replay 日志末行残缺或漏掉记录时，两版都能补齐：把 replay �
 **结束通知。** `session.stream_end` 多了两种原因：`"done"`（`kernel::daemon::foreground::finish::Ending::send`）与 `"failed"`（`kernel::daemon::foreground::Session::failed`），只发给订阅了 `stream_end` 而没有订阅最终回复的消费者；v0.9.1 在这两种情况下不发送通知。订阅最终回复的消费者仍只会收到 `interrupted` 与 `skipped`（confirmed(实测)，场景 `21-join-turn`）。`@openduo/protocol` 的类型没有列出这两个值。
 
 ### 7.5 用户收不到回复的三种情形
+
+第三种情形在 v0.10.1 上已修复，前两种仍在，见 16.3。
 
 以下三种情形在 v0.9.1 上会回复用户，在 v0.10.0 上渠道里没有任何回复（confirmed(实测)，场景 `36-claude-start-failure` 与 `36-silent-failure`）。处置办法见开头的"升级之前要知道的回归"。
 
@@ -589,6 +604,8 @@ job 的定义、调度、结束状态与投递都与 v0.9.1 一致（INTERNALS �
 
 ### 10.1 定义、调度规则与创建
 
+v0.10.1 新增带着当前对话启动的 job（`fork: true`），见 16.4。
+
 job 的定义没有变：仍是 `var/jobs/active/<id>.md` 加同名 `.state.json`，五种调度规则、UTC 计算、创建校验和会话键的派生都与 v0.9.1 一致，INTERNALS 10.1 的描述继续适用。
 
 **到期计算相同。**（confirmed(实测)，场景 `40-schedule-table`。）十九个 job 覆盖五种规则、标准 cron 的步长、月份名、`L`、日与星期并存、`run_at` 与已认领状态的组合，以及两条非法规则；两个版本的 `job.list` 给出的 `next_run_at` 逐个相同，抽取的一整行返回（定义、状态、会话键、工作目录）也相同。静态一侧，`kernel::daemon::jobs::schedule::facts` 把 cron 文字和状态文件整理成一组事实，`kernel::job::schedule::decision` 只对这组事实判定"现在、永不、某个时刻"，用的是"当前时刻不早于到期时刻"这一比较；`kernel::daemon::jobs::schedule::calendar` 解析 cron，接受 `"@weekdays"`（`kernel::daemon::jobs::schedule::calendar`）这类宏。会话键由 `kernel::job::session_key` 对 `"job|{}|{}|{}"`（`kernel::job::session_key`）取哈希得到，所以升级不会让已有 job 换一个会话。
@@ -659,6 +676,8 @@ v0.9.1 里，发给正在运行的 job 的通知要等当前引擎调用结束�
 
 ### 11.2 分区的选择、冷却与退避
 
+v0.10.1 起，分区连续失败时主会话会收到一条通知，见 16.5。
+
 分区选择的结果与 v0.9.1 相同（confirmed(实测)，场景 `44-partitions`）。场景放了十一个分区：两种冷却、没有 `cooldown_ticks`、三个停用、front matter 损坏、超时、引擎崩溃、runtime 为 `void`、输出为空；轮转表里还预先放了一个已经不存在的名字。连续十二次心跳，每次运行哪几个分区、`playlist.md` 的内容、四个失败分区的状态文件在两个版本上逐次相同。
 
 具体规则与 INTERNALS 11.2、11.3 一致：没有 `cooldown_ticks` 的分区从不运行；已删除的名字被勾掉后接着选下一个；同一次心跳最多两个分区；渠道与 job 的活跃会话合计超过一个时只运行一个，场景里用两个不结束的 job 验证了这一点。两个上限是 `"maxPartitionsPerIdleTick"`（`kernel::daemon::cadence_input::CONTRACT`，2）和 `"idleActiveSessions"`（`kernel::daemon::cadence_input::CONTRACT`，1），比较在 `kernel::daemon::foreground::Registry::select_partition`：已运行两个就停，已运行一个且活跃数大于 1 也停。退避规则写在 `kernel::daemon::cadence_state::POLICY`：超时宽限 2 次、上限 2 小时，报错宽限 1 次、乘数 2、上限 4 小时；第三次连续超时实测推迟 3 个周期，第三次连续报错推迟 6 个周期，`invalid_output` 只累计次数不推迟。
@@ -684,6 +703,8 @@ v0.9.1 里，发给正在运行的 job 的通知要等当前引擎调用结束�
 记忆检查投递的任务单与 v0.9.1 相同；daemon 不再执行遗忘 GC。对记忆内容的改写仍全部由分区里的模型完成（INTERNALS 12.4）。
 
 ### 12.1 记忆检查
+
+v0.10.1 把十二类任务单减为九类，见 16.6。
 
 同一份记忆目录和事件日志，两个版本投递的任务单文件名和正文逐字相同（confirmed(实测)，场景 `45-memory-check`）。场景的目录触发了全部十二类信号：revise、merge、entity-converge、node-converge、scan-gap、fold-gap、claude-compress、claude-lint、claude-flatten、activation-report、orphan-newborn、orphan-islands；还比较了 `.memory-signals.json` 快照、已交出区间的清单和 `memory_activation_loss` 指标。唯一不同的一行是 activation-report 里的日志文件数，原因是 11.1 的执行顺序。INTERNALS 12.1、12.2 的规则因此继续适用。
 
@@ -791,8 +812,81 @@ v0.10.0 的 daemon 不再执行孤儿遗忘，即使 `ALADUO_EXP_MEMORY_CHECK` �
 ### 15.4 用途或原因不明
 
 - `kernel::daemon::archive::Marker::snapshot` 在请求到达时取一份会话列表，`kernel::session::target::lookup_at_admission` 用它解析目标；推测是为了让排队期间改名不影响已到达的请求，未证实推测。
-- 遗忘 GC 在 v0.10.0 停止执行，是有意删除还是遗漏，上游没有说明；它的技能文档仍按旧行为描述。
+- 遗忘 GC 在 v0.10.0 停止执行，是有意删除还是遗漏，上游没有说明；随 v0.10.1 更新的技能文档写明这个开关自 0.10 起没有作用。
 - 内核里除 `kernel::daemon::boot_environment::changes` 之外没有别的函数使用 `ALADUO_DAEMON_TOKEN`，是否定性证据。
+
+## 16 v0.10.1：实测到的变化
+
+**v0.10.1 的内核改变了消息与通知进入 turn 的规则、Skip 的效力、job 的启动方式和记忆任务单的种类，修好了 v0.10.0 的一项回归，留下两项。** 本节的结论来自让 v0.10.1 与 v0.10.0 的内核走同样的步骤再逐行比较，或者来自上游 CHANGELOG；两种来源逐条写明。
+
+**为什么没有静态证据。** v0.10.0 的二进制带有符号表，函数名都能直接读出；v0.10.1 在检查过的四个平台包（linux-x64-gnu、linux-x64-musl、linux-arm64-gnu、darwin-arm64）里都剥离了符号，`nm` 列不出一个函数，`index.mjs` 与 `diff.mjs` 因此拒绝处理它。由此有三条限制：本节不引用内核函数；没有触发的分支、内部结构和未列出的改动都不知道；第 1 至 15 节的静态结论在 v0.10.1 上是否成立没有核对。场景仍可以运行，因为它们只用 daemon 的对外接口：47 个原有场景在 v0.10.1 上有 39 个通过，1 个因需要 v0.9.1 的安装而没有执行，7 个失败，失败的原因在 16.7 逐个说明。
+
+### 16.1 通知也加入正在运行的 turn
+
+v0.10.0 只让通知随人的消息一起插入；v0.10.1 上，单独到达的通知也在主代理的下一批工具调用结束时插入，不论当前 turn 由人还是由另一条通知启动。插入的文字前有一段说明：这不是用户直接发来的消息，不取代手头的工作，渠道里有人在等它时才写进回复。turn 结束时还没有送出的通知合并成一个 turn 处理：v0.10.0 上七条等待的通知各开一个 turn，v0.10.1 上只开一个，不受每批 5 条的限制（confirmed(实测)，Claude 替身，场景 `50-notices-join`）。
+
+| 到达的内容 | v0.10.0 | v0.10.1 |
+|---|---|---|
+| 只有通知，turn 由人的消息启动 | 等当前 turn 结束，另开一个 turn | 插入当前 turn |
+| 只有通知，turn 由另一条通知启动 | 等当前 turn 结束，另开一个 turn | 插入当前 turn |
+| 通知排在最后一条人的消息之后 | 不随消息插入，另开一个 turn | 随消息一起插入 |
+| 当前 turn 结束时还有多条通知等待 | 每条各开一个 turn | 合并成一个 turn |
+| 引擎接纳当前 turn 之前到达的人的消息 | 不插入，另开一个 turn | 插入当前 turn（一次性运行） |
+
+7.2 表中的下列情形在 Claude 替身上重跑，结果与 v0.10.0 相同：带图片或文件的消息、七条消息一起插入、单独的斜杠消息、之后没有工具调用的 turn（confirmed(实测)，从场景 `21-join-turn` 去掉规则已变的部分后的一次性运行）。通知在 Codex、Grok、agy、pi 上是否同样插入没有实测；CHANGELOG 没有区分引擎。
+
+### 16.2 Skip 总是生效
+
+v0.10.1 取消了 4.2 讲的拒绝，第一次 Skip 就结束这个 turn 的文字输出（confirmed(实测)，场景 `30-skip-unread` 的两版对照与 `50-notices-join`）。可能还没有读到的消息怎样处理，取决于引擎：
+
+- **Claude**：消息没有丢，它启动下一个 turn，得到自己的回答。
+- **Codex、Grok、agy、pi**：消息已经加入当前 turn，不会再开 turn。Skip 的返回文字提醒模型一次，说明可能有没读到的消息，要回答就用渠道的 `send` 命令，否则结束。模型不照做时，这条消息没有任何回复；场景里的替身正是这样，出站记录为空。
+
+**排队的文件照常送出。** 同一个 turn 里先用 QueueOutboundAttachment 排了文件再调用 Skip，v0.10.0 连文件一起丢掉，v0.10.1 送出一条没有文字、带附件的记录，五个引擎相同（confirmed(实测)，场景 `51-fork-job`）。工具说明也写明 Skip 不能收回已排队的文件。
+
+### 16.3 三项回归的现状
+
+| v0.10.0 的回归 | v0.10.1 | 依据 |
+|---|---|---|
+| agy 渠道配置 `prompt_mode: override` 时没有回复 | 已修复：用户收到 `drain-error` 和拒绝说明，事件日志有 `agent.error` | 场景 `33-engine-refusal`、`36-silent-failure` |
+| Claude Code 一启动就退出时没有回复，也没有记录 | 仍在。以 root 运行随包的 Claude Code 也仍是没有回复 | 场景 `36-claude-start-failure` |
+| 遗忘 GC 不执行，`system.status` 却报告 `forget_enabled: true` | 仍在。上游的 `duoduo-runtime-admin` 技能现在写明 `ALADUO_EXP_MEMORY_FORGET` 自 0.10 起没有作用，所以这是上游知道的现状 | 场景 `46-forget`、`runtime-settings.md` |
+
+Claude Code 在等待 daemon 答复时退出，两个版本都不保证回复。五轮各十二个会话，v0.10.0 共答复 28 个（每轮 3 至 7 个），v0.10.1 共答复 12 个（每轮 0 至 4 个；一次性测量，每次重跑数字不同）。v0.10.1 看起来答复得更少，但每轮的范围有重叠，结果又取决于时序，不能断定是一项新的退化（confirmed(实测) 只到这组数字，原因未证实推测）。
+
+Claude 进程异常退出的错误文字恢复了标准错误的内容，写成 `Claude Code process exited with code 7. stderr: …`，回复、`agent.error`、`job.fail` 与分区的记录都带上它；有标准错误时，回复不再附带"安装可能损坏"的通用提示。报告失败后邮箱项立即结清，v0.10.0 要等下一次切批；崩溃的 turn 另发一条原因为 `interrupted` 的 `session.stream_end`，v0.10.0 不发（confirmed(实测)，场景 `23-engine-failure`、`41-job-lifecycle`、`44-partitions`）。CHANGELOG 说上传目录 `inbox` 是符号链接时图片读不出、并在 Grok 与 agy 上挡住后续消息的问题也已修复，没有实测。
+
+### 16.4 带着当前对话启动的 job
+
+ManageJob 新增参数 `fork`。为 true 时，job 从创建它的会话的一份对话副本开始，所以 `instruction` 只写它自己的部分（confirmed(实测)，场景 `51-fork-job`）。
+
+| 引擎 | duoduo 怎样复制对话 |
+|---|---|
+| Claude | 启动参数 `--resume <会话 id> --fork-session` |
+| Codex | 请求 `thread/fork`，带 `ephemeral: true` 与 `excludeTurns: true` |
+| Grok | 请求 `_x.ai/session/fork` |
+| agy | 请求 `session/fork` |
+| pi | 扩展按 `fork_from` 找到创建者的会话文件并从它复制，找不到就报错（读过 `pi-extension.js`；场景只确认 job 完成） |
+
+创建时的检查有三条。`cron` 只能是 `once` 或 `keepalive`，其他规则被拒绝。`once` 的 fork 用创建者的模型与推理力度，写了别的模型就被拒绝，理由是要从创建者的缓存读对话。会话没有配置模型时，省略 `model` 的 fork 仍以"model is required on create"被拒绝（一次性运行，替身；真实引擎报告的模型是否算数没有核对）。工作目录默认是创建者的目录，不是私有目录。创建回执写明 job 在当前 turn 结束后才开始，在 turn 里等不到结果；`keepalive` 的 fork 没有实测。真实引擎的缓存命中与费用来自工具说明和 `var/jobs/DUODUO.md`，没有实测。
+
+### 16.5 分区连续失败时通知主会话
+
+一个分区连续失败两次之后，主会话收到一条来源标签为 `subconscious:<分区名>` 的通知，写明最近一次的错误、引擎与模型、去哪里改；之后继续失败不再通知，直到有一次成功后又连续失败。v0.10.0 不通知任何人（confirmed(实测)，场景 `52-partition-alarm`：连续失败五次，只有第二次之后来了一条）。成功之后会再次通知，依据是通知里的文字，没有实测。没有主会话时通知不送达，只在 daemon 日志留下一行 `Unable to deliver the notice`（confirmed(实测)，场景 `36-silent-failure`），之后是否补发没有实测。
+
+### 16.6 记忆任务单减为九类
+
+`entity-converge`、`revise`、`claude-flatten` 三类任务单取消，`system.status` 列出的契约也不再包含它们；其余九类在同一份记忆目录上照常投递（confirmed(实测)，场景 `45-memory-check` 与 `43-cadence` 的两版对照）。`scan-gap`、`activation-report` 等任务单里的说明文字改写过。CHANGELOG 说仍列出旧种类的分区提示词可以继续使用。CHANGELOG 另说读取统计现在能数到经 shell 命令的读取；cli 里同一套统计确实换成了从命令文字里提取文件名的写法（cli 的 `duoduo memory check`，confirmed(静态)），内核一侧没有核对。
+
+### 16.7 其他变化与没有核对的部分
+
+- `/loop` 不再是注入提示。渠道里发来的 `/loop` 不论带不带描述都成为普通消息；作为命令经 `channel.command` 提交时得到"不支持的命令"（confirmed(实测)，场景 `51-fork-job`、`19-gateway`）；身份提示里介绍 `duoduo prompts` 的一段随之删除。
+- 41 个 RPC 方法、只读端口的 7 个方法、写锁、归档、去重、恢复、job 调度表和配置分层的场景在 v0.10.1 上全部通过（confirmed(实测)）。
+- pi 会话的设置多了 `steeringMode: "all"`（confirmed(实测)，场景 `38-engine-settings`）。
+
+七个在 v0.10.1 上失败的原有场景，断言写的是 v0.10.0 的规则：`19-gateway` 与 `47-console` 因为 `/loop`，`21-join-turn` 因为 16.1，`30-skip-unread` 因为 16.2，`32-tools` 因为 ManageJob 与 Skip 的说明和参数变了，`36-silent-failure` 因为 agy 已修复，`45-memory-check` 因为 16.6。它们的断言没有改，因为仓库记录的内核版本仍是 v0.10.0。
+
+只有 CHANGELOG 依据、没有核对的有：远程 dashboard 断线后自动重连、慢链路上分享的答复、大事件日志上大量等待通知时的停顿、console 改变窗口大小后的空白、分享页标出帮手 job。
 
 ## 附录 A 事件类型与 RPC 方法全集
 
@@ -838,7 +932,7 @@ v0.10.0 的 daemon 不再执行孤儿遗忘，即使 `ALADUO_EXP_MEMORY_CHECK` �
 
 ## 附录 B 各节对应的 INTERNALS 节与场景
 
-INTERNALS 的节描述 v0.9.1；"没有变"的规则细节在那里。场景 `01-boot`、`02-rpc-catalog`、`03-void-ingress` 与编号 10 至 49 的场景都在 `reconstruction/kernel/scenarios/`；除 `37-quota-windows` 与 `47-console` 只运行内核外，其余都在两个版本上运行（v0.9.1 的 pi 没有参加对照，因为它随包的 worker 不能换成替身），运行方法见该目录上一级的 README。
+INTERNALS 的节描述 v0.9.1；"没有变"的规则细节在那里。场景 `01-boot`、`02-rpc-catalog`、`03-void-ingress` 与编号 10 至 52 的场景都在 `reconstruction/kernel/scenarios/`；除 `37-quota-windows` 与 `47-console` 只运行内核外，其余都在两个版本上运行（v0.9.1 的 pi 没有参加对照，因为它随包的 worker 不能换成替身），运行方法见该目录上一级的 README。
 
 | 本文 | 主题 | INTERNALS | 场景 |
 |---|---|---|---|
@@ -859,4 +953,5 @@ INTERNALS 的节描述 v0.9.1；"没有变"的规则细节在那里。场景 `01
 | 12 | 记忆系统 | 12 | `45-memory-check`、`46-forget` |
 | 13 | 指令指纹与改动生效 | 13 | `27-instruction-changes`、`26-upgrade` |
 | 14 | 操作员终端 | 无对应 | `47-console` |
+| 16 | v0.10.1 实测到的变化 | 无对应 | `50-notices-join`、`51-fork-job`、`52-partition-alarm`，以及正文列出的原有场景 |
 | 附录 A | 事件类型与 RPC 方法 | 附录 B | `02-rpc-catalog`、`14-http-rpc` |

@@ -1,6 +1,6 @@
 # duoduo 与 botmux 驱动 Claude Code / Codex 的方式对比
 
-> 调研日期：2026-10-16；duoduo 一侧的事实 2026-12-24 更新到 v0.10.0，botmux 一侧没有重新调研。
+> 调研日期：2026-10-16；duoduo 一侧的事实 2026-12-31 更新到 v0.10.1，botmux 一侧没有重新调研。
 > 调研问题：duoduo 怎样把 Claude Code 和 Codex 当作推理引擎来使用，[botmux](https://github.com/deepcoldy/botmux) 怎样使用同样两个工具，两种做法各自的长处与代价是什么。
 > 版本对齐：duoduo 的陈述对齐 `@openduo/duoduo` **v0.10.0**。这一版的 daemon 是 Rust 编写的可执行文件（下称"内核"），证据是从该文件提取的索引，按以 kernel 或 console 开头的完整路径引用，以及用脚本冒充引擎、在 v0.9.1 与 v0.10.0 上运行同样步骤的对照场景；内核没有还原出的源码，机制细节见 [`RUST_KERNEL_ANALYSIS.md`](./RUST_KERNEL_ANALYSIS.md)（下称 KERNEL）。标明 v0.9.1 的陈述以最后一个 JavaScript daemon 的还原源码为证，按 `真名 (短名)` 引用，细节见 [`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)（下称 INTERNALS）第 2、3、7 节。本文只引用结论所需的部分。botmux 的陈述对齐调研当天的 master 快照（commit `f77f32e`，2026-10-16），证据是该快照的源码路径；botmux 是 MIT 许可的 TypeScript 开源项目，不需要还原。
 > 置信标记：每条机制主张标 `confirmed`（读过对应代码，注明"实测"的来自对照场景）或 `未证实推测`（写明缺什么证据）。对照场景没有接触真实的 Claude Code 和 Codex；botmux 没有运行过，它的结论全部来自静态阅读。
@@ -63,7 +63,7 @@ botmux 对 Codex 有三种方式（confirmed）：
 | 输入怎样送达 | Claude：向常驻进程的标准输入写一行 JSON，每个会话同一时刻只有一个 turn；Codex：JSON-RPC 请求 | Claude：`tmux send-keys -l` 逐字输入，每个换行写成 `\` 加 Enter，最后一个 Enter 提交；Codex 默认括号粘贴，实验模式下走 `turn/start` |
 | 怎样确认输入被接纳 | Claude Code 在 stream-json 里报告它处理到哪一条用户消息，用户消息帧带 `uuid` 供对应（`"command_lifecycle"`（`kernel::daemon::foreground::completion::Flow::observe`）） | 读 Claude 的转写 JSONL，确认出现了新的用户消息行，没出现就重按 Enter；Claude 在 resume 时轮换会话 id，botmux 读 `~/.claude/sessions/<pid>.json` 跟踪当前 id |
 | 怎样判断 turn 结束 | Claude Code 的结果消息、app-server 的 turn 完成通知 | 屏幕正则（Claude 的输入提示符 `❯`、忙碌页脚 `esc to interrupt`）、OSC 7501 程序状态序列、Claude hooks（SessionStart、UserPromptSubmit、statusline），再加上转写文件（`src/utils/idle-detector.ts`） |
-| turn 进行中来了新消息 | Claude：先暂存，主代理的下一批工具调用完成后由 PostToolBatch hook 插入当前 turn（`kernel::daemon::foreground::control::Interjection::take`；子代理的工具调用不接收），没有机会就留到下一个 turn；v0.10.0 起，由系统事件启动的 turn 和带附件的消息也可以插入。Codex：`turn/steer` 请求 | 进入 botmux 的输入队列，等 CLI 空闲后再输入 |
+| turn 进行中来了新消息 | Claude：先暂存，主代理的下一批工具调用完成后由 PostToolBatch hook 插入当前 turn（`kernel::daemon::foreground::control::Interjection::take`；子代理的工具调用不接收），没有机会就留到下一个 turn；v0.10.0 起，由系统事件启动的 turn 和带附件的消息也可以插入；v0.10.1 起，通知单独到达时也可以插入（实测，KERNEL 16.1）。Codex：`turn/steer` 请求 | 进入 botmux 的输入队列，等 CLI 空闲后再输入 |
 | 回复怎样回到渠道 | runtime 收集模型输出，经出站队列发给渠道 | 两种模式：模型自己执行 `botmux send` 发送卡片（`replyDelivery: 'send'`），或 botmux 从转写文件取出最终回答自动转发（`'transcript'`） |
 | resume 失败 | 去掉会话 id，用全新会话重试一次（`kernel::daemon::foreground::Session::retry_without_resume`），在事件日志里记一条 stage 为 resume 的错误；已有人的消息插入的 turn 不重试，直接报告错误 | 由各适配器自己处理会话 id 与转写文件的对应关系 |
 

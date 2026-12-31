@@ -65,6 +65,12 @@
     "disamb": null,
     "since": "v0.10.0"
   },
+  "isPackagedKernelPath": {
+    "id": "f_9a7190a867c6cac1",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.1"
+  },
   "isPlistReloadNeededForRestart": {
     "id": "f_0ff49ffc245c7575",
     "kind": "function",
@@ -238,6 +244,12 @@
     "kind": "function",
     "disamb": null,
     "since": "v0.10.0"
+  },
+  "spineHelpText": {
+    "id": "f_36d211d143b17fc3",
+    "kind": "function",
+    "disamb": null,
+    "since": "v0.10.1"
   },
   "startDaemonAsDetachedProcess": {
     "id": "f_944863972db392a7",

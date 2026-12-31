@@ -1,7 +1,7 @@
 # duoduo 部署与运维架构分析
 
-> **对齐版本**：`@openduo/duoduo` **v0.10.0**，即 daemon 换成原生可执行文件 `duoduo-kernel`（下称内核）的第一个版本。正文没有写版本号的句子都指 v0.10.0；只对 v0.9.1（最后一个 JavaScript 版 daemon）成立的句子写明 v0.9.1。
-> **证据来源**：cli 的行为来自 v0.10.0 cli 的还原源码（[`../reconstruction/`](../reconstruction/)）；daemon 的行为来自内核的索引与场景（[`../reconstruction/kernel/`](../reconstruction/kernel/README.md)，汇总在 [KERNEL](./RUST_KERNEL_ANALYSIS.md)）；安装与升级的说明另取自包内文件、上游 CHANGELOG 与运维技能（`skills/`）；§7 是本机部署的实测记录，每条注明测量时的版本。
+> **对齐版本**：cli 与安装升级对齐 `@openduo/duoduo` **v0.10.1**；daemon 换成原生可执行文件 `duoduo-kernel`（下称内核）始于 v0.10.0。内核从 v0.10.1 起剥离了符号表，所以引用内核函数的结论以 v0.10.0 为准，v0.10.1 的内核只有实测结果（KERNEL 第 16 节）。没有写版本号的句子，讲 cli、安装和命令的指 v0.10.1，讲 daemon 行为的在 v0.10.0 上核对过，在 v0.10.1 上没有发现不同；只对 v0.9.1（最后一个 JavaScript 版 daemon）成立的句子写明 v0.9.1。
+> **证据来源**：cli 的行为来自 v0.10.1 cli 的还原源码（[`../reconstruction/`](../reconstruction/)）；daemon 的行为来自内核的索引与场景（[`../reconstruction/kernel/`](../reconstruction/kernel/README.md)，汇总在 [KERNEL](./RUST_KERNEL_ANALYSIS.md)）；安装与升级的说明另取自包内文件、上游 CHANGELOG 与运维技能（`skills/`）；§7 是本机部署的实测记录，每条注明测量时的版本。
 > **引用写法**：`cli:真名 (短名)` 或 `代码片段`（`cli:真名`）指 cli 的符号，以 `kernel` 或 `console` 开头的完整路径指内核的符号，不写行号；`真名 (短名)` 不带前缀时指 v0.9.1 的 daemon。机制主张标 `confirmed`，并在需要时注明是静态阅读还是实测；证据不足的标 `未证实推测`。标"实测，cli 直接启动"的结论来自 2026-12-24 在 Linux x64 上的一次性运行：隔离的 HOME，用 v0.10.0 与 v0.9.1 的 cli 启停 daemon，没有写成场景。macOS 上没有运行过 v0.10.0，关于 launchd 的结论都来自静态阅读与 CHANGELOG。
 >
 > **姊妹篇**：入门与设计思路见 [`DUODUO_FRAMEWORK_GUIDE.md`](./DUODUO_FRAMEWORK_GUIDE.md)（下称 GUIDE）；v0.10.0 daemon 的机制证据见 [`RUST_KERNEL_ANALYSIS.md`](./RUST_KERNEL_ANALYSIS.md)（下称 KERNEL）；v0.9.1 daemon 的机制证据见 [`AGENT_INTERNALS_ANALYSIS.md`](./AGENT_INTERNALS_ANALYSIS.md)（下称 INTERNALS）；代码证据为什么可信见 [`SOURCE_RECONSTRUCTION.md`](./SOURCE_RECONSTRUCTION.md)。
@@ -22,7 +22,7 @@ duoduo 是一个让大语言模型无人值守持续运行的程序；模型自�
 
 duoduo 以 npm 包分发，v0.10.0 由一个主包和一个平台包组成：主包 `@openduo/duoduo` 里是压缩的 JavaScript（cli、终端聊天、一个启动程序和 pi 的扩展）与出厂提示词，平台包 `@openduo/duoduo-kernel-<平台>` 里只有一个可执行文件 `duoduo-kernel`，也就是 daemon。GitHub 仓库 `openduo/duoduo` 不含运行时源码，所以部署不需要克隆仓库；仓库里有 README、CHANGELOG、运维技能、后台分区提示词的参考版本、社区扩展和截图。
 
-主包 `dist/release/` 下的文件如下（confirmed，v0.10.0 包内文件清单与包内原文）。
+主包 `dist/release/` 下的文件如下（confirmed，v0.10.1 包内文件清单与包内原文，与 v0.10.0 相同）。
 
 | 文件 | 用途 |
 |---|---|
@@ -33,9 +33,9 @@ duoduo 以 npm 包分发，v0.10.0 由一个主包和一个平台包组成：主
 
 v0.9.1 的 `pi-worker.js` 与 `tunnel-watcher.js` 不再存在：pi 改为用户自己安装，dashboard 分享的看护进程改由内核自己以 `"--tunnel-watcher"`（`kernel::daemon::shares::child::spawn`）运行。Grok 与 agy 会话的工具桥也由 `duoduo mcp-bridge` 换成内核的 `"--mcp-stdio"`（`kernel::daemon::acp_bridge::entry`）运行形式（confirmed，KERNEL 1.3、3.5）。
 
-支持的平台由主包声明的五个平台包决定：`darwin-arm64`、`linux-arm64-gnu`、`linux-arm64-musl`、`linux-x64-gnu`、`linux-x64-musl`（confirmed，`package.json` 的 `optionalDependencies`）。CHANGELOG 另写明系统下限：Apple 芯片上的 macOS 11 与 arm64 版 Node，Linux 上 glibc 2.35 或 musl。Intel Mac（包括在 Rosetta 下运行的 x64 Node）与 Windows 不受支持，应留在 v0.9.1。
+支持的平台由主包声明的五个平台包决定：`darwin-arm64`、`linux-arm64-gnu`、`linux-arm64-musl`、`linux-x64-gnu`、`linux-x64-musl`（confirmed，`package.json` 的 `optionalDependencies`）。CHANGELOG 另写明系统下限：Apple 芯片上的 macOS 11 与 arm64 版 Node，Linux 上 glibc 2.35 或 musl。Intel Mac（包括在 Rosetta 下运行的 x64 Node）与 Windows 不受支持，应留在 v0.9.1。cli 需要 Node 20.3 或更高（confirmed，v0.10.1 的 `package.json` 第一次写明 `engines`）；v0.10.0 的 cli 在低于 22.19 的 Node 上执行任何命令都会崩溃（CHANGELOG），这时 `duoduo upgrade` 也用不了，要手工安装（§5.3）。
 
-Claude Code 也随平台包安装：内核包的可选依赖 `@anthropic-ai/claude-agent-sdk-<平台>`（范围 `^0.3.354`）带来 `claude` 可执行文件；npm 取范围内最新的一个，所以同一版 duoduo 在不同日期安装，Claude Code 的版本可能不同（2026-12-24 安装得到 2.1.358），排查 Claude 的问题时要先用下面 §5.8 的路径执行 `claude --version`。v0.10.0 只用其中的可执行文件，不再加载 Agent SDK；主包的 `dependencies` 里因此不再有 Agent SDK 和八个 `@earendil-works/pi-*` 包（confirmed，两个包的 `package.json`）。
+Claude Code 也随平台包安装：内核包的可选依赖 `@anthropic-ai/claude-agent-sdk-<平台>`（范围 `^0.3.354`）带来 `claude` 可执行文件（v0.10.1 的范围是 `^0.3.358`，即 Claude Code 2.1.358 起）；npm 取范围内最新的一个，所以同一版 duoduo 在不同日期安装，Claude Code 的版本可能不同（2026-12-24 安装得到 2.1.358），排查 Claude 的问题时要先用下面 §5.8 的路径执行 `claude --version`。v0.10.0 只用其中的可执行文件，不再加载 Agent SDK；主包的 `dependencies` 里因此不再有 Agent SDK 和八个 `@earendil-works/pi-*` 包（confirmed，两个包的 `package.json`）。
 
 本仓库的代码证据按程序分为两种。cli 与 v0.9.1 的 daemon 有还原源码，经证明与出厂文件语义相同；内核没有还原源码，只有从二进制提取、可以逐条核对的索引和在真实内核上运行的场景，它们不能证明一段机制描述完整无误。区别见 SOURCE_RECONSTRUCTION。
 
@@ -98,7 +98,7 @@ duoduo onboard && duoduo daemon start && duoduo daemon status
 - **引擎不可用**：这条消息被拒绝并说明没有执行，不会在修好之后自动重发；修好后重新发送即可。
 - **会话历史属于另一个引擎**：两个选项，把引擎改回原来的，或在该会话里发送 `/clear` 从新历史开始。渠道换引擎而名下还有别的会话时，其余会话用 `duoduo session archive <session_key>` 归档。
 
-各引擎另有几条运维要点。agy 只接受追加形式的系统提示，`prompt_mode: override` 与它同时出现时，写入配置与创建 job 会被拒绝，手工写进渠道文件则会使该会话不回复（§5.8）；它的代理文件在 `<运行时目录>/agy/.agents/agents/` 下，每次启动重写。Codex 会话要能执行 `duoduo channel feishu send`、`ask` 或 `duoduo channel cli send`，需要 `ALADUO_CODEX_SANDBOX=danger-full-access`（CHANGELOG；变量由 `kernel::daemon::codex_settings::current_sandbox` 读取，缺省是 `workspace-write`）。没有给会话写明模型时，由引擎自己决定用哪个；CHANGELOG 说随包的 Claude Code 2.1.354 换了默认的 Opus 与 Sonnet 模型并以中等推理力度开始，要保持原样就写明模型与力度。三个外部引擎的厂商遥测都由 duoduo 在启动时关闭。
+各引擎另有几条运维要点。agy 只接受追加形式的系统提示，`prompt_mode: override` 与它同时出现时，写入配置与创建 job 会被拒绝；手工写进渠道文件时，v0.10.1 每条消息都回复拒绝说明，v0.10.0 不回复（§5.8）；它的代理文件在 `<运行时目录>/agy/.agents/agents/` 下，每次启动重写。Codex 会话要能执行 `duoduo channel feishu send`、`ask` 或 `duoduo channel cli send`，需要 `ALADUO_CODEX_SANDBOX=danger-full-access`（CHANGELOG；变量由 `kernel::daemon::codex_settings::current_sandbox` 读取，缺省是 `workspace-write`）。没有给会话写明模型时，由引擎自己决定用哪个；CHANGELOG 说随包的 Claude Code 2.1.354 换了默认的 Opus 与 Sonnet 模型并以中等推理力度开始，要保持原样就写明模型与力度。三个外部引擎的厂商遥测都由 duoduo 在启动时关闭。
 
 ### 2.4 环境变量与配置文件放在哪里
 
@@ -262,7 +262,7 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 ### 5.1 命令一览
 
-下表是 v0.10.0 的命令。`duoduo memory` 不在顶层帮助里，但 cli 会分派它。
+下表是 v0.10.1 的命令。v0.10.1 删除了 `duoduo prompts` 与 `duoduo memory entity-lint`（confirmed，两版 cli 对照）。`duoduo memory` 不在顶层帮助里，但 cli 会分派它。
 
 | 命令 | 用途 |
 |------|------|
@@ -275,11 +275,10 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 | `duoduo session list\|alias\|notify\|wake\|compact\|model\|effort\|config\|archive` | 会话操作（`cli:runSessionSubcommand (oee)`），见表后说明 |
 | `duoduo job list\|read\|archive\|interrupt\|reschedule` | job 处置（§5.4，`cli:runJobSubcommand (Dge)`） |
 | `duoduo usage quota [--json]` | v0.10.0 新增：按引擎打印订阅额度各窗口的已用比例与重置时间，Claude 另列各会话的费用份额（`cli:runUsageSubcommand (kge)`）。数字来自引擎自己的报告，只有 Claude 与 Codex 会报告；还没有报告时打印 `No quota reports found.` |
-| `duoduo memory check\|reclaim\|board-lint\|entity-lint\|node-lint` | 测量记忆树并向分区收件箱投递任务单；`reclaim` 删除陈旧的孤立节点（§5.5，`cli:runMemoryCommand (gbe)`） |
-| `duoduo spine cat\|show` | 读事件日志（`cli:parseSpineArgs (_z)`、`cli:executeSpine (pz)`；§5.6） |
+| `duoduo memory check\|reclaim\|board-lint\|node-lint` | 测量记忆树并向分区收件箱投递任务单；`reclaim` 删除陈旧的孤立节点（§5.5，`cli:runMemoryCommand (gbe)`） |
+| `duoduo spine cat\|show` | 读事件日志；v0.10.1 起 `cat --type notify.delivery` 打印已送达通知的正文，包括飞书提问卡片的回答（`--type notify.delivery prints the text of delivered`（`cli:spineHelpText`）；`cli:parseSpineArgs (_z)`、`cli:executeSpine (pz)`；§5.6） |
 | `duoduo channel install\|list`、`duoduo channel <kind> start\|stop\|status\|logs\|doctor`、`duoduo channel <kind> <适配器声明的动词>` | 渠道适配器的安装、生命周期与适配器自带的命令（§6） |
 | `duoduo channel cli send --text … [--option …]` | v0.10.0 新增：会话向控制台的操作员发消息或提问；只能在会话里执行，`cli` 渠道没有别的动词（`cli:isCliChannelSendCommand (Kq)`、`cli:renderCliChannelVerbError (Qq)`） |
-| `duoduo prompts [name]` | 列出或打印命名提示词（`cli:runPromptsSubcommand (stt)`） |
 | `duoduo dashboard share …` | 临时分享 dashboard（§4 末尾，`cli:runDashboardSubcommand (wge)`） |
 
 四条会话命令有需要记住的规则：
@@ -299,12 +298,13 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 **Linux** 上，cli 停掉旧进程，清理 v0.9 遗留的锁，再以 `duoduo-kernel daemon --host --init --package-root <主包目录>` 派生新进程（`cli:startDaemonAsDetachedProcess (IZ)`、`"daemon", "--host", "--init", "--package-root"`（`cli:initDaemonSupervisorModule`）），然后等健康检查通过；start、status、stop 与带理由或不带理由的 restart 都已实测（confirmed，实测，cli 直接启动）。启动失败时 cli 只报 `daemon start timed out waiting for health checks`，原因在 `duoduo daemon logs` 的最后几行。
 
-**macOS** 上，daemon 是用户级 launchd 服务，标签 `ai.openduo.daemon`，plist 设了 `KeepAlive`，进程退出后 launchd 会再启动它。`daemon restart` 按已安装的 plist 分三种情形（confirmed，静态阅读 `cli:resolvePlistReloadForRestart (rL)`、`cli:restartDaemonWithReason (ER)`；macOS 上未运行）：
+**macOS** 上，daemon 是用户级 launchd 服务，标签 `ai.openduo.daemon`，plist 设了 `KeepAlive`，进程退出后 launchd 会再启动它。`daemon restart` 按已安装的 plist 分四种情形（confirmed，静态阅读 `cli:resolvePlistReloadForRestart (rL)`、`cli:restartDaemonWithReason (ER)`；macOS 上未运行）：
 
 | 已安装的 plist | `duoduo daemon restart` 做什么 |
 |---|---|
 | 服务已加载，plist 已直接启动内核 | 执行 `launchctl kickstart -k`，不重写 plist，环境变量保持 plist 里的旧值 |
 | 服务已加载，plist 仍用 node 启动 `daemon.js`（v0.9 写下的），或设置了 `ALADUO_RUST_DAEMON` | 只把启动参数换成启动器与内核，重新加载服务，环境变量原样保留 |
+| 服务已加载，plist 里的内核路径在 npm 的安装目录下，但不是当前内核包的路径（npm 挪动了内核包） | 换成当前内核的路径，重新加载服务。v0.10.1 新增（`cli:isPackagedKernelPath (DZ)`）；v0.10.0 在这里拒绝启动，或继续运行旧内核（CHANGELOG） |
 | 服务未加载，plist 已直接启动内核，没有设置 `ALADUO_RUST_DAEMON` | 拒绝，报 `Native launchd job is unloaded.`（`cli:resolvePlistReloadForRestart`）；改用 `duoduo daemon start` |
 
 健康检查超时的 macOS 重启不删除原因文件，daemon 起来之后仍会送达 `--wake`；其他情形的失败会丢弃它，cli 打印 `--wake was dropped` 并给出手工补发的命令（`cli:restartWakeReport (_ye)`）。装了可选包 `@openduo/duoduo-launcher-darwin` 时，launchd 经 DuoDuo.app 里的启动器启动内核，macOS 的隐私提示与"完全磁盘访问"列表里显示的是 DuoDuo；`daemon status` 的 `launcher:` 一行给出启动器路径，没有时为 `none (launchd starts the kernel directly)`。`daemon start` 可以经 SSH 执行，但要有人登录着这台 Mac 的桌面。由于标签对每个用户固定，在 macOS 上用改过的 `HOME` 运行 `duoduo daemon start|stop|restart` 仍会操作本机真实的 daemon。
@@ -315,7 +315,22 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 `duoduo upgrade [version] [--wake <会话或别名>]` 优于手工 `npm install -g` 加重启，因为它把新版本装进当前命令所在的位置，同时处理渠道包、重启理由和会话唤醒。
 
+#### 从 v0.10.0 升级到 v0.10.1
+
+以下按 CHANGELOG 整理，另注的除外：
+
+1. Node 低于 22.19 的主机上，v0.10.0 的 cli 无法运行，先手工安装 `npm install -g @openduo/duoduo@0.10.1 @openduo/protocol@0.10.1`，再执行 `duoduo daemon restart -r "upgrade to 0.10.1"`；其他主机用 `duoduo upgrade`。
+2. 飞书渠道包升到 0.10.1，ACP 渠道包升到 0.8.6，重启每个渠道实例。macOS 启动器包仍是 0.1.0。
+3. 重装技能，再手工删除已退役的 `duoduo-loop`、`duoduo-pipeline`、`smart-compaction`；重装不会删除它们。
+4. 检查有没有脚本或提示词依赖 `/loop` 或 `duoduo prompts`，两者都已取消。
+5. 分区提示词不随升级替换。这一版重写了 `gradient-distiller` 与 `intuition-weaver`，也改了 `pattern-tracker` 与总纲；要用新版，按下文"刷新分区提示词"操作。
+
+升级后仍要防备的是以 root 运行时 Claude 会话不回复的问题，v0.10.1 没有修复它（§5.8）。
+
 #### 从 v0.9.1 升级到 v0.10.0
+
+直接升到 v0.10.1 的主机，下面各项同样适用，渠道包版本以上一段为准。
+
 
 升级前逐项核对，任何一项不满足就先处理或留在 v0.9.1：
 
@@ -366,7 +381,7 @@ Dashboard 在 `http://localhost:20233/dashboard`，是包内的单文件页面�
 
 #### 刷新分区提示词
 
-升级不会更新内核目录里已有的分区提示词（§3.1）。要用新版提示词，按 `duoduo-runtime-admin` 技能的 `references/subconscious-refresh.md` 显式刷新：流程要求内核目录的 git 工作区干净，先展示差异再覆盖；只覆盖上游存在的文件，保留自建的分区；对分区 `CLAUDE.md` 保留调过的 `schedule:` 与 `runtime:`、`model:`、`effort:` 键，正文与 `contract:` 段取上游版本；最后以 `subconscious: refresh to <target-tag>` 提交一次，出问题时 `git revert` 这次提交。刷新后不需要重启，分区在下一次心跳重新读取提示词。v0.10.0 的出厂提示词与 v0.9.1 相同，所以从 v0.9.1 升级不需要刷新。
+升级不会更新内核目录里已有的分区提示词（§3.1）。要用新版提示词，按 `duoduo-runtime-admin` 技能的 `references/subconscious-refresh.md` 显式刷新：流程要求内核目录的 git 工作区干净，先展示差异再覆盖；只覆盖上游存在的文件，保留自建的分区；对分区 `CLAUDE.md` 保留调过的 `schedule:` 与 `runtime:`、`model:`、`effort:` 键，正文与 `contract:` 段取上游版本；最后以 `subconscious: refresh to <target-tag>` 提交一次，出问题时 `git revert` 这次提交。刷新后不需要重启，分区在下一次心跳重新读取提示词。v0.10.0 的出厂提示词与 v0.9.1 相同；v0.10.1 重写了其中三份和总纲，两个主要分区的时长上限从 35 分钟改为 74 分钟，所以升到 v0.10.1 后需要刷新才用得上（confirmed，包内文件对照）。旧提示词声明的已取消任务单种类不影响使用（CHANGELOG）。
 
 不刷新的后果由契约过滤决定：分区 `CLAUDE.md` 的 `contract:` 段声明它接收哪些记忆检查任务单，daemon 只投递它列出的种类；没有声明的分区只在 `ALADUO_EXP_MEMORY_CHECK` 打开时收到任务单（confirmed，实测，场景 `46-forget`）。`duoduo daemon status` 列出每个分区的契约状态。
 
@@ -382,11 +397,11 @@ job 的归档、打断和改期只经 cli 与对应的 RPC 提供，会话里的
 
 ### 5.5 心跳、后台分区与记忆检查
 
-心跳间隔由 `ALADUO_CADENCE_INTERVAL_MS` 设置，默认 37 分钟；小于 1000 的值被忽略，而 `system.status` 仍报告写入的值。`duoduo daemon status` 打印最近一次心跳的时间与间隔、当前一轮轮转表的完成情况、记忆检查的开关和每个分区的契约状态。
+心跳间隔由 `ALADUO_CADENCE_INTERVAL_MS` 设置，默认 37 分钟；小于 1000 的值被忽略，而 `system.status` 仍报告写入的值。v0.10.1 起，一个分区连续失败两次时主会话会收到一条通知（confirmed，实测，KERNEL 16.5）。`duoduo daemon status` 打印最近一次心跳的时间与间隔、当前一轮轮转表的完成情况、记忆检查的开关和每个分区的契约状态。
 
-`duoduo memory check` 测量记忆板、实体、节点和孤立节点，默认按每类问题向目标分区投递最严重的一张任务单，`--dry-run` 只测量；三个 `*-lint` 子命令默认只读，加 `--notify` 才投递。
+`duoduo memory check` 测量记忆板、节点和孤立节点，默认按每类问题向目标分区投递最严重的一张任务单，`--dry-run` 只测量；两个 `*-lint` 子命令默认只读，加 `--notify` 才投递。
 
-**v0.10.0 的 daemon 不再自动删除孤立的记忆节点。** `ALADUO_EXP_MEMORY_CHECK` 与 `ALADUO_EXP_MEMORY_FORGET` 都打开时，v0.9.1 在下一次心跳删掉符合条件的文件，v0.10.0 一个也不删，而 `daemon status` 仍显示 `forget=on`（confirmed，实测，场景 `46-forget`；KERNEL 12.2）。上游技能 `runtime-settings.md` 与 `memory-cli.md` 仍写着旧行为。需要清理时定期手工执行：
+**v0.10 的 daemon 不再自动删除孤立的记忆节点，v0.10.1 仍是如此。** `ALADUO_EXP_MEMORY_CHECK` 与 `ALADUO_EXP_MEMORY_FORGET` 都打开时，v0.9.1 在下一次心跳删掉符合条件的文件，v0.10.0 一个也不删，而 `daemon status` 仍显示 `forget=on`（confirmed，实测，场景 `46-forget`；KERNEL 12.2）。上游技能 `runtime-settings.md` 现在写明这个开关自 0.10 起没有作用。需要清理时定期手工执行：
 
 ```bash
 duoduo memory reclaim --tag=<说明> --dry-run   # 先看清单
@@ -410,11 +425,9 @@ duoduo memory reclaim --tag=<说明>             # 删除
 | 技能 | 范围 |
 |------|------|
 | `duoduo-admin` | host 模式总入口：解释工作方式、查看配置与路径、升级 duoduo、操作员终端 |
-| `duoduo-runtime-admin` | daemon 设置、诊断与日志；引擎选择；刷新分区提示词；`memory`、`session`、`job`、`spine` 命令；主会话；usage 账本清理；第三方模型的 model profile |
+| `duoduo-runtime-admin` | daemon 设置、诊断与日志；引擎选择；刷新分区提示词；`memory`、`session`、`job`、`spine` 命令；主会话；job 写法；空闲自动压缩；usage 账本清理；第三方模型的 model profile |
 | `duoduo-channel-admin` | 渠道安装与生命周期、飞书设置、第二个飞书或 Lark 应用、把聊天转发给已有会话、ACP 编辑器集成、渠道描述文件 |
-| `duoduo-pipeline` | 用不调用模型的采集层加 `session notify` 唤醒 job，搭建事件驱动的流水线 |
-| `duoduo-loop` | `/loop` 命令及其创建的周期后台任务 |
-| `smart-compaction` | 渠道会话空闲自动压缩：开关、统计数据与阈值调整 |
+| `duoduo-ultra` | v0.10.1 新增：用几个带着当前对话的 job 分头推进同一个目标 |
 | `duoduo-tether` | 经 tether 渠道把 owner 的其他 AI 助手接入 duoduo，或把另一台主机上的 duoduo 以只收发邮件的方式连进来（要求批准方的渠道包和接入方的 `duoduo-tether` 命令都不低于 0.3.0，两边的 duoduo 都不低于 0.10.0）；owner 用 passkey 批准每个连接，并选择给全部权限还是只给邮件；包括公网与 tailnet 内两类接入路线、邮件委派与撤销 |
 | `duoduo-ambient` | 经 ambient 渠道让 owner 从 iPhone 应用「多多随身」和刷了 pocket 固件的硬件与 duoduo 对话；每台设备单独配对，用 `duoduo channel ambient device add\|list\|revoke` 管理 |
 
@@ -422,7 +435,7 @@ duoduo memory reclaim --tag=<说明>             # 删除
 
 先运行 `duoduo daemon status` 与 `duoduo daemon logs --lines 50`；daemon 健康而某个会话不回复时，再看该会话的状态和引擎本身。v0.10.0 相对 v0.9.1 少了几处诊断信息，下面按现象列出查找位置。
 
-**Claude 会话收到消息却不回复，日志也没有异常。** 最可能的原因是 Claude Code 一启动就退出。这种情形 v0.9.1 会把错误回复给用户，v0.10.0 不回复，也不写日志、事件和 `last_error`（confirmed，实测，场景 `36-claude-start-failure`；KERNEL 7.5）。按以下步骤处理：
+**Claude 会话收到消息却不回复，日志也没有异常。** 最可能的原因是 Claude Code 一启动就退出。这种情形 v0.9.1 会把错误回复给用户，v0.10.0 与 v0.10.1 都不回复，也不写日志、事件和 `last_error`（confirmed，实测，场景 `36-claude-start-failure`；KERNEL 7.5）。按以下步骤处理：
 
 1. 以运行 daemon 的同一用户启动一次随包的 Claude Code，看它打印什么。全局安装时，路径是 `$(npm root -g)/@openduo/duoduo/node_modules/@anthropic-ai/claude-agent-sdk-<平台>/claude`，`<平台>` 例如 `linux-x64`（confirmed，实测安装；用别的方式安装时用 `find` 在 `node_modules` 里找这个包）；设置了 `CLAUDE_CODE_EXECUTABLE` 的，用它指定的那一份。要加上 daemon 使用的参数 `--permission-mode=bypassPermissions`，例如 `<claude 的路径> -p "hi" --permission-mode=bypassPermissions`。
 2. 如果它打印 `cannot be used with root/sudo privileges`，就改用普通用户运行 daemon；确实在容器这类隔离环境里以 root 运行的，在 daemon 的环境（`.env` 或 systemd 单元）里设置 `IS_SANDBOX=1` 后重启。以 root 运行会这样失败、设置后不再因此退出，都实测过，写在 `.env` 里同样有效（后两点是一次性运行）。
@@ -432,8 +445,8 @@ duoduo memory reclaim --tag=<说明>             # 删除
 
 | 现象 | 查什么 | 处理 |
 |---|---|---|
-| agy 渠道不回复 | 会话 `state.json` 的 `last_error`；日志里的 `"Unable to run foreground turn: {}"`（`kernel::daemon::foreground::Session::progress`） | 删去该渠道配置里的 `prompt_mode: override` |
-| 引擎中途崩溃，回复里只有退出码 | v0.10.0 不再把引擎的错误输出写进回复和日志 | 手工运行该引擎重现 |
+| agy 渠道不回复（只在 v0.10.0；v0.10.1 会回复拒绝说明） | 会话 `state.json` 的 `last_error`；日志里的 `"Unable to run foreground turn: {}"`（`kernel::daemon::foreground::Session::progress`） | 删去该渠道配置里的 `prompt_mode: override` |
+| 引擎中途崩溃，回复里只有退出码 | v0.10.0 不把引擎的错误输出写进回复和日志；v0.10.1 对 Claude 恢复了这部分内容（confirmed，实测，KERNEL 16.3） | 升级，或手工运行该引擎重现 |
 | `daemon start` 报健康检查超时 | `duoduo daemon logs --lines 5` 的末行就是退出原因 | 常见的有 `ALADUO_DEFAULT_RUNTIME` 写错、端口被占用、socket 路径过长、写锁被占用；末行不是错误时，检查有没有不应答 `--version` 的引擎命令（§2.3） |
 | 末行是 `Runtime lock already held or unrecognized` | `run/locks/daemon-writer.json` 与 `run/daemon.sock`；用 `ps` 确认锁里的 pid | 有 daemon 在运行就不要动；确认没有 daemon、也没有服务管理器会启动它之后，删除这两个文件再启动 |
 | 容器里被强制结束的 v0.9 daemon 总也清不掉 | 容器的 1 号进程不回收子进程时，死掉的 daemon 是僵尸进程，cli 认为它还活着，不清理锁，内核随即拒绝启动（confirmed，实测，cli 直接启动：有回收子进程的 1 号进程时同样步骤成功） | 用 `docker run --init` 之类的方式提供会回收子进程的 1 号进程，或按上一行手工删除 |
@@ -633,12 +646,12 @@ WantedBy=default.target
 
 ## 8 运维风险
 
-以下九项风险影响日常运维；没有写版本的结论适用于 v0.10.0。设计上可借鉴的做法见 GUIDE 6.1，这里不重复。
+以下九项风险影响日常运维；没有写版本的结论适用于 v0.10.0 与 v0.10.1。设计上可借鉴的做法见 GUIDE 6.1，这里不重复。
 
 - **Claude 会话可能无声地失败。** Claude Code 在启动阶段退出时，用户收不到回复，日志、事件和会话状态里也没有记录；以 root 运行 daemon 是已经实测到的一个触发原因（§5.8）。在上游修复之前，给每台主机安排一次从渠道发消息并确认有回复的定期检查，比监控 `/healthz` 有效。
 - **运行时代码对人不可读。** cli 是压缩的 JavaScript，daemon 是二进制文件。调试与审计依靠运行时的可观测面（文件、事件日志、RPC、cli）、官方 issue 流程，以及本仓库的还原源码与内核索引；内核没有还原源码，能核对的程度低于 v0.9.1。
 - **后台模型费用取决于外部事件，job 也算在内。** 心跳每 37 分钟触发一次，只有外部事件或三个记忆目录（`memory/fragments`、`memory/entities`、`memory/topics`）自上一次心跳以来有变化，才运行分区、调用模型；daemon 启动后的第一次心跳总会运行（confirmed，实测，场景 `43-cadence`）。job 会话写的事件算外部事件，所以一个周期 job 除了自己的模型费用，还会让下一次心跳运行分区。要降低费用，可以调大心跳间隔、减少周期 job，或停用分区。
-- **记忆只增不减。** v0.10.0 的 daemon 不再执行遗忘 GC，状态报告却仍显示它开启；要靠手工运行 `duoduo memory reclaim`（§5.5）。
+- **记忆只增不减。** v0.10 的 daemon 不再执行遗忘 GC，状态报告却仍显示它开启；要靠手工运行 `duoduo memory reclaim`（§5.5）。
 - **分区提示词不随升级更新。** 需要按 §5.3 的流程显式刷新。
 - **渠道适配器没有自动重启。** 适配器进程由 cli 启动，之后没有任何进程在它崩溃或主机重启后把它拉起来；macOS 的 launchd 服务只托管 daemon 本身。`duoduo upgrade` 只重启它升级过的渠道，`duoduo channel install` 不重启任何进程（§6）。主机重启、适配器崩溃或 daemon 重启之后，用 `duoduo channel <kind> status` 检查。Linux 上可以用 systemd 用户服务在开机时启动 daemon 与适配器（§7.7），但这个服务同样不在进程崩溃后拉起它们。
 - **usage 账本没有自动保留。** `var/usage/<session_key>.jsonl` 只追加，长驻主机上会累积到几百 MB，需要按 `duoduo-runtime-admin` 技能的 `references/usage-archive.md` 手动归档。归档最近七天的文件会影响 `duoduo usage quota` 的数字，因为它从这些行里计算（KERNEL 3.8）。

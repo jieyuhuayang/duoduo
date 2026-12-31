@@ -1062,6 +1062,54 @@
         "indexOf",
         "length"
       ]
+    },
+    "spineHelpText": {
+      "kind": "function",
+      "params": 0,
+      "literals": [
+        "                          (2026-08-31T08:29+08:00), which is absolute and may",
+        "                          (t1, t2] — left-exclusive, right-inclusive. ONE",
+        "                          --json is accepted and changes nothing.",
+        "                          --type notify.delivery prints the text of delivered",
+        "                          Job sessions do not expand. Default: all.",
+        "                          `evt_<8hex>` form printed on rows, or any unique",
+        "                          `route.deliver` rows name sender and receiver only;",
+        "                          and agent text in full.",
+        "                          argument the text form prints after the tool name.",
+        "                          bounds. The output is a suffix of the same read.",
+        "                          each (with ok/error and both drill-down ids), human",
+        "                          fails with `no matches found` before duoduo runs.",
+        "                          keeps events that came from outside plus the internal",
+        "                          notices, an answer on a Feishu question card included.",
+        "                          or a full ISO instant WITH an offset",
+        "                          partition. QUOTE IT: zsh expands [..] as a glob and",
+        "                          prefix; --date <d> scans just that partition;",
+        "                          rows of the turn each kept channel.message opened.",
+        "                          span partitions. Same (from, to] edges.",
+        "                          under --session/--type. The key-discovery surface.",
+        "                          whether to subdivide before spending the context.",
+        "  --after <id|prefix>     Start strictly after this event, inside the same",
+        "  --count-only            Header counts + full_text_chars, no body. Decide",
+        "  --date <yyyy-mm-dd>     One partition (default: today, UTC)."
+      ],
+      "props": [
+        "join"
+      ]
+    },
+    "isPackagedKernelPath": {
+      "kind": "function",
+      "params": 1,
+      "literals": [
+        "@openduo",
+        "duoduo-kernel-",
+        "node_modules"
+      ],
+      "props": [
+        "join",
+        "resolve",
+        "some",
+        "startsWith"
+      ]
     }
   }
 }

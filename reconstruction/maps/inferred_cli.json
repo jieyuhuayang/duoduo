@@ -43,5 +43,7 @@
   "mye": "handOffUpgradeToDetachedWorker",
   "gR": "resolveDaemonLogFilePath",
   "uL": "readDaemonLogTail",
-  "rL": "resolvePlistReloadForRestart"
+  "rL": "resolvePlistReloadForRestart",
+  "fz": "spineHelpText",
+  "DZ": "isPackagedKernelPath"
 }
