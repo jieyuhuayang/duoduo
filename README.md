@@ -91,7 +91,7 @@ npm install -g @openduo/duoduo
 duoduo
 ```
 
-Requires Node.js 20+ for the CLI and the channel plugins. The daemon is a native binary that npm installs as an optional dependency, so keep optional dependencies enabled.
+Requires Node.js 20.3+ for the CLI and the channel plugins. The daemon is a native binary that npm installs as an optional dependency, so keep optional dependencies enabled.
 
 | Platform | Supported |
 | -------- | --------- |
@@ -187,6 +187,14 @@ cover:
 - changing host-mode runtime settings such as log level, telemetry, cadence,
   and which runtimes are available
 - investigating problems and preparing public-safe issues for `openduo/duoduo`
+
+`duoduo-ultra` tells an agent what you mean when you ask it to work like `ultra`:
+several copies of the conversation, each with its own direction toward the goal.
+It needs duoduo 0.10.1 or later.
+
+```bash
+npx -y skills add https://github.com/openduo/duoduo --skill duoduo-ultra
+```
 
 Two more skills set up the channels outside this package:
 
